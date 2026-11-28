@@ -65,7 +65,7 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 - `hi-cut` : coupe l'aigu de la basse, donc surtout le fracas de `doom`, sans toucher à l'égaliseur général ni au son des pixels. Il règle la fréquence au-dessus de laquelle la basse est filtrée, de 200 Hz (très sourd, il ne reste que le grave) à 2 kHz (presque tout passe) ; il démarre à 500 Hz. Au-dessus de cette fréquence, le son baisse vite : 24 dB par octave.
 
 **EQ** (égaliseur)
-- Sept curseurs verticaux, un par octave, de −24 à +24 dB avec une graduation tous les 12 dB : sous 30 Hz, puis 60, 120, 250, 500 Hz et 1 kHz, enfin tout ce qui est au-dessus de 2 kHz.
+- Sept curseurs verticaux, un par octave, de −12 à +12 dB avec une graduation tous les 6 dB : sous 30 Hz, puis 60, 120, 250, 500 Hz et 1 kHz, enfin tout ce qui est au-dessus de 2 kHz.
 - La basse du rythme passe aussi par l'égaliseur.
 - Avec les curseurs, les notes s'arrêtent à B6, un peu moins de 2 kHz ; seule une valeur tapée à la main peut monter plus haut. Le dernier curseur règle donc surtout les harmoniques, qui donnent leur brillance à la scie et au carré ; il est presque sans effet sur le sinus.
 - Le niveau d'ensemble est maintenu et ne sature jamais. `[ plat ]` remet tout à 0 dB.

@@ -186,8 +186,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>pattern</dt><dd>The whole section plays one rhythmic pattern read from the image. <b>[ new rhythm ]</b> draws another one: it changes both the bass (<b>rhythm</b>, <b>doom</b>) and the chopping (<b>butcher</b>). Below, each line sets one way of playing it.</dd>
     <dt>rhythm</dt><dd>Optional bass line, off at 0. The setting is a mix: the higher it goes, the louder the bass and the further back the sound of the pixels (down to half as loud at 100 %), so at high values the bass comes forward. Past the point where the total would clip, everything is turned down together. A rhythmic pattern is read from the image: one line of pixels is followed, one pixel per sixteenth note; the steps where the picture changes most are struck, and the colour of the pixel picks the note, compared with the other pixels of that line, so that even an image of a single hue gives a small melody. It is a sub bass tuned from <b>low</b>, it loops exactly with the main sound and goes into the exports. <b>doom</b> makes it heavier. While it plays, each pixel that is struck lights up on the image and stays marked until the bar ends. In the moving image, and so in the exported video, a wide area around each struck pixel also swells for the length of its hit, on top of the ripple (it follows <b>wobble</b>); <b>doom</b> makes this area wider, stronger, longer and shaky. The hits of <b>butcher</b> push the image in instead of out, just as strongly. [ new rhythm ] reads the image another way and gives another pattern. Greyed out in camera mode, where it does not play.</dd>
     <dt>doom</dt><dd>From ø (off) to 666, turns the bass of the rhythm into a very low, very heavy roar, in the spirit of riddim dubstep basses. On each hit: a dull thud, a saturated crash that falls back into a rough layer, and the low note that cuts out for an instant, then swells back while sliding down and holds until the next hit, which gives a pumping effect. The notes are brought right down, between 31 and 62 Hz, and pulled together: the bass moves by a fourth at most. A heavy compressor lets the impact through, then squashes everything, which slowly comes back up. The travel is gradual: at the bottom of the setting, doom slips gently under the original bass, and the heavy part only comes in the last third. The higher it goes, the more violent the impact and the more crushed the low end, and the barer the pattern: only the strongest hits remain, down to one in four at the very top. It works at the source, on the bass alone; <b>death</b> stays for the sound of the pixels.</dd>
-    <dt>butcher</dt><dd>Chops the sound of the pixels in rhythm. The setting has 15 notches and is shown with its own name: <b>.......</b> at zero (off), then the letters appear from the right up to <b>butcher</b>, then turn to capitals, reddening little by little, up to <b>BUTCHER</b> all red at the maximum. It has its own pattern, which answers the one of <b>rhythm</b>: now and then, it strikes off the beat just after a hit of the bass, one or two steps later, never at the same time (<b>[ new rhythm ]</b> changes both). Instead of playing a bass, it makes the sound itself collapse on each hit: it dives towards the very low end like a tape being braked, then snaps back into place. The depth of the fall is very gradual: slight in the first half of the setting (an octave and a half at most), it deepens from the moment the distortion comes in, up to six octaves; the fall also gets longer. The fall gets the same distortion as <b>doom</b>, but it only comes in from the middle of the setting (when the name turns to capitals) and stays moderate even at the maximum: before that the fall is clean; then it is more and more saturated, with a dull thud and a crash on the impact. It works even with <b>rhythm</b> at 0, and the loop keeps its length.</dd>
-    <dt>hi-cut</dt><dd>Cuts the high end of <b>doom</b> and <b>butcher</b>, without touching the main equalizer or the rest of the sound. It sets the frequency above which the bass and the falls of butcher are filtered, from 300 Hz (very muffled, only the low end remains) to 5 kHz (everything passes, the starting value). Above that frequency the sound drops fast: 24 dB per octave.</dd>
+    <dt>butcher</dt><dd>Chops the sound of the pixels in rhythm. The setting has 15 notches and is shown with its own name: <b>.......</b> at zero (off), then the letters appear from the right up to <b>butcher</b>, then turn to capitals, reddening little by little, up to <b>BUTCHER</b> all red at the maximum. It has its own pattern, which answers the one of <b>rhythm</b>: now and then, it strikes off the beat just after a hit of the bass, one or two steps later, never at the same time (<b>[ new rhythm ]</b> changes both). Instead of playing a bass, it makes the sound itself collapse on each hit: it dives at once towards the low end like a tape being braked, then gradually comes back up into place. The depth of the fall is very gradual: slight in the first half of the setting (a little over half an octave at most), it deepens from the moment the distortion comes in, up to two octaves; the fall also gets longer. The fall gets the same distortion as <b>doom</b>, but it only comes in from the middle of the setting (when the name turns to capitals) and stays moderate even at the maximum: before that the fall is clean; then it is more and more saturated, with a dull thud and a crash on the impact. It works even with <b>rhythm</b> at 0, and the loop keeps its length.</dd>
+    <dt>hi-cut</dt><dd>Cuts the high end of <b>doom</b> and <b>butcher</b>, without touching the main equalizer or the rest of the sound. It sets the frequency above which the bass and the falls of butcher are filtered, from 200 Hz (very muffled, only the low end remains) to 2 kHz (the starting value, where almost everything passes). Above that frequency the sound drops fast: 24 dB per octave.</dd>
     <dt>equalizer</dt><dd>Seven output faders, one per octave, each from −24 to +24 dB with a mark every 12 dB. The bass of the rhythm and <b>butcher</b> go through it too. The first one sets everything below 30 Hz. The last one sets everything above 2 kHz. The sliders stop at B6, just below, so it mostly shapes the harmonics that make the saw and square waves bright; only a pitch typed by hand can reach higher. The overall level is kept steady and never clips: cutting the lowest bands trades inaudible rumble for more level in the rest. [ flat ] sets all bands back to 0 dB.</dd>
     <dt>time sig., bars, tempo</dt><dd><b>time sig.</b> is the time signature (3/4, 4/4…) and <b>bars</b> the number of bars. Together with the tempo they set the loop length, so that samples line up on the beat: a slower tempo makes a longer loop. Choose free to set a length in seconds with <b>length</b>, from half a second up to 60 s, the length of an Instagram story; long loops take longer to compute and to export.</dd>
     <dt>wobble</dt><dd>Ripple of the image while it plays, from 0 to 100 %. Raising it mostly widens the area that ripples around the window; the strength grows only a little. The ripple follows the real loudness and pitch of the sound.</dd>
@@ -205,7 +205,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drum, EQ, time, anim, settings).</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · 4c2a82a</p>
+  <p class="ver">version A · b1d8044</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -244,8 +244,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>motif</dt><dd>Toute la section joue un même motif rythmique lu dans l'image. <b>[ autre rythme ]</b> en tire un autre : il change à la fois la basse (<b>rythme</b>, <b>doom</b>) et le hachage (<b>butcher</b>). Dessous, chaque ligne règle une façon de le jouer.</dd>
     <dt>rythme</dt><dd>Ligne de basse optionnelle, coupée à 0. Le réglage est un mélange : plus il monte, plus la basse est forte et plus le son des pixels recule (jusqu'à moitié moins fort à 100 %), si bien qu'aux valeurs hautes la basse passe devant. Quand le total saturerait, l'ensemble est baissé d'un bloc. Un motif rythmique est lu dans l'image : on suit une ligne de pixels, un pixel par double croche ; les pas où l'image change le plus sont frappés, et la couleur du pixel choisit la note, comparée aux autres pixels de cette ligne : même une image d'une seule teinte donne une petite mélodie. C'est une basse « sub » accordée d'après <b>grave</b>, qui boucle exactement avec le son principal et part dans les exports. <b>doom</b> l'alourdit. Pendant la lecture, chaque pixel frappé s'allume sur l'image et reste marqué jusqu'à la fin de la mesure. Dans l'image animée, donc dans la vidéo exportée, une large zone autour de chaque pixel frappé gonfle aussi le temps de sa frappe, par-dessus l'onde (il suit <b>wobble</b>) ; <b>doom</b> élargit cette zone, l'amplifie, la fait durer et trembler. Les frappes de <b>butcher</b>, elles, enfoncent l'image au lieu de la pousser, tout aussi fort. [ autre rythme ] lit l'image autrement et donne un autre motif. Grisé en mode caméra, où elle ne joue pas.</dd>
     <dt>doom</dt><dd>De ø (coupé) à 666, fait de la basse du rythme un grondement très grave et très lourd, façon basse de dubstep riddim. À chaque frappe : un choc sourd, un fracas saturé qui retombe en nappe râpeuse, et le grave qui se coupe un instant puis revient en enflant, en glissant vers le bas, et tient jusqu'à la frappe suivante, ce qui donne un effet de pompe. Les notes sont ramenées tout en bas, entre 31 et 62 Hz, et resserrées : la basse ne bouge plus que d'une quarte au plus. Un gros compresseur laisse passer l'impact puis écrase tout, qui remonte ensuite lentement. La course est progressive : en bas du réglage, doom se glisse doucement sous la basse d'origine, et le dur n'arrive que dans le dernier tiers. Plus il monte, plus l'impact est violent et le grave écrasé, et plus le motif est dépouillé : seules les frappes les plus fortes restent, jusqu'à une sur quatre tout en haut. Il agit à la source, sur la basse seule ; <b>death</b> reste pour le son des pixels.</dd>
-    <dt>butcher</dt><dd>Hache le son des pixels au rythme. Le réglage a 15 crans et s'affiche avec son propre nom : <b>.......</b> à zéro (coupé), puis les lettres apparaissent par la droite jusqu'à <b>butcher</b>, puis passent en capitales, en rougissant peu à peu, jusqu'à <b>BUTCHER</b> tout rouge au maximum. Il a son propre motif, qui répond à celui de <b>rythme</b> : de temps en temps, il frappe en décalé juste après une frappe de la basse, un ou deux pas plus tard, jamais en même temps qu'elle (<b>[ autre rythme ]</b> change les deux). Au lieu de jouer une basse, il fait s'effondrer le son lui-même à chaque frappe : il plonge vers le très grave comme une bande qu'on freine, puis reprend net à sa place. La profondeur de la chute est très progressive : légère dans la première moitié du réglage (une octave et demie au plus), elle se creuse à partir du moment où la distorsion s'enclenche, jusqu'à six octaves ; la chute s'allonge aussi. La chute reçoit la même distorsion que <b>doom</b>, mais elle ne s'enclenche qu'à partir de la moitié du réglage (quand le nom passe en capitales) et reste modérée même au maximum : avant, la chute est propre ; ensuite elle est de plus en plus saturée, avec un choc sourd et un fracas à l'impact. Il marche même avec <b>rythme</b> à 0, et la boucle garde sa durée.</dd>
-    <dt>hi-cut</dt><dd>Coupe l'aigu de <b>doom</b> et de <b>butcher</b>, sans toucher à l'égaliseur général ni au reste du son. Il règle la fréquence au-dessus de laquelle la basse et les chutes de butcher sont filtrées, de 300 Hz (très sourd, il ne reste que le grave) à 5 kHz (tout passe, c'est le réglage de départ). Au-dessus de cette fréquence, le son baisse vite : 24 dB par octave.</dd>
+    <dt>butcher</dt><dd>Hache le son des pixels au rythme. Le réglage a 15 crans et s'affiche avec son propre nom : <b>.......</b> à zéro (coupé), puis les lettres apparaissent par la droite jusqu'à <b>butcher</b>, puis passent en capitales, en rougissant peu à peu, jusqu'à <b>BUTCHER</b> tout rouge au maximum. Il a son propre motif, qui répond à celui de <b>rythme</b> : de temps en temps, il frappe en décalé juste après une frappe de la basse, un ou deux pas plus tard, jamais en même temps qu'elle (<b>[ autre rythme ]</b> change les deux). Au lieu de jouer une basse, il fait s'effondrer le son lui-même à chaque frappe : il plonge d'un coup vers le grave comme une bande qu'on freine, puis remonte progressivement à sa place. La profondeur de la chute est très progressive : légère dans la première moitié du réglage (un peu plus d'une demi-octave au plus), elle se creuse à partir du moment où la distorsion s'enclenche, jusqu'à deux octaves ; la chute s'allonge aussi. La chute reçoit la même distorsion que <b>doom</b>, mais elle ne s'enclenche qu'à partir de la moitié du réglage (quand le nom passe en capitales) et reste modérée même au maximum : avant, la chute est propre ; ensuite elle est de plus en plus saturée, avec un choc sourd et un fracas à l'impact. Il marche même avec <b>rythme</b> à 0, et la boucle garde sa durée.</dd>
+    <dt>hi-cut</dt><dd>Coupe l'aigu de <b>doom</b> et de <b>butcher</b>, sans toucher à l'égaliseur général ni au reste du son. Il règle la fréquence au-dessus de laquelle la basse et les chutes de butcher sont filtrées, de 200 Hz (très sourd, il ne reste que le grave) à 2 kHz (le réglage de départ, où presque tout passe). Au-dessus de cette fréquence, le son baisse vite : 24 dB par octave.</dd>
     <dt>égaliseur</dt><dd>Sept faders de sortie, un par octave, chacun de −24 à +24 dB avec un repère tous les 12 dB. La basse du rythme et <b>butcher</b> y passent aussi. Le premier règle tout ce qui est sous 30 Hz. Le dernier règle tout ce qui est au-dessus de 2 kHz. Les curseurs de note s'arrêtent à B6, juste en dessous : il façonne donc surtout les harmoniques qui rendent brillantes les ondes scie et carré ; seule une hauteur tapée à la main peut monter plus haut. Le niveau d'ensemble est tenu stable et ne sature jamais : couper les bandes les plus graves échange un grondement inaudible contre du niveau pour le reste. [ plat ] remet toutes les bandes à 0 dB.</dd>
     <dt>mesure, mesures, tempo</dt><dd>Durée de la boucle en mesures, pour que les échantillons tombent sur le temps : un tempo plus lent donne une boucle plus longue. Choisis libre pour fixer une durée en secondes avec <b>durée</b>, d'une demi-seconde à 60 s, la durée d'une story Instagram ; une longue boucle demande plus de temps de calcul et d'export.</dd>
     <dt>wobble</dt><dd>Ondulation de l'image pendant la lecture, de 0 à 100 %. En montant, c'est surtout la zone qui ondule autour de la fenêtre qui s'élargit ; la force augmente peu. L'ondulation suit le volume et la hauteur réels du son.</dd>
@@ -263,7 +263,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drum, EQ, temps, animation, réglages).</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · 4c2a82a</p>
+  <p class="ver">version A · b1d8044</p>
   </div>
 </article>
 <main>
@@ -366,7 +366,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide" id="row_lang"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · 4c2a82a</p>
+    <p class="ver">pixels to soundscape patterns · A · b1d8044</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -883,7 +883,7 @@ function bassRender(Ls, sr, pat, reps, root, doom, seed, cut) {
   /* hi-cut : un filtre à 4 pôles retire l'aigu de la basse (le fracas de doom surtout), avant l'égaliseur général.
      Il tourne en rond sur la boucle, qui reste sans couture. */
   {
-    const a = hiCutCoef(cut || 5000, sr), y = [0, 0, 0, 0], pre = Math.min(Ls, Math.round(0.25 * sr));
+    const a = hiCutCoef(cut || 2000, sr), y = [0, 0, 0, 0], pre = Math.min(Ls, Math.round(0.25 * sr));
     for (let pass = 0; pass < 2; pass++) for (let j = pass ? 0 : Ls - pre; j < Ls; j++) { y[0] += a * (out[j] - y[0]); y[1] += a * (y[0] - y[1]); y[2] += a * (y[1] - y[2]); y[3] += a * (y[2] - y[3]); if (pass) out[j] = y[3]; }
   }
   /* Même poids que la basse sèche jouant toutes ses frappes (un peu plus à fond de course) : la balance réglée par « rythme » tient. */
@@ -1031,7 +1031,7 @@ const FIXED = { shape: 2.5, disc: 1, dyn: 0.6 };
 
 const P = { silence: 0, grid: 16, path: "cycleH", sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
-  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, butcher: 0, hicut: 5000,
+  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, butcher: 0, hicut: 2000,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
@@ -1048,7 +1048,7 @@ const SLIDERS = {
   stereo:  { label: "stéréo", min: 0, max: 100, step: 1, unit: "%" },
   rhythm:  { label: "rythme", min: 0, max: 100, step: 1, unit: "%", rh: true },
   doom:    { label: "doom", min: 0, max: 666, step: 1, unit: "/666", rh: true, zero: "ø" },
-  hicut:   { label: "hi-cut", min: 300, max: 5000, step: 1, unit: "Hz", log: true, rh: true },
+  hicut:   { label: "hi-cut", min: 200, max: 2000, step: 1, unit: "Hz", log: true, rh: true },
   butcher: { label: "butcher", min: 0, max: 14, step: 1, unit: "", rh: true, word: "butcher" },
   death:   { label: "death", min: 0, max: 12, step: 1, unit: "/12", dth: true },
   bpm:     { label: "tempo", min: 40, max: 240, step: 1, unit: "bpm" },
@@ -1409,8 +1409,8 @@ function rhythmSteps() {
   return { n: Math.round(a * 16 / b), reps: bars };
 }
 /* butcher : à chaque frappe de son motif (butcherPattern), le son des pixels s'effondre vers le très grave (comme une bande qu'on freine),
-   puis reprend net à sa place : le son est haché au rythme. La lecture ralentit sans jamais prendre d'avance, puis
-   rejoint l'original par un fondu très court ; la boucle garde sa durée et reste sans couture. */
+   puis remonte progressivement : le son est haché au rythme. La lecture ralentit sans jamais prendre d'avance, puis
+   rejoint l'original par un fondu ; la boucle garde sa durée et reste sans couture. */
 function butcher(L, R2, sr, pat, reps, amt, cut) {
   const Ls = L.length, n = pat.vel.length, total = n * reps, stepLen = Ls / total, oL = Float32Array.from(L), oR = L === R2 ? oL : Float32Array.from(R2);
   const b = Math.min(1, Math.max(0, amt)), d = 0.31 * Math.pow(Math.max(0, 2 * b - 1), 1.3), TAU = 6.283185307179586;
@@ -1418,19 +1418,20 @@ function butcher(L, R2, sr, pat, reps, amt, cut) {
      un fracas à l'impact. Elle ne s'enclenche qu'à partir de la moitié du réglage : avant, la chute reste propre. */
   const drive = 1 + 9 * d, A = 0.5, mk = 1 / Math.tanh(Math.min(3, drive * 0.6)), aN = 1 - Math.exp(-TAU * 1800 / sr), aH = Math.exp(-TAU * 650 / sr), aLP = 1 - Math.exp(-TAU * 4500 / sr);
   const kT = Math.exp(-1 / ((0.03 + 0.03 * d) * sr)), kTp = Math.exp(-1 / (0.02 * sr)), kG = Math.exp(-1 / ((0.09 + 0.05 * d) * sr)), att = Math.max(8, Math.round(0.004 * sr));
-  const aC = hiCutCoef(cut || 5000, sr);
+  const aC = hiCutCoef(cut || 2000, sr);
   let rs = 2463534242; const white = () => { rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0; return rs / 2147483648 - 1; };
   for (let q = 0; q < total; q++) {
     const k = q % n, v = pat.vel[k]; if (!v) continue;
     let gap = 1; while (gap < n && !pat.vel[(k + gap) % n]) gap++;
     const start = Math.round(q * stepLen), w = 0.6 + 0.4 * v;
-    const D = Math.max(64, Math.round(Math.min(gap * stepLen, (0.1 + 0.6 * b) * w * sr))), oct = (b <= 0.5 ? 0.25 + 2.5 * b : 1.5 + 4.5 * Math.pow(2 * b - 1, 1.4)) * w,   /* chute légère dans la première moitié (jusqu'à une octave et demie), qui se creuse quand la distorsion s'enclenche (jusqu'à six) */
-          xf = Math.max(16, Math.min(D >> 2, Math.round(0.006 * sr)));
+    const D = Math.max(64, Math.round(Math.min(gap * stepLen, (0.1 + 0.6 * b) * w * sr))), oct = (b <= 0.5 ? 0.1 + b : 0.6 + 1.4 * Math.pow(2 * b - 1, 1.4)) * w,   /* chute légère dans la première moitié (0,6 octave au plus), qui se creuse quand la distorsion s'enclenche (2 octaves au plus) */
+          ja = Math.max(8, Math.min(Math.round(0.2 * D), Math.round(0.025 * sr))), xf = Math.max(16, Math.round(0.45 * D));   /* attaque en 25 ms, retour fondu sur près de la moitié de la chute */
     let pos = start, pt = 0, tp = 2.2, th = v, gr = 1, nz = 0, hx1 = 0, hy1 = 0, lp = 0, ev = 0, f0 = NaN, f1 = 0, f2 = 0, f3 = 0, g0 = 0, g1 = 0, g2 = 0, g3 = 0;
     for (let j = 0; j < D; j++) {
-      const u = j / D, i0 = Math.floor(pos), fr = pos - i0, a = i0 % Ls, c = (i0 + 1) % Ls, t = (start + j) % Ls;
+      /* pe : profondeur à cet instant, de 0 à 1. Attaque rapide, puis remontée progressive vers la hauteur normale. */
+      const u = j / D, pe = j < ja ? (j / ja) * (j / ja) * (3 - 2 * j / ja) : Math.pow((D - j) / (D - ja), 1.3), i0 = Math.floor(pos), fr = pos - i0, a = i0 % Ls, c = (i0 + 1) % Ls, t = (start + j) % Ls;
       let l = L[a] + (L[c] - L[a]) * fr, r = R2[a] + (R2[c] - R2[a]) * fr;
-      const g = 1 - 0.35 * b * u;   /* le son s'enfonce un peu en tombant */
+      const g = 1 - 0.35 * b * pe;   /* le son s'enfonce un peu en tombant */
       l *= g; r *= g;
       if (d > 0) {
         const wet = Math.min(1, j / att) * Math.min(1, d / 0.5), m0 = 0.5 * (l + r);
@@ -1446,9 +1447,9 @@ function butcher(L, R2, sr, pat, reps, amt, cut) {
       f0 += aC * (l - f0); f1 += aC * (f0 - f1); f2 += aC * (f1 - f2); f3 += aC * (f2 - f3);
       g0 += aC * (r - g0); g1 += aC * (g0 - g1); g2 += aC * (g1 - g2); g3 += aC * (g2 - g3);
       { const m = Math.min(1, j / att); l += (f3 - l) * m; r += (g3 - r) * m; }
-      if (j >= D - xf) { const m = (j - (D - xf)) / xf; l += (L[t] - l) * m; r += (R2[t] - r) * m; }
+      if (j >= D - xf) { const q = (j - (D - xf)) / xf, m = q * q * (3 - 2 * q); l += (L[t] - l) * m; r += (R2[t] - r) * m; }   /* retour en douceur vers le son d'origine */
       oL[t] = l; if (oR !== oL) oR[t] = r;
-      pos += Math.pow(2, -oct * Math.pow(u, 0.8));
+      pos += Math.pow(2, -oct * pe);
     }
   }
   /* Jamais plus fort que le plafond de la boucle. */

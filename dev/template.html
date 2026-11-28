@@ -29,7 +29,10 @@ header{padding:6px 0;color:var(--ink);white-space:nowrap;display:flex;justify-co
 #doc .rb i{font-style:normal}
 /* Page d'accueil : un écran noir par-dessus la page, qu'on quitte par [ enjoy \m/ ]. */
 #home{position:fixed;inset:0;z-index:50;background:#000;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;overflow:auto}
-#home .logo{margin:0 0 22px;font-family:var(--mono);font-size:clamp(5px,2vw,13px);line-height:1.15;color:var(--ink);text-align:left}   /* mêmes proportions que ╝║╝║╝║ dans le bandeau : cases étroites et hautes, collées. Chaque point fait deux █ de large, donc carré. */
+#home .logo{margin:1.4em 0 calc(1.4em + 22px);font-family:var(--mono);font-size:clamp(5px,2vw,13px);line-height:1;color:var(--ink);text-align:left;transform:scaleY(1.17);text-shadow:.05em 0 0 currentColor,-.05em 0 0 currentColor,0 .07em 0 currentColor,0 -.07em 0 currentColor}
+/* Mêmes proportions que ╝║╝║╝║ dans le bandeau : cases étroites et hautes, collées. Chaque point fait deux █ de large.
+   Pour qu'aucun jour ne passe entre les blocs, quelle que soit la police : les lignes se chevauchent un peu (interligne 1,
+   puis le dessin est étiré en hauteur pour garder ses proportions) et une ombre de la même couleur bouche les joints. */
 #home p{margin:0;font-size:13px;line-height:1.7;color:var(--dim);overflow-wrap:anywhere}
 #home .name{color:var(--ink);font-size:16px;letter-spacing:.12em}
 #home a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}

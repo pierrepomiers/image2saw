@@ -1454,7 +1454,7 @@ function mixRhythm(res) {
   res.steps = { n, reps, vel: shown, idx: sidx, gw: a.gw, gh: a.gh, doom: P.doom / 666 };   /* pour l'image : les frappes qui s'allument et gonflent */
   let root = Math.max(1, P.fmin); while (root < 30) root *= 2; while (root >= 60) root /= 2;   /* fondamentale du sub, ramenée entre 30 et 60 Hz */
   const dm = P.doom / 666, bSub = bassRender(Ls, sr, sub, reps, root, dm, P.rseed, P.hicut, { oct: 1, sustain: true }), bTop = bassRender(Ls, sr, pat, reps, 2 * root, 0.4 * dm, P.rseed + 7, P.hicut, { oct: 2 });
-  const b = bSub; for (let j = 0; j < Ls; j++) b[j] = 0.7 * bSub[j] + 0.95 * bTop[j];
+  const b = bSub; for (let j = 0; j < Ls; j++) b[j] = 0.95 * bSub[j] + 0.6 * bTop[j];
   b.comp = 0.5 * ((bSub.comp || 1) + (bTop.comp || 1));
   const comp = Math.sqrt(b.comp || 1), amp = 0.75 * lvl * comp, L = new Float32Array(Ls), R2 = new Float32Array(Ls);
   let peak = 0;

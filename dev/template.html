@@ -29,7 +29,7 @@ header{padding:6px 0;color:var(--ink);white-space:nowrap;display:flex;justify-co
 #doc .rb i{font-style:normal}
 /* Page d'accueil : un écran noir par-dessus la page, qu'on quitte par [ enjoy \m/ ]. */
 #home{position:fixed;inset:0;z-index:50;background:#000;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;overflow:auto}
-#home .logo{margin:0 0 22px;font-family:var(--mono);font-size:clamp(5px,1.8vw,12px);line-height:1.15;color:var(--ink)}   /* chaque point du dessin fait deux █ de large : des points carrés qui se touchent */
+#home .logo{margin:0 0 22px;font-family:var(--mono);font-size:clamp(5px,2vw,13px);line-height:1.15;color:var(--ink);text-align:left}   /* mêmes proportions que ╝║╝║╝║ dans le bandeau : cases étroites et hautes, collées. Chaque point fait deux █ de large, donc carré. */
 #home p{margin:0;font-size:13px;line-height:1.7;color:var(--dim);overflow-wrap:anywhere}
 #home .name{color:var(--ink);font-size:16px;letter-spacing:.12em}
 #home a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
@@ -159,15 +159,21 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 </head>
 <body class="athome">
 <div id="home" role="dialog" aria-label="image2saw">
-<pre class="logo" aria-hidden="true">        ██  ██    ██  ██            ██  ██    ██  ██            ██  ██    ██  ██
-        ██  ██    ██  ██            ██  ██    ██  ██            ██  ██    ██  ██
-        ██  ██    ██  ██            ██  ██    ██  ██            ██  ██    ██  ██
-██████████  ██    ██  ██    ██████████  ██    ██  ██    ██████████  ██    ██  ██
-            ██    ██  ██                ██    ██  ██                ██    ██  ██
-██████████████    ██  ██    ██████████████    ██  ██    ██████████████    ██  ██
-                  ██  ██                      ██  ██                      ██  ██
-                  ██  ██                      ██  ██                      ██  ██
-                  ██  ██                      ██  ██                      ██  ██</pre>
+<pre class="logo" aria-hidden="true">    ██  ██      ██  ██      ██  ██      ██  ██      ██  ██      ██  ██
+    ██  ██      ██  ██      ██  ██      ██  ██      ██  ██      ██  ██
+    ██  ██      ██  ██      ██  ██      ██  ██      ██  ██      ██  ██
+    ██  ██      ██  ██      ██  ██      ██  ██      ██  ██      ██  ██
+    ██  ██      ██  ██      ██  ██      ██  ██      ██  ██      ██  ██
+    ██  ██      ██  ██      ██  ██      ██  ██      ██  ██      ██  ██
+██████  ██      ██  ██  ██████  ██      ██  ██  ██████  ██      ██  ██
+        ██      ██  ██          ██      ██  ██          ██      ██  ██
+██████████      ██  ██  ██████████      ██  ██  ██████████      ██  ██
+                ██  ██                  ██  ██                  ██  ██
+                ██  ██                  ██  ██                  ██  ██
+                ██  ██                  ██  ██                  ██  ██
+                ██  ██                  ██  ██                  ██  ██
+                ██  ██                  ██  ██                  ██  ██
+                ██  ██                  ██  ██                  ██  ██</pre>
 <p class="name">image2saw</p>
 <p><a href="https://github.com/pierrepomiers/image2saw" target="_blank" rel="noopener">https://github.com/pierrepomiers/image2saw</a></p>
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>

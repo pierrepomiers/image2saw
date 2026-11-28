@@ -27,6 +27,17 @@ header{padding:6px 0;color:var(--ink);white-space:nowrap;display:flex;justify-co
 #doc ol,#doc ul{margin:0;padding-left:3ch}
 #doc li{margin:4px 0}
 #doc .rb i{font-style:normal}
+/* Page d'accueil : un écran noir par-dessus la page, qu'on quitte par [ enjoy \m/ ]. */
+#home{position:fixed;inset:0;z-index:50;background:#000;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;overflow:auto}
+#home .logo{margin:0 0 14px;font-family:var(--mono);font-size:clamp(16px,6vw,38px);line-height:1.05;color:var(--ink)}
+#home p{margin:0;font-size:13px;line-height:1.7;color:var(--dim);overflow-wrap:anywhere}
+#home .name{color:var(--ink);font-size:16px;letter-spacing:.12em}
+#home a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+#home .ig{color:var(--ink)}
+#home button{margin-top:16px;font:inherit;font-size:16px;color:var(--ink);background:none;border:0;padding:12px 16px;cursor:pointer}
+#home button:hover,#home button:focus-visible{color:#fff}
+body.athome{overflow:hidden}
+body:not(.athome) #home{display:none}
 #doc dl{margin:0;display:grid;grid-template-columns:11ch minmax(0,1fr);gap:8px 2ch}
 #doc dt{color:var(--ink)}
 #doc dd{margin:0;color:var(--dim)}
@@ -146,7 +157,18 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 }
 </style>
 </head>
-<body>
+<body class="athome">
+<div id="home" role="dialog" aria-label="image2saw">
+<pre class="logo" aria-hidden="true">    ║ ║     ║ ║     ║ ║
+    ║ ║     ║ ║     ║ ║
+════╝ ║ ════╝ ║ ════╝ ║
+      ║       ║       ║
+      ║       ║       ║</pre>
+<p class="name">image2saw</p>
+<p><a href="https://github.com/pierrepomiers/image2saw" target="_blank" rel="noopener">https://github.com/pierrepomiers/image2saw</a></p>
+<p><span class="ig">instagram</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
+<p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
+</div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
   <div data-doc="en" lang="en">
@@ -175,8 +197,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>path</dt><dd>Path of the window. Step through the five paths with &lt; and &gt;. h-snake and v-snake snake through every pixel once, by rows or by columns. pong goes there and back. spiral winds to the centre and back out. chaos wanders at random from one pixel to a neighbour, still crossing every pixel once before it loops; [ another ] draws another random path.</dd>
     <dt>width</dt><dd>Width of the window, as a share of the area. Around 50 %, nearly every pixel sings at once.</dd>
     <dt>resonance</dt><dd>How long a voice keeps ringing after the window has passed.</dd>
-    <dt>influence</dt><dd>How much the image drives width and resonance. Flat areas widen the window, busy areas narrow it, vivid colours ring longer.</dd>
-    <dt>silence</dt><dd>Share of the loop, from 0 to 90 %, during which the window touches nothing: it happens over the lowest notes of its path. Only the resonances remain, so <b>resonance</b> decides whether these gaps are clean or haunted.</dd>
+    <dt>influence</dt><dd>How far the image is allowed to change <b>width</b> and <b>resonance</b> while the window travels. At 0 %, it does not touch them: the window keeps the same size everywhere and every voice rings for the same time. As it rises, the width follows the detail of the image (flat area: wider window, so a wash; busy area: narrower window, so single notes) and the resonance follows how vivid the colours are (vivid colour: held note; dull colour: short note). At 100 %, the spread goes up to four times each way around your setting. On a very uniform image, hardly any difference can be heard.</dd>
+    <dt>silence</dt><dd>Share of the loop, from 0 to 90 %, during which the window touches nothing. The moments of the path are ranked from lowest to highest, after the colour of the pixels crossed, and the chosen share is cut starting with the lowest: at 30 %, the lowest 30 % fall silent. Only the resonances remain, so <b>resonance</b> decides whether these gaps are clean or haunted. The silences depend on the image and the path, not on the tempo; the rhythm keeps playing. On an image with no difference in pitch, the setting has no effect.</dd>
     <dt>wave</dt><dd>Waveform of every voice: sine, triangle, saw or square. The tip of the saw is slightly rounded, to keep its bite without the shrill highs.</dd>
     <dt>low, high</dt><dd>Lowest and highest pitch. The sliders move by semitones from C0 to B6, and the note name is shown next to the value. To set any other frequency, type it in hertz: for example 5 for rumbles and beats.</dd>
     <dt>scale</dt><dd>Linear or logarithmic (log) spread of the pitches between those two limits.</dd>
@@ -197,6 +219,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>good to know</h2>
   <ul>
+    <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
     <li>The top bar shows the loop length and the size of the selection in pixels.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
@@ -205,7 +228,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drum, EQ, time, anim, settings).</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · b09567c</p>
+  <p class="ver">version A · a4dcf2d</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -233,8 +256,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>parcours</dt><dd>Trajet de la fenêtre. On passe d'un parcours à l'autre avec &lt; et &gt;. h-snake et v-snake serpentent une fois par chaque pixel, par lignes ou par colonnes. aller-retour va au bout et revient. spirale s'enroule jusqu'au centre et en ressort. chaos erre au hasard d'un pixel à son voisin, en passant quand même une fois par chaque pixel avant de boucler ; [ autre ] tire un autre trajet au hasard.</dd>
     <dt>largeur</dt><dd>Largeur de la fenêtre, en part de la zone. Vers 50 %, presque tous les pixels chantent en même temps.</dd>
     <dt>résonance</dt><dd>Durée pendant laquelle une voix continue de sonner après le passage de la fenêtre.</dd>
-    <dt>influence</dt><dd>Part que prend l'image dans la largeur et la résonance. Les zones unies élargissent la fenêtre, les zones chargées la resserrent, les couleurs vives résonnent plus longtemps.</dd>
-    <dt>silence</dt><dd>Part de la boucle, de 0 à 90 %, pendant laquelle la fenêtre ne touche plus rien : cela tombe sur les notes les plus graves de son trajet. Seules les résonances restent : c'est <b>résonance</b> qui décide si ces trous sont nets ou habités.</dd>
+    <dt>influence</dt><dd>À quel point l'image a le droit de modifier <b>largeur</b> et <b>résonance</b> pendant que la fenêtre avance. À 0 %, elle n'y touche pas : la fenêtre garde partout la même taille et chaque voix sonne le même temps. En montant, la largeur suit le détail de l'image (zone unie : fenêtre plus large, donc une nappe ; zone chargée : fenêtre plus étroite, donc des notes isolées) et la résonance suit la vivacité des couleurs (couleur vive : note tenue ; couleur terne : note brève). À 100 %, l'écart va jusqu'à quatre fois dans chaque sens autour de ton réglage. Sur une image très uniforme, on n'entend presque aucune différence.</dd>
+    <dt>silence</dt><dd>Part de la boucle, de 0 à 90 %, pendant laquelle la fenêtre ne touche plus rien. Les instants du trajet sont classés du plus grave au plus aigu, d'après la couleur des pixels traversés, et la part choisie est coupée en commençant par les plus graves : à 30 %, les 30 % les plus graves se taisent. Seules les résonances restent : c'est <b>résonance</b> qui décide si ces trous sont nets ou habités. Les silences tiennent à l'image et au parcours, pas au tempo ; le rythme, lui, continue de jouer. Sur une image sans différence de hauteur, le réglage n'a pas d'effet.</dd>
     <dt>onde</dt><dd>Forme d'onde de chaque voix : sinus, triangle, scie ou carré. La pointe de la scie est légèrement arrondie, pour garder son mordant sans les aigus stridents.</dd>
     <dt>grave, aigu</dt><dd>Note la plus basse et la plus haute. Les curseurs avancent par demi-tons de C0 à B6, et le nom de la note s'affiche à côté de la valeur. Pour toute autre fréquence, tape-la en hertz : par exemple 5 pour des grondements et des battements.</dd>
     <dt>échelle</dt><dd>Répartition linéaire ou logarithmique (log) des hauteurs entre ces deux limites.</dd>
@@ -255,6 +278,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>bon à savoir</h2>
   <ul>
+    <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
@@ -263,7 +287,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drum, EQ, temps, animation, réglages).</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · b09567c</p>
+  <p class="ver">version A · a4dcf2d</p>
   </div>
 </article>
 <main>
@@ -366,7 +390,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · b09567c</p>
+    <p class="ver">pixels to soundscape patterns · A · a4dcf2d</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -2035,7 +2059,7 @@ function camHead() {
   const t = c.ref.t + (actx.currentTime - c.ref.now), u = (((t % cf.dur) + cf.dur) % cf.dur) / cf.dur, K = cf.hx.length, f = u * K, k0 = Math.min(K - 1, f | 0), k1 = (k0 + 1) % K, fr = f - k0;
   const hx = cf.hx[k0] + (cf.hx[k1] - cf.hx[k0]) * fr, hy = cf.hy[k0] + (cf.hy[k1] - cf.hy[k0]) * fr;
   const i = Math.min(gh - 1, Math.max(0, Math.floor(hy))) * gw + Math.min(gw - 1, Math.max(0, Math.floor(hx)));
-  c.sg += (Math.max(0.3, cf.sigma * (cf.rw ? cf.rw[k0] : 1) * Math.pow(4, cf.infl * (1 - 2 * an.con[i]))) - c.sg) * 0.15;
+  c.sg += (Math.max(0.3, cf.sigma * Math.pow(4, cf.infl * (1 - 2 * an.con[i]))) - c.sg) * 0.15;
   const now = performance.now(), dt = Math.min(0.1, Math.max(0.001, (now - c.last) / 1000)), lv = c.lv, j = lv.i = (lv.i + 1) % lv.K; c.last = now;
   c.pnS += ((c.note.length > i ? c.note[i] : 0.5) - c.pnS) * 0.1; c.phase += (1.2 + 5 * c.pnS) * dt * 6.283185307179586;
   lv.hopSec = dt; lv.env[j] = c.on ? Math.pow(Math.min(1.5, c.rms / 0.16), 1.7) : 0; lv.pn[j] = c.pnS; lv.phs[j] = lv.phs[j + 1] = c.phase;
@@ -2320,6 +2344,9 @@ const endDrag = () => { if (!drag) return; squareNext = false; drag = null; if (
 cv.addEventListener("pointerup", endDrag); cv.addEventListener("pointercancel", endDrag);
 
 /* ── Démarrage ── */
+/* Page d'accueil : [ enjoy \\m/ ] (ou Entrée) fait entrer. Ce premier geste réveille aussi le son sur téléphone. */
+$("enter").addEventListener("click", () => { document.body.classList.remove("athome"); try { iosPlayback(); } catch (e) {} });
+$("enter").focus();
 buildControls();
 $("play").addEventListener("click", togglePlay);
 document.querySelectorAll("#langseg button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));

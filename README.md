@@ -22,6 +22,8 @@ La version exacte est affichée en bas de la page (`A · numéro de commit`). L'
 
 ## Utilisation
 
+La page s'ouvre sur un écran d'accueil (logo, liens GitHub et Instagram) : `[ enjoy \m/ ]` fait entrer.
+
 1. Charger une image avec `[ charger ]`, ou choisir un des trois exemples.
 2. Glisser sur l'image pour sélectionner la zone à jouer. Glisser à l'intérieur du cadre le déplace, tirer un coin le redimensionne.
 3. Les quatre signes dans le coin bas gauche de l'image : `[ ▶ ]` lance l'écoute (il devient `[ ▮▮ ]` pour mettre en pause ; la barre d'espace fait de même), `[ .wav ]` exporte, `[ ● ]` filme, `[ 1:1 ]` filme au format carré.
@@ -46,8 +48,8 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 **fonction**
 - `largeur` : taille de la fenêtre, en proportion de la zone. Vers 50 %, presque tous les pixels chantent en même temps.
 - `résonance` : temps pendant lequel une voix sonne encore après le passage de la fenêtre.
-- `influence` : poids de l'image sur la largeur et la résonance. Zone unie : fenêtre plus large. Zone chargée : plus étroite. Couleur vive : résonance plus longue.
-- `silence` : part de la boucle, de 0 à 90 %, pendant laquelle la fenêtre ne touche plus rien : cela tombe sur les notes les plus graves de son trajet. Seules les résonances restent : c'est `résonance` qui décide si ces trous sont nets ou habités.
+- `influence` : à quel point l'image a le droit de modifier `largeur` et `résonance` pendant que la fenêtre avance. À 0 %, elle n'y touche pas : la fenêtre garde partout la même taille et chaque voix sonne le même temps. En montant, la largeur suit le détail de l'image (zone unie : fenêtre plus large, donc une nappe ; zone chargée : fenêtre plus étroite, donc des notes isolées) et la résonance suit la vivacité des couleurs (couleur vive : note tenue ; couleur terne : note brève). À 100 %, l'écart va jusqu'à quatre fois dans chaque sens autour de ton réglage. Sur une image très uniforme, on n'entend presque aucune différence.
+- `silence` : part de la boucle, de 0 à 90 %, pendant laquelle la fenêtre ne touche plus rien. Les instants du trajet sont classés du plus grave au plus aigu, d'après la couleur des pixels traversés, et la part choisie est coupée en commençant par les plus graves : à 30 %, les 30 % les plus graves se taisent. Seules les résonances restent : c'est `résonance` qui décide si ces trous sont nets ou habités. Les silences tiennent à l'image et au parcours, pas au tempo ; le rythme, lui, continue de jouer. Sur une image sans différence de hauteur, le réglage n'a pas d'effet.
 
 **son**
 - `onde` : sinus, triangle, scie ou carré. La pointe de la scie est légèrement arrondie, pour garder son mordant sans les aigus stridents.

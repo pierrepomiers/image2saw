@@ -91,7 +91,7 @@ section h2 i{font-style:normal;letter-spacing:0;order:3}
 .row > label,.row > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.off{opacity:.3;pointer-events:none}
 /* En direct : ce qui n'a pas de sens sans boucle figée est grisé (la basse du rythme, les exports). */
-body.live #row_rhythm,body.live #row_rnew,body.live #row_doom,body.live #row_hicut{opacity:.3;pointer-events:none}
+body.live #row_rhythm,body.live #row_rnew,body.live #row_doom,body.live #row_fill,body.live #row_hicut{opacity:.3;pointer-events:none}
 body.live #export,body.live #video,body.live #square{opacity:.35}
 .num{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;color:var(--dim)}
 .num input{font:inherit;width:5ch;text-align:right;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
@@ -168,7 +168,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>settings</h2>
   <dl>
-    <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, what needs a frozen loop is greyed out: the whole <b>drum</b> section (rhythm, doom, hi-cut) and the export signs. Every other setting works the same. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
+    <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, what needs a frozen loop is greyed out: the whole <b>drum</b> section (rhythm, fill, doom, hi-cut) and the export signs. Every other setting works the same. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
@@ -183,8 +183,9 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>tuning</dt><dd>Leaves pitches free, or snaps them to the chromatic or pentatonic scale.</dd>
     <dt>stereo</dt><dd>Stereo width. The left of the image plays in the left speaker.</dd>
     <dt>death</dt><dd>Distortion of the sound of the pixels, from 0 (off) to 12. The bass of the rhythm has its own, <b>doom</b>. The deep bass stays clean; everything above it is driven through a tube-style saturation, then from 6 upwards through a stage that folds the wave over itself, then a speaker-like filter and a heavy compressor. The higher the value, the thicker and more torn the sound. It comes before the equalizer, and the overall level stays close to the level without it. The line turns red and shakes near the top.</dd>
-    <dt>pattern</dt><dd>The whole section plays one rhythmic pattern read from the image. <b>[ new rhythm ]</b> draws another one. Below, <b>rhythm</b> sets the volume of the bass that plays it, <b>doom</b> its weight, <b>hi-cut</b> its high end.</dd>
+    <dt>pattern</dt><dd>The whole section plays one rhythmic pattern read from the image. <b>[ new rhythm ]</b> draws another one. Below, <b>rhythm</b> sets the volume of the bass that plays it, <b>fill</b> how full the bar is, <b>doom</b> its weight, <b>hi-cut</b> its high end.</dd>
     <dt>rhythm</dt><dd>Optional bass line, off at 0. The setting is a mix: the higher it goes, the louder the bass and the further back the sound of the pixels (down to half as loud at 100 %), so at high values the bass comes forward. Past the point where the total would clip, everything is turned down together. A rhythmic pattern is read from the image: one line of pixels is followed, one pixel per sixteenth note; the steps where the picture changes most are struck, and the colour of the pixel picks the note, compared with the other pixels of that line, so that even an image of a single hue gives a small melody. It is a sub bass tuned from <b>low</b>, it loops exactly with the main sound and goes into the exports. <b>doom</b> makes it heavier. While it plays, each pixel that is struck lights up on the image and stays marked until the bar ends. In the moving image, and so in the exported video, a wide area around each struck pixel also swells for the length of its hit, on top of the ripple (it follows <b>wobble</b>); <b>doom</b> makes this area wider, stronger, longer and shaky. [ new rhythm ] reads the image another way and gives another pattern. Greyed out in camera mode, where it does not play.</dd>
+    <dt>fill</dt><dd>How full the bar is, from 0 to 100 %. At 50 %, the usual pattern in sixteenth notes. Below, the hits thin out and settle on the beats: eighth notes, then quarter notes, then the first beat alone. Above, the bar fills up and, only now and then, a burst of thirty-second or sixty-fourth notes starts from a marked hit, on a single note, like a chain gun; the higher it goes, the more numerous, longer and faster the bursts. <b>[ new rhythm ]</b> moves them.</dd>
     <dt>doom</dt><dd>From ø (off) to 666, turns the bass of the rhythm into a very low, very heavy roar, in the spirit of riddim dubstep basses. On each hit: a dull thud, a saturated crash that falls back into a rough layer, and the low note that cuts out for an instant, then swells back while sliding down and holds until the next hit, which gives a pumping effect. The notes are brought right down, between 31 and 62 Hz, and pulled together: the bass moves by a fourth at most. A heavy compressor lets the impact through, then squashes everything, which slowly comes back up. The travel is gradual: at the bottom of the setting, doom slips gently under the original bass, and the heavy part only comes in the last third. The higher it goes, the more violent the impact and the more crushed the low end, and the barer the pattern: only the strongest hits remain, down to one in four at the very top. It works at the source, on the bass alone; <b>death</b> stays for the sound of the pixels.</dd>
     <dt>hi-cut</dt><dd>Cuts the high end of the bass, so mostly the crash of <b>doom</b>, without touching the main equalizer or the sound of the pixels. It sets the frequency above which the bass is filtered, from 200 Hz (very muffled, only the low end remains) to 2 kHz (almost everything passes); it starts at 500 Hz. Above that frequency the sound drops fast: 24 dB per octave. The more it cuts, the more the bass is raised and the sound of the pixels pulled back, so that the rhythm keeps the same place in the mix.</dd>
     <dt>equalizer</dt><dd>Seven output faders, one per octave, each from −12 to +12 dB with a mark every 6 dB. The bass of the rhythm goes through it too. The first one sets everything below 30 Hz. The last one sets everything above 2 kHz. The sliders stop at B6, just below, so it mostly shapes the harmonics that make the saw and square waves bright; only a pitch typed by hand can reach higher. The overall level is kept steady and never clips: cutting the lowest bands trades inaudible rumble for more level in the rest. [ flat ] sets all bands back to 0 dB.</dd>
@@ -204,7 +205,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drum, EQ, time, anim, settings).</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · 75bf904</p>
+  <p class="ver">version A · 0d0648f</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -225,7 +226,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>réglages</h2>
   <dl>
-    <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, ce qui demande une boucle figée est grisé : toute la section <b>drum</b> (rythme, doom, hi-cut) et les signes d'export. Tous les autres réglages agissent de la même façon. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
+    <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, ce qui demande une boucle figée est grisé : toute la section <b>drum</b> (rythme, fill, doom, hi-cut) et les signes d'export. Tous les autres réglages agissent de la même façon. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
@@ -240,8 +241,9 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>accord</dt><dd>Laisse les hauteurs libres, ou les cale sur la gamme chromatique ou pentatonique.</dd>
     <dt>stéréo</dt><dd>Largeur stéréo. La gauche de l'image joue dans le haut-parleur gauche.</dd>
     <dt>death</dt><dd>Distorsion du son des pixels, de 0 (coupée) à 12. La basse du rythme a la sienne, <b>doom</b>. Le grave profond reste propre ; tout ce qui est au-dessus passe dans une saturation de type lampe, puis à partir de 6 dans un étage qui replie l'onde sur elle-même, puis dans un filtre façon haut-parleur et un compresseur lourd. Plus la valeur est haute, plus le son est épais et déchiré. Elle agit avant l'égaliseur, et le niveau d'ensemble reste proche du niveau sans elle. La ligne passe au rouge et tremble vers le haut de la course.</dd>
-    <dt>motif</dt><dd>Toute la section joue un même motif rythmique lu dans l'image. <b>[ autre rythme ]</b> en tire un autre. Dessous, <b>rythme</b> règle le volume de la basse qui le joue, <b>doom</b> son poids, <b>hi-cut</b> son aigu.</dd>
+    <dt>motif</dt><dd>Toute la section joue un même motif rythmique lu dans l'image. <b>[ autre rythme ]</b> en tire un autre. Dessous, <b>rythme</b> règle le volume de la basse qui le joue, <b>fill</b> le remplissage de la mesure, <b>doom</b> son poids, <b>hi-cut</b> son aigu.</dd>
     <dt>rythme</dt><dd>Ligne de basse optionnelle, coupée à 0. Le réglage est un mélange : plus il monte, plus la basse est forte et plus le son des pixels recule (jusqu'à moitié moins fort à 100 %), si bien qu'aux valeurs hautes la basse passe devant. Quand le total saturerait, l'ensemble est baissé d'un bloc. Un motif rythmique est lu dans l'image : on suit une ligne de pixels, un pixel par double croche ; les pas où l'image change le plus sont frappés, et la couleur du pixel choisit la note, comparée aux autres pixels de cette ligne : même une image d'une seule teinte donne une petite mélodie. C'est une basse « sub » accordée d'après <b>grave</b>, qui boucle exactement avec le son principal et part dans les exports. <b>doom</b> l'alourdit. Pendant la lecture, chaque pixel frappé s'allume sur l'image et reste marqué jusqu'à la fin de la mesure. Dans l'image animée, donc dans la vidéo exportée, une large zone autour de chaque pixel frappé gonfle aussi le temps de sa frappe, par-dessus l'onde (il suit <b>wobble</b>) ; <b>doom</b> élargit cette zone, l'amplifie, la fait durer et trembler. [ autre rythme ] lit l'image autrement et donne un autre motif. Grisé en mode caméra, où elle ne joue pas.</dd>
+    <dt>fill</dt><dd>Remplissage de la mesure, de 0 à 100 %. À 50 %, le motif habituel en doubles croches. En dessous, les frappes se raréfient et se rangent sur les temps : des croches, puis des noires, puis le seul premier temps. Au-dessus, la mesure se remplit et, de temps en temps seulement, une rafale de triples ou de quadruples croches part d'une frappe marquée, sur une même note, comme une mitrailleuse ; plus on monte, plus les rafales sont nombreuses, longues et rapides. <b>[ autre rythme ]</b> en change la place.</dd>
     <dt>doom</dt><dd>De ø (coupé) à 666, fait de la basse du rythme un grondement très grave et très lourd, façon basse de dubstep riddim. À chaque frappe : un choc sourd, un fracas saturé qui retombe en nappe râpeuse, et le grave qui se coupe un instant puis revient en enflant, en glissant vers le bas, et tient jusqu'à la frappe suivante, ce qui donne un effet de pompe. Les notes sont ramenées tout en bas, entre 31 et 62 Hz, et resserrées : la basse ne bouge plus que d'une quarte au plus. Un gros compresseur laisse passer l'impact puis écrase tout, qui remonte ensuite lentement. La course est progressive : en bas du réglage, doom se glisse doucement sous la basse d'origine, et le dur n'arrive que dans le dernier tiers. Plus il monte, plus l'impact est violent et le grave écrasé, et plus le motif est dépouillé : seules les frappes les plus fortes restent, jusqu'à une sur quatre tout en haut. Il agit à la source, sur la basse seule ; <b>death</b> reste pour le son des pixels.</dd>
     <dt>hi-cut</dt><dd>Coupe l'aigu de la basse, donc surtout le fracas de <b>doom</b>, sans toucher à l'égaliseur général ni au son des pixels. Il règle la fréquence au-dessus de laquelle la basse est filtrée, de 200 Hz (très sourd, il ne reste que le grave) à 2 kHz (presque tout passe) ; il démarre à 500 Hz. Au-dessus de cette fréquence, le son baisse vite : 24 dB par octave. Plus il coupe, plus la basse est remontée et le son des pixels reculé, pour que le rythme garde la même place dans le mélange.</dd>
     <dt>égaliseur</dt><dd>Sept faders de sortie, un par octave, chacun de −12 à +12 dB avec un repère tous les 6 dB. La basse du rythme y passe aussi. Le premier règle tout ce qui est sous 30 Hz. Le dernier règle tout ce qui est au-dessus de 2 kHz. Les curseurs de note s'arrêtent à B6, juste en dessous : il façonne donc surtout les harmoniques qui rendent brillantes les ondes scie et carré ; seule une hauteur tapée à la main peut monter plus haut. Le niveau d'ensemble est tenu stable et ne sature jamais : couper les bandes les plus graves échange un grondement inaudible contre du niveau pour le reste. [ plat ] remet toutes les bandes à 0 dB.</dd>
@@ -261,7 +263,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drum, EQ, temps, animation, réglages).</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · 75bf904</p>
+  <p class="ver">version A · 0d0648f</p>
   </div>
 </article>
 <main>
@@ -320,6 +322,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <h2>drum</h2>
       <div class="row wide" id="row_rnew"><span>motif</span><div class="seg"><button id="rnew" class="cmd">autre rythme</button></div></div>
       <div data-s="rhythm"></div>
+      <div data-s="fill"></div>
       <div data-s="doom"></div>
       <div data-s="hicut"></div>
     </section>
@@ -363,7 +366,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide" id="row_lang"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · 75bf904</p>
+    <p class="ver">pixels to soundscape patterns · A · 0d0648f</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -765,7 +768,7 @@ function levelGain(L, R, sr) {
    tirage), un pixel par pas : les pas où l'image change le plus sont frappés, la couleur du pixel choisit la note.
    Renvoie, pour n pas, la force de frappe (0 = silence) et le degré joué. */
 const BASS_DEG = [0, 0, 3, 5, 7, 7, 10, 12];   /* du plus grave au plus aigu : fondamentale, tierce, quarte, quinte, septième, octave */
-function rhythmPattern(an, seed, n) {
+function rhythmPattern(an, seed, n, fill) {
   let s = (seed * 2654435761) >>> 0;
   const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const { gw, gh } = an, mode = Math.floor(rnd() * 3), line = rnd(), shift = Math.floor(rnd() * n), dens = 0.28 + 0.3 * rnd(), flip = rnd() < 0.5;
@@ -787,15 +790,30 @@ function rhythmPattern(an, seed, n) {
   let p0 = Infinity, p1 = -Infinity; for (let k = 0; k < n; k++) { if (pit[k] < p0) p0 = pit[k]; if (pit[k] > p1) p1 = pit[k]; }
   for (let k = 0; k < n; k++) deg[k] = p1 - p0 > 1e-4 ? BASS_DEG[Math.min(BASS_DEG.length - 1, Math.floor((pit[k] - p0) / (p1 - p0) * BASS_DEG.length))] : 0;
   /* On frappe les pas les plus marqués, en évitant les paquets de pas voisins : un rythme a besoin de silences. */
-  const hits = Math.max(2, Math.round(dens * n)), vel = new Float32Array(n), w = Float32Array.from(str); let top = 0;
+  /* fill règle le remplissage de la mesure. À 50 % : le motif habituel, en doubles croches. En dessous, de moins en
+     moins de frappes, de préférence sur les temps (jusqu'à la noire, puis le seul premier temps). Au-dessus, plus de
+     frappes, et de temps en temps une rafale de triples ou de quadruples croches (rat = frappes par pas). */
+  const fl = fill === undefined ? 0.5 : Math.min(1, Math.max(0, fill)), lowF = Math.max(0, 1 - 2 * fl), hiF = Math.max(0, 2 * fl - 1);
+  const dn = fl <= 0.5 ? dens * 2 * fl : dens + (0.8 - dens) * 0.7 * hiF;
+  const hits = Math.max(fl < 0.5 ? 1 : 2, Math.round(dn * n)), vel = new Float32Array(n), rat = new Uint8Array(n).fill(1), w = Float32Array.from(str); let top = 0;
   for (let k = 0; k < n; k++) if (str[k] > top) top = str[k]; top = top || 1;
-  w[0] = 9; 
+  if (lowF > 0) for (let k = 0; k < n; k++) w[k] = (0.2 * top * lowF + w[k]) * (1 + lowF * (k % 4 === 0 ? 8 : k % 2 === 0 ? 1.5 : 0));
+  w[0] = 9 * top + 9;
   for (let r = 0; r < hits && r < n; r++) {
     let b = -1; for (let k = 0; k < n; k++) if (!vel[k] && (b < 0 || w[k] > w[b])) b = k;
     vel[b] = 0.6 + 0.4 * Math.min(1, str[b] / top); w[(b + 1) % n] *= 0.45; w[(b + n - 1) % n] *= 0.45;
   }
   vel[0] = 1; deg[0] = 0;   /* le premier temps est toujours frappé, sur la fondamentale */
-  return { vel, deg, idx };
+  /* Rafales (« chain gun ») : pas systématiques. Leur nombre, leur longueur et leur vitesse montent avec fill ; elles
+     partent d'une frappe marquée et tiennent la même note. */
+  const rolls = Math.round(hiF * Math.max(1, n / 5) * (0.6 + 0.8 * rnd()));
+  for (let r = 0; r < rolls; r++) {
+    let b = -1, bs = -1; for (let k = 1; k < n; k++) { if (!vel[k] || rat[k] > 1) continue; const sc = str[k] * (0.5 + rnd()); if (sc > bs) { bs = sc; b = k; } }
+    if (b < 0) break;
+    const len = 1 + Math.floor(rnd() * (1 + 3 * hiF)), rate = rnd() < 0.15 + 0.7 * hiF ? 4 : 2;
+    for (let i = 0; i < len && b + i < n; i++) { const k = b + i; if (i && rat[k] > 1) break; if (!vel[k]) vel[k] = 0.7 * vel[b]; rat[k] = rate; deg[k] = deg[b]; }
+  }
+  return { vel, deg, idx, rat };
 }
 /* doom alourdit aussi le jeu : plus il monte, moins il y a de frappes. On ne garde que les plus fortes (et toujours
    le premier temps), jusqu'à une frappe sur quatre : de la place pour que chaque coup pèse. */
@@ -810,7 +828,7 @@ function doomThin(pat, doom) {
     if (best < 0) break; chosen.push(best);
   }
   for (const k of hits) if (!chosen.includes(k)) vel[k] = 0;
-  return { vel, deg: pat.deg, idx: pat.idx };
+  return { vel, deg: pat.deg, idx: pat.idx, rat: pat.rat };
 }
 /* La basse du rythme. À doom 0 : une note « sub » sèche, avec un bref coup d'attaque.
    Avec doom : un choc sourd, un fracas saturé qui retombe en nappe, et le grave (31 à 62 Hz) qui se coupe à l'impact
@@ -825,13 +843,20 @@ function bassRender(Ls, sr, pat, reps, root, doom, seed, cut) {
   const out = new Float32Array(Ls);
   let rs = ((seed || 1) * 2246822519) >>> 0; const white = () => { rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0; return rs / 2147483648 - 1; };
   const drive = 3 + 11 * d, mixG = 0.85 * Math.min(1, 1.7 * d), aN = 1 - Math.exp(-TAU * 1800 / sr);
+  /* Les frappes, dans l'ordre : une par pas frappé, ou plusieurs quand le pas porte une rafale (elles montent alors
+     en force, comme une salve). Chacune dure jusqu'à la suivante. */
+  const ev = [];
   for (let q = 0; q < total; q++) {
     const k = q % n, v = pat.vel[k]; if (!v) continue;
-    let gap = 1; while (gap < n && !pat.vel[(k + gap) % n]) gap++;
-    const f0 = root * Math.pow(2, pat.deg[k] / 12), start = Math.round(q * stepLen);
-    const att = Math.max(8, Math.round(0.004 * sr)), rel = Math.max(8, Math.round((d > 0 ? 0.018 : 0.012) * sr)), kick = 0.009 * sr;
+    const r = pat.rat ? pat.rat[k] || 1 : 1;
+    for (let i = 0; i < r; i++) ev.push([Math.round((q + i / r) * stepLen), r > 1 ? v * (0.55 + 0.45 * (i + 1) / r) : v, k]);
+  }
+  for (let e = 0; e < ev.length; e++) {
+    const start = ev[e][0], v = ev[e][1], k = ev[e][2], gapS = Math.max(32, (e + 1 < ev.length ? ev[e + 1][0] : ev[0][0] + Ls) - start);
+    const f0 = root * Math.pow(2, pat.deg[k] / 12);
+    const att = Math.max(8, Math.min(Math.round(0.004 * sr), gapS >> 2)), rel = Math.max(8, Math.min(Math.round((d > 0 ? 0.018 : 0.012) * sr), gapS >> 2)), kick = 0.009 * sr;
     if (!(d > 0)) {
-      const len = Math.max(64, Math.round(Math.min(gap * stepLen, 0.9 * sr))), tau = Math.min(0.28, 0.6 * gap * stepLen / sr) * sr;
+      const len = Math.max(32, Math.round(Math.min(gapS, 0.9 * sr))), tau = Math.min(0.28, 0.6 * gapS / sr) * sr;
       let ph = 0;
       for (let j = 0; j < len; j++) {
         ph += TAU * f0 * (1 + 0.7 * Math.exp(-j / kick)) / sr;
@@ -843,8 +868,8 @@ function bassRender(Ls, sr, pat, reps, root, doom, seed, cut) {
     /* Coup d'écrasement, puis le grave qui revient en houle et tient jusqu'à la frappe suivante. */
     /* notes resserrées (une quarte au plus) et ramenées tout en bas : le poids avant la mélodie */
     let fs = root * Math.pow(2, Math.round(pat.deg[k] * (1 - 0.6 * Math.min(1, 2 * d))) / 12); while (fs >= 62) fs /= 2; while (fs < 31) fs *= 2;
-    const len = Math.max(256, Math.round(Math.min(gap * stepLen, 3 * sr)));
-    const relD = Math.max(8, Math.round(0.03 * sr)), duck = 0.035 * sr, kSw = Math.exp(-1 / (Math.min(0.22, Math.max(0.05, 0.22 * len / sr)) * sr)), kP = Math.exp(-1 / (0.22 * sr));
+    const len = Math.max(32, Math.round(Math.min(gapS, 3 * sr)));
+    const relD = Math.max(8, Math.min(Math.round(0.03 * sr), len >> 2)), duck = Math.min(0.035 * sr, 0.4 * len), kSw = Math.exp(-1 / (Math.min(0.22, Math.max(0.05, 0.22 * len / sr)) * sr)), kP = Math.exp(-1 / (0.22 * sr));
     const kT = Math.exp(-1 / ((0.03 + 0.03 * d) * sr)), kTp = Math.exp(-1 / (0.02 * sr)), kG = Math.exp(-1 / ((0.09 + 0.05 * d) * sr));
     const aH = Math.exp(-TAU * 650 / sr), gFloor = 0.22 + 0.1 * d, gAmt = (0.12 + 0.88 * d) * 1.7, subDrive = 1.6 + 2 * d;
     let ph = 0, pt = 0, sw = 1, pit = 0.3, th = v, tp = 2.2, gr = 1, nz = 0, hx1 = 0, hy1 = 0, pos = start % Ls;
@@ -1039,7 +1064,7 @@ const FIXED = { shape: 2.5, disc: 1, dyn: 0.6 };
 
 const P = { silence: 0, grid: 16, path: "cycleH", sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
-  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, hicut: 500,
+  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
@@ -1056,6 +1081,7 @@ const SLIDERS = {
   stereo:  { label: "stéréo", min: 0, max: 100, step: 1, unit: "%" },
   rhythm:  { label: "rythme", min: 0, max: 100, step: 1, unit: "%", rh: true },
   doom:    { label: "doom", min: 0, max: 666, step: 1, unit: "/666", rh: true, zero: "ø" },
+  fill:    { label: "fill", min: 0, max: 100, step: 1, unit: "%", rh: true },
   hicut:   { label: "hi-cut", min: 200, max: 2000, step: 1, unit: "Hz", log: true, rh: true },
   death:   { label: "death", min: 0, max: 12, step: 1, unit: "/12", dth: true },
   bpm:     { label: "tempo", min: 40, max: 240, step: 1, unit: "bpm" },
@@ -1147,7 +1173,7 @@ const DEFAULTS = Object.assign({}, P);
 
 function changed(liveOnly) {
   const free = P.sig === "libre";
-  $("row_bpm").classList.toggle("off", free); $("row_bars").classList.toggle("off", free); $("row_freeDur").classList.toggle("off", !free); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0));
+  $("row_bpm").classList.toggle("off", free); $("row_bars").classList.toggle("off", free); $("row_freeDur").classList.toggle("off", !free); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (cam) camTimer();
   if (liveOnly) return;
   if (cam) { refreshPixels(); camCfg(); return; }   /* en direct, rien à recalculer : le moteur reçoit les nouveaux réglages */
@@ -1410,7 +1436,7 @@ function mixRhythm(res) {
   if (!res.dryL) { res.dryL = res.L; res.dryR = res.R; res.dryEnv = res.env; }
   res.L = res.dryL; res.R = res.dryR; res.env = res.dryEnv; res.steps = null; res.mg = 1; res.bass = null;
   const lvl = P.rhythm / 100, a = res.an || an; if (!(lvl > 0) || !a || !(res.peak > 0)) return;
-  const { n, reps } = rhythmSteps(), full = rhythmPattern(a, P.rseed, n), pat = doomThin(full, P.doom / 666), sr = res.sr || SR, Ls = res.dryL.length; pat.full = full;
+  const { n, reps } = rhythmSteps(), full = rhythmPattern(a, P.rseed, n, P.fill / 100), pat = doomThin(full, P.doom / 666), sr = res.sr || SR, Ls = res.dryL.length; pat.full = full;
   res.steps = { n, reps, vel: pat.vel, idx: pat.idx, gw: a.gw, gh: a.gh, doom: P.doom / 666 };   /* pour l'image : les frappes qui s'allument et gonflent */
   let root = Math.max(1, P.fmin); while (root < 38) root *= 2; while (root >= 76) root /= 2;   /* fondamentale ramenée entre 38 et 76 Hz */
   const b = bassRender(Ls, sr, pat, reps, root, P.doom / 666, P.rseed, P.hicut), comp = Math.sqrt(b.comp || 1), amp = 0.75 * lvl * comp, L = new Float32Array(Ls), R2 = new Float32Array(Ls);
@@ -1434,7 +1460,7 @@ function mixRhythm(res) {
 let rhTimer = 0;
 function rhythmChanged() {
   paintDeath();
-  $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0));
+  $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (cam || !R) return;
   clearTimeout(rhTimer); rhTimer = setTimeout(() => {
     if (cam || !R) return;
@@ -1808,7 +1834,7 @@ function applyParams(data) {
   for (const k in SETTERS) if (k in p && (typeof p[k] === "number" || typeof p[k] === "string")) SETTERS[k](p[k]);
   const s = data.selection;
   if (s && [s.x, s.y, s.w, s.h].every(v => typeof v === "number" && v >= 0 && v <= 1) && s.w >= 0.04 && s.h >= 0.04) sel = { x: Math.min(s.x, 1 - s.w), y: Math.min(s.y, 1 - s.h), w: s.w, h: s.h };
-  say("Réglages chargés."); eqChanged(); deathChanged(); paintDeath(); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0));
+  say("Réglages chargés."); eqChanged(); deathChanged(); paintDeath(); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (typeof data.image === "string" && DEMOS[data.image] && data.image !== imgName) { const keep = sel; loadURL("data:image/jpeg;base64," + DEMOS[data.image], data.image, keep); }
   else changed(false);
 }

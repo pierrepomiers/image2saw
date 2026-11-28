@@ -8,12 +8,14 @@ Version A. Transforme une image en boucle sonore. Chaque pixel de la zone sélec
 
 *English speakers: the page and its built-in help `[ ? ]` are available in English. It follows your device language; you can switch under settings → language.*
 
-La version exacte est affichée en bas de la page (`A · numéro de commit`). L'aide intégrée s'ouvre avec `[ ? ]`, en anglais.
+La version exacte est affichée en bas de la page (`A · numéro de commit`). L'aide intégrée s'ouvre avec `[ ? ]`, en français ou en anglais.
 
 ## Principe
 
-- **Teinte → note** : rouge grave, violet aigu. En noir et blanc, c'est la luminosité qui donne la note.
-- **Luminosité → volume**, **saturation → durée de résonance**.
+- **Teinte → note**, dans l'ordre de l'arc-en-ciel, du plus grave au plus aigu : rouge · orange · jaune · vert · cyan · bleu · violet. Un pixel rouge joue la note réglée par `grave`, un pixel violet celle réglée par `aigu`, les autres couleurs se rangent entre les deux. Après le violet, les roses et les magentas redescendent vite vers le grave : le cercle des couleurs se referme sur le rouge sans saut.
+- Une couleur pâle ou grisâtre pèse moins : sa luminosité prend peu à peu le relais (sombre = grave, clair = aigu). En noir et blanc, seule la luminosité donne la note.
+- Une image d'une seule couleur donne donc des notes voisines, presque un accord tenu ; une image bariolée, un large éventail de notes.
+- **Luminosité → volume** : un pixel clair chante fort, un pixel sombre presque pas. **Saturation → durée de résonance** : une couleur vive tient longtemps.
 - La fenêtre passe par tous les pixels de la sélection. Au-delà des bords, l'image est repliée en miroir pour que le chœur reste complet.
 - Les parcours sont fermés et chaque voix fait un nombre entier de cycles : la boucle se referme sans clic.
 - La durée se cale sur un tempo et une mesure, pour que les samples tombent sur les temps.
@@ -22,8 +24,8 @@ La version exacte est affichée en bas de la page (`A · numéro de commit`). L'
 
 1. Charger une image avec `[ charger ]`, ou choisir un des trois exemples.
 2. Glisser sur l'image pour sélectionner la zone à jouer. Glisser à l'intérieur du cadre le déplace, tirer un coin le redimensionne.
-3. Les trois signes dans le coin bas gauche de l'image : `[ ▶ ]` lance l'écoute (il devient `[ ▮▮ ]` pour mettre en pause ; la barre d'espace fait de même), `[ .wav ]` exporte, `[ ● ]` filme, `[ 1:1 ]` filme au format carré.
-4. Changer les réglages : le son est recalculé à chaque changement, et la ligne sous l'image montre l'avancement. Quand le calcul est long, un aperçu est joué d'abord, puis remplacé par le son complet.
+3. Les quatre signes dans le coin bas gauche de l'image : `[ ▶ ]` lance l'écoute (il devient `[ ▮▮ ]` pour mettre en pause ; la barre d'espace fait de même), `[ .wav ]` exporte, `[ ● ]` filme, `[ 1:1 ]` filme au format carré.
+4. Changer les réglages : le son est recalculé à chaque changement, et une barre montre l'avancement. Quand le calcul est long, un aperçu est joué d'abord, puis remplacé par le son complet.
 5. `[ .wav ]` exporte la boucle en WAV 16 bits stéréo. `[ ● ]` filme un tour de boucle, l'image qui ondule avec le son ; il passe au rouge pendant l'enregistrement, et un nouvel appui annule. `[ 1:1 ]` fait de même dans un carré de 1080 × 1080, pour les réseaux qui l'attendent. Si la sélection n'est pas carrée, elle est d'abord ramenée au carré de son petit côté, centré ; le son est recalculé pour elle, puis l'enregistrement démarre tout seul.
 
 ## Réglages
@@ -53,10 +55,8 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 - `échelle` : répartition des notes entre ces deux limites, linéaire (plus claire) ou log (régulière en octaves, plus sombre).
 - `accord` : notes libres, ou ramenées sur la gamme chromatique ou pentatonique.
 - `stéréo` : largeur de la scène. La gauche de l'image sonne à gauche.
-
-**death**
-- `death` : distorsion du son des pixels, de 0 (coupée) à 12. Le rythme a la sienne, `doom`. Le grave profond reste propre ; tout le reste passe par une saturation « à lampe », puis à partir de 6 par un étage qui replie l'onde sur elle-même, puis par un filtre de baffle et un compresseur lourd. Plus la valeur monte, plus le son est épais et déchiré.
-- Elle agit avant l'égaliseur, et le niveau d'ensemble reste maîtrisé. La ligne rougit et tremble en approchant de 12.
+- `death` : distorsion du son des pixels (hachage de `butcher` compris), de 0 (coupée) à 12. La basse du rythme a la sienne, `doom`. Le grave profond reste propre ; tout le reste passe par une saturation « à lampe », puis à partir de 6 par un étage qui replie l'onde sur elle-même, puis par un filtre de baffle et un compresseur lourd. Plus la valeur monte, plus le son est épais et déchiré.
+  Elle agit avant l'égaliseur, et le niveau d'ensemble reste maîtrisé. La ligne rougit et tremble en approchant de 12.
 
 **drum**
 - `motif` : toute la section joue un même motif rythmique lu dans l'image. `[ autre rythme ]` en tire un autre : il change à la fois la basse (`rythme`, `doom`) et le hachage (`butcher`). Dessous, chaque ligne règle une façon de le jouer.

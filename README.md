@@ -87,6 +87,8 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 
 Tout tient dans un seul fichier, `index.html`, sans dépendance ni serveur : le son est calculé dans le navigateur, réparti sur plusieurs fils de calcul. Avec la caméra, un second moteur fabrique le son en direct, voix par voix, sans passer par une boucle calculée. La vidéo est enregistrée en temps réel, il faut garder la page affichée.
 
+Les sources sont dans le dossier `dev/` : `index.html` est fabriqué à partir de `dev/template.html` (voir `dev/README.md`). Pour modifier la page, on modifie le modèle, jamais `index.html`.
+
 ## État du projet
 
 Prototype. Restent à faire : l'enchaînement des samples avec fondus, puis le portage en plugin audio.

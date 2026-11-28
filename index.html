@@ -111,7 +111,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 /* iPhone zoome sur tout champ écrit en moins de 16 px : sur écran tactile le champ est en 16 px, puis réduit à l'œil. */
 @media (pointer:coarse){.num input{font-size:16px;transform:scale(.8125);transform-origin:right center;margin-left:-.94ch;padding:5px 0}.fader .num input{transform-origin:center;margin:0 -.38ch}}
 .fader .slot{position:relative;width:100%;height:156px}
-/* Graduations tous les 6 dB, de +12 en haut à −12 en bas ; celle du 0 dB est plus claire. La course du curseur fait 141 px. */
+/* Graduations tous les 12 dB, de +24 en haut à −24 en bas ; celle du 0 dB est plus claire. La course du curseur fait 141 px. */
 .fader .slot{background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--dim),var(--dim)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));background-size:56% 1px;background-repeat:no-repeat;background-position:center 7px,center 42px,center 78px,center 113px,center 148px}
 .scale .slot{background:none}
 .scale .slot i{position:absolute;right:2px;top:calc(78px - var(--p) * 70.5px);transform:translateY(-50%);font-style:normal;color:var(--dim);white-space:nowrap}
@@ -185,7 +185,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>doom</dt><dd>From ø (off) to 666, turns the bass of the rhythm into a very low, very heavy roar, in the spirit of riddim dubstep basses. On each hit: a dull thud, a saturated crash that falls back into a rough layer, and the low note that cuts out for an instant, then swells back while sliding down and holds until the next hit, which gives a pumping effect. The notes are brought right down, between 31 and 62 Hz, and pulled together: the bass moves by a fourth at most. A heavy compressor lets the impact through, then squashes everything, which slowly comes back up. The travel is gradual: at the bottom of the setting, doom slips gently under the original bass, and the heavy part only comes in the last third. The higher it goes, the more violent the impact and the more crushed the low end, and the barer the pattern: only the strongest hits remain, down to one in four at the very top. It works at the source, on the bass alone; <b>death</b> stays for the sound of the pixels.</dd>
     <dt>butcher</dt><dd>Chops the sound of the pixels in rhythm. The setting has 15 notches and is shown with its own name: <b>.......</b> at zero (off), then the letters appear from the right up to <b>butcher</b>, then turn to capitals, reddening little by little, up to <b>BUTCHER</b> all red at the maximum. It has its own pattern, which answers the one of <b>rhythm</b>: now and then, it strikes off the beat just after a hit of the bass, one or two steps later, never at the same time (<b>[ new rhythm ]</b> changes both). Instead of playing a bass, it makes the sound itself collapse on each hit: it dives towards the very low end like a tape being braked, then snaps back into place. The higher it goes, the deeper (up to six octaves) and longer the fall. The fall gets the same distortion as <b>doom</b>, but it stays moderate even at the maximum: clean at the bottom of the setting, then more and more saturated, with a dull thud and a crash on the impact. It works even with <b>rhythm</b> at 0, and the loop keeps its length.</dd>
     <dt>death</dt><dd>Distortion of the sound of the pixels, from 0 (off) to 12. The rhythm has its own, <b>doom</b>. The deep bass stays clean; everything above it is driven through a tube-style saturation, then from 6 upwards through a stage that folds the wave over itself, then a speaker-like filter and a heavy compressor. The higher the value, the thicker and more torn the sound. It comes before the equalizer, and the overall level stays close to the level without it. The line turns red and shakes near the top.</dd>
-    <dt>equalizer</dt><dd>Seven output faders, one per octave, each from −12 to +12 dB with a mark every 6 dB. The first one sets everything below 30 Hz. The last one sets everything above 2 kHz. The sliders stop at B6, just below, so it mostly shapes the harmonics that make the saw and square waves bright; only a pitch typed by hand can reach higher. The overall level is kept steady and never clips: cutting the lowest bands trades inaudible rumble for more level in the rest. [ flat ] sets all bands back to 0 dB.</dd>
+    <dt>equalizer</dt><dd>Seven output faders, one per octave, each from −24 to +24 dB with a mark every 12 dB. The bass of the rhythm, <b>doom</b> and <b>butcher</b> go through it too: lowering the last three faders removes their crash. The first one sets everything below 30 Hz. The last one sets everything above 2 kHz. The sliders stop at B6, just below, so it mostly shapes the harmonics that make the saw and square waves bright; only a pitch typed by hand can reach higher. The overall level is kept steady and never clips: cutting the lowest bands trades inaudible rumble for more level in the rest. [ flat ] sets all bands back to 0 dB.</dd>
     <dt>stereo</dt><dd>Stereo width. The left of the image plays in the left speaker.</dd>
     <dt>time sig., bars, tempo</dt><dd><b>time sig.</b> is the time signature (3/4, 4/4…) and <b>bars</b> the number of bars. Together with the tempo they set the loop length, so that samples line up on the beat: a slower tempo makes a longer loop. Choose free to set a length in seconds with <b>length</b>, from half a second up to 60 s, the length of an Instagram story; long loops take longer to compute and to export.</dd>
     <dt>wobble</dt><dd>Ripple of the image while it plays, from 0 to 100 %. Raising it mostly widens the area that ripples around the window; the strength grows only a little. The ripple follows the real loudness and pitch of the sound.</dd>
@@ -203,7 +203,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drum, EQ, time, anim, settings).</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · 8862adb</p>
+  <p class="ver">version A · 296e59d</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -242,7 +242,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>doom</dt><dd>De ø (coupé) à 666, fait de la basse du rythme un grondement très grave et très lourd, façon basse de dubstep riddim. À chaque frappe : un choc sourd, un fracas saturé qui retombe en nappe râpeuse, et le grave qui se coupe un instant puis revient en enflant, en glissant vers le bas, et tient jusqu'à la frappe suivante, ce qui donne un effet de pompe. Les notes sont ramenées tout en bas, entre 31 et 62 Hz, et resserrées : la basse ne bouge plus que d'une quarte au plus. Un gros compresseur laisse passer l'impact puis écrase tout, qui remonte ensuite lentement. La course est progressive : en bas du réglage, doom se glisse doucement sous la basse d'origine, et le dur n'arrive que dans le dernier tiers. Plus il monte, plus l'impact est violent et le grave écrasé, et plus le motif est dépouillé : seules les frappes les plus fortes restent, jusqu'à une sur quatre tout en haut. Il agit à la source, sur la basse seule ; <b>death</b> reste pour le son des pixels.</dd>
     <dt>butcher</dt><dd>Hache le son des pixels au rythme. Le réglage a 15 crans et s'affiche avec son propre nom : <b>.......</b> à zéro (coupé), puis les lettres apparaissent par la droite jusqu'à <b>butcher</b>, puis passent en capitales, en rougissant peu à peu, jusqu'à <b>BUTCHER</b> tout rouge au maximum. Il a son propre motif, qui répond à celui de <b>rythme</b> : de temps en temps, il frappe en décalé juste après une frappe de la basse, un ou deux pas plus tard, jamais en même temps qu'elle (<b>[ autre rythme ]</b> change les deux). Au lieu de jouer une basse, il fait s'effondrer le son lui-même à chaque frappe : il plonge vers le très grave comme une bande qu'on freine, puis reprend net à sa place. Plus il monte, plus la chute est profonde (jusqu'à six octaves) et longue. La chute reçoit la même distorsion que <b>doom</b>, mais elle reste modérée même au maximum : propre en bas de course, puis de plus en plus saturée, avec un choc sourd et un fracas à l'impact. Il marche même avec <b>rythme</b> à 0, et la boucle garde sa durée.</dd>
     <dt>death</dt><dd>Distorsion du son des pixels, de 0 (coupée) à 12. Le rythme a la sienne, <b>doom</b>. Le grave profond reste propre ; tout ce qui est au-dessus passe dans une saturation de type lampe, puis à partir de 6 dans un étage qui replie l'onde sur elle-même, puis dans un filtre façon haut-parleur et un compresseur lourd. Plus la valeur est haute, plus le son est épais et déchiré. Elle agit avant l'égaliseur, et le niveau d'ensemble reste proche du niveau sans elle. La ligne passe au rouge et tremble vers le haut de la course.</dd>
-    <dt>égaliseur</dt><dd>Sept faders de sortie, un par octave, chacun de −12 à +12 dB avec un repère tous les 6 dB. Le premier règle tout ce qui est sous 30 Hz. Le dernier règle tout ce qui est au-dessus de 2 kHz. Les curseurs de note s'arrêtent à B6, juste en dessous : il façonne donc surtout les harmoniques qui rendent brillantes les ondes scie et carré ; seule une hauteur tapée à la main peut monter plus haut. Le niveau d'ensemble est tenu stable et ne sature jamais : couper les bandes les plus graves échange un grondement inaudible contre du niveau pour le reste. [ plat ] remet toutes les bandes à 0 dB.</dd>
+    <dt>égaliseur</dt><dd>Sept faders de sortie, un par octave, chacun de −24 à +24 dB avec un repère tous les 12 dB. La basse du rythme, <b>doom</b> et <b>butcher</b> y passent aussi : baisser les trois derniers faders retire leur fracas. Le premier règle tout ce qui est sous 30 Hz. Le dernier règle tout ce qui est au-dessus de 2 kHz. Les curseurs de note s'arrêtent à B6, juste en dessous : il façonne donc surtout les harmoniques qui rendent brillantes les ondes scie et carré ; seule une hauteur tapée à la main peut monter plus haut. Le niveau d'ensemble est tenu stable et ne sature jamais : couper les bandes les plus graves échange un grondement inaudible contre du niveau pour le reste. [ plat ] remet toutes les bandes à 0 dB.</dd>
     <dt>stéréo</dt><dd>Largeur stéréo. La gauche de l'image joue dans le haut-parleur gauche.</dd>
     <dt>mesure, mesures, tempo</dt><dd>Durée de la boucle en mesures, pour que les échantillons tombent sur le temps : un tempo plus lent donne une boucle plus longue. Choisis libre pour fixer une durée en secondes avec <b>durée</b>, d'une demi-seconde à 60 s, la durée d'une story Instagram ; une longue boucle demande plus de temps de calcul et d'export.</dd>
     <dt>wobble</dt><dd>Ondulation de l'image pendant la lecture, de 0 à 100 %. En montant, c'est surtout la zone qui ondule autour de la fenêtre qui s'élargit ; la force augmente peu. L'ondulation suit le volume et la hauteur réels du son.</dd>
@@ -260,7 +260,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drum, EQ, temps, animation, réglages).</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · 8862adb</p>
+  <p class="ver">version A · 296e59d</p>
   </div>
 </article>
 <main>
@@ -327,7 +327,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="faders">
         <div class="fader scale" aria-hidden="true">
           <span class="u">dB</span>
-          <div class="slot"><i style="--p:1">+12</i><i style="--p:.5">+6</i><i style="--p:0">0</i><i style="--p:-.5">−6</i><i style="--p:-1">−12</i></div>
+          <div class="slot"><i style="--p:1">+24</i><i style="--p:.5">+12</i><i style="--p:0">0</i><i style="--p:-.5">−12</i><i style="--p:-1">−24</i></div>
           <span class="u">Hz</span>
         </div>
         <div data-s="eq0"></div>
@@ -362,7 +362,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide" id="row_lang"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · 8862adb</p>
+    <p class="ver">pixels to soundscape patterns · A · 296e59d</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -939,9 +939,6 @@ function eqApply(L, R, sr, gains) {
       for (let j = 0; j < n; j++) { const x = ch[j], y = c0 * x + c1 * x1 + c2 * x2 - c3 * y1 - c4 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; ch[j] = y; }
     }
   });
-  /* Jamais plus fort que le plafond de la boucle. */
-  let pk = 0; for (let j = 0; j < Ls; j++) { const m = Math.max(Math.abs(oL[j]), Math.abs(oR[j])); if (m > pk) pk = m; }
-  if (pk > 0.89) { const g = 0.89 / pk; for (let j = 0; j < Ls; j++) { oL[j] *= g; if (oR !== oL) oR[j] *= g; } }
   return { L: oL, R: oR };
 }
 
@@ -1060,13 +1057,13 @@ const SLIDERS = {
   freeDur: { label: "durée", min: 0.5, max: 60, step: 0.5, unit: "s" },
   wobble:  { label: "wobble", min: 0, max: 100, step: 1, unit: "%", live: true },
   pix:     { label: "pixels", min: 0, max: 100, step: 1, unit: "%", live: true },
-  eq0:     { label: "<30", min: -12, max: 12, step: 1, unit: "dB", fx: true },
-  eq1:     { label: "60", min: -12, max: 12, step: 1, unit: "dB", fx: true },
-  eq2:     { label: "120", min: -12, max: 12, step: 1, unit: "dB", fx: true },
-  eq3:     { label: "250", min: -12, max: 12, step: 1, unit: "dB", fx: true },
-  eq4:     { label: "500", min: -12, max: 12, step: 1, unit: "dB", fx: true },
-  eq5:     { label: "1k", min: -12, max: 12, step: 1, unit: "dB", fx: true },
-  eq6:     { label: ">2k", min: -12, max: 12, step: 1, unit: "dB", fx: true }
+  eq0:     { label: "<30", min: -24, max: 24, step: 1, unit: "dB", fx: true },
+  eq1:     { label: "60", min: -24, max: 24, step: 1, unit: "dB", fx: true },
+  eq2:     { label: "120", min: -24, max: 24, step: 1, unit: "dB", fx: true },
+  eq3:     { label: "250", min: -24, max: 24, step: 1, unit: "dB", fx: true },
+  eq4:     { label: "500", min: -24, max: 24, step: 1, unit: "dB", fx: true },
+  eq5:     { label: "1k", min: -24, max: 24, step: 1, unit: "dB", fx: true },
+  eq6:     { label: ">2k", min: -24, max: 24, step: 1, unit: "dB", fx: true }
 };
 const SEGS = {
   path:  [["cycleH", "h-snake"], ["cycleV", "v-snake"], ["pong", "aller-retour"], ["spirale", "spirale"], ["chaos", "chaos"]],

@@ -1859,11 +1859,14 @@ function exportVideo(square) {
   const aw = sel.w * src.width, ah = sel.h * src.height, ev = v => Math.max(2, 2 * Math.round(v / 2));
   if (square) xcan.width = xcan.height = 1080;   /* format carré, pour les réseaux qui l'attendent */
   else { xcan.width = ev(aw >= ah ? 720 : 720 * aw / ah); xcan.height = ev(ah > aw ? 720 : 720 * ah / aw); }
+  /* L'image filmée est dessinée une première fois avant de lancer l'enregistrement : sans cela, la vidéo commence par
+     une image noire (la toile vide), et c'est elle qui sert de vignette au fichier. */
+  rec = { mr: null, cancelled: false, n: 1, square, fit: aw / ah }; paint();
   let mr; const chunks = [], dest = actx.createMediaStreamDestination();
   try {
     const stream = xcan.captureStream(30); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
     mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000, audioBitsPerSecond: 192000 });
-  } catch (e) { say("L'enregistrement vidéo n'a pas pu démarrer dans ce navigateur."); return; }
+  } catch (e) { rec = null; say("L'enregistrement vidéo n'a pas pu démarrer dans ce navigateur."); return; }
   const base = baseName() + (square ? "_1x1" : ""), ext = mime.indexOf("mp4") >= 0 ? ".mp4" : ".webm";
   mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   mr.onstop = () => {
@@ -1871,9 +1874,9 @@ function exportVideo(square) {
     if (r.cancelled) { say("Enregistrement annulé."); return; }
     deliver(base + ext, new Blob(chunks, { type: mime.split(";")[0] }), null);
   };
-  rec = { mr, cancelled: false, n: 0, square, fit: aw / ah };
+  rec.mr = mr; rec.n = 0;
   trimNode.connect(dest);
-  playing = true; startSource(0, { once: true }); mr.start(250);
+  playing = true; startSource(0, { once: true }); paint(); mr.start(250);
   cur.s.onended = () => { setTimeout(() => { if (rec && rec.mr === mr && mr.state !== "inactive") mr.stop(); }, 120); };
   setPlayUI();
 }
@@ -2179,8 +2182,9 @@ function hiSel() {
   }
   return HI;
 }
-function draw() {
-  requestAnimationFrame(draw);
+function draw() { requestAnimationFrame(draw); paint(); }
+/* Dessine une image de la page (et, pendant un enregistrement, l'image filmée). */
+function paint() {
   if (!src.width || !an) return;
   /* Fond de la zone d'écoute : l'image ou la caméra, en tout petit, que la page floute. */
   if (bgN++ % 3 === 0) $("bg").getContext("2d").drawImage(src, 0, 0, 48, 48);

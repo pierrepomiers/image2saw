@@ -241,7 +241,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drum, EQ, time, anim, settings).</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · 6e90a98</p>
+  <p class="ver">version A · 0648b32</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -300,7 +300,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drum, EQ, temps, animation, réglages).</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · 6e90a98</p>
+  <p class="ver">version A · 0648b32</p>
   </div>
 </article>
 <main>
@@ -403,7 +403,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · 6e90a98</p>
+    <p class="ver">pixels to soundscape patterns · A · 0648b32</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -1859,11 +1859,14 @@ function exportVideo(square) {
   const aw = sel.w * src.width, ah = sel.h * src.height, ev = v => Math.max(2, 2 * Math.round(v / 2));
   if (square) xcan.width = xcan.height = 1080;   /* format carré, pour les réseaux qui l'attendent */
   else { xcan.width = ev(aw >= ah ? 720 : 720 * aw / ah); xcan.height = ev(ah > aw ? 720 : 720 * ah / aw); }
+  /* L'image filmée est dessinée une première fois avant de lancer l'enregistrement : sans cela, la vidéo commence par
+     une image noire (la toile vide), et c'est elle qui sert de vignette au fichier. */
+  rec = { mr: null, cancelled: false, n: 1, square, fit: aw / ah }; paint();
   let mr; const chunks = [], dest = actx.createMediaStreamDestination();
   try {
     const stream = xcan.captureStream(30); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
     mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000, audioBitsPerSecond: 192000 });
-  } catch (e) { say("L'enregistrement vidéo n'a pas pu démarrer dans ce navigateur."); return; }
+  } catch (e) { rec = null; say("L'enregistrement vidéo n'a pas pu démarrer dans ce navigateur."); return; }
   const base = baseName() + (square ? "_1x1" : ""), ext = mime.indexOf("mp4") >= 0 ? ".mp4" : ".webm";
   mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   mr.onstop = () => {
@@ -1871,9 +1874,9 @@ function exportVideo(square) {
     if (r.cancelled) { say("Enregistrement annulé."); return; }
     deliver(base + ext, new Blob(chunks, { type: mime.split(";")[0] }), null);
   };
-  rec = { mr, cancelled: false, n: 0, square, fit: aw / ah };
+  rec.mr = mr; rec.n = 0;
   trimNode.connect(dest);
-  playing = true; startSource(0, { once: true }); mr.start(250);
+  playing = true; startSource(0, { once: true }); paint(); mr.start(250);
   cur.s.onended = () => { setTimeout(() => { if (rec && rec.mr === mr && mr.state !== "inactive") mr.stop(); }, 120); };
   setPlayUI();
 }
@@ -2179,8 +2182,9 @@ function hiSel() {
   }
   return HI;
 }
-function draw() {
-  requestAnimationFrame(draw);
+function draw() { requestAnimationFrame(draw); paint(); }
+/* Dessine une image de la page (et, pendant un enregistrement, l'image filmée). */
+function paint() {
   if (!src.width || !an) return;
   /* Fond de la zone d'écoute : l'image ou la caméra, en tout petit, que la page floute. */
   if (bgN++ % 3 === 0) $("bg").getContext("2d").drawImage(src, 0, 0, 48, 48);

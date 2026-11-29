@@ -237,6 +237,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>good to know</h2>
   <ul>
     <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
+    <li>On iPhone, the frames of the video are put back at regular intervals before the file is saved: otherwise Safari packs them in bunches and the video stutters.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
     <li>The top bar shows the loop length and the size of the selection in pixels.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
@@ -296,6 +297,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>bon à savoir</h2>
   <ul>
     <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
+    <li>Sur iPhone, les images de la vidéo sont recalées à intervalles réguliers avant l'enregistrement du fichier : sans cela, Safari les range par paquets et la vidéo saccade.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
@@ -1818,6 +1820,47 @@ function togglePlay() {
 }
 
 /* ── Export ── */
+/* Recale les images d'une vidéo MP4 fragmentée (celle que produit l'iPhone) à intervalles réguliers.
+   Safari date les images par paquets (deux ou trois images collées, puis un trou de 85 ms) : la vidéo saccade alors
+   que les images, elles, ont bien été prises régulièrement. On réécrit seulement les durées, sur place :
+   aucune image, aucun son n'est touché, et la durée totale est conservée. Renvoie le nombre d'images recalées (0 si
+   le fichier n'a pas cette forme : il est alors laissé tel quel). */
+function retimeMp4(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), CONT = { moov: 1, trak: 1, mdia: 1, moof: 1, traf: 1 };
+  const type = o => String.fromCharCode(u8[o + 4], u8[o + 5], u8[o + 6], u8[o + 7]);
+  const each = (o, e, fn) => { while (o + 8 <= e) { let s = dv.getUint32(o), h = 8; if (s === 1) { s = dv.getUint32(o + 8) * 4294967296 + dv.getUint32(o + 12); h = 16; } else if (s === 0) s = e - o; if (s < h || o + s > e) return; fn(type(o), o + h, o + s); o += s; } };
+  let vid = 0; const slots = [], tfdts = [];   /* piste vidéo ; position de chaque durée ; début de chaque fragment */
+  each(0, u8.length, (t, a, b) => {
+    if (t === "moov") each(a, b, (t2, a2, b2) => {
+      if (t2 !== "trak") return; let id = 0, isV = false;
+      each(a2, b2, (t3, a3, b3) => {
+        if (t3 === "tkhd") id = dv.getUint32(a3 + (u8[a3] ? 20 : 12));
+        if (t3 === "mdia") each(a3, b3, (t4, a4) => { if (t4 === "hdlr" && type(a4 + 4) === "vide") isV = true; });
+      });
+      if (isV) vid = id;
+    });
+    if (t === "moof" && vid) each(a, b, (t2, a2, b2) => {
+      if (t2 !== "traf") return; let mine = false, td = null; const here = [];
+      each(a2, b2, (t3, a3) => {
+        if (t3 === "tfhd") mine = dv.getUint32(a3 + 4) === vid;
+        if (t3 === "tfdt") td = { o: a3 + 4, v: u8[a3] };
+        if (t3 === "trun") {
+          const fl = dv.getUint32(a3) & 0xffffff, n = dv.getUint32(a3 + 4); if (!(fl & 0x100)) { here.push(-1); return; }
+          let p = a3 + 8 + (fl & 1 ? 4 : 0) + (fl & 4 ? 4 : 0); const step = 4 + (fl & 0x200 ? 4 : 0) + (fl & 0x400 ? 4 : 0) + (fl & 0x800 ? 4 : 0);
+          for (let i = 0; i < n; i++, p += step) here.push(p);
+        }
+      });
+      if (mine && td) { tfdts.push({ td, at: slots.length }); for (const p of here) slots.push(p); }
+    });
+  });
+  const N = slots.length; if (N < 4 || slots.includes(-1) || !tfdts.length) return 0;
+  let total = 0; for (const p of slots) total += dv.getUint32(p);
+  const first = tfdts[0].td, t0 = first.v ? dv.getUint32(first.o) * 4294967296 + dv.getUint32(first.o + 4) : dv.getUint32(first.o);
+  const start = i => Math.round(i * total / N);   /* début de l'image i, en pas de l'horloge de la piste */
+  for (let i = 0; i < N; i++) dv.setUint32(slots[i], start(i + 1) - start(i));
+  for (const f of tfdts) { const v = t0 + start(f.at); if (f.td.v) { dv.setUint32(f.td.o, Math.floor(v / 4294967296)); dv.setUint32(f.td.o + 4, v >>> 0); } else dv.setUint32(f.td.o, v); }
+  return N;
+}
 function baseName() {
   return (R && R.name || imgName || "image2saw").replace(/[^a-zA-Z0-9_-]+/g, "_") + "_" + (P.sig === "libre" ? P.freeDur + "s" : P.bpm + "bpm_" + P.sig.replace("/", "-") + "_" + P.bars + "m");
 }
@@ -1884,7 +1927,12 @@ function exportVideo(square) {
   mr.onstop = () => {
     const r = rec; rec = null; playing = false; stopSource(0.02); setPlayUI(); try { trimNode.disconnect(dest); } catch (e) {}
     if (r.cancelled) { say("Enregistrement annulé."); return; }
-    deliver(base + ext, new Blob(chunks, { type: mime.split(";")[0] }), null);
+    const type = mime.split(";")[0], blob = new Blob(chunks, { type });
+    if (!/mp4/.test(type)) { deliver(base + ext, blob, null); return; }
+    /* MP4 (iPhone, Safari) : on recale d'abord les images à intervalles réguliers, sinon la vidéo saccade. En cas de
+       souci, le fichier part tel qu'il a été enregistré. */
+    blob.arrayBuffer().then(buf => { const u8 = new Uint8Array(buf); try { retimeMp4(u8); } catch (e) {} deliver(base + ext, new Blob([u8], { type }), null); })
+      .catch(() => deliver(base + ext, blob, null));
   };
   rec.mr = mr; rec.n = 0;
   trimNode.connect(dest);

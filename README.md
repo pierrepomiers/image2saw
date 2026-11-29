@@ -32,7 +32,7 @@ La page s'ouvre sur un écran d'accueil (logo, liens GitHub et Instagram) : `[ e
 
 ## Réglages
 
-Sur un téléphone tenu debout, les sections de réglages sont des pages côte à côte : on les feuillette en glissant de côté, ou en touchant leur nom sous l'image (source, fonction, son, drm&bss, EQLZR, temps, animation, réglages). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.
+Sur un téléphone tenu debout, les sections de réglages sont des pages côte à côte : on les feuillette en glissant de côté, ou en touchant leur nom sous l'image (source, fonction, son, drm&bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.
 
 **source**
 - `image` : `[ charger ]` ouvre une image de l'appareil, `[ caméra ]` passe en direct. Ce sont les deux vraies entrées, affichées en blanc.
@@ -84,7 +84,7 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 - `wobble` : ondulation de l'image pendant la lecture, de 0 à 100 %. En montant, c'est surtout la zone qui ondule autour de la fenêtre qui s'élargit ; la force augmente peu. Elle suit le volume et la hauteur réels du son.
 - `pixels` : fondu entre la version en pixels et l'image d'origine dans la sélection : à 100 % on ne voit que les pixels, à 0 % que l'image d'origine, et entre les deux un mélange. L'ondulation et les frappes du rythme déforment les deux ensemble. Purement visuel : le son ne change pas. Il part aussi dans la vidéo exportée.
 
-**réglages**
+**fichier**
 - `sauver` `[ réglages ]` : enregistre seulement les valeurs des réglages (parcours compris) dans un fichier `.json`, à réutiliser sur n'importe quelle image.
 - `sauver` `[ projet ]` : enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection.
 - `[ ouvrir ]` relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. `[ défauts ]` revient aux valeurs de départ.

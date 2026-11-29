@@ -86,10 +86,10 @@ button:focus-visible,.filebtn:focus-within,input:focus-visible{outline:1px solid
 .panel{display:grid;min-width:0;align-content:start}
 section{display:grid}
 /* Téléphone debout : les sections se feuillettent de gauche à droite, une seule à l'écran à la fois. */
-#tabs{display:flex;gap:0;font-size:11px;overflow-x:auto;margin:-4px -16px -10px;padding:0 10px;scrollbar-width:none;white-space:nowrap}
+#tabs{display:flex;gap:0;font-size:11px;overflow-x:auto;margin:-4px -16px -10px;padding:0 6px;scrollbar-width:none;white-space:nowrap}
 #tabs::-webkit-scrollbar,.pages::-webkit-scrollbar{display:none}
 /* Chaque onglet occupe toute sa part de la ligne, sur une bonne hauteur : un appui juste à côté du mot compte quand même. */
-#tabs button{font:inherit;background:none;border:0;flex:1 1 auto;min-width:34px;padding:14px 3px;text-align:center;color:#909090;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tabs button{font:inherit;background:none;border:0;flex:0 0 auto;min-width:34px;padding:14px 11px;text-align:center;color:#909090;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #tabs button[aria-current=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
 .pages{display:flex;gap:36px;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain;overflow-y:hidden}
 .pages > section{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
@@ -2136,7 +2136,8 @@ addEventListener("resize", setHH); setHH();
     if (pages.scrollLeft + pages.clientWidth >= pages.scrollWidth - 4) k = secs.length - 1;
     if (k === now) return; now = k;
     btns.forEach((b, i) => b.setAttribute("aria-current", String(i === k)));
-    const b = btns[k]; tabs.scrollTo({ left: b.offsetLeft - tabs.offsetLeft - 16, behavior: "smooth" });
+    /* Les noms sont espacés et ne tiennent plus tous à l'écran : le bandeau défile, et la section en cours reste au milieu. */
+    const b = btns[k]; tabs.scrollTo({ left: b.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
   };
   /* La page n'est jamais plus haute que la section affichée : rien à faire défiler sous une section courte.
      Le pied de page loge dans la dernière section, au lieu d'allonger toutes les autres. */

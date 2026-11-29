@@ -24,7 +24,7 @@ La version exacte est affichée en bas de la page (`A · numéro de commit`). L'
 
 La page s'ouvre sur un écran d'accueil (logo, liens GitHub et Instagram) : `[ enjoy \m/ ]` fait entrer.
 
-1. Charger une image avec `[ charger ]`, ou choisir un des trois exemples.
+1. Charger une image avec `[ charger ]`, filmer en direct avec `[ caméra ]`, ou choisir un des trois exemples (manekineko, sunset, damier).
 2. Glisser sur l'image pour sélectionner la zone à jouer. Glisser à l'intérieur du cadre le déplace, tirer un coin le redimensionne.
 3. Les quatre signes dans le coin bas gauche de l'image : `[ ▶ ]` lance l'écoute (il devient `[ ▮▮ ]` pour mettre en pause ; la barre d'espace fait de même), `[ .wav ]` exporte, `[ ● ]` filme, `[ 1:1 ]` filme au format carré.
 4. Changer les réglages : le son est recalculé à chaque changement, et une barre montre l'avancement. Quand le calcul est long, un aperçu est joué d'abord, puis remplacé par le son complet.
@@ -32,9 +32,11 @@ La page s'ouvre sur un écran d'accueil (logo, liens GitHub et Instagram) : `[ e
 
 ## Réglages
 
-Sur un téléphone tenu debout, les sections de réglages sont des pages côte à côte : on les feuillette en glissant de côté, ou en touchant leur nom sous l'image.
+Sur un téléphone tenu debout, les sections de réglages sont des pages côte à côte : on les feuillette en glissant de côté, ou en touchant leur nom sous l'image (source, fonction, son, drm&bss, EQLZR, temps, animation, réglages). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.
 
 **source**
+- `image` : `[ charger ]` ouvre une image de l'appareil, `[ caméra ]` passe en direct. Ce sont les deux vraies entrées, affichées en blanc.
+- `exemples` : trois images fournies pour essayer tout de suite (manekineko, sunset, damier).
 - `[ caméra ]` : joue en direct l'image de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe. On bouge la caméra, le son suit aussitôt. `[ retourner ]` passe de la caméra arrière à la caméra avant. `[ figer ]` garde l'image du moment et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, ce qui demande une boucle figée est grisé : toute la section drm&bss (`rythme`, `fill`, `doom`, `hi-cut`) et les signes d'export ; tous les autres réglages agissent de la même façon. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur (Safari, Chrome), pas à l'intérieur de Claude.
 - `zoom` : avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.
 - `images/s` : avec la caméra, nombre de rafraîchissements du son et de l'image par seconde, de 1 à 30. Une valeur basse donne un résultat saccadé, stroboscopique.

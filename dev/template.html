@@ -137,6 +137,9 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 .fader input[type=range]::-moz-range-track{background:linear-gradient(90deg,var(--dim) var(--a),var(--ink) var(--a),var(--ink) var(--b),var(--dim) var(--b))}
 .fader label{color:var(--dim);white-space:nowrap}
 .seg button{color:var(--dim)}
+/* Les deux vraies entrées (charger, caméra) ressortent en blanc plein ; les exemples restent en retrait. */
+.seg.lead button,.seg.lead .filebtn{color:#fff}
+.seg.lead .cmd::before,.seg.lead .cmd::after{color:var(--ink)}
 .filebtn{display:inline-block;position:relative;overflow:hidden;white-space:pre}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 /* Paysage (téléphone couché, tablette, ordinateur) : image à gauche, réglages à droite. */
@@ -189,7 +192,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <p>It turns an image into a seamless sound loop. Every pixel of the selected area is a voice. A soft window travels across the area and makes the pixels under it sing.</p>
   <h2>how to</h2>
   <ol>
-    <li>Load an image with [ load ], or pick one of the three examples.</li>
+    <li>Load an image with [ load ], film with [ camera ], or pick one of the three examples (manekineko, sunset, damier).</li>
     <li>Drag on the image to select the area to play. Drag inside the frame to move it, drag a corner to resize it.</li>
     <li>The four signs in the bottom left corner of the image: [ ▶ ] plays (it becomes [ ▮▮ ] to pause; the space bar does the same), [ .wav ] exports, [ ● ] films, [ 1:1 ] films in square format.</li>
     <li>Change the settings. The sound is recomputed after each change, and a bar shows progress. When a loop takes long to compute, a rough preview plays first and the full-quality loop replaces it.</li>
@@ -203,7 +206,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>settings</h2>
   <dl>
-    <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, what needs a frozen loop is greyed out: the whole <b>drum</b> section (rhythm, fill, doom, hi-cut) and the export signs. Every other setting works the same. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
+    <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, what needs a frozen loop is greyed out: the whole <b>drm&amp;bss</b> section (rhythm, fill, doom, hi-cut) and the export signs. Every other setting works the same. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
@@ -238,7 +241,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
     <li>Beyond the edges, the image is mirrored, so the window is never half empty.</li>
     <li>Video is recorded in real time: keep the page visible until it ends.</li>
-    <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drum, EQ, time, anim, settings).</li>
+    <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, settings).</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
   <p class="ver">version A · __REV__</p>
@@ -248,7 +251,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <p>La page transforme une image en boucle sonore parfaite. Chaque pixel de la zone choisie est une voix. Une fenêtre douce parcourt la zone et fait chanter les pixels qu'elle recouvre.</p>
   <h2>mode d'emploi</h2>
   <ol>
-    <li>Charge une image avec [ charger ], ou choisis un des trois exemples.</li>
+    <li>Charge une image avec [ charger ], filme avec [ caméra ], ou choisis un des trois exemples (manekineko, sunset, damier).</li>
     <li>Glisse sur l'image pour sélectionner la zone à jouer. Glisse à l'intérieur du cadre pour le déplacer, tire un coin pour le redimensionner.</li>
     <li>Les quatre signes dans le coin bas gauche de l'image : [ ▶ ] lance l'écoute (il devient [ ▮▮ ] pour mettre en pause ; la barre d'espace fait de même), [ .wav ] exporte, [ ● ] filme, [ 1:1 ] filme au format carré.</li>
     <li>Change les réglages. Le son est recalculé à chaque changement, et une barre montre l'avancement. Quand le calcul est long, un aperçu est joué d'abord, puis remplacé par le son complet.</li>
@@ -262,7 +265,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>réglages</h2>
   <dl>
-    <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, ce qui demande une boucle figée est grisé : toute la section <b>drum</b> (rythme, fill, doom, hi-cut) et les signes d'export. Tous les autres réglages agissent de la même façon. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
+    <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, ce qui demande une boucle figée est grisé : toute la section <b>drm&amp;bss</b> (rythme, fill, doom, hi-cut) et les signes d'export. Tous les autres réglages agissent de la même façon. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
@@ -297,7 +300,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
     <li>Au-delà des bords, l'image est prolongée en miroir : la fenêtre n'est jamais à moitié vide.</li>
     <li>La vidéo s'enregistre en temps réel : garde la page affichée jusqu'à la fin.</li>
-    <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drum, EQ, temps, animation, réglages).</li>
+    <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, réglages).</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
   <p class="ver">version A · __REV__</p>
@@ -324,15 +327,15 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <div class="pages" id="pages">
     <section>
       <h2>source</h2>
-      <div class="seg">
+      <div class="row wide"><span>image</span><div class="seg lead">
+        <label class="filebtn cmd">charger<input type="file" id="file" accept="image/*"></label>
+        <button id="cam" class="cmd" hidden>caméra</button><button id="flip" class="cmd" hidden>retourner</button>
+      </div></div>
+      <div class="row wide"><span>exemples</span><div class="seg">
         <button data-demo="manekineko">manekineko</button>
         <button data-demo="sunset">sunset</button>
         <button data-demo="damier">damier</button>
-      </div>
-      <div class="seg">
-        <label class="filebtn cmd">charger<input type="file" id="file" accept="image/*"></label>
-        <button id="cam" class="cmd" hidden>caméra</button><button id="flip" class="cmd" hidden>retourner</button>
-      </div>
+      </div></div>
       <div data-s="fps"></div>
       <div data-s="zoom"></div>
       <div data-s="grid"></div>
@@ -356,7 +359,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div data-s="death"></div>
     </section>
     <section>
-      <h2>drum</h2>
+      <h2>drm&amp;bss</h2>
       <div class="row wide" id="row_rnew"><span>motif</span><div class="seg"><button id="rnew" class="cmd">autre rythme</button></div></div>
       <div data-s="rhythm"></div>
       <div data-s="fill"></div>
@@ -364,7 +367,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div data-s="hicut"></div>
     </section>
     <section>
-      <h2>EQ</h2>
+      <h2>EQLZR</h2>
       <div class="faders">
         <div class="fader scale" aria-hidden="true">
           <span class="u">dB</span>
@@ -1313,6 +1316,7 @@ const EN = {
   "rythme": "rhythm",
   "autre rythme": "new rhythm",
   "motif": "pattern",
+  "exemples": "examples",
   "son": "sound",
   "tout": "all",
   "égaliseur": "equalizer",
@@ -2234,7 +2238,9 @@ function paint() {
   if (pathPts.length) {
     ctx.beginPath();
     for (let i = 0; i < pathPts.length; i++) { const x = rx + pathPts[i][0] * cw, y = ry + pathPts[i][1] * ch; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
-    ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 1; ctx.stroke();
+    /* Le trajet : un trait clair sur un liseré sombre, pour rester lisible sur une image claire comme sur une image foncée. */
+    ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(0,0,0,.4)"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 1; ctx.stroke();
   }
   if (!cam && live && playing && R.steps && R.steps.gw === gw && R.steps.gh === gh) {
     /* Rythme : chaque pixel frappé s'allume à l'instant où il joue, puis reste marqué jusqu'à la fin de la mesure. */

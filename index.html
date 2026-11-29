@@ -89,8 +89,9 @@ section{display:grid}
 #tabs{display:flex;gap:0;font-size:11px;overflow-x:auto;margin:-4px -16px -10px;padding:0 6px;scrollbar-width:none;white-space:nowrap}
 #tabs::-webkit-scrollbar,.pages::-webkit-scrollbar{display:none}
 /* Chaque onglet occupe toute sa part de la ligne, sur une bonne hauteur : un appui juste à côté du mot compte quand même. */
-#tabs button{font:inherit;background:none;border:0;flex:0 0 auto;min-width:34px;padding:14px 11px;text-align:center;color:#909090;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#tabs button[aria-current=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+#tabs button{font:inherit;background:none;border:0;flex:0 0 auto;min-width:34px;padding:14px 11px;text-align:center;color:#d0d0d0;text-shadow:0 0 1px #000,0 0 2px #000,0 0 4px rgba(0,0,0,.85),0 1px 7px rgba(0,0,0,.5);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* Comme le parcours : un texte clair cerné de sombre, lisible sur une image claire comme sur une image foncée. */
+#tabs button[aria-current=true]{color:#fff;text-decoration:underline;text-underline-offset:6px}
 .pages{display:flex;gap:36px;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain;overflow-y:hidden}
 .pages > section{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 .pages > section h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}   /* les onglets font office de titres */
@@ -244,7 +245,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, settings).</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · a3b5883</p>
+  <p class="ver">version A · 36375e9</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -303,7 +304,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, réglages).</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · a3b5883</p>
+  <p class="ver">version A · 36375e9</p>
   </div>
 </article>
 <main>
@@ -406,7 +407,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · a3b5883</p>
+    <p class="ver">pixels to soundscape patterns · A · 36375e9</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>

@@ -89,8 +89,9 @@ section{display:grid}
 #tabs{display:flex;gap:0;font-size:11px;overflow-x:auto;margin:-4px -16px -10px;padding:0 6px;scrollbar-width:none;white-space:nowrap}
 #tabs::-webkit-scrollbar,.pages::-webkit-scrollbar{display:none}
 /* Chaque onglet occupe toute sa part de la ligne, sur une bonne hauteur : un appui juste à côté du mot compte quand même. */
-#tabs button{font:inherit;background:none;border:0;flex:0 0 auto;min-width:34px;padding:14px 11px;text-align:center;color:#909090;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#tabs button[aria-current=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+#tabs button{font:inherit;background:none;border:0;flex:0 0 auto;min-width:34px;padding:14px 11px;text-align:center;color:#d0d0d0;text-shadow:0 0 1px #000,0 0 2px #000,0 0 4px rgba(0,0,0,.85),0 1px 7px rgba(0,0,0,.5);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* Comme le parcours : un texte clair cerné de sombre, lisible sur une image claire comme sur une image foncée. */
+#tabs button[aria-current=true]{color:#fff;text-decoration:underline;text-underline-offset:6px}
 .pages{display:flex;gap:36px;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain;overflow-y:hidden}
 .pages > section{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 .pages > section h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}   /* les onglets font office de titres */

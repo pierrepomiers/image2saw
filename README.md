@@ -85,7 +85,9 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 - `pixels` : fondu entre la version en pixels et l'image d'origine dans la sélection : à 100 % on ne voit que les pixels, à 0 % que l'image d'origine, et entre les deux un mélange. L'ondulation et les frappes du rythme déforment les deux ensemble. Purement visuel : le son ne change pas. Il part aussi dans la vidéo exportée.
 
 **réglages**
-- `[ sauver ]`, `[ ouvrir ]`, `[ défauts ]` : enregistrer les réglages dans un fichier `.json`, en recharger un, ou revenir aux valeurs de départ.
+- `sauver` `[ réglages ]` : enregistre seulement les valeurs des réglages (parcours compris) dans un fichier `.json`, à réutiliser sur n'importe quelle image.
+- `sauver` `[ projet ]` : enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection.
+- `[ ouvrir ]` relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. `[ défauts ]` revient aux valeurs de départ.
 - `langue` : affiche la page et son aide `[ ? ]` en français ou en anglais (`english`). Par défaut, la page suit la langue de l'appareil.
 
 ## Sources des correspondances image → rythme

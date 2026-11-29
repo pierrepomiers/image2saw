@@ -231,7 +231,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>time sig., bars, tempo</dt><dd><b>time sig.</b> is the time signature (3/4, 4/4…) and <b>bars</b> the number of bars. Together with the tempo they set the loop length, so that samples line up on the beat: a slower tempo makes a longer loop. Choose free to set a length in seconds with <b>length</b>, from half a second up to 60 s, the length of an Instagram story; long loops take longer to compute and to export.</dd>
     <dt>wobble</dt><dd>Ripple of the image while it plays, from 0 to 100 %. Raising it mostly widens the area that ripples around the window; the strength grows only a little. The ripple follows the real loudness and pitch of the sound.</dd>
     <dt>pixels</dt><dd>Blend between the pixel version and the original image inside the selection: at 100 % only the pixels show, at 0 % only the original image, with a crossfade in between. The ripple and the hits of the rhythm bend both together. Purely visual: the sound does not change. It also goes into the exported video.</dd>
-    <dt>save, open, defaults</dt><dd>Save the settings to a .json file, load one back, or return to the starting values.</dd>
+    <dt>save, open, defaults</dt><dd><b>save [ settings ]</b> stores only the values of the settings (path included) in a .json file, to reuse on any image. <b>save [ project ]</b> stores everything needed to get exactly the same sound and image back: the settings, the image itself (embedded in the file, 1024 points at most on the long side) and the position of the selection frame. <b>[ open ]</b> reads either one: a settings file keeps the current image, a project also restores its image and frame. <b>[ defaults ]</b> returns to the starting values.</dd>
     <dt>language</dt><dd>Shows the page in French (français) or in English. By default it follows the language of the device.</dd>
   </dl>
   <h2>good to know</h2>
@@ -245,7 +245,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, settings). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · 7a89f52</p>
+  <p class="ver">version A · da4cc02</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -290,7 +290,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>mesure, mesures, tempo</dt><dd>Durée de la boucle en mesures, pour que les échantillons tombent sur le temps : un tempo plus lent donne une boucle plus longue. Choisis libre pour fixer une durée en secondes avec <b>durée</b>, d'une demi-seconde à 60 s, la durée d'une story Instagram ; une longue boucle demande plus de temps de calcul et d'export.</dd>
     <dt>wobble</dt><dd>Ondulation de l'image pendant la lecture, de 0 à 100 %. En montant, c'est surtout la zone qui ondule autour de la fenêtre qui s'élargit ; la force augmente peu. L'ondulation suit le volume et la hauteur réels du son.</dd>
     <dt>pixels</dt><dd>Fondu entre la version en pixels et l'image d'origine dans la sélection : à 100 % on ne voit que les pixels, à 0 % que l'image d'origine, et entre les deux un mélange. L'ondulation et les frappes du rythme déforment les deux ensemble. Purement visuel : le son ne change pas. Il part aussi dans la vidéo exportée.</dd>
-    <dt>sauver, ouvrir, défauts</dt><dd>Enregistre les réglages dans un fichier .json, en recharge un, ou revient aux valeurs de départ.</dd>
+    <dt>sauver, ouvrir, défauts</dt><dd><b>sauver [ réglages ]</b> enregistre seulement les valeurs des réglages (parcours compris) dans un fichier .json, à réutiliser sur n'importe quelle image. <b>sauver [ projet ]</b> enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection. <b>[ ouvrir ]</b> relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. <b>[ défauts ]</b> revient aux valeurs de départ.</dd>
     <dt>langue</dt><dd>Affiche la page en français ou en anglais (english). Par défaut, elle suit la langue de l'appareil.</dd>
   </dl>
   <h2>bon à savoir</h2>
@@ -304,7 +304,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, réglages). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · 7a89f52</p>
+  <p class="ver">version A · da4cc02</p>
   </div>
 </article>
 <main>
@@ -399,15 +399,18 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     </section>
     <section>
       <h2>réglages</h2>
-      <div class="seg">
-        <button id="save" class="cmd">sauver</button>
+      <div class="row wide"><span>sauver</span><div class="seg">
+        <button id="save" class="cmd">réglages</button>
+        <button id="saveproj" class="cmd">projet</button>
+      </div></div>
+      <div class="row wide"><span></span><div class="seg">
         <label class="filebtn cmd">ouvrir<input type="file" id="open" accept=".json,application/json"></label>
         <button id="reset" class="cmd">défauts</button>
-      </div>
+      </div></div>
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · 7a89f52</p>
+    <p class="ver">pixels to soundscape patterns · A · da4cc02</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -1360,6 +1363,9 @@ const EN = {
   "Enregistrement annulé.": "Recording cancelled.",
   "Ce fichier ne contient pas de réglages image2saw.": "This file holds no image2saw settings.",
   "Réglages chargés.": "Settings loaded.",
+  "Projet chargé.": "Project loaded.",
+  "L'image n'a pas pu être jointe au projet.": "The image could not be added to the project.",
+  "projet": "project",
   "La caméra n'a pas pu s'ouvrir. Autorise-la pour cette page, ou ouvre la page dans Safari ou Chrome.": "The camera could not open. Allow it for this page, or open the page in Safari or Chrome.",
   "Le moteur en direct n'a pas pu démarrer dans ce navigateur.": "The live engine could not start in this browser.",
   "Le son est en pause : touche l'écran pour le relancer.": "Sound is paused: touch the screen to resume.",
@@ -1887,17 +1893,26 @@ function exportVideo(square) {
 }
 
 /* ── Réglages : fichier .json ── */
-function saveParams() {
-  const data = { app: "image2saw", version: "A", image: imgName, selection: sel, reglages: P };
-  deliver((imgName || "image2saw").replace(/[^a-zA-Z0-9_-]+/g, "_") + "_reglages.json", new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), null);
+/* Deux fichiers possibles. « réglages » : les valeurs des réglages seulement (parcours compris), à poser sur n'importe
+   quelle image. « projet » : tout pour retrouver exactement le même son et la même image — les réglages, l'image elle-même
+   (telle que la page l'utilise, 1024 points au plus sur le grand côté, glissée dans le fichier) et le cadre de sélection. */
+function saveParams(full) {
+  const data = { app: "image2saw", version: "A", type: full ? "projet" : "reglages", reglages: P }, base = (imgName || "image2saw").replace(/[^a-zA-Z0-9_-]+/g, "_");
+  if (full) {
+    data.image = imgName; data.selection = sel;
+    try { data.pixels = src.toDataURL("image/png");   /* sans perte : le projet rouvert redonne les mêmes pixels, donc le même son */ } catch (e) { say("L'image n'a pas pu être jointe au projet."); return; }
+  }
+  deliver(base + (full ? "_projet.json" : "_reglages.json"), new Blob([JSON.stringify(data, null, full ? 0 : 2)], { type: "application/json" }), null);
 }
 function applyParams(data) {
   const p = data && data.reglages; if (!p || typeof p !== "object") { say("Ce fichier ne contient pas de réglages image2saw."); return; }
   for (const k in SETTERS) if (k in p && (typeof p[k] === "number" || typeof p[k] === "string")) SETTERS[k](p[k]);
   const s = data.selection;
   if (s && [s.x, s.y, s.w, s.h].every(v => typeof v === "number" && v >= 0 && v <= 1) && s.w >= 0.04 && s.h >= 0.04) sel = { x: Math.min(s.x, 1 - s.w), y: Math.min(s.y, 1 - s.h), w: s.w, h: s.h };
-  say("Réglages chargés."); eqChanged(); deathChanged(); paintDeath(); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
-  if (typeof data.image === "string" && DEMOS[data.image] && data.image !== imgName) { const keep = sel; loadURL("data:image/jpeg;base64," + DEMOS[data.image], data.image, keep); }
+  const own = typeof data.pixels === "string" && data.pixels.startsWith("data:image/");   /* un projet : il apporte sa propre image */
+  say(own ? "Projet chargé." : "Réglages chargés."); eqChanged(); deathChanged(); paintDeath(); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
+  if (own) loadURL(data.pixels, typeof data.image === "string" && data.image ? data.image : "projet", sel);
+  else if (typeof data.image === "string" && DEMOS[data.image] && data.image !== imgName) { const keep = sel; loadURL("data:image/jpeg;base64," + DEMOS[data.image], data.image, keep); }
   else changed(false);
 }
 
@@ -2394,7 +2409,8 @@ $("square").addEventListener("click", () => {
   squareNext = true; say("Sélection ramenée au carré : le film démarre dès que le calcul est fini.");
   refreshPixels(); markBusy(); clearTimeout(timer); timer = setTimeout(rerender, 60);
 });
-$("save").addEventListener("click", saveParams);
+$("save").addEventListener("click", () => saveParams(false));
+$("saveproj").addEventListener("click", () => saveParams(true));
 $("pathprev").addEventListener("click", () => stepPath(-1));
 $("pathnext").addEventListener("click", () => stepPath(1));
 $("rnew").addEventListener("click", () => { P.rseed = P.rseed % 9999 + 1; rhythmChanged(); });   /* un autre motif tiré de la même image */

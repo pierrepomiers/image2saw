@@ -88,6 +88,7 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 - `sauver` `[ réglages ]` : enregistre seulement les valeurs des réglages (parcours compris) dans un fichier `.json`, à réutiliser sur n'importe quelle image.
 - `sauver` `[ projet ]` : enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection.
 - `[ ouvrir ]` relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. `[ défauts ]` revient aux valeurs de départ.
+- `légende` : le texte qui accompagne la vidéo carrée `[ 1:1 ]` sur Instagram (quelques mots, la mention `@image2saw`, des hashtags). Une page web ne peut pas ouvrir un post Instagram prérempli ; on s'en approche. Sur téléphone, quand la vidéo carrée est prête, le bouton devient `[ partager ]` : l'appui copie la légende et ouvre le partage du téléphone, on choisit Instagram puis on colle. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Le texte est modifiable et gardé sur l'appareil ; `[ d'origine ]` remet celui de départ ; vide, rien n'est copié.
 - `langue` : affiche la page et son aide `[ ? ]` en français ou en anglais (`english`). Par défaut, la page suit la langue de l'appareil.
 
 ## Sources des correspondances image → rythme

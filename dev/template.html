@@ -1829,15 +1829,15 @@ function retimeMp4(u8) {
   const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), CONT = { moov: 1, trak: 1, mdia: 1, moof: 1, traf: 1 };
   const type = o => String.fromCharCode(u8[o + 4], u8[o + 5], u8[o + 6], u8[o + 7]);
   const each = (o, e, fn) => { while (o + 8 <= e) { let s = dv.getUint32(o), h = 8; if (s === 1) { s = dv.getUint32(o + 8) * 4294967296 + dv.getUint32(o + 12); h = 16; } else if (s === 0) s = e - o; if (s < h || o + s > e) return; fn(type(o), o + h, o + s); o += s; } };
-  let vid = 0; const slots = [], tfdts = [];   /* piste vidéo ; position de chaque durée ; début de chaque fragment */
+  let vid = 0, scale = 0; const slots = [], tfdts = [];   /* piste vidéo ; position de chaque durée ; début de chaque fragment */
   each(0, u8.length, (t, a, b) => {
     if (t === "moov") each(a, b, (t2, a2, b2) => {
-      if (t2 !== "trak") return; let id = 0, isV = false;
+      if (t2 !== "trak") return; let id = 0, isV = false, sc = 0;
       each(a2, b2, (t3, a3, b3) => {
         if (t3 === "tkhd") id = dv.getUint32(a3 + (u8[a3] ? 20 : 12));
-        if (t3 === "mdia") each(a3, b3, (t4, a4) => { if (t4 === "hdlr" && type(a4 + 4) === "vide") isV = true; });
+        if (t3 === "mdia") each(a3, b3, (t4, a4) => { if (t4 === "hdlr" && type(a4 + 4) === "vide") isV = true; if (t4 === "mdhd") sc = dv.getUint32(a4 + (u8[a4] ? 20 : 12)); });
       });
-      if (isV) vid = id;
+      if (isV) { vid = id; scale = sc; }
     });
     if (t === "moof" && vid) each(a, b, (t2, a2, b2) => {
       if (t2 !== "traf") return; let mine = false, td = null, dflt = -1; const here = [];
@@ -1856,7 +1856,11 @@ function retimeMp4(u8) {
     });
   });
   const N = slots.length; if (N < 4 || slots.includes(-1) || !tfdts.length) return 0;
-  let total = 0; for (const p of slots) total += dv.getUint32(Math.abs(p));
+  /* Les durées se lisent avec leur signe : quand Safari date une image avant la précédente, il écrit une durée négative
+     (un très grand nombre si on la lit sans signe). C'est leur somme, la vraie durée de la vidéo, qui compte. */
+  let total = 0; for (const p of slots) total += dv.getInt32(Math.abs(p));
+  /* Garde-fou : on ne touche à rien si le résultat n'aurait pas de sens (entre 5 et 240 images par seconde). */
+  if (!(scale > 0) || !(total > 0) || total / N < scale / 240 || total / N > scale / 5) return 0;
   const first = tfdts[0].td, t0 = first.v ? dv.getUint32(first.o) * 4294967296 + dv.getUint32(first.o + 4) : dv.getUint32(first.o);
   const start = i => Math.round(i * total / N);   /* début de l'image i, en pas de l'horloge de la piste */
   /* cur : l'instant réellement atteint. Une image sans durée propre prend le pas moyen ; les suivantes rattrapent l'arrondi. */

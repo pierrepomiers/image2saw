@@ -237,7 +237,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>good to know</h2>
   <ul>
     <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
-    <li>The video is built by the page itself, like the .wav: 60 frames per second, each drawn at its exact moment, with the sound already computed. The file lasts exactly one loop, and its end joins its start with no fade and no silence: laid end to end in a video editor, the turns follow one another seamlessly. A simple player that loops the file stops and restarts the sound, which can click at the join.</li>
+    <li>The video is built by the page itself, like the .wav: 60 frames per second, each drawn at its exact moment, with the sound already computed. The file lasts exactly one loop, and its end joins its start with no fade and no silence: laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
     <li>The top bar shows the loop length and the size of the selection in pixels.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
@@ -246,7 +246,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · e5d8679</p>
+  <p class="ver">version A · 887f8aa</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -297,7 +297,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>bon à savoir</h2>
   <ul>
     <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
-    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : 60 images par seconde, chacune dessinée à son instant exact, avec le son déjà calculé. Le fichier dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence : mis bout à bout dans un logiciel de montage, les tours s'enchaînent sans raccord audible. Un simple lecteur qui rejoue le fichier en boucle arrête et relance le son, ce qui peut faire un clic au raccord.</li>
+    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : 60 images par seconde, chacune dessinée à son instant exact, avec le son déjà calculé. Le fichier dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
@@ -306,7 +306,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · e5d8679</p>
+  <p class="ver">version A · 887f8aa</p>
   </div>
 </article>
 <main>
@@ -412,7 +412,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · e5d8679</p>
+    <p class="ver">pixels to soundscape patterns · A · 887f8aa</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -1825,61 +1825,6 @@ function togglePlay() {
 }
 
 /* ── Export ── */
-/* Recale les images d'une vidéo MP4 fragmentée (celle que produit l'iPhone) à intervalles réguliers.
-   Safari date les images par paquets (deux ou trois images collées, puis un trou de 85 ms) : la vidéo saccade alors
-   que les images, elles, ont bien été prises régulièrement. On réécrit seulement les durées, sur place :
-   aucune image, aucun son n'est touché, et la durée totale est conservée. Renvoie le nombre d'images recalées (0 si
-   le fichier n'a pas cette forme ou si ses images sont déjà régulières : il est alors laissé tel quel). */
-function retimeMp4(u8) {
-  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), CONT = { moov: 1, trak: 1, mdia: 1, moof: 1, traf: 1 };
-  const type = o => String.fromCharCode(u8[o + 4], u8[o + 5], u8[o + 6], u8[o + 7]);
-  const each = (o, e, fn) => { while (o + 8 <= e) { let s = dv.getUint32(o), h = 8; if (s === 1) { s = dv.getUint32(o + 8) * 4294967296 + dv.getUint32(o + 12); h = 16; } else if (s === 0) s = e - o; if (s < h || o + s > e) return; fn(type(o), o + h, o + s); o += s; } };
-  let vid = 0, scale = 0; const slots = [], tfdts = [];   /* piste vidéo ; position de chaque durée ; début de chaque fragment */
-  each(0, u8.length, (t, a, b) => {
-    if (t === "moov") each(a, b, (t2, a2, b2) => {
-      if (t2 !== "trak") return; let id = 0, isV = false, sc = 0;
-      each(a2, b2, (t3, a3, b3) => {
-        if (t3 === "tkhd") id = dv.getUint32(a3 + (u8[a3] ? 20 : 12));
-        if (t3 === "mdia") each(a3, b3, (t4, a4) => { if (t4 === "hdlr" && type(a4 + 4) === "vide") isV = true; if (t4 === "mdhd") sc = dv.getUint32(a4 + (u8[a4] ? 20 : 12)); });
-      });
-      if (isV) { vid = id; scale = sc; }
-    });
-    if (t === "moof" && vid) each(a, b, (t2, a2, b2) => {
-      if (t2 !== "traf") return; let mine = false, td = null, dflt = -1; const here = [];
-      each(a2, b2, (t3, a3) => {
-        if (t3 === "tfhd") { const fl = dv.getUint32(a3) & 0xffffff; mine = dv.getUint32(a3 + 4) === vid; if (fl & 8) dflt = a3 + 8 + (fl & 1 ? 8 : 0) + (fl & 2 ? 4 : 0); }
-        if (t3 === "tfdt") td = { o: a3 + 4, v: u8[a3] };
-        if (t3 === "trun") {
-          const fl = dv.getUint32(a3) & 0xffffff, n = dv.getUint32(a3 + 4);
-          /* certaines séries n'ont pas de durée par image : elles prennent la durée par défaut du fragment (repérée par un nombre négatif) */
-          if (!(fl & 0x100)) { for (let i = 0; i < n; i++) here.push(dflt > 0 ? -dflt : -1); return; }
-          let p = a3 + 8 + (fl & 1 ? 4 : 0) + (fl & 4 ? 4 : 0); const step = 4 + (fl & 0x200 ? 4 : 0) + (fl & 0x400 ? 4 : 0) + (fl & 0x800 ? 4 : 0);
-          for (let i = 0; i < n; i++, p += step) here.push(p);
-        }
-      });
-      if (mine && td) { tfdts.push({ td, at: slots.length }); for (const p of here) slots.push(p); }
-    });
-  });
-  const N = slots.length; if (N < 4 || slots.includes(-1) || !tfdts.length) return 0;
-  /* Les durées se lisent avec leur signe : quand Safari date une image avant la précédente, il écrit une durée négative
-     (un très grand nombre si on la lit sans signe). C'est leur somme, la vraie durée de la vidéo, qui compte. */
-  let total = 0; for (const p of slots) total += dv.getInt32(Math.abs(p));
-  /* Garde-fou : on ne touche à rien si le résultat n'aurait pas de sens (entre 5 et 240 images par seconde). */
-  if (!(scale > 0) || !(total > 0) || total / N < scale / 240 || total / N > scale / 5) return 0;
-  /* Safari date les images au rythme des blocs de son (23 ms sur le haut-parleur, 85 ms avec certaines sorties audio) :
-     les intervalles alternent alors entre deux ou trois valeurs au lieu d'être égaux. On ne recale que dans ce cas :
-     quand plus du tiers des intervalles s'écarte de plus d'un quart du pas moyen. Des instants déjà réguliers sont
-     les vrais : on n'y touche pas. */
-  const mean = total / N; let off = 0; for (const p of slots) if (p > 0 && Math.abs(dv.getInt32(p) - mean) > 0.25 * mean) off++;
-  if (off < N / 3) return 0;
-  const first = tfdts[0].td, t0 = first.v ? dv.getUint32(first.o) * 4294967296 + dv.getUint32(first.o + 4) : dv.getUint32(first.o);
-  const start = i => Math.round(i * total / N);   /* début de l'image i, en pas de l'horloge de la piste */
-  /* cur : l'instant réellement atteint. Une image sans durée propre prend le pas moyen ; les suivantes rattrapent l'arrondi. */
-  const even = Math.max(1, Math.round(total / N)), at = new Float64Array(N + 1); let cur = 0;
-  for (let i = 0; i < N; i++) { at[i] = cur; const p = slots[i], d = p > 0 ? Math.max(1, start(i + 1) - cur) : even; dv.setUint32(Math.abs(p), d); cur += d; }
-  for (const f of tfdts) { const v = t0 + at[f.at]; if (f.td.v) { dv.setUint32(f.td.o, Math.floor(v / 4294967296)); dv.setUint32(f.td.o + 4, v >>> 0); } else dv.setUint32(f.td.o, v); }
-  return N;
-}
 function baseName() {
   return (R && R.name || imgName || "image2saw").replace(/[^a-zA-Z0-9_-]+/g, "_") + "_" + (P.sig === "libre" ? P.freeDur + "s" : P.bpm + "bpm_" + P.sig.replace("/", "-") + "_" + P.bars + "m");
 }
@@ -1945,7 +1890,7 @@ function exportVideo(square) {
   /* Si l'on sait déjà que ce navigateur ne peut pas fabriquer la vidéo, on la filme tout de suite : l'enregistreur doit
      partir dans la foulée de l'appui sur le bouton, sinon Safari le lance en retard et mange le début. */
   if (filmWhy) { filmLive(square, aw / ah, base); return; }
-  const me = rec = { offline: true, cancelled: false, n: 0, square, fit: aw / ah };
+  const me = rec = { offline: true, cancelled: false, square, fit: aw / ah };
   setPlayUI();
   filmOffline(me, base).catch(e => "erreur : " + String(e && e.message || e).slice(0, 80)).then(done => {
     if (rec !== me) return;
@@ -2158,11 +2103,7 @@ function filmLive(square, fit, base) {
     const r = rec; rec = null; playing = false; stopSource(0.02); setPlayUI(); try { trimNode.disconnect(dest); } catch (e) {}
     if (r.cancelled) { say("Enregistrement annulé."); return; }
     const type = mime.split(";")[0], blob = new Blob(chunks, { type });
-    if (!isMp4) { deliver(base + ext, blob, null); return; }
-    /* MP4 (iPhone, Safari) : si les images sont sorties par paquets, on les recale à intervalles réguliers. Sinon, ou
-       au moindre doute, le fichier part tel qu'il a été enregistré. */
-    blob.arrayBuffer().then(buf => { const u8 = new Uint8Array(buf); try { retimeMp4(u8); } catch (e) {} deliver(base + ext, new Blob([u8], { type }), null); })
-      .catch(() => deliver(base + ext, blob, null));
+    deliver(base + ext, blob, null);
   };
   rec = { mr, cancelled: false, n: 0, square, fit };
   trimNode.connect(dest);

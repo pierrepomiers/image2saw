@@ -189,6 +189,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><a href="https://github.com/pierrepomiers/image2saw" target="_blank" rel="noopener">https://github.com/pierrepomiers/image2saw</a></p>
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
+<p class="ver">A · __REV__</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -217,7 +218,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
     <dt>path</dt><dd>Path of the window. Step through the five paths with &lt; and &gt;. h-snake and v-snake snake through every pixel once, by rows or by columns. pong goes there and back. spiral winds to the centre and back out. chaos wanders at random from one pixel to a neighbour, still crossing every pixel once before it loops; [ another ] draws another random path.</dd>
     <dt>width</dt><dd>Width of the window, as a share of the area. Around 50 %, nearly every pixel sings at once.</dd>
-    <dt>resonance</dt><dd>How long a voice keeps ringing after the window has passed.</dd>
+    <dt>resonance</dt><dd>How long a voice keeps ringing after the window has passed. Like width, the slider is logarithmic: its lower half details the small values.</dd>
     <dt>influence</dt><dd>How far the image is allowed to change <b>width</b> and <b>resonance</b> while the window travels. At 0 %, it does not touch them: the window keeps the same size everywhere and every voice rings for the same time. As it rises, the width follows the detail of the image (flat area: wider window, so a wash; busy area: narrower window, so single notes) and the resonance follows how vivid the colours are (vivid colour: held note; dull colour: short note). At 100 %, the spread goes up to four times each way around your setting. On a very uniform image, hardly any difference can be heard.</dd>
     <dt>silence</dt><dd>Share of the loop, from 0 to 90 %, during which the window touches nothing. The moments of the path are ranked from lowest to highest, after the colour of the pixels crossed, and the chosen share is cut starting with the lowest: at 30 %, the lowest 30 % fall silent. Only the resonances remain, so <b>resonance</b> decides whether these gaps are clean or haunted. The silences depend on the image and the path, not on the tempo; the rhythm keeps playing. On an image with no difference in pitch, the setting has no effect.</dd>
     <dt>wave</dt><dd>Waveform of every voice: sine, triangle, saw or square. The tip of the saw is slightly rounded, to keep its bite without the shrill highs.</dd>
@@ -242,7 +243,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>good to know</h2>
   <ul>
     <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
-    <li>The video is built by the page itself, like the .wav: 60 frames per second, each drawn at its exact moment, with the sound already computed. The file lasts exactly one loop, and its end joins its start with no fade and no silence: laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
+    <li>The video is built by the page itself, like the .wav: each frame is drawn at its exact moment and at the very size of the video, with the sound already computed. [ ● ] runs at 60 frames per second; [ 9:16 ] at 30, the rate of Reels, because each of its frames is long to draw: allow several times the length of the loop. The file lasts exactly one loop, and its end joins its start with no fade and no silence: laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
     <li>The top bar shows the loop length and the size of the selection in pixels.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
@@ -278,7 +279,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
     <dt>parcours</dt><dd>Trajet de la fenêtre. On passe d'un parcours à l'autre avec &lt; et &gt;. h-snake et v-snake serpentent une fois par chaque pixel, par lignes ou par colonnes. aller-retour va au bout et revient. spirale s'enroule jusqu'au centre et en ressort. chaos erre au hasard d'un pixel à son voisin, en passant quand même une fois par chaque pixel avant de boucler ; [ autre ] tire un autre trajet au hasard.</dd>
     <dt>largeur</dt><dd>Largeur de la fenêtre, en part de la zone. Vers 50 %, presque tous les pixels chantent en même temps.</dd>
-    <dt>résonance</dt><dd>Durée pendant laquelle une voix continue de sonner après le passage de la fenêtre.</dd>
+    <dt>résonance</dt><dd>Durée pendant laquelle une voix continue de sonner après le passage de la fenêtre. Comme pour largeur, la course du curseur est logarithmique : sa moitié basse détaille les petites valeurs.</dd>
     <dt>influence</dt><dd>À quel point l'image a le droit de modifier <b>largeur</b> et <b>résonance</b> pendant que la fenêtre avance. À 0 %, elle n'y touche pas : la fenêtre garde partout la même taille et chaque voix sonne le même temps. En montant, la largeur suit le détail de l'image (zone unie : fenêtre plus large, donc une nappe ; zone chargée : fenêtre plus étroite, donc des notes isolées) et la résonance suit la vivacité des couleurs (couleur vive : note tenue ; couleur terne : note brève). À 100 %, l'écart va jusqu'à quatre fois dans chaque sens autour de ton réglage. Sur une image très uniforme, on n'entend presque aucune différence.</dd>
     <dt>silence</dt><dd>Part de la boucle, de 0 à 90 %, pendant laquelle la fenêtre ne touche plus rien. Les instants du trajet sont classés du plus grave au plus aigu, d'après la couleur des pixels traversés, et la part choisie est coupée en commençant par les plus graves : à 30 %, les 30 % les plus graves se taisent. Seules les résonances restent : c'est <b>résonance</b> qui décide si ces trous sont nets ou habités. Les silences tiennent à l'image et au parcours, pas au tempo ; le rythme, lui, continue de jouer. Sur une image sans différence de hauteur, le réglage n'a pas d'effet.</dd>
     <dt>onde</dt><dd>Forme d'onde de chaque voix : sinus, triangle, scie ou carré. La pointe de la scie est légèrement arrondie, pour garder son mordant sans les aigus stridents.</dd>
@@ -303,7 +304,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>bon à savoir</h2>
   <ul>
     <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
-    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : 60 images par seconde, chacune dessinée à son instant exact, avec le son déjà calculé. Le fichier dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
+    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : chaque image est dessinée à son instant exact et à la taille même de la vidéo, avec le son déjà calculé. [ ● ] tourne à 60 images par seconde ; [ 9:16 ] à 30, la cadence des Reels, car chacune de ses images est longue à dessiner : compte plusieurs fois la durée de la boucle. Le fichier dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
@@ -420,7 +421,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · __REV__</p>
+    <p class="ver">pixels to soundscape patterns</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -1136,7 +1137,7 @@ const SLIDERS = {
   zoom:    { label: "zoom", min: 1, max: 8, step: 0.1, unit: "×", live: true },
   grid:    { label: "résolution", min: 1, max: 64, step: 1, unit: "px" },
   sigma:   { label: "largeur", min: 2, max: 100, step: 1, unit: "%", log: true },
-  ring:    { label: "résonance", min: 0, max: 2, step: 0.01, unit: "s" },
+  ring:    { label: "résonance", min: 0, max: 2, step: 0.01, unit: "s", log: true, off: 0.05 },
   infl:    { label: "influence", min: 0, max: 100, step: 1, unit: "%" },
   silence: { label: "silence", min: 0, max: 90, step: 1, unit: "%" },
   fmin:    { label: "grave", min: 0.5, max: 4000, step: 0.01, unit: "Hz", note: true },
@@ -1199,8 +1200,11 @@ function buildControls() {
     else if (d.log) { ri.min = 0; ri.max = 1000; ri.step = 1; } else { ri.min = d.min; ri.max = d.max; ri.step = d.step; }
     if (d.fx) { const slot = document.createElement("div"); slot.className = "slot"; slot.append(ri); host.append(num, slot, lab); }
     else host.append(lab, ri, num);
-    const toPos = v => d.note ? Math.min(NOTE_MAX, Math.max(0, Math.round(12 * Math.log2(v / NOTE0)))) : d.log ? 1000 * Math.log(v / d.min) / Math.log(d.max / d.min) : v;
-    const fromPos = x => d.note ? noteHz(Number(x)) : d.log ? d.min * Math.pow(d.max / d.min, x / 1000) : Number(x);
+    /* Course logarithmique (log) : la moitié basse du curseur détaille les petites valeurs. Quand le réglage part de
+       zéro, un logarithme pur est impossible : on décale la courbe de d.off, valeur autour de laquelle elle bascule. */
+    const lg = d.log ? (d.off ? Math.log(1 + d.max / d.off) : Math.log(d.max / d.min)) : 0;
+    const toPos = v => d.note ? Math.min(NOTE_MAX, Math.max(0, Math.round(12 * Math.log2(v / NOTE0)))) : d.off ? 1000 * Math.log(1 + v / d.off) / lg : d.log ? 1000 * Math.log(v / d.min) / lg : v;
+    const fromPos = x => d.note ? noteHz(Number(x)) : d.off ? Math.round(d.off * (Math.exp(lg * x / 1000) - 1) / d.step) * d.step : d.log ? d.min * Math.exp(lg * x / 1000) : Number(x);
     const show = v => d.note ? fmtHz(v) : fmt(v, d.step);
     const paint = () => {
       const lo = Number(ri.min), hi = Number(ri.max), f = 100 * (Number(ri.value) - lo) / (hi - lo);
@@ -2008,14 +2012,15 @@ function mp4Build(v, a) {
   }
   return cat([ftyp, build(vOff, aOff), u32(pos - head + 8), str("mdat"), ...data]);
 }
-/* Dessine sur la toile du film l'image de la boucle à la position u (0 = début du tour, 1 = fin). */
+/* Dessine sur la toile du film l'image de la boucle à la position u (0 = début du tour, 1 = fin).
+   L'ondulation est calculée à la taille même de la vidéo, point par point : rien n'est agrandi après coup. */
 function filmFrame(u) {
   const W = xcan.width, H = xcan.height, amp = Math.min(1, P.wobble / 100), wavy = amp > 0, bl = Math.min(1, Math.max(0, P.pix / 100));
   RS = R;
   if (wavy) {
     const fk = u * R.K, k0 = Math.min(R.K - 1, Math.floor(fk)), k1 = (k0 + 1) % R.K, fr = fk - k0;
     punches(fk, amp);
-    ripple(R.hx[k0] + (R.hx[k1] - R.hx[k0]) * fr, R.hy[k0] + (R.hy[k1] - R.hy[k0]) * fr, R.sg[k0] + (R.sg[k1] - R.sg[k0]) * fr, amp, sel.w * src.width, sel.h * src.height, fk, 480);
+    ripple(R.hx[k0] + (R.hx[k1] - R.hx[k0]) * fr, R.hy[k0] + (R.hy[k1] - R.hy[k0]) * fr, R.sg[k0] + (R.sg[k1] - R.sg[k0]) * fr, amp, sel.w * src.width, sel.h * src.height, fk, Math.max(W, H));
   }
   const drawSel = (x, y, w, h) => {
     if (wavy) { xctx.imageSmoothingEnabled = true; xctx.drawImage(wcan, x, y, w, h); return; }
@@ -2024,14 +2029,14 @@ function filmFrame(u) {
   };
   drawSel(0, 0, W, H);
 }
-/* Ce que le navigateur sait compresser : l'image en H.264 à 60 images par seconde, sinon 30, et si possible le son en
-   AAC. Profil de base d'abord : il garde les images dans l'ordre, ce que l'écriture du fichier suppose. */
-async function filmConfig(w, h) {
+/* Ce que le navigateur sait compresser : l'image en H.264 à 60 images par seconde, sinon 30 (30 d'office pour le
+   vertical, cadence des Reels, dont chaque image coûte cher à dessiner), et si possible le son en AAC. Profil de base d'abord : il garde les images dans l'ordre, ce que l'écriture du fichier suppose. */
+async function filmConfig(w, h, maxFps) {
   if (!window.VideoEncoder || !window.VideoFrame) return null;
   try {
     let ac = { codec: "mp4a.40.2", sampleRate: SR, numberOfChannels: 2, bitrate: 192000 };
     try { if (!window.AudioEncoder || !window.AudioData || !(await AudioEncoder.isConfigSupported(ac)).supported) ac = null; } catch (e) { ac = null; }
-    for (const fps of [60, 30]) for (const codec of ["avc1.42E02A", "avc1.42002A", "avc1.42E033", "avc1.4D402A", "avc1.64002A"]) {
+    for (const fps of (maxFps === 30 ? [30] : [60, 30])) for (const codec of ["avc1.42E02A", "avc1.42002A", "avc1.42E033", "avc1.4D402A", "avc1.64002A"]) {
       const vc = { codec, width: w, height: h, bitrate: Math.round(Math.min(16e6, Math.max(5e6, w * h * 12))), framerate: fps, avc: { format: "avc" } };
       if ((await VideoEncoder.isConfigSupported(vc)).supported) return { vc, ac, fps };
     }
@@ -2090,7 +2095,7 @@ async function filmAac(au, ac) {
    Le son part en AAC dans un .mp4 quand le navigateur sait le compresser ; sinon il est rangé tel quel, sans
    compression, dans un .mov (iPhone avant iOS 26). */
 async function filmOffline(me, base) {
-  const R0 = R, W = xcan.width, H = xcan.height, cfg = await filmConfig(W, H); if (!cfg) return "pas de compresseur d'image";
+  const R0 = R, W = xcan.width, H = xcan.height, cfg = await filmConfig(W, H, me.tall ? 30 : 60); if (!cfg) return "pas de compresseur d'image";
   const gone = () => rec !== me || me.cancelled || R !== R0, sleep = ms => new Promise(r => setTimeout(r, ms));
   filmProg = 0; paintLine();
   const au = await finalAudio(); if (!au) return "death impossible hors écoute"; if (gone()) { me.cancelled = true; return true; }
@@ -2468,11 +2473,14 @@ function resize() {
 let bgN = 0;
 /* Réglage « pixels » : à 100 % la sélection est montrée en pixels, à 0 % c'est l'image d'origine ; entre les deux, un fondu.
    HI garde une copie fine de la sélection, que l'ondulation déforme en même temps que les pixels. */
-const hcan = document.createElement("canvas"); let HI = null, hiAn = null;
-function hiSel() {
+const hcan = document.createElement("canvas"); let HI = null, hiAn = null, hiSide = 256;
+function hiSel(side) {
+  /* side : grand côté voulu. 256 suffit à l'écran ; la vidéo demande sa propre taille, sans dépasser celle de l'image. */
+  side = side > 256 ? Math.max(256, Math.min(side, Math.round(Math.max(sel.w * src.width, sel.h * src.height)))) : 256;
   const cx = sel.x * src.width, cy = sel.y * src.height, cw = Math.max(1, sel.w * src.width), ch = Math.max(1, sel.h * src.height);
-  if (cam || hiAn !== an || !HI) {
-    const k = 256 / Math.max(cw, ch), w = Math.max(8, Math.round(cw * k)), h = Math.max(8, Math.round(ch * k));
+  if (cam || hiAn !== an || !HI || hiSide !== side) {
+    hiSide = side;
+    const k = side / Math.max(cw, ch), w = Math.max(8, Math.round(cw * k)), h = Math.max(8, Math.round(ch * k));
     if (hcan.width !== w || hcan.height !== h) { hcan.width = w; hcan.height = h; }
     const c = hcan.getContext("2d", { willReadFrequently: true }); c.imageSmoothingEnabled = true; c.drawImage(src, cx, cy, cw, ch, 0, 0, w, h);
     HI = c.getImageData(0, 0, w, h); hiAn = an;
@@ -2589,7 +2597,7 @@ function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
   const A = 1.3 * Math.pow(amp, 0.6) * Math.min(2.5, Math.max(0.7, 0.22 * sg)), c2 = lam * lam, kx = gw / ww, ky = gh / wh;
   for (let x = 0; x < ww; x++) WXc[x] = mirrorW(hx, (x + 0.5) * kx, gw, inv);
   for (let y = 0; y < wh; y++) WYc[y] = mirrorW(hy, (y + 0.5) * ky, gh, inv);
-  let o = 0; const nP = PUNCH.length, bl = Math.min(1, Math.max(0, P.pix / 100)), hi = bl < 1 ? hiSel() : null, hd = hi ? hi.data : null, hw = hi ? hi.width : 0, hh = hi ? hi.height : 0, hkx = hw / gw, hky = hh / gh, bi = 1 - bl;
+  let o = 0; const nP = PUNCH.length, bl = Math.min(1, Math.max(0, P.pix / 100)), hi = bl < 1 ? hiSel(side > 480 ? side : 256) : null, hd = hi ? hi.data : null, hw = hi ? hi.width : 0, hh = hi ? hi.height : 0, hkx = hw / gw, hky = hh / gh, bi = 1 - bl;
   for (let y = 0; y < wh; y++) {
     const gy = (y + 0.5) * ky, dy = gy - hy, wy = WYc[y];
     for (let x = 0; x < ww; x++, o += 4) {

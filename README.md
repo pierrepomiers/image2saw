@@ -103,9 +103,7 @@ Tout tient dans un seul fichier, `index.html`, sans dépendance ni serveur : le 
 
 Les sources sont dans le dossier `dev/` : `index.html` est fabriqué à partir de `dev/template.html` (voir `dev/README.md`). Pour modifier la page, on modifie le modèle, jamais `index.html`.
 
-Vidéo en boucle : le fichier ne contient que la boucle, sans silence avant ni après, pour s'enchaîner quand on le rejoue. L'enregistreur part un court instant après le son et s'arrête un court instant après sa fin ; ces deux délais dépendent de l'appareil, la page les mesure dans chaque vidéo produite et les corrige pour la suivante (la première peut donc garder un court silence à un bout).
-
-Vidéo sur iPhone : Safari date les images par paquets (deux ou trois collées, puis un trou), ce qui fait saccader le fichier alors que les images ont été prises régulièrement. Avant de livrer le fichier, la page réécrit donc les durées des images pour les espacer régulièrement, sans toucher aux images ni au son.
+Vidéo : elle est filmée en temps réel par l'enregistreur du navigateur. Sur iPhone, Safari date parfois les images par paquets (deux ou trois collées, puis un trou), ce qui fait saccader le fichier alors que les images ont été prises régulièrement : dans ce cas seulement, la page réécrit les durées des images pour les espacer régulièrement, sans toucher aux images ni au son. Limite connue : le fichier garde un très court silence au début et à la fin, donc une vidéo rejouée en boucle marque un léger temps à chaque tour.
 
 ## État du projet
 

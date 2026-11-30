@@ -237,8 +237,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>good to know</h2>
   <ul>
     <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
-    <li>A video holds the loop only, with no silence before or after, so that it chains when replayed in a loop. For this the page learns the delays of your device: the first video may keep a short silence at one end, the next ones correct it.</li>
-    <li>On iPhone, the frames of the video are put back at regular intervals before the file is saved: otherwise Safari packs them in bunches and the video stutters.</li>
+    <li>On iPhone, if Safari has packed the frames of the video in bunches, they are put back at regular intervals before the file is delivered. A video keeps a very short silence at the start and at the end: replayed in a loop, it marks a slight pause on each turn.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
     <li>The top bar shows the loop length and the size of the selection in pixels.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
@@ -298,8 +297,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>bon à savoir</h2>
   <ul>
     <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
-    <li>Une vidéo ne contient que la boucle, sans silence avant ni après, pour s'enchaîner quand on la rejoue en boucle. La page apprend pour cela les délais de ton appareil : la première vidéo peut garder un court silence à un bout, les suivantes le corrigent.</li>
-    <li>Sur iPhone, les images de la vidéo sont recalées à intervalles réguliers avant l'enregistrement du fichier : sans cela, Safari les range par paquets et la vidéo saccade.</li>
+    <li>Sur iPhone, si Safari a rangé les images de la vidéo par paquets, elles sont recalées à intervalles réguliers avant que le fichier soit livré. Une vidéo garde un très court silence au début et à la fin : rejouée en boucle, elle marque un léger temps à chaque tour.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
@@ -1811,7 +1809,7 @@ function wakeAudio() {
 }
 function setPlayUI() { $("play").setAttribute("aria-pressed", String(playing)); $("video").setAttribute("aria-pressed", String(!!rec && !rec.square)); $("square").setAttribute("aria-pressed", String(!!rec && !!rec.square)); }
 function togglePlay() {
-  if (rec) { rec.cancelled = true; if (rec.mr && rec.mr.state === "inactive") rec.mr.onstop(); else try { rec.mr.stop(); } catch (e) {} return; }   /* annulé avant même le départ de l'enregistreur : on range tout à la main */
+  if (rec) { rec.cancelled = true; try { rec.mr.stop(); } catch (e) {} return; }
   if (cam) { cam.on = playing = !cam.on; camCfg(); setPlayUI(); return; }
   if (playing) { playing = false; stopSource(0.05); }
   else {
@@ -1824,44 +1822,11 @@ function togglePlay() {
 }
 
 /* ── Export ── */
-/* Les deux bords d'une vidéo. Entre le départ du son et son arrivée dans l'enregistreur, puis entre la fin du son et
-   la fin de ce qui est enregistré, il s'écoule des délais propres à chaque appareil (un iPhone met 60 ms à faire entrer
-   le son ; un ordinateur perd les 80 dernières ms si on arrête tout de suite). Enregistrés tels quels, ils deviennent
-   un silence en tête ou en queue, ou une fin rognée. On ne peut pas les deviner : après chaque vidéo, on mesure dans le
-   fichier produit le silence de tête, le silence de queue et la durée de son réellement gardée, et on corrige pour la
-   suivante (avec 10 ms de marge, pour ne jamais rogner le son). Les deux valeurs sont gardées sur l'appareil. */
-function recPad(key, dflt) { try { const v = parseFloat(localStorage.getItem("image2saw." + key)); return v >= 0 && v <= 0.3 ? v : dflt; } catch (e) { return dflt; } }
-function soundAtEdges(res) {
-  const n = Math.min(res.L.length, Math.round(0.01 * (res.sr || SR))), N = res.L.length; let a = 0, b = 0;
-  for (let j = 0; j < n; j++) { a = Math.max(a, Math.abs(res.L[j]), Math.abs(res.R[j])); b = Math.max(b, Math.abs(res.L[N - 1 - j]), Math.abs(res.R[N - 1 - j])); }
-  return a > 0.02 && b > 0.02;   /* la boucle sonne à ses deux bouts : les silences mesurés viendront bien de l'enregistrement */
-}
-function learnPads(blob, lead, tail, loopSec) {
-  if (!actx || !actx.decodeAudioData) return;
-  blob.arrayBuffer().then(buf => new Promise((ok, no) => { const p = actx.decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); })).then(ab => {
-    const x = ab.getChannelData(0), N = x.length, sr = ab.sampleRate; let first = -1, last = -1, peak = 0;
-    for (let j = 0; j < N; j += 7) peak = Math.max(peak, Math.abs(x[j]));
-    const thr = Math.max(0.003, 0.05 * peak);
-    for (let j = 0; j < N; j++) if (Math.abs(x[j]) > thr) { first = j; break; }
-    for (let j = N - 1; j >= 0; j--) if (Math.abs(x[j]) > thr) { last = j; break; }
-    if (first < 0 || last <= first) return;
-    const head = first / sr, end = (N - 1 - last) / sr, kept = (last - first) / sr, lost = loopSec - kept;   /* silences de tête et de queue ; son manquant */
-    /* Tête : plus de 12 ms de silence, on retarde l'enregistreur d'autant ; presque aucun, on est peut-être allé trop loin. */
-    const nl = head > 0.012 ? lead + head - 0.01 : head < 0.004 ? lead - 0.015 : lead;
-    /* Queue : du silence, on arrête plus tôt ; du son manquant sans silence de queue, on arrête plus tard, et on retient
-       ce plancher pour ne plus jamais redescendre dessous (sinon le réglage ferait le yoyo : mieux vaut un reste de
-       silence qu'une fin rognée). */
-    let floor = recPad("tailMin", 0);
-    if (end <= 0.012 && lost > 0.012 && head < 0.03) floor = Math.max(floor, tail + lost + 0.005);
-    const nt = Math.max(floor, end > 0.012 ? tail - (end - 0.01) : tail);
-    try { localStorage.setItem("image2saw.lead", Math.min(0.3, Math.max(0, nl)).toFixed(4)); localStorage.setItem("image2saw.tail", Math.min(0.3, Math.max(0, nt)).toFixed(4)); localStorage.setItem("image2saw.tailMin", Math.min(0.3, floor).toFixed(4)); } catch (e) {}
-  }).catch(() => {});
-}
 /* Recale les images d'une vidéo MP4 fragmentée (celle que produit l'iPhone) à intervalles réguliers.
    Safari date les images par paquets (deux ou trois images collées, puis un trou de 85 ms) : la vidéo saccade alors
    que les images, elles, ont bien été prises régulièrement. On réécrit seulement les durées, sur place :
    aucune image, aucun son n'est touché, et la durée totale est conservée. Renvoie le nombre d'images recalées (0 si
-   le fichier n'a pas cette forme : il est alors laissé tel quel). */
+   le fichier n'a pas cette forme ou si ses images sont déjà régulières : il est alors laissé tel quel). */
 function retimeMp4(u8) {
   const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), CONT = { moov: 1, trak: 1, mdia: 1, moof: 1, traf: 1 };
   const type = o => String.fromCharCode(u8[o + 4], u8[o + 5], u8[o + 6], u8[o + 7]);
@@ -1898,6 +1863,10 @@ function retimeMp4(u8) {
   let total = 0; for (const p of slots) total += dv.getInt32(Math.abs(p));
   /* Garde-fou : on ne touche à rien si le résultat n'aurait pas de sens (entre 5 et 240 images par seconde). */
   if (!(scale > 0) || !(total > 0) || total / N < scale / 240 || total / N > scale / 5) return 0;
+  /* On ne recale que si les images sont vraiment sorties par paquets (au moins une sur cinq collée à la précédente, à
+     moins de 5 ms). Des instants déjà réguliers sont les vrais : on n'y touche pas. */
+  let stuck = 0; for (const p of slots) if (p > 0 && dv.getInt32(p) <= scale / 200) stuck++;
+  if (stuck < N / 5) return 0;
   const first = tfdts[0].td, t0 = first.v ? dv.getUint32(first.o) * 4294967296 + dv.getUint32(first.o + 4) : dv.getUint32(first.o);
   const start = i => Math.round(i * total / N);   /* début de l'image i, en pas de l'horloge de la piste */
   /* cur : l'instant réellement atteint. Une image sans durée propre prend le pas moyen ; les suivantes rattrapent l'arrondi. */
@@ -1959,36 +1928,33 @@ function exportVideo(square) {
   const aw = sel.w * src.width, ah = sel.h * src.height, ev = v => Math.max(2, 2 * Math.round(v / 2));
   if (square) xcan.width = xcan.height = 1080;   /* format carré, pour les réseaux qui l'attendent */
   else { xcan.width = ev(aw >= ah ? 720 : 720 * aw / ah); xcan.height = ev(ah > aw ? 720 : 720 * ah / aw); }
-  /* L'image filmée est dessinée une première fois avant de lancer l'enregistrement : sans cela, la vidéo commence par
-     une image noire (la toile vide), et c'est elle qui sert de vignette au fichier. */
-  rec = { mr: null, cancelled: false, n: 1, square, fit: aw / ah }; paint();
+  /* Ordre voulu, à ne pas changer sans essai sur iPhone : on crée le flux et l'enregistreur sur la toile encore vide,
+     on lance le son, puis l'enregistreur, et la première image n'est dessinée qu'ensuite, par la boucle d'affichage.
+     Dessiner la toile avant (pour éviter une première image noire) dérègle l'horodatage des images sur Safari : elles
+     sortent par paquets et la vidéo saccade. */
   let mr; const chunks = [], dest = actx.createMediaStreamDestination();
   try {
     const stream = xcan.captureStream(30); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
     mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000, audioBitsPerSecond: 192000 });
-  } catch (e) { rec = null; say("L'enregistrement vidéo n'a pas pu démarrer dans ce navigateur."); return; }
-  const base = baseName() + (square ? "_1x1" : ""), ext = mime.indexOf("mp4") >= 0 ? ".mp4" : ".webm";
+  } catch (e) { say("L'enregistrement vidéo n'a pas pu démarrer dans ce navigateur."); return; }
+  const base = baseName() + (square ? "_1x1" : ""), isMp4 = mime.indexOf("mp4") >= 0, ext = isMp4 ? ".mp4" : ".webm";
   mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   mr.onstop = () => {
     const r = rec; rec = null; playing = false; stopSource(0.02); setPlayUI(); try { trimNode.disconnect(dest); } catch (e) {}
     if (r.cancelled) { say("Enregistrement annulé."); return; }
     const type = mime.split(";")[0], blob = new Blob(chunks, { type });
-    if (!/mp4/.test(type)) { deliver(base + ext, blob, null); return; }
-    /* MP4 (iPhone, Safari) : on recale d'abord les images à intervalles réguliers, sinon la vidéo saccade. En cas de
-       souci, le fichier part tel qu'il a été enregistré. */
+    if (!isMp4) { deliver(base + ext, blob, null); return; }
+    /* MP4 (iPhone, Safari) : si les images sont sorties par paquets, on les recale à intervalles réguliers. Sinon, ou
+       au moindre doute, le fichier part tel qu'il a été enregistré. */
     blob.arrayBuffer().then(buf => { const u8 = new Uint8Array(buf); try { retimeMp4(u8); } catch (e) {} deliver(base + ext, new Blob([u8], { type }), null); })
       .catch(() => deliver(base + ext, blob, null));
   };
-  const finish = mr.onstop; mr.onstop = () => { const ok = rec && !rec.cancelled, loud = R && soundAtEdges(R), sec = R ? R.L.length / (R.sr || SR) : 0; finish(); if (ok && loud && sec > 0) learnPads(new Blob(chunks, { type: mime.split(";")[0] }), lead, tail, sec); };
-  rec.mr = mr; rec.n = 0;
+  rec = { mr, cancelled: false, n: 0, square, fit: aw / ah };
   trimNode.connect(dest);
-  /* Pour que la vidéo, rejouée en boucle, s'enchaîne sans trou, le fichier ne doit contenir que la boucle : pas de
-     silence avant, pas de silence après. L'enregistreur part donc un court instant après le son et s'arrête un court
-     instant après sa fin : deux délais appris sur cet appareil (voir learnPads). */
-  const lead = recPad("lead", 0), tail = recPad("tail", 0.05);
-  playing = true; startSource(0, { once: true }); paint();
-  if (lead > 0.004) setTimeout(() => { if (rec && rec.mr === mr && !rec.cancelled && mr.state === "inactive") mr.start(250); }, lead * 1000); else mr.start(250);
-  cur.s.onended = () => setTimeout(() => { if (rec && rec.mr === mr && mr.state === "recording") mr.stop(); else if (rec && rec.mr === mr) { rec.cancelled = true; mr.onstop(); } }, tail * 1000);
+  playing = true; startSource(0, { once: true }); mr.start(250);
+  /* On laisse l'enregistreur finir de recevoir le son avant de l'arrêter. Safari le reçoit sans retard (20 ms suffisent) ;
+     les autres navigateurs perdent la fin si on arrête trop tôt. Ce reste devient un court silence en fin de vidéo. */
+  cur.s.onended = () => { setTimeout(() => { if (rec && rec.mr === mr && mr.state !== "inactive") mr.stop(); }, isMp4 ? 20 : 120); };
   setPlayUI();
 }
 

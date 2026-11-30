@@ -81,7 +81,7 @@ button:hover,.filebtn:hover{text-decoration:underline}
 button:focus-visible,.filebtn:focus-within,input:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#000;padding:2px 6px;min-height:0}
 .transport button,.transport button:hover{text-decoration:none}
-#msg{color:var(--ink);margin:0}
+#msg{color:var(--ink);margin:0;white-space:pre-line}
 #msg:empty{display:none}
 .panel{display:grid;min-width:0;align-content:start}
 section{display:grid}
@@ -1383,7 +1383,7 @@ const EN_PAT = [
   [/^L'export a échoué \((.+)\)\. Réessaie dans un instant\.$/, "Export failed ($1). Try again in a moment."],
   [/^Enregistrement en temps réel \((.*)\) : (.+) s\. Garde la page affichée\.$/, "Recording in real time ($1): $2 s. Keep the page visible."],
   [/^La vidéo n'a pas pu être calculée ici \((.*)\)\. Appuie de nouveau sur le bouton : elle sera filmée en temps réel\.$/, "The video could not be computed here ($1). Press the button again: it will be recorded in real time."],
-  [/^vidéo (?=[▓░])/, "video "], [/ · garde la page affichée$/, " · keep the page visible"],
+  [/^vidéo (?=[▓░])/, "video "], [/\nGarde la page affichée\.$/, "\nKeep the page visible."],
   [/^caméra arrière · /, "back camera · "], [/^caméra avant · /, "front camera · "], [/^calcul /, "computing "], [/ · aperçu$/, " · preview"], [/ img\/s/, " fps"]
 ];
 let LANG = "fr";
@@ -1421,7 +1421,7 @@ function paintLine() {
     el.textContent = tr("vidéo " + bar(20) + " " + pc.padStart(3) + " %"); el.classList.add("busy");
     const hl = $("hline"); hl.textContent = bar(8) + pc.padStart(4) + " %"; hl.classList.add("busy");
     /* Et en grand sous l'image, là où l'on regarde pendant l'export. */
-    say("vidéo " + bar(20) + " " + pc.padStart(3) + " % · garde la page affichée");
+    say("vidéo " + bar(20) + " " + pc.padStart(3) + " %\nGarde la page affichée.");
     return;
   }
   if (busy) {

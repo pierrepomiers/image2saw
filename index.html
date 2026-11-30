@@ -242,11 +242,11 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>The top bar shows the loop length and the size of the selection in pixels.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
     <li>Beyond the edges, the image is mirrored, so the window is never half empty.</li>
-    <li>The video is not filmed: it is computed, often faster than the loop lasts. The sound stays silent meanwhile; keep the page visible. The file is a .mp4, or a .mov with uncompressed sound when the browser cannot compress sound (iPhone before iOS 26). Only when the browser cannot compress the picture either is the loop recorded in real time, less smoothly; the page then says so, and why.</li>
+    <li>The video is not filmed: it is computed, often faster than the loop lasts. A bar under the image shows the progress; the sound stays silent meanwhile, keep the page visible. The file is a .mp4, or a .mov with uncompressed sound when the browser cannot compress sound (iPhone before iOS 26). Only when the browser cannot compress the picture either is the loop recorded in real time, less smoothly; the page then says so, and why.</li>
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · aa1721f</p>
+  <p class="ver">version A · 955b7e7</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -302,11 +302,11 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
     <li>Au-delà des bords, l'image est prolongée en miroir : la fenêtre n'est jamais à moitié vide.</li>
-    <li>La vidéo n'est pas filmée : elle est calculée, souvent plus vite que la durée de la boucle. Le son reste muet pendant ce temps ; garde la page affichée. Le fichier est un .mp4, ou un .mov au son non compressé quand le navigateur ne sait pas compresser le son (iPhone avant iOS 26). C'est seulement si le navigateur ne sait pas non plus compresser l'image que la boucle est filmée en temps réel, moins fluide ; la page le dit alors, et dit pourquoi.</li>
+    <li>La vidéo n'est pas filmée : elle est calculée, souvent plus vite que la durée de la boucle. Une barre sous l'image montre l'avancement ; le son reste muet pendant ce temps, garde la page affichée. Le fichier est un .mp4, ou un .mov au son non compressé quand le navigateur ne sait pas compresser le son (iPhone avant iOS 26). C'est seulement si le navigateur ne sait pas non plus compresser l'image que la boucle est filmée en temps réel, moins fluide ; la page le dit alors, et dit pourquoi.</li>
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · aa1721f</p>
+  <p class="ver">version A · 955b7e7</p>
   </div>
 </article>
 <main>
@@ -412,7 +412,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · aa1721f</p>
+    <p class="ver">pixels to soundscape patterns · A · 955b7e7</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -1363,7 +1363,6 @@ const EN = {
   "Ce navigateur ne sait pas enregistrer de vidéo. Essaie avec Chrome ou Safari à jour.": "This browser cannot record video. Try an up-to-date Chrome or Safari.",
   "L'enregistrement vidéo n'a pas pu démarrer dans ce navigateur.": "Video recording could not start in this browser.",
   "Enregistrement annulé.": "Recording cancelled.",
-  "Vidéo : préparation du son.": "Video: preparing the sound.",
   "Ce fichier ne contient pas de réglages image2saw.": "This file holds no image2saw settings.",
   "Réglages chargés.": "Settings loaded.",
   "Projet chargé.": "Project loaded.",
@@ -1384,7 +1383,7 @@ const EN_PAT = [
   [/^L'export a échoué \((.+)\)\. Réessaie dans un instant\.$/, "Export failed ($1). Try again in a moment."],
   [/^Enregistrement en temps réel \((.*)\) : (.+) s\. Garde la page affichée\.$/, "Recording in real time ($1): $2 s. Keep the page visible."],
   [/^La vidéo n'a pas pu être calculée ici \((.*)\)\. Appuie de nouveau sur le bouton : elle sera filmée en temps réel\.$/, "The video could not be computed here ($1). Press the button again: it will be recorded in real time."],
-  [/^Vidéo : image (.+) \/ (.+)\.$/, "Video: frame $1 / $2."],
+  [/^vidéo (?=[▓░])/, "video "], [/ · garde la page affichée$/, " · keep the page visible"],
   [/^caméra arrière · /, "back camera · "], [/^caméra avant · /, "front camera · "], [/^calcul /, "computing "], [/ · aperçu$/, " · preview"], [/ img\/s/, " fps"]
 ];
 let LANG = "fr";
@@ -1413,8 +1412,18 @@ function applyLang() {
 function setLang(l) { LANG = l; try { localStorage.setItem("image2saw.lang", l); } catch (e) {} applyLang(); }
 function say(t) { say.fr = t || ""; $("msg").textContent = tr(say.fr); }
 /* Ligne d'état sous l'image : les chiffres de la boucle au repos, une barre bien visible pendant le calcul. */
+let filmProg = -1;   /* avancement du calcul de la vidéo, de 0 à 1 ; -1 hors export */
 function paintLine() {
   const el = $("line");
+  if (filmProg >= 0) {
+    /* Vidéo en cours de calcul : la même barre que pour le son. */
+    const bar = n => { const k = Math.round(filmProg * n); return "▓".repeat(k) + "░".repeat(n - k); }, pc = String(Math.round(filmProg * 100));
+    el.textContent = tr("vidéo " + bar(20) + " " + pc.padStart(3) + " %"); el.classList.add("busy");
+    const hl = $("hline"); hl.textContent = bar(8) + pc.padStart(4) + " %"; hl.classList.add("busy");
+    /* Et en grand sous l'image, là où l'on regarde pendant l'export. */
+    say("vidéo " + bar(20) + " " + pc.padStart(3) + " % · garde la page affichée");
+    return;
+  }
   if (busy) {
     const n = 20, k = Math.round(prog * n), heard = R && R.preview && R.gw === gw && R.gh === gh;
     el.textContent = tr("calcul " + "▓".repeat(k) + "░".repeat(n - k) + " " + String(Math.round(prog * 100)).padStart(3) + " %" + (heard ? " · aperçu" : ""));
@@ -1893,6 +1902,7 @@ function exportVideo(square) {
   const me = rec = { offline: true, cancelled: false, square, fit: aw / ah };
   setPlayUI();
   filmOffline(me, base).catch(e => "erreur : " + String(e && e.message || e).slice(0, 80)).then(done => {
+    filmProg = -1; paintLine();
     if (rec !== me) return;
     rec = null; setPlayUI();
     if (me.cancelled) say("Enregistrement annulé.");
@@ -2051,7 +2061,7 @@ async function filmAac(au, ac) {
 async function filmOffline(me, base) {
   const R0 = R, W = xcan.width, H = xcan.height, cfg = await filmConfig(W, H); if (!cfg) return "pas de compresseur d'image";
   const gone = () => rec !== me || me.cancelled || R !== R0, sleep = ms => new Promise(r => setTimeout(r, ms));
-  say("Vidéo : préparation du son.");
+  filmProg = 0; paintLine();
   const au = await finalAudio(); if (!au) return "death impossible hors écoute"; if (gone()) { me.cancelled = true; return true; }
   const N = au.L.length, TS = 90000, fps = cfg.fps, tick = TS / fps, total = Math.round(N * TS / SR), nf = Math.max(1, Math.round(N / SR * fps));
   let err = null, avcC = null; const vs = [];
@@ -2065,7 +2075,7 @@ async function filmOffline(me, base) {
       const f = new VideoFrame(xcan, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
       venc.encode(f, { keyFrame: i % fps === 0 }); f.close();
       while (venc.encodeQueueSize > 2 && !err) await sleep(2);
-      if (i % 4 === 0) { if (i % 20 === 0) say("Vidéo : image " + i + " / " + nf + "."); await sleep(0); }
+      if (i % 4 === 0) { filmProg = 0.97 * (i + 1) / nf; paintLine(); await sleep(0); }   /* les 3 % restants : le son et l'écriture du fichier */
     }
     await venc.flush(); venc.close(); if (err) throw err;
   } catch (e) { try { venc.close(); } catch (e2) {} return "image : " + String(e && e.message || e).slice(0, 80); }
@@ -2077,7 +2087,7 @@ async function filmOffline(me, base) {
   if (!a) { const pcm = new Int16Array(2 * N), q = x => Math.round(32767 * (x > 1 ? 1 : x < -1 ? -1 : x)); for (let j = 0; j < N; j++) { pcm[2 * j] = q(au.L[j]); pcm[2 * j + 1] = q(au.R[j]); } a = { sr: SR, ch: 2, len: N, pcm: new Uint8Array(pcm.buffer) }; }
   const bytes = mp4Build({ w: W, h: H, ts: TS, avcC, samples: vs.map((x, i) => ({ data: x.data, key: x.key, dur: i < nf - 1 ? tick : Math.max(1, total - (nf - 1) * tick) })) }, a);
   if (gone()) { me.cancelled = true; return true; }
-  rec = null; setPlayUI();
+  rec = null; setPlayUI(); filmProg = -1; paintLine();
   await deliver(base + (a.pcm ? ".mov" : ".mp4"), new Blob([bytes], { type: a.pcm ? "video/quicktime" : "video/mp4" }), null);
   return true;
 }

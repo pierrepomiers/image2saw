@@ -1840,12 +1840,14 @@ function retimeMp4(u8) {
       if (isV) vid = id;
     });
     if (t === "moof" && vid) each(a, b, (t2, a2, b2) => {
-      if (t2 !== "traf") return; let mine = false, td = null; const here = [];
+      if (t2 !== "traf") return; let mine = false, td = null, dflt = -1; const here = [];
       each(a2, b2, (t3, a3) => {
-        if (t3 === "tfhd") mine = dv.getUint32(a3 + 4) === vid;
+        if (t3 === "tfhd") { const fl = dv.getUint32(a3) & 0xffffff; mine = dv.getUint32(a3 + 4) === vid; if (fl & 8) dflt = a3 + 8 + (fl & 1 ? 8 : 0) + (fl & 2 ? 4 : 0); }
         if (t3 === "tfdt") td = { o: a3 + 4, v: u8[a3] };
         if (t3 === "trun") {
-          const fl = dv.getUint32(a3) & 0xffffff, n = dv.getUint32(a3 + 4); if (!(fl & 0x100)) { here.push(-1); return; }
+          const fl = dv.getUint32(a3) & 0xffffff, n = dv.getUint32(a3 + 4);
+          /* certaines séries n'ont pas de durée par image : elles prennent la durée par défaut du fragment (repérée par un nombre négatif) */
+          if (!(fl & 0x100)) { for (let i = 0; i < n; i++) here.push(dflt > 0 ? -dflt : -1); return; }
           let p = a3 + 8 + (fl & 1 ? 4 : 0) + (fl & 4 ? 4 : 0); const step = 4 + (fl & 0x200 ? 4 : 0) + (fl & 0x400 ? 4 : 0) + (fl & 0x800 ? 4 : 0);
           for (let i = 0; i < n; i++, p += step) here.push(p);
         }
@@ -1854,11 +1856,13 @@ function retimeMp4(u8) {
     });
   });
   const N = slots.length; if (N < 4 || slots.includes(-1) || !tfdts.length) return 0;
-  let total = 0; for (const p of slots) total += dv.getUint32(p);
+  let total = 0; for (const p of slots) total += dv.getUint32(Math.abs(p));
   const first = tfdts[0].td, t0 = first.v ? dv.getUint32(first.o) * 4294967296 + dv.getUint32(first.o + 4) : dv.getUint32(first.o);
   const start = i => Math.round(i * total / N);   /* début de l'image i, en pas de l'horloge de la piste */
-  for (let i = 0; i < N; i++) dv.setUint32(slots[i], start(i + 1) - start(i));
-  for (const f of tfdts) { const v = t0 + start(f.at); if (f.td.v) { dv.setUint32(f.td.o, Math.floor(v / 4294967296)); dv.setUint32(f.td.o + 4, v >>> 0); } else dv.setUint32(f.td.o, v); }
+  /* cur : l'instant réellement atteint. Une image sans durée propre prend le pas moyen ; les suivantes rattrapent l'arrondi. */
+  const even = Math.max(1, Math.round(total / N)), at = new Float64Array(N + 1); let cur = 0;
+  for (let i = 0; i < N; i++) { at[i] = cur; const p = slots[i], d = p > 0 ? Math.max(1, start(i + 1) - cur) : even; dv.setUint32(Math.abs(p), d); cur += d; }
+  for (const f of tfdts) { const v = t0 + at[f.at]; if (f.td.v) { dv.setUint32(f.td.o, Math.floor(v / 4294967296)); dv.setUint32(f.td.o + 4, v >>> 0); } else dv.setUint32(f.td.o, v); }
   return N;
 }
 function baseName() {

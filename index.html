@@ -246,7 +246,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · 925b12c</p>
+  <p class="ver">version A · 1c7f039</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -306,7 +306,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · 925b12c</p>
+  <p class="ver">version A · 1c7f039</p>
   </div>
 </article>
 <main>
@@ -412,7 +412,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · 925b12c</p>
+    <p class="ver">pixels to soundscape patterns · A · 1c7f039</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -2342,13 +2342,19 @@ function stopCam(quiet) {
 }
 
 /* ── Dessin ── */
-let cols = [], clkOff = 0, clkInit = false;
-/* Horloge de lecture lissée : l'horloge audio avance par à-coups, celle de l'écran est régulière. */
+let cols = [], clkOff = 0, clkInit = false, clkLast = -1, clkSeen = 0, clkKick = 0;
+/* Horloge de lecture lissée : l'horloge audio avance par à-coups, celle de l'écran est régulière.
+   On ne se recale sur l'horloge audio que si elle avance vraiment. Sur iPhone il arrive qu'elle se fige tout en se
+   disant en marche (son coupé, capture d'écran…) : s'y recaler ramenait alors la tête en arrière toutes les
+   demi-secondes, et le parcours rejouait son début sans fin. Dans ce cas l'horloge de l'écran continue seule, et on
+   redemande au son de repartir. */
 function playTime() {
-  const pn = performance.now() / 1000;
-  if (!clkInit) { clkOff = pn - (actx.currentTime - startAt); clkInit = true; }
+  const pn = performance.now() / 1000, ct = actx.currentTime;
+  if (!clkInit) { clkOff = pn - (ct - startAt); clkInit = true; clkLast = ct; clkSeen = pn; }
+  if (ct !== clkLast) { clkLast = ct; clkSeen = pn; }
   let tp = pn - clkOff;
-  if (actx.state === "running") { const err = (actx.currentTime - startAt) - tp; if (Math.abs(err) < 0.5) clkOff -= 0.03 * err; else { clkOff -= err; tp += err; } }
+  if (actx.state === "running" && pn - clkSeen < 0.3) { const err = (ct - startAt) - tp; if (Math.abs(err) < 0.5) clkOff -= 0.03 * err; else { clkOff -= err; tp += err; } }
+  else if (pn - clkKick > 2) { clkKick = pn; try { const r = actx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
   return tp;
 }
 function geom() {

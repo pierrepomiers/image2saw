@@ -237,7 +237,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>good to know</h2>
   <ul>
     <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
-    <li>The video is built by the page itself, like the .wav: 60 frames per second, each drawn at its exact moment, with the sound already computed. The file lasts exactly one loop and replays seamlessly.</li>
+    <li>The video is built by the page itself, like the .wav: 60 frames per second, each drawn at its exact moment, with the sound already computed. The file lasts exactly one loop. Its sound opens and closes on a very short fade (12 ms): a player that loops a video stops and restarts the sound, and without the fade that cut clicks.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
     <li>The top bar shows the loop length and the size of the selection in pixels.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
@@ -297,7 +297,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>bon à savoir</h2>
   <ul>
     <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
-    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : 60 images par seconde, chacune dessinée à son instant exact, avec le son déjà calculé. Le fichier dure exactement un tour de boucle et se rejoue sans raccord.</li>
+    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : 60 images par seconde, chacune dessinée à son instant exact, avec le son déjà calculé. Le fichier dure exactement un tour de boucle. Son son s'ouvre et se ferme sur un fondu très court (12 ms) : un lecteur qui rejoue une vidéo en boucle arrête et relance le son, et sans ce fondu la coupure fait un clic.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
@@ -2128,6 +2128,12 @@ async function filmOffline(me, base) {
   /* Contrôles : le compte d'images et leur ordre. */
   if (!avcC) return "image sans en-tête"; if (vs.length !== nf) return "images manquantes (" + vs.length + " / " + nf + ")";
   for (let i = 1; i < nf; i++) if (vs[i].t <= vs[i - 1].t) return "images dans le désordre";
+  /* Le son du tour se referme parfaitement sur lui-même, mais un lecteur qui rejoue une vidéo en boucle l'arrête et le
+     relance : couper net en pleine onde s'entend comme un clic. On pose donc un fondu très court (12 ms) au début et
+     à la fin — sur une copie, pour ne pas toucher à la boucle écoutée dans la page. */
+  { const L = new Float32Array(au.L), Rr = new Float32Array(au.R), nfade = Math.min(N >> 2, Math.round(0.012 * SR));
+    for (let j = 0; j < nfade; j++) { const g = 0.5 - 0.5 * Math.cos(Math.PI * (j + 0.5) / nfade); L[j] *= g; Rr[j] *= g; L[N - 1 - j] *= g; Rr[N - 1 - j] *= g; }
+    au.L = L; au.R = Rr; }
   let a = cfg.ac ? await filmAac(au, cfg.ac).catch(() => null) : null;
   if (!a) { const pcm = new Int16Array(2 * N), q = x => Math.round(32767 * (x > 1 ? 1 : x < -1 ? -1 : x)); for (let j = 0; j < N; j++) { pcm[2 * j] = q(au.L[j]); pcm[2 * j + 1] = q(au.R[j]); } a = { sr: SR, ch: 2, len: N, pcm: new Uint8Array(pcm.buffer) }; }
   const bytes = mp4Build({ w: W, h: H, ts: TS, avcC, samples: vs.map((x, i) => ({ data: x.data, key: x.key, dur: i < nf - 1 ? tick : Math.max(1, total - (nf - 1) * tick) })) }, a);

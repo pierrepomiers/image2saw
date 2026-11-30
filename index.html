@@ -246,7 +246,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · a020ce6</p>
+  <p class="ver">version A · db4925e</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -306,7 +306,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · a020ce6</p>
+  <p class="ver">version A · db4925e</p>
   </div>
 </article>
 <main>
@@ -412,7 +412,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · a020ce6</p>
+    <p class="ver">pixels to soundscape patterns · A · db4925e</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -1863,10 +1863,12 @@ function retimeMp4(u8) {
   let total = 0; for (const p of slots) total += dv.getInt32(Math.abs(p));
   /* Garde-fou : on ne touche à rien si le résultat n'aurait pas de sens (entre 5 et 240 images par seconde). */
   if (!(scale > 0) || !(total > 0) || total / N < scale / 240 || total / N > scale / 5) return 0;
-  /* On ne recale que si les images sont vraiment sorties par paquets (au moins une sur cinq collée à la précédente, à
-     moins de 5 ms). Des instants déjà réguliers sont les vrais : on n'y touche pas. */
-  let stuck = 0; for (const p of slots) if (p > 0 && dv.getInt32(p) <= scale / 200) stuck++;
-  if (stuck < N / 5) return 0;
+  /* Safari date les images au rythme des blocs de son (23 ms sur le haut-parleur, 85 ms avec certaines sorties audio) :
+     les intervalles alternent alors entre deux ou trois valeurs au lieu d'être égaux. On ne recale que dans ce cas :
+     quand plus du tiers des intervalles s'écarte de plus d'un quart du pas moyen. Des instants déjà réguliers sont
+     les vrais : on n'y touche pas. */
+  const mean = total / N; let off = 0; for (const p of slots) if (p > 0 && Math.abs(dv.getInt32(p) - mean) > 0.25 * mean) off++;
+  if (off < N / 3) return 0;
   const first = tfdts[0].td, t0 = first.v ? dv.getUint32(first.o) * 4294967296 + dv.getUint32(first.o + 4) : dv.getUint32(first.o);
   const start = i => Math.round(i * total / N);   /* début de l'image i, en pas de l'horloge de la piste */
   /* cur : l'instant réellement atteint. Une image sans durée propre prend le pas moyen ; les suivantes rattrapent l'arrondi. */

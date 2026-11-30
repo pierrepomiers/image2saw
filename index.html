@@ -189,7 +189,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><a href="https://github.com/pierrepomiers/image2saw" target="_blank" rel="noopener">https://github.com/pierrepomiers/image2saw</a></p>
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
-<p class="ver">A · b2eea54</p>
+<p class="ver">A · e02d4b7</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -245,14 +245,14 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
     <li>The video is built by the page itself, like the .wav: each frame is drawn at its exact moment and at the very size of the video, with the sound already computed. [ ● ] runs at 60 frames per second; [ 9:16 ] at 30, the rate of Reels, because each of its frames is long to draw: allow several times the length of the loop. The file lasts exactly one loop, and its end joins its start with no fade and no silence: laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
-    <li>The top bar shows the loop length and the size of the selection in pixels.</li>
+    <li>The top bar shows the loop length and the size of the selection in pixels. When computing the sound takes more than half a second, a progress bar replaces it for that time.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
     <li>Beyond the edges, the image is mirrored, so the window is never half empty.</li>
     <li>The video is not filmed: it is computed, often faster than the loop lasts. A bar under the image shows the progress; the sound stays silent meanwhile, keep the page visible. The file is a .mp4, or a .mov with uncompressed sound when the browser cannot compress sound (iPhone before iOS 26). Only when the browser cannot compress the picture either is the loop recorded in real time, less smoothly; the page then says so, and why.</li>
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · b2eea54</p>
+  <p class="ver">version A · e02d4b7</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -306,14 +306,14 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
     <li>La vidéo est fabriquée par la page elle-même, comme le .wav : chaque image est dessinée à son instant exact et à la taille même de la vidéo, avec le son déjà calculé. [ ● ] tourne à 60 images par seconde ; [ 9:16 ] à 30, la cadence des Reels, car chacune de ses images est longue à dessiner : compte plusieurs fois la durée de la boucle. Le fichier dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
-    <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels.</li>
+    <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels. Quand le calcul du son dure plus d'une demi-seconde, une barre de progression le remplace le temps du calcul.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
     <li>Au-delà des bords, l'image est prolongée en miroir : la fenêtre n'est jamais à moitié vide.</li>
     <li>La vidéo n'est pas filmée : elle est calculée, souvent plus vite que la durée de la boucle. Une barre sous l'image montre l'avancement ; le son reste muet pendant ce temps, garde la page affichée. Le fichier est un .mp4, ou un .mov au son non compressé quand le navigateur ne sait pas compresser le son (iPhone avant iOS 26). C'est seulement si le navigateur ne sait pas non plus compresser l'image que la boucle est filmée en temps réel, moins fluide ; la page le dit alors, et dit pourquoi.</li>
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · b2eea54</p>
+  <p class="ver">version A · e02d4b7</p>
   </div>
 </article>
 <main>
@@ -1452,28 +1452,19 @@ function shareNow() {
     .catch(e => { if (e && e.name === "AbortError") { shareReady = s; shareUI(); say("Partage annulé. La vidéo reste prête : [ partager ]."); } else deliver(s.file.name, s.file, null); });
 }
 let filmProg = -1;   /* avancement du calcul de la vidéo, de 0 à 1 ; -1 hors export */
+let runAt = 0;        /* heure de départ du calcul du son en cours ; 0 quand rien ne tourne encore */
+/* La ligne d'état (durée de la boucle, taille en pixels) cède la place à une barre quand le calcul du son traîne.
+   Un calcul de moins d'une demi-seconde ne l'affiche pas : elle ne ferait que clignoter. La vidéo, elle, a sa propre
+   barre, en grand sous l'image, là où l'on regarde pendant l'export. */
 function paintLine() {
-  const el = $("line");
-  if (filmProg >= 0) {
-    /* Vidéo en cours de calcul : la même barre que pour le son. */
-    const bar = n => { const k = Math.round(filmProg * n); return "▓".repeat(k) + "░".repeat(n - k); }, pc = String(Math.round(filmProg * 100));
-    el.textContent = tr("vidéo " + bar(20) + " " + pc.padStart(3) + " %"); el.classList.add("busy");
-    const hl = $("hline"); hl.textContent = bar(8) + pc.padStart(4) + " %"; hl.classList.add("busy");
-    /* Et en grand sous l'image, là où l'on regarde pendant l'export. */
-    say("vidéo " + bar(20) + " " + pc.padStart(3) + " %\nGarde la page affichée.");
-    return;
-  }
-  if (busy) {
-    const n = 20, k = Math.round(prog * n), heard = R && R.preview && R.gw === gw && R.gh === gh;
-    el.textContent = tr("calcul " + "▓".repeat(k) + "░".repeat(n - k) + " " + String(Math.round(prog * 100)).padStart(3) + " %" + (heard ? " · aperçu" : ""));
-  } else el.textContent = tr(statTxt);
-  el.classList.toggle("busy", busy);
-  const h = $("hline"), m = 8, q = Math.round(prog * m);
-  h.textContent = busy ? "▓".repeat(q) + "░".repeat(m - q) + String(Math.round(prog * 100)).padStart(4) + " %" : tr(statShort);
-  h.classList.toggle("busy", busy);
+  if (filmProg >= 0) { const k = Math.round(filmProg * 20); say("vidéo " + "▓".repeat(k) + "░".repeat(20 - k) + " " + String(Math.round(filmProg * 100)).padStart(3) + " %\nGarde la page affichée."); }
+  const slow = busy && runAt > 0 && performance.now() - runAt >= 500, pc = String(Math.round(prog * 100)), bar = n => { const k = Math.round(prog * n); return "▓".repeat(k) + "░".repeat(n - k); };
+  const heard = R && R.preview && R.gw === gw && R.gh === gh;
+  const el = $("line"); el.textContent = tr(slow ? "calcul " + bar(20) + " " + pc.padStart(3) + " %" + (heard ? " · aperçu" : "") : statTxt); el.classList.toggle("busy", slow);
+  const h = $("hline"); h.textContent = slow ? bar(8) + pc.padStart(4) + " %" : tr(statShort); h.classList.toggle("busy", slow);
 }
 /* Un réglage vient de changer : le calcul en cours ne vaut plus rien, on le dit tout de suite. */
-function markBusy() { ++job; killWorkers(); busy = true; prog = 0; paintLine(); }
+function markBusy() { ++job; killWorkers(); busy = true; prog = 0; runAt = 0; paintLine(); }
 
 /* ── Calcul : plusieurs fils en parallèle, aperçu rapide puis rendu complet ── */
 let workerURL = null, workers = [], cancelRun = null, runId = 0, useWorkers = !!window.Worker;
@@ -1603,7 +1594,7 @@ async function rerender() {
   const p = { dur: getDur(), path: P.path, pts: P.path === "chaos" ? pathPoints(a.gw, a.gh) : null, sigma: P.sigma / 100 * Math.max(a.gw, a.gh), autoSigma: P.infl / 100, silence: P.silence / 100, shape: FIXED.shape, disc: FIXED.disc, ring: P.ring, autoRing: P.infl / 100,
     wave: P.wave, fmin: P.fmin, fmax: P.fmax, scale: P.scale, tune: P.tune, dyn: FIXED.dyn, stereo: P.stereo / 100 };
   const show = v => { if (my === job) { prog = v; paintLine(); } };
-  busy = true; prog = 0; paintLine();
+  busy = true; prog = 0; runAt = performance.now(); paintLine(); setTimeout(paintLine, 520);
   try {
     /* Le rendu complet démarre tout de suite. S'il s'annonce long, on l'interrompt le temps de calculer un aperçu,
        qu'on fait entendre aussitôt, puis on reprend le rendu complet. */

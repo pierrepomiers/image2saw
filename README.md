@@ -99,11 +99,11 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 
 ## Technique
 
-Tout tient dans un seul fichier, `index.html`, sans dépendance ni serveur : le son est calculé dans le navigateur, réparti sur plusieurs fils de calcul. Avec la caméra, un second moteur fabrique le son en direct, voix par voix, sans passer par une boucle calculée. La vidéo est enregistrée en temps réel, il faut garder la page affichée.
+Tout tient dans un seul fichier, `index.html`, sans dépendance ni serveur : le son est calculé dans le navigateur, réparti sur plusieurs fils de calcul. Avec la caméra, un second moteur fabrique le son en direct, voix par voix, sans passer par une boucle calculée. La vidéo est calculée elle aussi, image par image, sans être filmée.
 
 Les sources sont dans le dossier `dev/` : `index.html` est fabriqué à partir de `dev/template.html` (voir `dev/README.md`). Pour modifier la page, on modifie le modèle, jamais `index.html`.
 
-Vidéo : elle est filmée en temps réel par l'enregistreur du navigateur. Sur iPhone, Safari date parfois les images par paquets (deux ou trois collées, puis un trou), ce qui fait saccader le fichier alors que les images ont été prises régulièrement : dans ce cas seulement, la page réécrit les durées des images pour les espacer régulièrement, sans toucher aux images ni au son. Limite connue : le fichier garde un très court silence au début et à la fin, donc une vidéo rejouée en boucle marque un léger temps à chaque tour.
+Vidéo : la page fabrique le fichier elle-même, comme pour le `.wav`. Chaque image est dessinée à son instant exact dans le tour (60 par seconde, 30 si l'appareil ne suit pas), compressée en H.264 par le navigateur (WebCodecs), puis rangée avec le son final compressé en AAC dans un MP4 écrit par la page. Rien n'est filmé en temps réel : la cadence est exacte, la première image est la bonne, et le fichier dure exactement un tour. Pour que la vidéo se rejoue en boucle sans silence ni clic, le son est compressé précédé de sa propre fin et suivi de son propre début, puis recalé à l'échantillon près ; le retard propre au compresseur est mesuré sur l'appareil. Secours : sur un navigateur sans ces compresseurs (Safari avant la version 26, Firefox), la boucle est filmée en temps réel par l'enregistreur du navigateur, avec ses limites (cadence moins régulière, court silence au début et à la fin) ; sur iPhone, les images sorties par paquets sont alors recalées à intervalles réguliers.
 
 ## État du projet
 

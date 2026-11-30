@@ -237,16 +237,16 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>good to know</h2>
   <ul>
     <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
-    <li>On iPhone, if Safari has packed the frames of the video in bunches, they are put back at regular intervals before the file is delivered. A video keeps a very short silence at the start and at the end: replayed in a loop, it marks a slight pause on each turn.</li>
+    <li>The video is built by the page itself, like the .wav: 60 frames per second, each drawn at its exact moment, with the sound already computed. The file lasts exactly one loop and replays seamlessly.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
     <li>The top bar shows the loop length and the size of the selection in pixels.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
     <li>Beyond the edges, the image is mirrored, so the window is never half empty.</li>
-    <li>Video is recorded in real time: keep the page visible until it ends.</li>
+    <li>The video is not filmed: it is computed, often faster than the loop lasts. The sound stays silent meanwhile; keep the page visible. On a browser that cannot do it (older Safari, Firefox), the loop is recorded in real time instead.</li>
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · e40c606</p>
+  <p class="ver">version A · 748739f</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -297,16 +297,16 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>bon à savoir</h2>
   <ul>
     <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
-    <li>Sur iPhone, si Safari a rangé les images de la vidéo par paquets, elles sont recalées à intervalles réguliers avant que le fichier soit livré. Une vidéo garde un très court silence au début et à la fin : rejouée en boucle, elle marque un léger temps à chaque tour.</li>
+    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : 60 images par seconde, chacune dessinée à son instant exact, avec le son déjà calculé. Le fichier dure exactement un tour de boucle et se rejoue sans raccord.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
     <li>Au-delà des bords, l'image est prolongée en miroir : la fenêtre n'est jamais à moitié vide.</li>
-    <li>La vidéo s'enregistre en temps réel : garde la page affichée jusqu'à la fin.</li>
+    <li>La vidéo n'est pas filmée : elle est calculée, souvent plus vite que la durée de la boucle. Le son reste muet pendant ce temps ; garde la page affichée. Sur un navigateur qui ne sait pas le faire (anciens Safari, Firefox), la boucle est enregistrée en temps réel à la place.</li>
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · e40c606</p>
+  <p class="ver">version A · 748739f</p>
   </div>
 </article>
 <main>
@@ -412,7 +412,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
     </div>
-    <p class="ver">pixels to soundscape patterns · A · e40c606</p>
+    <p class="ver">pixels to soundscape patterns · A · 748739f</p>
     <p class="ver copy">© 2026 Pierre Pomiers · licence MIT</p>
   </div>
 </main>
@@ -1363,6 +1363,7 @@ const EN = {
   "Ce navigateur ne sait pas enregistrer de vidéo. Essaie avec Chrome ou Safari à jour.": "This browser cannot record video. Try an up-to-date Chrome or Safari.",
   "L'enregistrement vidéo n'a pas pu démarrer dans ce navigateur.": "Video recording could not start in this browser.",
   "Enregistrement annulé.": "Recording cancelled.",
+  "Vidéo : préparation du son.": "Video: preparing the sound.",
   "Ce fichier ne contient pas de réglages image2saw.": "This file holds no image2saw settings.",
   "Réglages chargés.": "Settings loaded.",
   "Projet chargé.": "Project loaded.",
@@ -1382,6 +1383,7 @@ const EN_PAT = [
   [/^Export terminé : (.+)$/, "Export done: $1"],
   [/^L'export a échoué \((.+)\)\. Réessaie dans un instant\.$/, "Export failed ($1). Try again in a moment."],
   [/^Enregistrement (.+) s\. Garde la page affichée\.$/, "Recording $1 s. Keep the page visible."],
+  [/^Vidéo : image (.+) \/ (.+)\.$/, "Video: frame $1 / $2."],
   [/^caméra arrière · /, "back camera · "], [/^caméra avant · /, "front camera · "], [/^calcul /, "computing "], [/ · aperçu$/, " · preview"], [/ img\/s/, " fps"]
 ];
 let LANG = "fr";
@@ -1893,15 +1895,13 @@ async function deliver(filename, blob, zipName) {
     catch (e) { say("L'export n'est pas disponible dans cette vue."); }
   }
 }
-async function exportWav() {
-  if (cam) { say("En direct, il n'y a pas de boucle à exporter : fige d'abord l'image avec [ figer ]."); return; }
-  if (!R || R.preview || busy) { say("Le calcul complet n'est pas terminé : attends la fin de la barre."); return; }
-  const base = baseName();
+/* Le son final, tel qu'on l'entend : la boucle, puis death, l'égaliseur et la mise à niveau. Sert au .wav et à la vidéo. */
+async function finalAudio() {
   let L = R.L, Rr = R.R;
   if (fxOn(R)) {
     /* Même distorsion, même égaliseur et même mise à niveau qu'à l'écoute. */
     const e = await stemGains(R).then(g => { stemG = g; applyStems(); return renderFx(R); }).catch(() => null);
-    if (!e) { say("Ce navigateur ne sait pas appliquer death à l'export. Remets death à 0 pour exporter."); return; }
+    if (!e) return null;
     const g = fxGain(R, e); L = e.L; Rr = e.R;
     for (let j = 0; j < L.length; j++) { L[j] *= g; Rr[j] *= g; }
   } else if (!eqFlat()) {
@@ -1909,10 +1909,21 @@ async function exportWav() {
     const e = eqApply(L, Rr, SR, eqGains()), g = levelGain(e.L, e.R, SR).g; L = e.L; Rr = e.R;
     for (let j = 0; j < L.length; j++) { L[j] *= g; Rr[j] *= g; }
   }
-  await deliver(base + ".wav", new Blob([wavBytes(L, Rr)], { type: "audio/wav" }), dl ? base + ".zip" : null);
+  return { L, R: Rr };
+}
+async function exportWav() {
+  if (cam) { say("En direct, il n'y a pas de boucle à exporter : fige d'abord l'image avec [ figer ]."); return; }
+  if (!R || R.preview || busy) { say("Le calcul complet n'est pas terminé : attends la fin de la barre."); return; }
+  const base = baseName(), au = await finalAudio();
+  if (!au) { say("Ce navigateur ne sait pas appliquer death à l'export. Remets death à 0 pour exporter."); return; }
+  await deliver(base + ".wav", new Blob([wavBytes(au.L, au.R)], { type: "audio/wav" }), dl ? base + ".zip" : null);
 }
 
-/* Vidéo : un tour de boucle filmé en temps réel, image animée seule (sans cadre ni tête) avec le son. */
+/* Vidéo : un tour de boucle, image animée seule (sans cadre ni tête) avec le son.
+   La page fabrique le fichier elle-même, comme pour le .wav : chaque image est dessinée à son instant exact, compressée,
+   puis rangée avec le son déjà calculé dans un MP4 écrit ici (filmOffline). Rien n'est filmé en temps réel : la
+   cadence est parfaite, la première image est la bonne, et le fichier dure exactement un tour. Si le navigateur ne
+   sait pas compresser lui-même (anciens Safari, Firefox), on retombe sur l'enregistreur en temps réel (filmLive). */
 const xcan = document.createElement("canvas"), xctx = xcan.getContext("2d");
 xcan.style.cssText = "position:fixed;left:-9999px;top:0;width:8px;height:8px"; document.body.append(xcan);
 let rec = null;
@@ -1921,15 +1932,190 @@ function exportVideo(square) {
   if (rec) { togglePlay(); return; }
   if (cam) { say("En direct, il n'y a pas de boucle à filmer : fige d'abord l'image avec [ figer ]."); return; }
   if (!R || R.preview || busy || R.gw !== gw || R.gh !== gh) { say("Le calcul complet n'est pas terminé : attends la fin de la barre."); return; }
-  /* MP4 H.264 d'abord (lisible partout), sinon WebM, et en dernier le MP4 générique du navigateur. */
-  const types = ['video/mp4;codecs="avc1.42E01E,mp4a.40.2"', "video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
-  const mime = window.MediaRecorder && xcan.captureStream ? types.find(m => MediaRecorder.isTypeSupported(m)) : null;
-  if (!mime) { say("Ce navigateur ne sait pas enregistrer de vidéo. Essaie avec Chrome ou Safari à jour."); return; }
   if (!wakeAudio()) return;
   if (playing) { playing = false; stopSource(0.03); }
   const aw = sel.w * src.width, ah = sel.h * src.height, ev = v => Math.max(2, 2 * Math.round(v / 2));
   if (square) xcan.width = xcan.height = 1080;   /* format carré, pour les réseaux qui l'attendent */
   else { xcan.width = ev(aw >= ah ? 720 : 720 * aw / ah); xcan.height = ev(ah > aw ? 720 : 720 * ah / aw); }
+  const base = baseName() + (square ? "_1x1" : ""), me = rec = { offline: true, cancelled: false, n: 0, square, fit: aw / ah };
+  setPlayUI();
+  filmOffline(me, base).catch(() => false).then(done => {
+    if (rec !== me) return;
+    rec = null; setPlayUI();
+    if (me.cancelled) say("Enregistrement annulé."); else if (!done) filmLive(square, aw / ah, base);
+  });
+}
+/* ── Écriture d'un fichier MP4 ──
+   Fabrique le fichier complet à partir des images déjà compressées (H.264) et du son déjà compressé (AAC) : la table
+   des matières (moov) en tête, puis les données entrelacées par demi-secondes. Chaque image porte sa durée exacte ; le
+   son est calé par une liste de montage (elst) pour durer exactement le tour de boucle, à l'échantillon près.
+   v : { w, h, ts, avcC, samples: [{ data, dur, key }] }   a : { sr, ch, asc, frames: [Uint8Array], skip, len, bitrate } */
+function mp4Build(v, a) {
+  const cat = arrs => { let n = 0; for (const x of arrs) n += x.length; const o = new Uint8Array(n); n = 0; for (const x of arrs) { o.set(x, n); n += x.length; } return o; };
+  const u32 = (...xs) => { const o = new Uint8Array(4 * xs.length), d = new DataView(o.buffer); xs.forEach((x, i) => d.setUint32(4 * i, x >>> 0)); return o; };
+  const u16 = (...xs) => { const o = new Uint8Array(2 * xs.length), d = new DataView(o.buffer); xs.forEach((x, i) => d.setUint16(2 * i, x & 65535)); return o; };
+  const u8 = (...xs) => new Uint8Array(xs), str = s => Uint8Array.from(s, c => c.charCodeAt(0));
+  const box = (type, ...parts) => { const body = cat(parts); return cat([u32(body.length + 8), str(type), body]); };
+  const full = (type, ver, flags, ...parts) => box(type, u32(ver << 24 | flags), ...parts);
+  const MAT = u32(0x10000, 0, 0, 0, 0x10000, 0, 0, 0, 0x40000000), MTS = v.ts;   /* l'horloge du film est celle de l'image */
+  const vDur = v.samples.reduce((s, x) => s + x.dur, 0), aDur = a.frames.length * 1024, aShown = Math.round(a.len * MTS / a.sr);
+  /* Découpage en paquets d'une demi-seconde, image et son alternés. */
+  const vChunks = [], aChunks = []; let acc = 0, curC = [];
+  v.samples.forEach((s, i) => { curC.push(i); acc += s.dur; if (acc >= MTS / 2) { vChunks.push(curC); curC = []; acc = 0; } }); if (curC.length) vChunks.push(curC);
+  const per = Math.max(1, Math.round(a.sr / 2 / 1024)); for (let i = 0; i < a.frames.length; i += per) aChunks.push(Array.from({ length: Math.min(per, a.frames.length - i) }, (_, j) => i + j));
+  const order = []; for (let i = 0; i < Math.max(vChunks.length, aChunks.length); i++) { if (i < vChunks.length) order.push([0, i]); if (i < aChunks.length) order.push([1, i]); }
+  const runs = arr => { const o = []; for (const x of arr) { const l = o[o.length - 1]; if (l && l[1] === x) l[0]++; else o.push([1, x]); } return o; };
+  const stsc = chunks => { const e = []; chunks.forEach((c, i) => { if (!i || chunks[i - 1].length !== c.length) e.push(i + 1, c.length, 1); }); return full("stsc", 0, 0, u32(e.length / 3), u32(...e)); };
+  const dinf = box("dinf", full("dref", 0, 0, u32(1), full("url ", 0, 1)));
+  const hdlr = (t, n) => full("hdlr", 0, 0, u32(0), str(t), u32(0, 0, 0), str(n), u8(0));
+  const desc = (tag, ...parts) => { const b = cat(parts); return cat([u8(tag, 0x80, 0x80, 0x80, b.length), b]); };
+  const build = (vOff, aOff) => {
+    const vStts = runs(v.samples.map(s => s.dur)), keys = []; v.samples.forEach((s, i) => { if (s.key) keys.push(i + 1); });
+    const avc1 = box("avc1", u8(0, 0, 0, 0, 0, 0), u16(1), u16(0, 0), u32(0, 0, 0), u16(v.w, v.h), u32(0x480000, 0x480000), u32(0), u16(1), new Uint8Array(32), u16(24), u16(0xffff), box("avcC", v.avcC));
+    const vStbl = box("stbl", full("stsd", 0, 0, u32(1), avc1),
+      full("stts", 0, 0, u32(vStts.length), u32(...vStts.flat())), full("stss", 0, 0, u32(keys.length), u32(...keys)), stsc(vChunks),
+      full("stsz", 0, 0, u32(0, v.samples.length), u32(...v.samples.map(s => s.data.length))), full("stco", 0, 0, u32(vOff.length), u32(...vOff)));
+    const vTrak = box("trak",
+      full("tkhd", 0, 3, u32(0, 0, 1, 0, vDur, 0, 0), u16(0, 0, 0, 0), MAT, u32(v.w << 16, v.h << 16)),
+      box("mdia", full("mdhd", 0, 0, u32(0, 0, v.ts, vDur), u16(0x55c4, 0)), hdlr("vide", "image2saw"),
+        box("minf", full("vmhd", 0, 1, u16(0, 0, 0, 0)), dinf, vStbl)));
+    const esds = full("esds", 0, 0, desc(3, u16(2), u8(0), desc(4, u8(0x40, 0x15, 0, 0, 0), u32(a.bitrate, a.bitrate), desc(5, a.asc)), desc(6, u8(2))));
+    const mp4a = box("mp4a", u8(0, 0, 0, 0, 0, 0), u16(1), u32(0, 0), u16(a.ch, 16), u32(0), u32(a.sr << 16), esds);
+    const aStbl = box("stbl", full("stsd", 0, 0, u32(1), mp4a),
+      full("stts", 0, 0, u32(1), u32(a.frames.length, 1024)), stsc(aChunks),
+      full("stsz", 0, 0, u32(0, a.frames.length), u32(...a.frames.map(f => f.length))), full("stco", 0, 0, u32(aOff.length), u32(...aOff)));
+    const aTrak = box("trak",
+      full("tkhd", 0, 3, u32(0, 0, 2, 0, aShown, 0, 0), u16(0, 1, 0x100, 0), MAT, u32(0, 0)),
+      box("edts", full("elst", 0, 0, u32(1), u32(aShown, a.skip), u16(1, 0))),
+      box("mdia", full("mdhd", 0, 0, u32(0, 0, a.sr, aDur), u16(0x55c4, 0)), hdlr("soun", "image2saw"),
+        box("minf", full("smhd", 0, 0, u16(0, 0)), dinf, aStbl)));
+    return box("moov", full("mvhd", 0, 0, u32(0, 0, MTS, Math.max(vDur, aShown), 0x10000), u16(0x100, 0), u32(0, 0), MAT, u32(0, 0, 0, 0, 0, 0), u32(3)), vTrak, aTrak);
+  };
+  const ftyp = box("ftyp", str("isom"), u32(512), str("isomiso2avc1mp41"));
+  /* La table des matières contient l'adresse des données, qui dépend de sa propre taille : on la mesure d'abord à vide. */
+  const zero = n => new Array(n).fill(0), head = ftyp.length + build(zero(vChunks.length), zero(aChunks.length)).length + 8;
+  const vOff = [], aOff = [], data = []; let pos = head;
+  for (const [t, i] of order) {
+    (t ? aOff : vOff).push(pos);
+    for (const k of (t ? aChunks : vChunks)[i]) { const d = t ? a.frames[k] : v.samples[k].data; data.push(d); pos += d.length; }
+  }
+  return cat([ftyp, build(vOff, aOff), u32(pos - head + 8), str("mdat"), ...data]);
+}
+/* Dessine sur la toile du film l'image de la boucle à la position u (0 = début du tour, 1 = fin). */
+function filmFrame(u, me) {
+  const W = xcan.width, H = xcan.height, amp = Math.min(1, P.wobble / 100), wavy = amp > 0, bl = Math.min(1, Math.max(0, P.pix / 100));
+  RS = R;
+  if (wavy) {
+    const fk = u * R.K, k0 = Math.min(R.K - 1, Math.floor(fk)), k1 = (k0 + 1) % R.K, fr = fk - k0;
+    punches(fk, amp);
+    ripple(R.hx[k0] + (R.hx[k1] - R.hx[k0]) * fr, R.hy[k0] + (R.hy[k1] - R.hy[k0]) * fr, R.sg[k0] + (R.sg[k1] - R.sg[k0]) * fr, amp, sel.w * src.width, sel.h * src.height, fk, 480);
+  }
+  const drawSel = (x, y, w, h) => {
+    if (wavy) { xctx.imageSmoothingEnabled = true; xctx.drawImage(wcan, x, y, w, h); return; }
+    xctx.imageSmoothingEnabled = false; xctx.drawImage(off, x, y, w, h);
+    if (bl < 1) { xctx.globalAlpha = 1 - bl; xctx.imageSmoothingEnabled = true; xctx.drawImage(src, sel.x * src.width, sel.y * src.height, Math.max(1, sel.w * src.width), Math.max(1, sel.h * src.height), x, y, w, h); xctx.globalAlpha = 1; }
+  };
+  if (me.square) {
+    /* Carré : la sélection entière, centrée, sur le même fond flou que la page (l'image en tout petit, étirée). */
+    const f = me.fit, dw = f >= 1 ? W : W * f, dh = f >= 1 ? W / f : W;
+    xctx.imageSmoothingEnabled = true; xctx.drawImage($("bg"), 0, 0, W, W); xctx.fillStyle = "rgba(0,0,0,.45)"; xctx.fillRect(0, 0, W, W);
+    drawSel((W - dw) / 2, (W - dh) / 2, dw, dh);
+  } else drawSel(0, 0, W, H);
+}
+/* Ce que le navigateur sait compresser : son AAC, et image H.264 à 60 images par seconde, sinon 30. Profil de base
+   d'abord : il garde les images dans l'ordre, ce que l'écriture du fichier suppose. */
+async function filmConfig(w, h) {
+  if (!window.VideoEncoder || !window.AudioEncoder || !window.VideoFrame || !window.AudioData) return null;
+  try {
+    const ac = { codec: "mp4a.40.2", sampleRate: SR, numberOfChannels: 2, bitrate: 192000 };
+    if (!(await AudioEncoder.isConfigSupported(ac)).supported) return null;
+    for (const fps of [60, 30]) for (const codec of ["avc1.42E02A", "avc1.42002A", "avc1.42E033", "avc1.4D402A", "avc1.64002A"]) {
+      const vc = { codec, width: w, height: h, bitrate: Math.round(Math.min(16e6, Math.max(5e6, w * h * 12))), framerate: fps, avc: { format: "avc" } };
+      if ((await VideoEncoder.isConfigSupported(vc)).supported) return { vc, ac, fps };
+    }
+  } catch (e) {}
+  return null;
+}
+/* Retard du son compressé : un compresseur AAC décale le son d'un à deux mille échantillons, selon l'appareil. On le
+   mesure en décompressant le début et en cherchant où il se superpose à l'original ; sans mesure fiable, on prend la
+   valeur habituelle de l'appareil. (Une erreur ici ne ferait que décaler le son de quelques centièmes de seconde.) */
+async function filmDelay(frames, asc, ref) {
+  const guess = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent) ? 2112 : 1024;
+  try {
+    if (!window.AudioDecoder || frames.length < 14) return guess;
+    const parts = []; let bad = null;
+    const dec = new AudioDecoder({ output: d => { const a = new Float32Array(d.numberOfFrames); try { d.copyTo(a, { planeIndex: 0, format: "f32-planar" }); parts.push(a); } catch (e) { bad = e; } d.close(); }, error: e => { bad = e; } });
+    dec.configure({ codec: "mp4a.40.2", sampleRate: SR, numberOfChannels: 2, description: asc });
+    for (let i = 0; i < 12; i++) dec.decode(new EncodedAudioChunk({ type: "key", timestamp: Math.round(i * 1024e6 / SR), duration: Math.round(1024e6 / SR), data: frames[i] }));
+    await dec.flush(); dec.close(); if (bad) return guess;
+    let n = 0; for (const a of parts) n += a.length; const out = new Float32Array(n); n = 0; for (const a of parts) { out.set(a, n); n += a.length; }
+    const J0 = 2048, J1 = 6144; let best = -1, bestE = Infinity, en = 0;
+    for (let j = J0; j < J1; j++) en += ref[j] * ref[j];
+    for (let d = 0; d <= 3072 && d + J1 <= out.length; d++) { let e = 0; for (let j = J0; j < J1; j++) { const x = out[d + j] - ref[j]; e += x * x; } if (e < bestE) { bestE = e; best = d; } }
+    return best >= 0 && en > 1e-4 && bestE < 0.2 * en ? best : guess;
+  } catch (e) { return guess; }
+}
+/* Fabrique la vidéo sans la filmer. Rend true si le fichier est livré (ou l'export annulé), false si ce navigateur
+   n'y arrive pas : on passe alors à l'enregistrement en temps réel. */
+async function filmOffline(me, base) {
+  const R0 = R, W = xcan.width, H = xcan.height, cfg = await filmConfig(W, H); if (!cfg) return false;
+  const gone = () => rec !== me || me.cancelled || R !== R0, sleep = ms => new Promise(r => setTimeout(r, ms)), toU8 = b => new Uint8Array(b instanceof ArrayBuffer ? b.slice(0) : b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+  say("Vidéo : préparation du son.");
+  const au = await finalAudio(); if (!au) return false; if (gone()) { me.cancelled = true; return true; }
+  const N = au.L.length, TS = 90000, fps = cfg.fps, tick = TS / fps, total = Math.round(N * TS / SR), nf = Math.max(1, Math.round(N / SR * fps));
+  let err = null, avcC = null, asc = null; const vs = [], af = [];
+  const PRE = 4096, tot = PRE + N + PRE, cyc = p => ((p - PRE) % N + N) % N, cl = x => x > 1 ? 1 : x < -1 ? -1 : x;
+  const venc = new VideoEncoder({ error: e => { err = e; }, output: (c, m) => { const d = new Uint8Array(c.byteLength); c.copyTo(d); vs.push({ data: d, key: c.type === "key", t: c.timestamp }); if (!avcC && m && m.decoderConfig && m.decoderConfig.description) avcC = toU8(m.decoderConfig.description); } });
+  const aenc = new AudioEncoder({ error: e => { err = e; }, output: (c, m) => { const d = new Uint8Array(c.byteLength); c.copyTo(d); af.push(d); if (!asc && m && m.decoderConfig && m.decoderConfig.description) asc = toU8(m.decoderConfig.description); } });
+  const close = () => { try { venc.close(); } catch (e) {} try { aenc.close(); } catch (e) {} };
+  try {
+    venc.configure(cfg.vc); aenc.configure(cfg.ac);
+    /* L'image : chaque vue à son instant exact dans le tour. */
+    for (let i = 0; i < nf; i++) {
+      if (err) throw err; if (gone()) { close(); me.cancelled = true; return true; }
+      filmFrame(i * tick / total, me);
+      const f = new VideoFrame(xcan, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
+      venc.encode(f, { keyFrame: i % fps === 0 }); f.close();
+      while (venc.encodeQueueSize > 2 && !err) await sleep(2);
+      if (i % 4 === 0) { if (i % 20 === 0) say("Vidéo : image " + i + " / " + nf + "."); await sleep(0); }
+    }
+    await venc.flush();
+    /* Le son : la boucle précédée de sa propre fin et suivie de son propre début, pour que le morceau gardé se
+       referme sur lui-même sans silence ni clic quand la vidéo est rejouée en boucle. */
+        for (let p = 0; p < tot; p += 4096) {
+      if (err) throw err;
+      const n = Math.min(4096, tot - p), d = new Float32Array(2 * n);
+      for (let j = 0; j < n; j++) { const k = cyc(p + j); d[j] = cl(au.L[k]); d[n + j] = cl(au.R[k]); }
+      const ad = new AudioData({ format: "f32-planar", sampleRate: SR, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(p * 1e6 / SR), data: d });
+      aenc.encode(ad); ad.close();
+      while (aenc.encodeQueueSize > 8 && !err) await sleep(2);
+    }
+    await aenc.flush(); close(); if (err) throw err;
+  } catch (e) { close(); return false; }
+  if (gone()) { me.cancelled = true; return true; }
+  /* Contrôles : le compte d'images, leur ordre, et un son bien en AAC 44,1 kHz stéréo par blocs de 1024. */
+  if (vs.length !== nf || !avcC) return false;
+  for (let i = 1; i < nf; i++) if (vs[i].t <= vs[i - 1].t) return false;
+  if (!asc) asc = new Uint8Array([0x12, 0x10]);
+  if (asc.length < 2 || (asc[0] >> 3) !== 2 || (((asc[0] & 7) << 1) | (asc[1] >> 7)) !== 4 || ((asc[1] >> 3) & 15) !== 2) return false;
+  if (Math.abs(af.length - tot / 1024) > 4) return false;
+  const ref = new Float32Array(6144); for (let j = 0; j < ref.length; j++) ref[j] = cl(au.L[(((j - 4096) % N) + N) % N]);
+  const delay = await filmDelay(af, asc, ref), lead = 4096 + delay, drop = Math.max(0, Math.floor(lead / 1024) - 1), skip = lead - drop * 1024;
+  const frames = af.slice(drop, drop + Math.ceil((skip + N) / 1024) + 1);
+  if (frames.length * 1024 < skip + N) return false;
+  const bytes = mp4Build({ w: W, h: H, ts: TS, avcC, samples: vs.map((x, i) => ({ data: x.data, key: x.key, dur: i < nf - 1 ? tick : Math.max(1, total - (nf - 1) * tick) })) }, { sr: SR, ch: 2, asc, frames, skip, len: N, bitrate: cfg.ac.bitrate });
+  if (gone()) { me.cancelled = true; return true; }
+  rec = null; setPlayUI();
+  await deliver(base + ".mp4", new Blob([bytes], { type: "video/mp4" }), null);
+  return true;
+}
+/* Secours : la boucle filmée en temps réel par l'enregistreur du navigateur. */
+function filmLive(square, fit, base) {
+  /* MP4 H.264 d'abord (lisible partout), sinon WebM, et en dernier le MP4 générique du navigateur. */
+  const types = ['video/mp4;codecs="avc1.42E01E,mp4a.40.2"', "video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
+  const mime = window.MediaRecorder && xcan.captureStream ? types.find(m => MediaRecorder.isTypeSupported(m)) : null;
+  if (!mime) { say("Ce navigateur ne sait pas enregistrer de vidéo. Essaie avec Chrome ou Safari à jour."); return; }
+  if (!wakeAudio()) return;
   /* Ordre voulu, à ne pas changer sans essai sur iPhone : on crée le flux et l'enregistreur sur la toile encore vide,
      on lance le son, puis l'enregistreur, et la première image n'est dessinée qu'ensuite, par la boucle d'affichage.
      Dessiner la toile avant (pour éviter une première image noire) dérègle l'horodatage des images sur Safari : elles
@@ -1939,7 +2125,7 @@ function exportVideo(square) {
     const stream = xcan.captureStream(30); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
     mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000, audioBitsPerSecond: 192000 });
   } catch (e) { say("L'enregistrement vidéo n'a pas pu démarrer dans ce navigateur."); return; }
-  const base = baseName() + (square ? "_1x1" : ""), isMp4 = mime.indexOf("mp4") >= 0, ext = isMp4 ? ".mp4" : ".webm";
+  const isMp4 = mime.indexOf("mp4") >= 0, ext = isMp4 ? ".mp4" : ".webm";
   mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   mr.onstop = () => {
     const r = rec; rec = null; playing = false; stopSource(0.02); setPlayUI(); try { trimNode.disconnect(dest); } catch (e) {}
@@ -1951,7 +2137,7 @@ function exportVideo(square) {
     blob.arrayBuffer().then(buf => { const u8 = new Uint8Array(buf); try { retimeMp4(u8); } catch (e) {} deliver(base + ext, new Blob([u8], { type }), null); })
       .catch(() => deliver(base + ext, blob, null));
   };
-  rec = { mr, cancelled: false, n: 0, square, fit: aw / ah };
+  rec = { mr, cancelled: false, n: 0, square, fit };
   trimNode.connect(dest);
   playing = true; startSource(0, { once: true }); mr.start(250);
   /* On laisse l'enregistreur finir de recevoir le son avant de l'arrêter. Safari le reçoit sans retard (20 ms suffisent) ;
@@ -2300,7 +2486,7 @@ function paint() {
   const wavy = live && amp > 0 && moving;
   if (wavy) {
     punches(fkNow, amp);
-    ripple(hx, hy, sg, amp, rw, rh, fkNow, rec ? 480 : Math.min(256, Math.round(Math.max(rw, rh) * Math.min(2, window.devicePixelRatio || 1))));
+    ripple(hx, hy, sg, amp, rw, rh, fkNow, rec && !rec.offline ? 480 : Math.min(256, Math.round(Math.max(rw, rh) * Math.min(2, window.devicePixelRatio || 1))));
   }
   /* La sélection : ondulée (le fondu est déjà fait dedans), ou fixe en pixels avec l'image d'origine fondue par-dessus. */
   const bl = Math.min(1, Math.max(0, P.pix / 100));
@@ -2310,8 +2496,8 @@ function paint() {
     if (bl < 1) { c.globalAlpha = 1 - bl; c.imageSmoothingEnabled = true; c.drawImage(src, sel.x * src.width, sel.y * src.height, Math.max(1, sel.w * src.width), Math.max(1, sel.h * src.height), x, y, w, h); c.globalAlpha = 1; }
   };
   drawSel(ctx, rx, ry, rw, rh);
-  if (rec) {
-    /* Image filmée : la sélection seule, plein cadre. */
+  if (rec && !rec.offline) {
+    /* Image filmée (enregistrement en temps réel) : la sélection seule, plein cadre. */
     if (rec.square) {
       /* Carré : la sélection entière, centrée, sur le même fond flou que la page (l'image en tout petit, étirée). */
       const S = xcan.width, f = rec.fit, dw = f >= 1 ? S : S * f, dh = f >= 1 ? S / f : S;

@@ -1352,10 +1352,10 @@ const EN = {
   "d'origine": "original",
   "partager": "share",
   "légende copiée avec la vidéo verticale": "caption copied with the vertical video",
-  "Sélection recadrée en 9:16.\nDéplace-la si besoin, puis rappuie\nsur [ 9:16 ] pour la vidéo.": "Selection cropped to 9:16.\nMove it if needed, then press\n[ 9:16 ] again for the video.",
-  "Vidéo prête. Appuie sur [ partager ] et choisis Instagram :\nla légende sera copiée, il restera à la coller.": "Video ready. Press [ share ] and choose Instagram:\nthe caption will be copied, you just paste it.",
+  "Recadré en 9:16 : rappuie pour la vidéo.": "Cropped to 9:16: press again for the video.",
+  "Prête : [ partager ] puis colle la légende.": "Ready: [ share ] then paste the caption.",
   "Légende copiée : colle-la dans ton post.": "Caption copied: paste it into your post.",
-  "Partage annulé. La vidéo reste prête : [ partager ].": "Sharing cancelled. The video is still ready: [ share ].",
+  "Partage annulé : la vidéo reste prête.": "Sharing cancelled: video still ready.",
   "fonction": "function",
   "images/s": "frames/s",
   "langue": "language",
@@ -1402,9 +1402,9 @@ const EN_PAT = [
   [/^L'export a échoué \((.+)\)\. Réessaie dans un instant\.$/, "Export failed ($1). Try again in a moment."],
   [/^Enregistrement en temps réel \((.*)\) : (.+) s\. Garde la page affichée\.$/, "Recording in real time ($1): $2 s. Keep the page visible."],
   [/^La vidéo n'a pas pu être calculée ici \((.*)\)\. Appuie de nouveau sur le bouton : elle sera filmée en temps réel\.$/, "The video could not be computed here ($1). Press the button again: it will be recorded in real time."],
-  [/\nLégende copiée : colle-la dans ton post\.$/, "\nCaption copied: paste it into your post."],
+  [/ · légende copiée$/, " · caption copied"],
   
-  [/^vidéo (?=[▓░])/, "video "], [/\nGarde la page affichée\.$/, "\nKeep the page visible."],
+  [/^vidéo (?=[▓░])/, "video "], [/ · garde la page$/, " · keep the page"],
   [/^caméra arrière · /, "back camera · "], [/^caméra avant · /, "front camera · "], [/^calcul /, "computing "], [/ · aperçu$/, " · preview"], [/ img\/s/, " fps"]
 ];
 let LANG = "fr";
@@ -1449,7 +1449,7 @@ function shareDrop() { if (shareReady) { shareReady = null; shareUI(); } }
 function shareNow() {
   const s = shareReady, ok = copyCaption(); shareReady = null; shareUI();
   navigator.share({ files: [s.file] }).then(() => say(ok ? "Légende copiée : colle-la dans ton post." : ""))
-    .catch(e => { if (e && e.name === "AbortError") { shareReady = s; shareUI(); say("Partage annulé. La vidéo reste prête : [ partager ]."); } else deliver(s.file.name, s.file, null); });
+    .catch(e => { if (e && e.name === "AbortError") { shareReady = s; shareUI(); say("Partage annulé : la vidéo reste prête."); } else deliver(s.file.name, s.file, null); });
 }
 let filmProg = -1;   /* avancement du calcul de la vidéo, de 0 à 1 ; -1 hors export */
 let runAt = 0;        /* heure de départ du calcul du son en cours ; 0 quand rien ne tourne encore */
@@ -1457,7 +1457,7 @@ let runAt = 0;        /* heure de départ du calcul du son en cours ; 0 quand ri
    Un calcul de moins d'une demi-seconde ne l'affiche pas : elle ne ferait que clignoter. La vidéo, elle, a sa propre
    barre, en grand sous l'image, là où l'on regarde pendant l'export. */
 function paintLine() {
-  if (filmProg >= 0) { const k = Math.round(filmProg * 20); say("vidéo " + "▓".repeat(k) + "░".repeat(20 - k) + " " + String(Math.round(filmProg * 100)).padStart(3) + " %\nGarde la page affichée."); }
+  if (filmProg >= 0) { const k = Math.round(filmProg * 12); say("vidéo " + "▓".repeat(k) + "░".repeat(12 - k) + " " + String(Math.round(filmProg * 100)).padStart(3) + " % · garde la page"); }
   const slow = busy && runAt > 0 && performance.now() - runAt >= 500, pc = String(Math.round(prog * 100)), bar = n => { const k = Math.round(prog * n); return "▓".repeat(k) + "░".repeat(n - k); };
   const heard = R && R.preview && R.gw === gw && R.gh === gh;
   const el = $("line"); el.textContent = tr(slow ? "calcul " + bar(20) + " " + pc.padStart(3) + " %" + (heard ? " · aperçu" : "") : statTxt); el.classList.toggle("busy", slow);
@@ -2119,10 +2119,10 @@ async function filmOffline(me, base) {
   if (me.tall && !dl && navigator.share && navigator.canShare) {
     /* Téléphone : la vidéo verticale attend sur le bouton [ partager ]. */
     let file = null; try { file = new File([bytes], name, { type }); if (!navigator.canShare({ files: [file] })) file = null; } catch (e) { file = null; }
-    if (file) { shareReady = { file, R: R0 }; shareUI(); say("Vidéo prête. Appuie sur [ partager ] et choisis Instagram :\nla légende sera copiée, il restera à la coller."); return true; }
+    if (file) { shareReady = { file, R: R0 }; shareUI(); say("Prête : [ partager ] puis colle la légende."); return true; }
   }
   await deliver(name, new Blob([bytes], { type }), null);
-  if (me.tall && capCopied && /^Export terminé/.test(say.fr)) say(say.fr + "\nLégende copiée : colle-la dans ton post.");
+  if (me.tall && capCopied && /^Export terminé/.test(say.fr)) say(say.fr + " · légende copiée");
   return true;
 }
 /* Secours : la boucle filmée en temps réel par l'enregistreur du navigateur. */
@@ -2696,7 +2696,7 @@ function fitSel(ratio) {
   if (Math.abs(aw - ah * ratio) <= 1) return false;
   const nw = Math.min(aw, ah * ratio), nh = nw / ratio, w = nw / src.width, h = nh / src.height;
   sel = { x: sel.x + (sel.w - w) / 2, y: sel.y + (sel.h - h) / 2, w, h };
-  say(fitHint = "Sélection recadrée en 9:16.\nDéplace-la si besoin, puis rappuie\nsur [ 9:16 ] pour la vidéo.");
+  say(fitHint = "Recadré en 9:16 : rappuie pour la vidéo.");
   refreshPixels(); markBusy(); clearTimeout(timer); timer = setTimeout(rerender, 60);
   return true;
 }

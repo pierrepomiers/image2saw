@@ -83,9 +83,9 @@ button:focus-visible,.filebtn:focus-within,input:focus-visible{outline:1px solid
 .seg button[aria-pressed="true"]{background:var(--ink);color:#000;padding:2px 6px;min-height:0}
 .transport button,.transport button:hover{text-decoration:none}
 #msg{color:var(--ink);margin:0;white-space:pre-line}
-#caption{display:block;width:100%;box-sizing:border-box;font:inherit;line-height:1.5;background:none;color:var(--ink);border:1px solid var(--line);border-radius:0;padding:8px;margin:0 0 10px;resize:vertical}
-#caption:focus{outline:0;border-color:var(--dim)}
-@media (pointer:coarse){#caption{font-size:16px}}   /* en dessous, l'iPhone zoome dans la page quand on touche le champ */
+#caption,#hook{display:block;width:100%;box-sizing:border-box;font:inherit;line-height:1.5;background:none;color:var(--ink);border:1px solid var(--line);border-radius:0;padding:8px;margin:0 0 10px;resize:vertical}
+#caption:focus,#hook:focus{outline:0;border-color:var(--dim)}
+@media (pointer:coarse){#caption,#hook{font-size:16px}}   /* en dessous, l'iPhone zoome dans la page quand on touche le champ */
 #msg:empty{display:none}
 .panel{display:grid;min-width:0;align-content:start}
 section{display:grid}
@@ -189,7 +189,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><a href="https://github.com/pierrepomiers/image2saw" target="_blank" rel="noopener">https://github.com/pierrepomiers/image2saw</a></p>
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
-<p class="ver">A · c6bf578</p>
+<p class="ver">A · b3e84d8</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -237,6 +237,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>wobble</dt><dd>Ripple of the image while it plays, from 0 to 100 %. Raising it mostly widens the area that ripples around the window; the strength grows only a little. The ripple follows the real loudness and pitch of the sound.</dd>
     <dt>pixels</dt><dd>Blend between the pixel version and the original image inside the selection: at 100 % only the pixels show, at 0 % only the original image, with a crossfade in between. The ripple and the hits of the rhythm bend both together. Purely visual: the sound does not change. It also goes into the exported video.</dd>
     <dt>save, open, defaults</dt><dd><b>save [ settings ]</b> stores only the values of the settings (path included) in a .json file, to reuse on any image. <b>save [ project ]</b> stores everything needed to get exactly the same sound and image back: the settings, the image itself (embedded in the file, 1024 points at most on the long side) and the position of the selection frame. <b>[ open ]</b> reads either one: a settings file keeps the current image, a project also restores its image and frame. <b>[ defaults ]</b> returns to the starting values.</dd>
+    <dt>hook</dt><dd>The start of the <b>[ 9:16 ]</b> video, made for Instagram. It opens on your original photo, sharp, which fades into the transformation during the first beat: you see where the sound comes from, and the grid thumbnail shows the subject. The sound plays from the start, and the length stays that of the loop. On top, this short text shows for the first bar, white on a black band, a third of the way down. You can rewrite it (kept on this device); left empty, no text. <b>[ ● ]</b> has neither: it stays a pure loop, for editing.</dd>
     <dt>caption</dt><dd>The text that goes with the <b>[ 9:16 ]</b> video on Instagram: a few words, the account mention and hashtags. Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ share ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. You can rewrite it: it is kept on this device; If you change a setting or the selection before sharing, the button goes back to <b>[ 9:16 ]</b> so you can make the video again. <b>[ original ]</b> restores the starting text. Left empty, nothing is copied.</dd>
     <dt>language</dt><dd>Shows the page in French (français) or in English. By default it follows the language of the device.</dd>
   </dl>
@@ -252,7 +253,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · c6bf578</p>
+  <p class="ver">version A · b3e84d8</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -298,6 +299,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>wobble</dt><dd>Ondulation de l'image pendant la lecture, de 0 à 100 %. En montant, c'est surtout la zone qui ondule autour de la fenêtre qui s'élargit ; la force augmente peu. L'ondulation suit le volume et la hauteur réels du son.</dd>
     <dt>pixels</dt><dd>Fondu entre la version en pixels et l'image d'origine dans la sélection : à 100 % on ne voit que les pixels, à 0 % que l'image d'origine, et entre les deux un mélange. L'ondulation et les frappes du rythme déforment les deux ensemble. Purement visuel : le son ne change pas. Il part aussi dans la vidéo exportée.</dd>
     <dt>sauver, ouvrir, défauts</dt><dd><b>sauver [ réglages ]</b> enregistre seulement les valeurs des réglages (parcours compris) dans un fichier .json, à réutiliser sur n'importe quelle image. <b>sauver [ projet ]</b> enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection. <b>[ ouvrir ]</b> relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. <b>[ défauts ]</b> revient aux valeurs de départ.</dd>
+    <dt>accroche</dt><dd>Le début de la vidéo <b>[ 9:16 ]</b>, pensé pour Instagram. Elle s'ouvre sur ta photo d'origine, nette, qui fond vers la transformation pendant le premier temps : on voit d'où vient le son, et la vignette de la grille montre le sujet. Le son joue dès le début, la durée reste celle de la boucle. Par-dessus, ce texte court s'affiche la première mesure, blanc sur bande noire, au tiers haut. Tu peux le réécrire (gardé sur cet appareil) ; vide, pas de texte. <b>[ ● ]</b> n'a ni l'un ni l'autre : il reste une boucle pure, pour le montage.</dd>
     <dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ 9:16 ]</b> sur Instagram : quelques mots, la mention du compte et des hashtags. Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ partager ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Tu peux la réécrire : elle est gardée sur cet appareil ; Si tu changes un réglage ou la sélection avant de partager, le bouton redevient <b>[ 9:16 ]</b> pour refaire la vidéo. <b>[ d'origine ]</b> remet le texte de départ. Vide, rien n'est copié.</dd>
     <dt>langue</dt><dd>Affiche la page en français ou en anglais (english). Par défaut, elle suit la langue de l'appareil.</dd>
   </dl>
@@ -313,7 +315,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · c6bf578</p>
+  <p class="ver">version A · b3e84d8</p>
   </div>
 </article>
 <main>
@@ -416,6 +418,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
         <label class="filebtn cmd">ouvrir<input type="file" id="open" accept=".json,application/json"></label>
         <button id="reset" class="cmd">défauts</button>
       </div></div>
+      <div class="row wide"><span>accroche</span><div class="seg"><button id="hookreset" class="cmd">d'origine</button></div></div>
+      <input id="hook" type="text" maxlength="60" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="texte affiché au début de la vidéo verticale">
       <div class="row wide"><span>légende</span><div class="seg"><button id="capreset" class="cmd">d'origine</button></div></div>
       <textarea id="caption" rows="7" spellcheck="false" autocapitalize="off" aria-label="légende copiée avec la vidéo verticale"></textarea>
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
@@ -1350,6 +1354,8 @@ const EN = {
   "ouvrir": "open",
   "défauts": "defaults",
   "légende": "caption",
+  "accroche": "hook",
+  "texte affiché au début de la vidéo verticale": "text shown at the start of the vertical video",
   "d'origine": "original",
   "partager": "share",
   "légende copiée avec la vidéo verticale": "caption copied with the vertical video",
@@ -1440,12 +1446,14 @@ function say(t) { say.fr = t || ""; $("msg").textContent = tr(say.fr); }
    choisit Instagram avant de coller la légende. Il faut ce second appui : le navigateur n'accepte de partager et de
    copier que dans la foulée d'un geste, pas au bout d'un calcul. Sans feuille de partage (ordinateur), la vidéo est
    téléchargée et la légende copiée dès l'appui sur [ 9:16 ]. */
+const HOOK_DEF = "this photo → this sound 🔊";
+function hookText() { const el = $("hook"); return el ? el.value.trim() : ""; }
 const CAP_DEF = "pixels to soundscape patterns \\m/\nmade with @image2saw — free, in your browser (link in bio)\n\n#image2saw #pixelstosound #imagetosound #sonification #audiovisual #generativeart #creativecoding #videoart #glitchart #newmediaart #experimentalmusic #electronicmusic #noisemusic #drone #doom";
 var fitHint = "";   /* consigne affichée après un recadrage, tant que la vidéo n'est pas lancée */
 var shareReady = null, capCopied = false;   /* shareReady : { file, sig, src } quand une vidéo verticale attend d'être partagée */
 /* L'état dont dépend la vidéo : tous les réglages (son, rythme, égaliseur, animation) et la sélection. Dès qu'il
    bouge, la vidéo prête ne correspond plus à la page : le bouton redevient [ 9:16 ] pour la refaire. */
-function shareSig() { return JSON.stringify([P, sel]); }
+function shareSig() { return JSON.stringify([P, sel, hookText()]); }
 function capText() { const el = $("caption"); return el ? el.value.trim() : ""; }
 function copyCaption() { const t = capText(); if (!t || !navigator.clipboard || !navigator.clipboard.writeText) return false; try { navigator.clipboard.writeText(t).catch(() => {}); return true; } catch (e) { return false; } }
 function shareUI() { const b = $("tall"); if (!b) return; b.firstElementChild.textContent = shareReady ? tr("partager") : "9:16"; b.classList.toggle("ready", !!shareReady); }
@@ -2010,7 +2018,35 @@ function mp4Build(v, a) {
 }
 /* Dessine sur la toile du film l'image de la boucle à la position u (0 = début du tour, 1 = fin).
    L'ondulation est calculée à la taille même de la vidéo, point par point : rien n'est agrandi après coup. */
-function filmFrame(u) {
+/* Début de la vidéo verticale, pensé pour Instagram. t : secondes depuis le début du tour.
+   Avant/après : la première image est la photo d'origine, nette (c'est aussi la vignette de la grille) ; elle tient
+   un quart de temps, puis fond vers la transformation sur le reste du premier temps. Le son, lui, joue dès le début :
+   la durée reste celle de la boucle, calée sur les mesures.
+   Accroche : un texte court, blanc sur bande noire pleine (lisible sur photo claire comme sombre), au tiers haut,
+   hors des zones que l'interface d'un Reel recouvre ; il reste la première mesure, puis s'efface. */
+function tallIntro(c, t) {
+  const W = xcan.width, H = xcan.height; let beat = 0.5, bar = 2;
+  if (P.sig !== "libre") { const [a, b] = P.sig.split("/").map(Number); beat = (4 / b) * 60 / P.bpm; bar = a * beat; }
+  beat = Math.min(beat, R.dur / 4); bar = Math.min(bar, R.dur / 2);
+  const k = Math.min(1, Math.max(0, (t / beat - 0.25) / 0.75)), keep = 1 - k * k * (3 - 2 * k);
+  if (keep > 0.003) {
+    c.globalAlpha = keep; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high";
+    c.drawImage(src, sel.x * src.width, sel.y * src.height, Math.max(1, sel.w * src.width), Math.max(1, sel.h * src.height), 0, 0, W, H);
+    c.globalAlpha = 1;
+  }
+  const txt = hookText();
+  if (txt && t < bar) {
+    let fs = Math.round(W / 20); const font = () => "600 " + fs + "px ui-monospace,\"SF Mono\",Menlo,Consolas,\"Liberation Mono\",monospace";
+    c.font = font(); let tw = c.measureText(txt).width; const maxW = W * 0.84;
+    if (tw > maxW) { fs = Math.max(18, Math.floor(fs * maxW / tw)); c.font = font(); tw = c.measureText(txt).width; }
+    const y = H / 3, pad = fs * 0.55;
+    c.globalAlpha = Math.min(1, (bar - t) / 0.3);
+    c.fillStyle = "#000"; c.fillRect((W - tw) / 2 - pad, y - fs * 0.85, tw + 2 * pad, fs * 1.7);
+    c.fillStyle = "#fff"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(txt, W / 2, y + fs * 0.04);
+    c.globalAlpha = 1; c.textAlign = "start"; c.textBaseline = "alphabetic";
+  }
+}
+function filmFrame(u, tall) {
   const W = xcan.width, H = xcan.height, amp = Math.min(1, P.wobble / 100), wavy = amp > 0, bl = Math.min(1, Math.max(0, P.pix / 100));
   RS = R;
   if (wavy) {
@@ -2024,6 +2060,7 @@ function filmFrame(u) {
     if (bl < 1) { xctx.globalAlpha = 1 - bl; xctx.imageSmoothingEnabled = true; xctx.drawImage(src, sel.x * src.width, sel.y * src.height, Math.max(1, sel.w * src.width), Math.max(1, sel.h * src.height), x, y, w, h); xctx.globalAlpha = 1; }
   };
   drawSel(0, 0, W, H);
+  if (tall) tallIntro(xctx, u * R.dur);
 }
 /* Ce que le navigateur sait compresser : l'image en H.264 à 60 images par seconde, sinon 30 (30 d'office pour le
    vertical, cadence des Reels, dont chaque image coûte cher à dessiner), et si possible le son en AAC. Profil de base d'abord : il garde les images dans l'ordre, ce que l'écriture du fichier suppose. */
@@ -2103,7 +2140,7 @@ async function filmOffline(me, base) {
     /* L'image : chaque vue à son instant exact dans le tour. */
     for (let i = 0; i < nf; i++) {
       if (err) throw err; if (gone()) { try { venc.close(); } catch (e) {} me.cancelled = true; return true; }
-      filmFrame(i * tick / total);
+      filmFrame(i * tick / total, me.tall);
       const f = new VideoFrame(xcan, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
       venc.encode(f, { keyFrame: i % fps === 0 }); f.close();
       while (venc.encodeQueueSize > 2 && !err) await sleep(2);
@@ -2525,6 +2562,7 @@ function paint() {
   if (rec && !rec.offline) {
     /* Image filmée (enregistrement en temps réel) : la sélection seule, plein cadre. */
     drawSel(xctx, 0, 0, xcan.width, xcan.height);
+    if (rec.tall && actx) tallIntro(xctx, Math.min(R.dur, Math.max(0, playTime())));
     if (rec.n++ % 12 === 0 && live && actx) say("Enregistrement en temps réel (" + filmWhy + ") : " + Math.min(R.dur, Math.max(0, playTime())).toFixed(1) + " / " + R.dur.toFixed(1) + " s. Garde la page affichée.");
   }
   if (pathPts.length) {
@@ -2713,6 +2751,12 @@ $("tall").addEventListener("click", () => {
   capCopied = copyCaption();   /* ordinateur : la légende part dans le presse-papiers dès cet appui */
   exportVideo(true);
 });
+{ /* L'accroche de la vidéo verticale : même principe que la légende. La changer rend la main au bouton [ 9:16 ]. */
+  const el = $("hook"); let v = null; try { v = localStorage.getItem("image2saw.hook"); } catch (e) {}
+  el.value = v === null ? HOOK_DEF : v;
+  el.addEventListener("input", () => { try { localStorage.setItem("image2saw.hook", el.value); } catch (e) {} shareCheck(); });
+  $("hookreset").addEventListener("click", () => { el.value = HOOK_DEF; try { localStorage.removeItem("image2saw.hook"); } catch (e) {} shareCheck(); });
+}
 { /* La légende : celle d'origine, ou celle que l'artiste a réécrite, gardée sur cet appareil. */
   const el = $("caption"); let v = null; try { v = localStorage.getItem("image2saw.caption"); } catch (e) {}
   el.value = v === null ? CAP_DEF : v;

@@ -237,7 +237,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>wobble</dt><dd>Ripple of the image while it plays, from 0 to 100 %. Raising it mostly widens the area that ripples around the window; the strength grows only a little. The ripple follows the real loudness and pitch of the sound.</dd>
     <dt>pixels</dt><dd>Blend between the pixel version and the original image inside the selection: at 100 % only the pixels show, at 0 % only the original image, with a crossfade in between. The ripple and the hits of the rhythm bend both together. Purely visual: the sound does not change. It also goes into the exported video.</dd>
     <dt>save, open, defaults</dt><dd><b>save [ settings ]</b> stores only the values of the settings (path included) in a .json file, to reuse on any image. <b>save [ project ]</b> stores everything needed to get exactly the same sound and image back: the settings, the image itself (embedded in the file, 1024 points at most on the long side) and the position of the selection frame. <b>[ open ]</b> reads either one: a settings file keeps the current image, a project also restores its image and frame. <b>[ defaults ]</b> returns to the starting values.</dd>
-    <dt>caption</dt><dd>The text that goes with the <b>[ 9:16 ]</b> video on Instagram: a few words, the account mention and hashtags. Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ share ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. You can rewrite it: it is kept on this device; <b>[ original ]</b> restores the starting text. Left empty, nothing is copied.</dd>
+    <dt>caption</dt><dd>The text that goes with the <b>[ 9:16 ]</b> video on Instagram: a few words, the account mention and hashtags. Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ share ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. You can rewrite it: it is kept on this device; If you change a setting or the selection before sharing, the button goes back to <b>[ 9:16 ]</b> so you can make the video again. <b>[ original ]</b> restores the starting text. Left empty, nothing is copied.</dd>
     <dt>language</dt><dd>Shows the page in French (français) or in English. By default it follows the language of the device.</dd>
   </dl>
   <h2>good to know</h2>
@@ -298,7 +298,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>wobble</dt><dd>Ondulation de l'image pendant la lecture, de 0 à 100 %. En montant, c'est surtout la zone qui ondule autour de la fenêtre qui s'élargit ; la force augmente peu. L'ondulation suit le volume et la hauteur réels du son.</dd>
     <dt>pixels</dt><dd>Fondu entre la version en pixels et l'image d'origine dans la sélection : à 100 % on ne voit que les pixels, à 0 % que l'image d'origine, et entre les deux un mélange. L'ondulation et les frappes du rythme déforment les deux ensemble. Purement visuel : le son ne change pas. Il part aussi dans la vidéo exportée.</dd>
     <dt>sauver, ouvrir, défauts</dt><dd><b>sauver [ réglages ]</b> enregistre seulement les valeurs des réglages (parcours compris) dans un fichier .json, à réutiliser sur n'importe quelle image. <b>sauver [ projet ]</b> enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection. <b>[ ouvrir ]</b> relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. <b>[ défauts ]</b> revient aux valeurs de départ.</dd>
-    <dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ 9:16 ]</b> sur Instagram : quelques mots, la mention du compte et des hashtags. Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ partager ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Tu peux la réécrire : elle est gardée sur cet appareil ; <b>[ d'origine ]</b> remet le texte de départ. Vide, rien n'est copié.</dd>
+    <dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ 9:16 ]</b> sur Instagram : quelques mots, la mention du compte et des hashtags. Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ partager ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Tu peux la réécrire : elle est gardée sur cet appareil ; Si tu changes un réglage ou la sélection avant de partager, le bouton redevient <b>[ 9:16 ]</b> pour refaire la vidéo. <b>[ d'origine ]</b> remet le texte de départ. Vide, rien n'est copié.</dd>
     <dt>langue</dt><dd>Affiche la page en français ou en anglais (english). Par défaut, elle suit la langue de l'appareil.</dd>
   </dl>
   <h2>bon à savoir</h2>
@@ -1239,6 +1239,7 @@ function buildControls() {
 const DEFAULTS = Object.assign({}, P);
 
 function changed(liveOnly) {
+  shareCheck();
   const free = P.sig === "libre";
   $("row_bpm").classList.toggle("off", free); $("row_bars").classList.toggle("off", free); $("row_freeDur").classList.toggle("off", !free); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (cam) camTimer();
@@ -1441,11 +1442,15 @@ function say(t) { say.fr = t || ""; $("msg").textContent = tr(say.fr); }
    téléchargée et la légende copiée dès l'appui sur [ 9:16 ]. */
 const CAP_DEF = "pixels to soundscape patterns \\m/\nmade with @image2saw — free, in your browser (link in bio)\n\n#image2saw #pixelstosound #imagetosound #sonification #audiovisual #generativeart #creativecoding #videoart #glitchart #newmediaart #experimentalmusic #electronicmusic #noisemusic #drone #doom";
 var fitHint = "";   /* consigne affichée après un recadrage, tant que la vidéo n'est pas lancée */
-var shareReady = null, capCopied = false;   /* shareReady : { file, R } quand une vidéo verticale attend d'être partagée */
+var shareReady = null, capCopied = false;   /* shareReady : { file, sig, src } quand une vidéo verticale attend d'être partagée */
+/* L'état dont dépend la vidéo : tous les réglages (son, rythme, égaliseur, animation) et la sélection. Dès qu'il
+   bouge, la vidéo prête ne correspond plus à la page : le bouton redevient [ 9:16 ] pour la refaire. */
+function shareSig() { return JSON.stringify([P, sel]); }
 function capText() { const el = $("caption"); return el ? el.value.trim() : ""; }
 function copyCaption() { const t = capText(); if (!t || !navigator.clipboard || !navigator.clipboard.writeText) return false; try { navigator.clipboard.writeText(t).catch(() => {}); return true; } catch (e) { return false; } }
 function shareUI() { const b = $("tall"); if (!b) return; b.firstElementChild.textContent = shareReady ? tr("partager") : "9:16"; b.classList.toggle("ready", !!shareReady); }
-function shareDrop() { if (shareReady) { shareReady = null; shareUI(); } }
+function shareDrop() { if (!shareReady) return; shareReady = null; shareUI(); if (/^(Prête|Partage annulé)/.test(say.fr || "")) say(""); }
+function shareCheck() { if (shareReady && (shareReady.src !== src || shareReady.sig !== shareSig())) shareDrop(); }
 function shareNow() {
   const s = shareReady, ok = copyCaption(); shareReady = null; shareUI();
   navigator.share({ files: [s.file] }).then(() => say(ok ? "Légende copiée : colle-la dans ton post." : ""))
@@ -1581,7 +1586,7 @@ function rhythmChanged() {
 }
 function applyResult(res) {
   const u = playing && R && actx ? (((playTime() % R.dur) + R.dur) % R.dur) / R.dur : 0;
-  res.an = res.an || an; mixRhythm(res); shareDrop();
+  res.an = res.an || an; mixRhythm(res); shareCheck();
   R = res; R.name = imgName; setTrim();
   if (!res.preview) say(res.peak > 0 ? fitHint : "Cette sélection ne produit aucun son : augmente la largeur ou baisse la dynamique.");
   if (playing && !rec) startSource(u * R.dur);
@@ -2119,7 +2124,7 @@ async function filmOffline(me, base) {
   if (me.tall && !dl && navigator.share && navigator.canShare) {
     /* Téléphone : la vidéo verticale attend sur le bouton [ partager ]. */
     let file = null; try { file = new File([bytes], name, { type }); if (!navigator.canShare({ files: [file] })) file = null; } catch (e) { file = null; }
-    if (file) { shareReady = { file, R: R0 }; shareUI(); say("Prête : [ partager ] puis colle la légende."); return true; }
+    if (file) { shareReady = { file, sig: shareSig(), src }; shareUI(); say("Prête : [ partager ] puis colle la légende."); return true; }
   }
   await deliver(name, new Blob([bytes], { type }), null);
   if (me.tall && capCopied && /^Export terminé/.test(say.fr)) say(say.fr + " · légende copiée");
@@ -2701,7 +2706,8 @@ function fitSel(ratio) {
   return true;
 }
 $("tall").addEventListener("click", () => {
-  if (shareReady && !rec) { if (shareReady.R === R) { shareNow(); return; } shareDrop(); }
+  shareCheck();
+  if (shareReady && !rec) { shareNow(); return; }
   if (rec || cam) { exportVideo(true); return; }
   if (fitSel(9 / 16)) return;
   capCopied = copyCaption();   /* ordinateur : la légende part dans le presse-papiers dès cet appui */

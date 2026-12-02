@@ -222,7 +222,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>vividness</dt><dd>A big pixel is the average of everything it covers, and an average of different colours drifts towards grey: hues look alike, and so do the notes. With vividness, the more colourful a point of the photo, the more it weighs in its pixel; at 100 %, the most vivid colour of each pixel almost wins outright. The colour obtained is then brightened: its saturation is pushed up, all the more as the setting is high, without touching true greys. At 0, the plain average. More contrast between hues, so between notes.</dd>
     <dt>spread</dt><dd>Stretches the colours of the grid so that the selection uses the whole register: the lowest hue present slides towards red, the highest towards violet, and the others spread out in between, in rainbow order; likewise the darkest goes towards black and the lightest towards white, so from almost silent to loudest. A photo of a single mood then plays a wide range of notes. The pixels change colour on screen: what you see is still what you hear. A nearly plain image stays nearly plain.</dd>
     <dt>hue</dt><dd>Turns all the colours together around the colour wheel, from 0 to 360°. The notes slide with them, but not as one block: what goes past violet comes back in the low register. The same photo gives several pieces.</dd>
-    <dt>negative</dt><dd>The B-side of the image: light becomes dark, so what was loud falls almost silent and the reverse, and each hue switches to its opposite.</dd>
+    <dt>negative</dt><dd>The B-side of the image, by solarisation. As the setting rises, the lightest tones turn into their negative first, then more and more of the image; at 100 %, the full negative: light becomes dark, so what was loud falls almost silent and the reverse, and each hue switches to its opposite. In between, the image is half positive, half negative, with unexpected colours and notes where the two meet.</dd>
     <dt>edges</dt><dd>The derivative of the grid: flat areas turn black, so silent, and only the places where the image changes light up. At 100 %, only the edges sound, as isolated notes in silence; in between, a blend with the grid. Their colour tells which colours change there.</dd>
     <dt>motion</dt><dd>With the camera only: the difference with the previous picture. What stays still turns black, so silent; what moves lights up and sounds. At 100 %, a still scene is silent and a gesture triggers the sound.</dd>
     <dt>colours</dt><dd>Keeps only 3, 5, 8 or 12 colours in the grid: the pixels are grouped by likeness and each takes the average colour of its group. As many colours, as many notes: the cloud of pitches becomes a chord or a scale, more melodic. <b>all</b> leaves the grid as it is.</dd>
@@ -290,7 +290,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>vivacité</dt><dd>Un gros pixel est la moyenne de tout ce qu'il recouvre, et une moyenne de couleurs différentes tire vers le gris : les teintes se ressemblent, donc les notes aussi. Avec la vivacité, plus un point de la photo est coloré, plus il pèse dans son pixel ; à 100 %, la couleur la plus vive de chaque pixel l'emporte presque seule. La couleur obtenue est ensuite ravivée : sa saturation est poussée vers le haut, d'autant plus que le réglage est fort, sans toucher aux vrais gris. À 0, la moyenne simple. Plus d'écart entre les teintes, donc entre les notes.</dd>
     <dt>étendue</dt><dd>Étire les couleurs de la grille pour que la sélection occupe tout le registre : la teinte la plus grave présente glisse vers le rouge, la plus aiguë vers le violet, les autres se répartissent entre les deux, dans l'ordre de l'arc-en-ciel ; de même le plus sombre va vers le noir et le plus clair vers le blanc, donc du presque muet au plus fort. Une photo d'une seule ambiance joue alors un large éventail de notes. Les pixels changent de couleur à l'écran : ce que tu vois reste ce que tu entends. Une image presque unie reste presque unie.</dd>
     <dt>teinte</dt><dd>Fait tourner toutes les couleurs ensemble sur le cercle des teintes, de 0 à 360°. Les notes glissent avec elles, mais pas d'un bloc : ce qui dépasse le violet repasse par le grave. Une même photo donne plusieurs morceaux.</dd>
-    <dt>négatif</dt><dd>La face B de l'image : le clair devient sombre, donc ce qui chantait fort se tait presque et inversement, et chaque teinte passe à son opposée.</dd>
+    <dt>négatif</dt><dd>La face B de l'image, par solarisation. En montant, les tons les plus clairs passent d'abord en négatif, puis une part de plus en plus grande de l'image ; à 100 %, le négatif complet : le clair devient sombre, donc ce qui chantait fort se tait presque et inversement, et chaque teinte passe à son opposée. Entre les deux, l'image est à moitié positive, à moitié négative, avec des couleurs et des notes inattendues là où les deux se rejoignent.</dd>
     <dt>contours</dt><dd>La dérivée de la grille : les aplats deviennent noirs, donc muets, et seuls les endroits où l'image change s'allument. À 100 %, il ne reste que les contours, des notes isolées dans du silence ; entre les deux, un mélange avec la grille. Leur couleur dit quelles couleurs changent à cet endroit.</dd>
     <dt>mouvement</dt><dd>Avec la caméra seulement : la différence avec l'image précédente. Ce qui ne bouge pas devient noir, donc muet ; ce qui bouge s'allume et sonne. À 100 %, une scène immobile est silencieuse et un geste déclenche le son.</dd>
     <dt>couleurs</dt><dd>Ne garde que 3, 5, 8 ou 12 couleurs dans la grille : les pixels sont regroupés par ressemblance et chacun prend la couleur moyenne de son groupe. Autant de couleurs, autant de notes : le nuage de hauteurs devient un accord ou une gamme, plus mélodique. <b>toutes</b> laisse la grille telle quelle.</dd>
@@ -372,7 +372,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div data-s="vivid"></div>
       <div data-s="spread"></div>
       <div data-s="hue"></div>
-      <div class="row wide"><span>négatif</span><div class="seg" data-seg="neg"></div></div>
+      <div data-s="neg"></div>
       <div data-s="edges"></div>
       <div data-s="motion"></div>
       <div class="row wide"><span>couleurs</span><div class="seg" data-seg="pal"></div></div>
@@ -1153,7 +1153,7 @@ const fmtHz = v => String(Number(v.toFixed(v < 100 ? 2 : v < 1000 ? 1 : 0)));
 /* Réglages retirés de l'interface et figés à leur ancienne valeur par défaut : sommet 50 %, découverte 100 %, dynamique 60 %. */
 const FIXED = { shape: 2.5, disc: 1, dyn: 0.6 };
 
-const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: "0", edges: 0, motion: 0, path: "cycleH", sigma: 15, ring: 0.25, infl: 60,
+const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
   sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
@@ -1166,6 +1166,7 @@ const SLIDERS = {
   vivid:   { label: "vivacité", min: 0, max: 100, step: 1, unit: "%" },
   spread:  { label: "étendue", min: 0, max: 100, step: 1, unit: "%" },
   hue:     { label: "teinte", min: 0, max: 360, step: 1, unit: "°" },
+  neg:     { label: "négatif", min: 0, max: 100, step: 1, unit: "%" },
   edges:   { label: "contours", min: 0, max: 100, step: 1, unit: "%" },
   motion:  { label: "mouvement", min: 0, max: 100, step: 1, unit: "%" },
   sigma:   { label: "largeur", min: 2, max: 100, step: 1, unit: "%", log: true },
@@ -1196,7 +1197,6 @@ const SEGS = {
   path:  [["cycleH", "h-snake"], ["cycleV", "v-snake"], ["pong", "aller-retour"], ["spirale", "spirale"], ["chaos", "chaos"]],
   wave:  [["sine", "sinus"], ["triangle", "triangle"], ["saw", "scie"], ["square", "carré"]],
   pal:   [["0", "toutes"], ["3", "3"], ["5", "5"], ["8", "8"], ["12", "12"]],
-  neg:   [["0", "non"], ["1", "oui"]],
   scale: [["lin", "linéaire"], ["log", "log"]],
   tune:  [["libre", "libre"], ["chromatique", "chromatique"], ["penta", "pentatonique"]],
   sig:   [["3/4", "3/4"], ["4/4", "4/4"], ["5/4", "5/4"], ["6/8", "6/8"], ["7/8", "7/8"], ["libre", "libre"]],
@@ -1439,13 +1439,15 @@ function refreshPixels(tick) {
      couleurs. Ce qu'on voit reste ce qu'on entend. */
   const moving = cam && P.motion > 0;
   if (cam && tick) { camA = camB; camB = moving ? data.slice() : null; }
-  if (moving || P.edges > 0 || P.spread > 0 || P.hue % 360 !== 0 || P.neg === "1" || +P.pal > 0) {
+  if (moving || P.edges > 0 || P.spread > 0 || P.hue % 360 !== 0 || P.neg > 0 || +P.pal > 0) {
     const img = o.createImageData(gw, gh), px = img.data, n = gw * gh; px.set(data);
     if (moving && camA && camA.length === px.length) motionOnly(px, camA, n, Math.min(1, P.motion / 100));
     if (P.edges > 0) edgesOnly(px, gw, gh, Math.min(1, P.edges / 100));
     if (P.spread > 0) spreadColours(px, n, Math.min(1, P.spread / 100));
     if (P.hue % 360 !== 0) turnHue(px, n, (P.hue % 360) / 360);
-    if (P.neg === "1") for (let i = 0; i < 4 * n; i += 4) { px[i] = 255 - px[i]; px[i + 1] = 255 - px[i + 1]; px[i + 2] = 255 - px[i + 2]; }   /* négatif : le clair devient sombre, chaque teinte passe à son opposée */
+    /* Négatif, par solarisation : chaque couleur est inversée seulement là où elle dépasse un seuil, qui descend quand
+       le réglage monte. Au début seuls les tons les plus clairs se retournent ; à 100 %, toute l'image est en négatif. */
+    if (P.neg > 0) { const th = 255 * (1 - Math.min(1, P.neg / 100)); for (let i = 0; i < 4 * n; i += 4) for (let c = 0; c < 3; c++) if (px[i + c] >= th) px[i + c] = 255 - px[i + c]; }
     if (+P.pal > 0) fewColours(px, n, +P.pal);
     o.putImageData(img, 0, 0); data = px;
   }
@@ -1508,8 +1510,6 @@ const EN = {
   "négatif": "negative",
   "contours": "edges",
   "mouvement": "motion",
-  "non": "no",
-  "oui": "yes",
   "couleurs": "colours",
   "toutes": "all",
   "grille": "grid",
@@ -2416,7 +2416,8 @@ function applyParams(data) {
   const p = data && data.reglages; if (!p || typeof p !== "object") { say("Ce fichier ne contient pas de réglages image2saw."); return; }
   /* Un fichier d'avant ces réglages : on lui garde ses couleurs, donc son son. */
   if (!("vivid" in p)) SETTERS.vivid(0); if (!("spread" in p)) SETTERS.spread(0); if (!("pal" in p)) SETTERS.pal("0");
-  if (!("hue" in p)) SETTERS.hue(0); if (!("neg" in p)) SETTERS.neg("0"); if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0);
+  if (!("hue" in p)) SETTERS.hue(0); if (!("neg" in p)) SETTERS.neg(0); else if (typeof p.neg === "string") p.neg = p.neg === "1" ? 100 : 0;   /* négatif a d'abord été un simple oui/non */
+  if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0);
   for (const k in SETTERS) if (k in p && (typeof p[k] === "number" || typeof p[k] === "string")) SETTERS[k](p[k]);
   const s = data.selection;
   if (s && [s.x, s.y, s.w, s.h].every(v => typeof v === "number" && v >= 0 && v <= 1) && s.w >= 0.04 && s.h >= 0.04) sel = { x: Math.min(s.x, 1 - s.w), y: Math.min(s.y, 1 - s.h), w: s.w, h: s.h };

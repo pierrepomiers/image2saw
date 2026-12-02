@@ -66,8 +66,10 @@ canvas{display:block;width:100%;height:min(calc(100vw - 32px),44vh);touch-action
 #msg:empty{display:none}
 /* Commandes en surimpression, dans le coin bas gauche de l'image : lecture / pause, export wav, vidéo. */
 .frame{position:relative;justify-self:center;width:100%}
-.transport{position:absolute;left:0;bottom:0;display:flex;text-shadow:var(--halo)}
-.transport button{font:inherit;min-width:44px;height:38px;padding:0 2px;border:0;background:none;color:#fff;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+/* Un liseré clair très fin et une ombre portée légère détachent l'image nette du fond flou qui l'entoure. */
+#cv{outline:1px solid rgba(255,255,255,.3);outline-offset:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 16px rgba(0,0,0,.4)}
+.transport{position:absolute;left:0;bottom:0;display:flex}
+.transport button{font:inherit;min-width:44px;height:38px;padding:0 2px;border:0;background:none;color:#fff;text-shadow:var(--halo);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .transport button::before{content:"[ ";color:#cfcfcf} .transport button::after{content:" ]";color:#cfcfcf}
 .transport button:focus-visible{outline:1px solid #fff;outline-offset:-3px}
 #play .i-pause,#play[aria-pressed=true] .i-play{display:none}

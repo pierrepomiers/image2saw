@@ -66,8 +66,10 @@ canvas{display:block;width:100%;height:min(calc(100vw - 32px),44vh);touch-action
 #msg:empty{display:none}
 /* Commandes en surimpression, dans le coin bas gauche de l'image : lecture / pause, export wav, vidéo. */
 .frame{position:relative;justify-self:center;width:100%}
-.transport{position:absolute;left:0;bottom:0;display:flex;text-shadow:var(--halo)}
-.transport button{font:inherit;min-width:44px;height:38px;padding:0 2px;border:0;background:none;color:#fff;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+/* Un liseré clair très fin et une ombre portée légère détachent l'image nette du fond flou qui l'entoure. */
+#cv{outline:1px solid rgba(255,255,255,.3);outline-offset:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 16px rgba(0,0,0,.4)}
+.transport{position:absolute;left:0;bottom:0;display:flex}
+.transport button{font:inherit;min-width:44px;height:38px;padding:0 2px;border:0;background:none;color:#fff;text-shadow:var(--halo);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .transport button::before{content:"[ ";color:#cfcfcf} .transport button::after{content:" ]";color:#cfcfcf}
 .transport button:focus-visible{outline:1px solid #fff;outline-offset:-3px}
 #play .i-pause,#play[aria-pressed=true] .i-play{display:none}
@@ -190,7 +192,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><a href="https://github.com/pierrepomiers/image2saw" target="_blank" rel="noopener">https://github.com/pierrepomiers/image2saw</a></p>
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
-<p class="ver">A · b257b7b</p>
+<p class="ver">A · 9c6d59c</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -253,7 +255,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · b257b7b</p>
+  <p class="ver">version A · 9c6d59c</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -314,7 +316,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · b257b7b</p>
+  <p class="ver">version A · 9c6d59c</p>
   </div>
 </article>
 <main>

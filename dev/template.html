@@ -221,6 +221,10 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
     <dt>vividness</dt><dd>A big pixel is the average of everything it covers, and an average of different colours drifts towards grey: hues look alike, and so do the notes. With vividness, the more colourful a point of the photo, the more it weighs in its pixel; at 100 %, the most vivid colour of each pixel almost wins outright. At 0, the plain average. More contrast between hues, so between notes.</dd>
     <dt>spread</dt><dd>Stretches the colours of the grid so that the selection uses the whole register: the lowest hue present slides towards red, the highest towards violet, and the others spread out in between, in rainbow order; likewise the darkest goes towards black and the lightest towards white, so from almost silent to loudest. A photo of a single mood then plays a wide range of notes. The pixels change colour on screen: what you see is still what you hear. A nearly plain image stays nearly plain.</dd>
+    <dt>hue</dt><dd>Turns all the colours together around the colour wheel, from 0 to 360°. The notes slide with them, but not as one block: what goes past violet comes back in the low register. The same photo gives several pieces.</dd>
+    <dt>negative</dt><dd>The B-side of the image: light becomes dark, so what was loud falls almost silent and the reverse, and each hue switches to its opposite.</dd>
+    <dt>edges</dt><dd>The derivative of the grid: flat areas turn black, so silent, and only the places where the image changes light up. At 100 %, only the edges sound, as isolated notes in silence; in between, a blend with the grid. Their colour tells which colours change there.</dd>
+    <dt>motion</dt><dd>With the camera only: the difference with the previous picture. What stays still turns black, so silent; what moves lights up and sounds. At 100 %, a still scene is silent and a gesture triggers the sound.</dd>
     <dt>colours</dt><dd>Keeps only 3, 5, 8 or 12 colours in the grid: the pixels are grouped by likeness and each takes the average colour of its group. As many colours, as many notes: the cloud of pitches becomes a chord or a scale, more melodic. <b>all</b> leaves the grid as it is.</dd>
     <dt>path</dt><dd>Path of the window. Step through the five paths with &lt; and &gt;. h-snake and v-snake snake through every pixel once, by rows or by columns. pong goes there and back. spiral winds to the centre and back out. chaos wanders at random from one pixel to a neighbour, still crossing every pixel once before it loops; [ another ] draws another random path.</dd>
     <dt>width</dt><dd>Width of the window, as a share of the area. Around 50 %, nearly every pixel sings at once.</dd>
@@ -285,6 +289,10 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
     <dt>vivacité</dt><dd>Un gros pixel est la moyenne de tout ce qu'il recouvre, et une moyenne de couleurs différentes tire vers le gris : les teintes se ressemblent, donc les notes aussi. Avec la vivacité, plus un point de la photo est coloré, plus il pèse dans son pixel ; à 100 %, la couleur la plus vive de chaque pixel l'emporte presque seule. À 0, la moyenne simple. Plus d'écart entre les teintes, donc entre les notes.</dd>
     <dt>étendue</dt><dd>Étire les couleurs de la grille pour que la sélection occupe tout le registre : la teinte la plus grave présente glisse vers le rouge, la plus aiguë vers le violet, les autres se répartissent entre les deux, dans l'ordre de l'arc-en-ciel ; de même le plus sombre va vers le noir et le plus clair vers le blanc, donc du presque muet au plus fort. Une photo d'une seule ambiance joue alors un large éventail de notes. Les pixels changent de couleur à l'écran : ce que tu vois reste ce que tu entends. Une image presque unie reste presque unie.</dd>
+    <dt>teinte</dt><dd>Fait tourner toutes les couleurs ensemble sur le cercle des teintes, de 0 à 360°. Les notes glissent avec elles, mais pas d'un bloc : ce qui dépasse le violet repasse par le grave. Une même photo donne plusieurs morceaux.</dd>
+    <dt>négatif</dt><dd>La face B de l'image : le clair devient sombre, donc ce qui chantait fort se tait presque et inversement, et chaque teinte passe à son opposée.</dd>
+    <dt>contours</dt><dd>La dérivée de la grille : les aplats deviennent noirs, donc muets, et seuls les endroits où l'image change s'allument. À 100 %, il ne reste que les contours, des notes isolées dans du silence ; entre les deux, un mélange avec la grille. Leur couleur dit quelles couleurs changent à cet endroit.</dd>
+    <dt>mouvement</dt><dd>Avec la caméra seulement : la différence avec l'image précédente. Ce qui ne bouge pas devient noir, donc muet ; ce qui bouge s'allume et sonne. À 100 %, une scène immobile est silencieuse et un geste déclenche le son.</dd>
     <dt>couleurs</dt><dd>Ne garde que 3, 5, 8 ou 12 couleurs dans la grille : les pixels sont regroupés par ressemblance et chacun prend la couleur moyenne de son groupe. Autant de couleurs, autant de notes : le nuage de hauteurs devient un accord ou une gamme, plus mélodique. <b>toutes</b> laisse la grille telle quelle.</dd>
     <dt>parcours</dt><dd>Trajet de la fenêtre. On passe d'un parcours à l'autre avec &lt; et &gt;. h-snake et v-snake serpentent une fois par chaque pixel, par lignes ou par colonnes. aller-retour va au bout et revient. spirale s'enroule jusqu'au centre et en ressort. chaos erre au hasard d'un pixel à son voisin, en passant quand même une fois par chaque pixel avant de boucler ; [ autre ] tire un autre trajet au hasard.</dd>
     <dt>largeur</dt><dd>Largeur de la fenêtre, en part de la zone. Vers 50 %, presque tous les pixels chantent en même temps.</dd>
@@ -363,6 +371,10 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div data-s="grid"></div>
       <div data-s="vivid"></div>
       <div data-s="spread"></div>
+      <div data-s="hue"></div>
+      <div class="row wide"><span>négatif</span><div class="seg" data-seg="neg"></div></div>
+      <div data-s="edges"></div>
+      <div data-s="motion"></div>
       <div class="row wide"><span>couleurs</span><div class="seg" data-seg="pal"></div></div>
     </section>
     <section>
@@ -1141,7 +1153,7 @@ const fmtHz = v => String(Number(v.toFixed(v < 100 ? 2 : v < 1000 ? 1 : 0)));
 /* Réglages retirés de l'interface et figés à leur ancienne valeur par défaut : sommet 50 %, découverte 100 %, dynamique 60 %. */
 const FIXED = { shape: 2.5, disc: 1, dyn: 0.6 };
 
-const P = { silence: 0, grid: 16, vivid: 50, spread: 0, pal: "0", path: "cycleH", sigma: 15, ring: 0.25, infl: 60,
+const P = { silence: 0, grid: 16, vivid: 50, spread: 0, pal: "0", hue: 0, neg: "0", edges: 0, motion: 0, path: "cycleH", sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
   sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
@@ -1153,6 +1165,9 @@ const SLIDERS = {
   grid:    { label: "résolution", min: 1, max: 64, step: 1, unit: "px" },
   vivid:   { label: "vivacité", min: 0, max: 100, step: 1, unit: "%" },
   spread:  { label: "étendue", min: 0, max: 100, step: 1, unit: "%" },
+  hue:     { label: "teinte", min: 0, max: 360, step: 1, unit: "°" },
+  edges:   { label: "contours", min: 0, max: 100, step: 1, unit: "%" },
+  motion:  { label: "mouvement", min: 0, max: 100, step: 1, unit: "%" },
   sigma:   { label: "largeur", min: 2, max: 100, step: 1, unit: "%", log: true },
   ring:    { label: "résonance", min: 0, max: 2, step: 0.01, unit: "s", log: true, off: 0.05 },
   infl:    { label: "influence", min: 0, max: 100, step: 1, unit: "%" },
@@ -1181,6 +1196,7 @@ const SEGS = {
   path:  [["cycleH", "h-snake"], ["cycleV", "v-snake"], ["pong", "aller-retour"], ["spirale", "spirale"], ["chaos", "chaos"]],
   wave:  [["sine", "sinus"], ["triangle", "triangle"], ["saw", "scie"], ["square", "carré"]],
   pal:   [["0", "toutes"], ["3", "3"], ["5", "5"], ["8", "8"], ["12", "12"]],
+  neg:   [["0", "non"], ["1", "oui"]],
   scale: [["lin", "linéaire"], ["log", "log"]],
   tune:  [["libre", "libre"], ["chromatique", "chromatique"], ["penta", "pentatonique"]],
   sig:   [["3/4", "3/4"], ["4/4", "4/4"], ["5/4", "5/4"], ["6/8", "6/8"], ["7/8", "7/8"], ["libre", "libre"]],
@@ -1300,6 +1316,19 @@ function loadURL(url, name, keepSel) {
   im.onerror = () => say("Cette image n'a pas pu être lue. Essaie un JPEG ou un PNG.");
   im.src = url;
 }
+/* Couleur ↔ teinte, saturation, clarté (toutes de 0 à 1 ; rouge, vert, bleu de 0 à 255). */
+function rgbHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
+  let h = 0; if (d > 1e-6) { h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; }
+  return [h, d < 1e-6 ? 0 : Math.min(1, d / (1 - Math.abs(2 * l - 1) + 1e-6)), l];
+}
+function hslRgb(h, s, l) {
+  h = ((h % 1) + 1) % 1;
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h * 6) % 2 - 1)), m = l - c / 2, k = Math.floor(h * 6) % 6;
+  const v = k === 0 ? [c, x, 0] : k === 1 ? [x, c, 0] : k === 2 ? [0, c, x] : k === 3 ? [0, x, c] : k === 4 ? [x, 0, c] : [c, 0, x];
+  return [255 * (v[0] + m), 255 * (v[1] + m), 255 * (v[2] + m)];
+}
 /* Étendue : étire les couleurs de la grille pour que la sélection occupe tout le registre. La teinte la plus grave
    présente glisse vers le rouge, la plus aiguë vers le violet, les autres se répartissent entre les deux (dans l'ordre
    de l'arc-en-ciel, celui des notes) ; de même le plus sombre vers le noir et le plus clair vers le blanc, donc du
@@ -1308,21 +1337,43 @@ function loadURL(url, name, keepSel) {
 function spreadColours(px, n, a) {
   const H = new Float32Array(n), S = new Float32Array(n), L = new Float32Array(n), ts = [];
   for (let i = 0; i < n; i++) {
-    const r = px[4 * i] / 255, g = px[4 * i + 1] / 255, b = px[4 * i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
-    let h = 0; if (d > 1e-6) { h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; }
-    H[i] = h; L[i] = l; S[i] = d < 1e-6 ? 0 : Math.min(1, d / (1 - Math.abs(2 * l - 1) + 1e-6));
-    if (d > 0.1) ts.push(hueToPitch(h));
+    const [h, sat, l] = rgbHsl(px[4 * i], px[4 * i + 1], px[4 * i + 2]); H[i] = h; S[i] = sat; L[i] = l;
+    if ((1 - Math.abs(2 * l - 1)) * sat > 0.1) ts.push(hueToPitch(h));
   }
   const range = arr => { const v = Array.from(arr).sort((x, y) => x - y), q = f => v[Math.min(v.length - 1, Math.max(0, Math.round(f * (v.length - 1))))]; return [q(0.03), q(0.97)]; };
   const [l0, l1] = range(L), gl = l1 - l0 > 0.004 ? Math.min(8, 0.9 / (l1 - l0)) : 1, lm = (l0 + l1) / 2;
   let gt = 1, tm = 0.5; if (ts.length > 1) { const [t0, t1] = range(ts); if (t1 - t0 > 0.004) { gt = Math.min(8, 1 / (t1 - t0)); tm = (t0 + t1) / 2; } }
   for (let i = 0; i < n; i++) {
     const l = L[i] + a * (Math.min(1, Math.max(0, 0.5 + gl * (L[i] - lm))) - L[i]);
-    const t = hueToPitch(H[i]), tn = t + a * (Math.min(1, Math.max(0, 0.5 + gt * (t - tm))) - t), h = H[i] <= 0.83 ? 0.83 * tn : 1 - 0.17 * tn;
-    const c = (1 - Math.abs(2 * l - 1)) * S[i], x = c * (1 - Math.abs((h * 6) % 2 - 1)), m = l - c / 2, k = Math.floor(h * 6) % 6;
-    const rgb = k === 0 ? [c, x, 0] : k === 1 ? [x, c, 0] : k === 2 ? [0, c, x] : k === 3 ? [0, x, c] : k === 4 ? [x, 0, c] : [c, 0, x];
-    px[4 * i] = 255 * (rgb[0] + m); px[4 * i + 1] = 255 * (rgb[1] + m); px[4 * i + 2] = 255 * (rgb[2] + m);
+    const t = hueToPitch(H[i]), tn = t + a * (Math.min(1, Math.max(0, 0.5 + gt * (t - tm))) - t), c = hslRgb(H[i] <= 0.83 ? 0.83 * tn : 1 - 0.17 * tn, S[i], l);
+    px[4 * i] = c[0]; px[4 * i + 1] = c[1]; px[4 * i + 2] = c[2];
   }
+}
+/* Teinte : fait tourner toutes les couleurs ensemble sur le cercle des teintes (turn : part de tour, de 0 à 1). Les
+   notes glissent avec elles, mais pas d'un bloc : ce qui dépasse le violet repasse par le grave. */
+function turnHue(px, n, turn) {
+  for (let i = 0; i < n; i++) { const [h, sat, l] = rgbHsl(px[4 * i], px[4 * i + 1], px[4 * i + 2]), c = hslRgb(h + turn, sat, l); px[4 * i] = c[0]; px[4 * i + 1] = c[1]; px[4 * i + 2] = c[2]; }
+}
+/* Contours : la dérivée de la grille. Pour chaque pixel et chaque couleur, on mesure la pente vers ses voisins (filtre
+   de Sobel) : un aplat donne du noir, donc du silence, un bord s'allume, et sa couleur dit quelles couleurs changent
+   à cet endroit. Le bord le plus fort est ramené au blanc (99e centile). a : fondu entre la grille (0) et ses
+   contours seuls (1). */
+function edgesOnly(px, gw, gh, a) {
+  const n = gw * gh; if (n < 4) return;
+  const src0 = new Float32Array(4 * n); src0.set(px);
+  const at = (x, y, c) => src0[4 * (Math.min(gh - 1, Math.max(0, y)) * gw + Math.min(gw - 1, Math.max(0, x))) + c], D = new Float32Array(3 * n);
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) for (let c = 0; c < 3; c++) {
+    const gx = at(x + 1, y - 1, c) + 2 * at(x + 1, y, c) + at(x + 1, y + 1, c) - at(x - 1, y - 1, c) - 2 * at(x - 1, y, c) - at(x - 1, y + 1, c);
+    const gy = at(x - 1, y + 1, c) + 2 * at(x, y + 1, c) + at(x + 1, y + 1, c) - at(x - 1, y - 1, c) - 2 * at(x, y - 1, c) - at(x + 1, y - 1, c);
+    D[3 * (y * gw + x) + c] = Math.hypot(gx, gy);
+  }
+  const top = Array.from(D).sort((p, q) => p - q)[Math.min(3 * n - 1, Math.round(0.99 * (3 * n - 1)))] || 1;
+  for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { const o0 = src0[4 * i + c]; px[4 * i + c] = o0 + a * (Math.min(255, 255 * D[3 * i + c] / top) - o0); }
+}
+/* Mouvement (caméra) : la différence avec l'image précédente. Ce qui n'a pas bougé devient noir, donc muet ; ce qui
+   bouge s'allume, d'autant plus que le changement est fort. a : fondu entre l'image (0) et le mouvement seul (1). */
+function motionOnly(px, prev, n, a) {
+  for (let i = 0; i < 4 * n; i += 4) for (let c = 0; c < 3; c++) { const o0 = px[i + c]; px[i + c] = o0 + a * (Math.min(255, 4 * Math.abs(o0 - prev[i + c])) - o0); }
 }
 /* Couleurs : ne garde que k couleurs dans la grille, donc k notes. Les pixels sont regroupés par ressemblance (k-moyennes,
    départ réparti du plus sombre au plus clair pour donner toujours le même résultat) et chacun prend la
@@ -1344,7 +1395,8 @@ function fewColours(px, n, k) {
   for (let i = 0; i < n; i++) { const j = own[i]; px[4 * i] = C[3 * j]; px[4 * i + 1] = C[3 * j + 1]; px[4 * i + 2] = C[3 * j + 2]; }
 }
 const vcan = document.createElement("canvas");   /* la sélection relue plus finement, pour la vivacité */
-function refreshPixels() {
+let camA = null, camB = null;   /* la grille de l'image précédente de la caméra, et celle de l'image en cours, pour « mouvement » */
+function refreshPixels(tick) {
   if (!src.width) return;
   const aw = sel.w * src.width, ah = sel.h * src.height;
   /* Le petit côté est arrondi au nombre pair le plus proche quand c'est possible : le serpentin peut alors se refermer en passant une seule fois par pixel. */
@@ -1380,11 +1432,18 @@ function refreshPixels() {
     }
     o.putImageData(img, 0, 0); data = out;
   }
-  /* Étendue puis couleurs : deux retouches de la grille elle-même. Ce qu'on voit reste ce qu'on entend. */
-  if (P.spread > 0 || +P.pal > 0) {
-    const img = o.createImageData(gw, gh), px = img.data; px.set(data);
-    if (P.spread > 0) spreadColours(px, gw * gh, Math.min(1, P.spread / 100));
-    if (+P.pal > 0) fewColours(px, gw * gh, +P.pal);
+  /* Les retouches de la grille elle-même, dans cet ordre : mouvement (caméra), contours, étendue, teinte, négatif,
+     couleurs. Ce qu'on voit reste ce qu'on entend. */
+  const moving = cam && P.motion > 0;
+  if (cam && tick) { camA = camB; camB = moving ? data.slice() : null; }
+  if (moving || P.edges > 0 || P.spread > 0 || P.hue % 360 !== 0 || P.neg === "1" || +P.pal > 0) {
+    const img = o.createImageData(gw, gh), px = img.data, n = gw * gh; px.set(data);
+    if (moving && camA && camA.length === px.length) motionOnly(px, camA, n, Math.min(1, P.motion / 100));
+    if (P.edges > 0) edgesOnly(px, gw, gh, Math.min(1, P.edges / 100));
+    if (P.spread > 0) spreadColours(px, n, Math.min(1, P.spread / 100));
+    if (P.hue % 360 !== 0) turnHue(px, n, (P.hue % 360) / 360);
+    if (P.neg === "1") for (let i = 0; i < 4 * n; i += 4) { px[i] = 255 - px[i]; px[i + 1] = 255 - px[i + 1]; px[i + 2] = 255 - px[i + 2]; }   /* négatif : le clair devient sombre, chaque teinte passe à son opposée */
+    if (+P.pal > 0) fewColours(px, n, +P.pal);
     o.putImageData(img, 0, 0); data = px;
   }
   an = analyse(data, gw, gh); an.rgba = data;
@@ -1442,6 +1501,12 @@ const EN = {
   "légende": "caption",
   "vivacité": "vividness",
   "étendue": "spread",
+  "teinte": "hue",
+  "négatif": "negative",
+  "contours": "edges",
+  "mouvement": "motion",
+  "non": "no",
+  "oui": "yes",
   "couleurs": "colours",
   "toutes": "all",
   "grille": "grid",
@@ -2348,6 +2413,7 @@ function applyParams(data) {
   const p = data && data.reglages; if (!p || typeof p !== "object") { say("Ce fichier ne contient pas de réglages image2saw."); return; }
   /* Un fichier d'avant ces réglages : on lui garde ses couleurs, donc son son. */
   if (!("vivid" in p)) SETTERS.vivid(0); if (!("spread" in p)) SETTERS.spread(0); if (!("pal" in p)) SETTERS.pal("0");
+  if (!("hue" in p)) SETTERS.hue(0); if (!("neg" in p)) SETTERS.neg("0"); if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0);
   for (const k in SETTERS) if (k in p && (typeof p[k] === "number" || typeof p[k] === "string")) SETTERS[k](p[k]);
   const s = data.selection;
   if (s && [s.x, s.y, s.w, s.h].every(v => typeof v === "number" && v >= 0 && v <= 1) && s.w >= 0.04 && s.h >= 0.04) sel = { x: Math.min(s.x, 1 - s.w), y: Math.min(s.y, 1 - s.h), w: s.w, h: s.h };
@@ -2463,7 +2529,7 @@ async function startCam(facing) {
     try { const zc = cam.track.getCapabilities && cam.track.getCapabilities().zoom; if (zc && zc.max > zc.min && zc.min > 0) cam.zcap = zc; } catch (e) {}
     node.port.onmessage = e => { if (cam) { cam.rms = e.data.rms; cam.ref = e.data; } };
     playing = cam.on; imgName = "camera"; say("");
-    setText($("cam"), "figer"); $("flip").hidden = false; $("row_fps").hidden = false; $("row_zoom").hidden = false; document.body.classList.add("live"); setPlayUI(); setTrim();
+    setText($("cam"), "figer"); $("flip").hidden = false; $("row_fps").hidden = false; $("row_zoom").hidden = false; $("row_motion").hidden = false; document.body.classList.add("live"); setPlayUI(); setTrim();
     if (meter) { meter.pw = 0; meter.pk = 0; } if (!keep) { trim = Math.min(trim, 0.4); trimNode.gain.setTargetAtTime(trim, actx.currentTime, 0.02); }
     cam.lvT = setInterval(camLevel, 50); camTick(); camTimer();
   } catch (e) { stream.getTracks().forEach(tr => tr.stop()); say("Le moteur en direct n'a pas pu démarrer dans ce navigateur."); }
@@ -2504,7 +2570,7 @@ function camTick() {
   if (c.zcap) { hz = Math.min(z, c.zcap.max / c.zcap.min); if (c.hz !== hz) { c.hz = hz; c.track.applyConstraints({ advanced: [{ zoom: c.zcap.min * hz }] }).catch(() => { c.zcap = null; }); } }
   z /= hz; const cw = v.videoWidth / z, ch = v.videoHeight / z;
   src.getContext("2d").drawImage(v, (v.videoWidth - cw) / 2, (v.videoHeight - ch) / 2, cw, ch, 0, 0, w, h);
-  refreshPixels();
+  refreshPixels(true);
   /* Silence en direct : l'image change sans cesse, donc la porte aussi. On glisse de l'ancienne vers la nouvelle
      en quelques images, pour que les silences ne sautent pas d'un endroit à l'autre. */
   const wkey = gw + "x" + gh + P.path + P.seed + "/" + P.silence;
@@ -2547,7 +2613,7 @@ function camHead() {
 function stopCam(quiet) {
   const c = cam; if (!c) return;
   clearInterval(c.timer); clearInterval(c.lvT); c.stream.getTracks().forEach(tr => tr.stop()); try { c.node.port.postMessage({ cfg: Object.assign({}, c.cfg, { on: false }) }); c.node.disconnect(); } catch (e) {}
-  cam = null; setText($("cam"), "caméra"); $("flip").hidden = true; $("row_fps").hidden = true; $("row_zoom").hidden = true; document.body.classList.remove("live");
+  cam = null; setText($("cam"), "caméra"); $("flip").hidden = true; $("row_fps").hidden = true; $("row_zoom").hidden = true; $("row_motion").hidden = true; camA = camB = null; document.body.classList.remove("live");
   if (!quiet) changed(false);   /* la dernière image devient l'image de travail : la boucle se calcule, et la lecture reprend dessus */
 }
 
@@ -2897,7 +2963,7 @@ $("pathnext").addEventListener("click", () => stepPath(1));
 $("rnew").addEventListener("click", () => { P.rseed = P.rseed % 9999 + 1; rhythmChanged(); });   /* un autre motif tiré de la même image */
 $("reroll").addEventListener("click", () => { P.seed = P.seed % 9999 + 1; changed(false); });   /* un autre tirage du chaos */
 setPath(P.path, true); paintDeath();
-$("row_fps").hidden = true; $("row_zoom").hidden = true;
+$("row_fps").hidden = true; $("row_zoom").hidden = true; $("row_motion").hidden = true;
 if (camSupported()) $("cam").hidden = false;
 $("cam").addEventListener("click", () => { if (cam) stopCam(); else startCam("environment"); });
 $("flip").addEventListener("click", () => { if (cam) startCam(cam.facing === "user" ? "environment" : "user"); });

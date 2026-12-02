@@ -244,7 +244,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>good to know</h2>
   <ul>
     <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
-    <li>The video is built by the page itself, like the .wav: each frame is drawn at its exact moment and at the very size of the video, with the sound already computed. [ ● ] runs at 60 frames per second; [ 9:16 ] at 30, the rate of Reels, because its frames are larger and several turns are computed: on a phone, allow a few times the length of the loop. The [ ● ] file lasts exactly one loop (the [ 9:16 ] one, a whole number of loops), and its end joins its start with no fade and no silence: laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
+    <li>The video is built by the page itself, like the .wav: each frame is drawn at its exact moment and at the very size of the video, with the sound already computed. [ ● ] runs at 60 frames per second; [ 9:16 ] at 30, the rate of Reels, because its frames are larger and several turns are computed: on a phone, allow a few times the length of the loop. The [ ● ] file lasts exactly one loop, and its end joins its start with no fade and no silence (the [ 9:16 ] one lasts a whole number of loops, with a very short fade at the start and at the end, because a Reel is restarted by the player): laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
     <li>The top bar shows the loop length and the size of the selection in pixels. When computing the sound takes more than half a second, a progress bar replaces it for that time.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
@@ -305,7 +305,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>bon à savoir</h2>
   <ul>
     <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
-    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : chaque image est dessinée à son instant exact et à la taille même de la vidéo, avec le son déjà calculé. [ ● ] tourne à 60 images par seconde ; [ 9:16 ] à 30, la cadence des Reels, car ses images sont plus grandes et plusieurs tours sont calculés : sur téléphone, compte quelques fois la durée de la boucle. Le fichier de [ ● ] dure exactement un tour de boucle (celui de [ 9:16 ], un nombre entier de tours), et sa fin se raccorde à son début sans fondu ni silence : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
+    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : chaque image est dessinée à son instant exact et à la taille même de la vidéo, avec le son déjà calculé. [ ● ] tourne à 60 images par seconde ; [ 9:16 ] à 30, la cadence des Reels, car ses images sont plus grandes et plusieurs tours sont calculés : sur téléphone, compte quelques fois la durée de la boucle. Le fichier de [ ● ] dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence (celui de [ 9:16 ] dure un nombre entier de tours, avec un fondu très court au début et à la fin, car un Reel est relancé par le lecteur) : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels. Quand le calcul du son dure plus d'une demi-seconde, une barre de progression le remplace le temps du calcul.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
@@ -2061,18 +2061,18 @@ function filmFrame(u, intro, spk) {
    opacité (il s'efface en fondu à la fin de son temps d'affichage). */
 function filmSpeaker(c, k0, alpha) {
   const W = xcan.width, H = xcan.height;
-  /* Une croix quand le son se tait, puis une, deux ou trois ondes selon le volume du moment. Blanc, sans fond, avec le même halo sombre que les titres
-     de sections (les quatre ombres de --halo, à l'échelle). */
+  /* Une croix quand le son se tait, puis une, deux ou trois ondes selon le volume du moment. Blanc, sans fond. */
   if (!R.envMax) { let mx = -1e9, mn = 1e9; for (let q = 0; q < R.env.length; q++) { if (R.env[q] > mx) mx = R.env[q]; if (R.env[q] < mn) mn = R.env[q]; } R.envMax = mx; R.envMin = mn; }
   const lvl = Math.min(1, Math.max(0, (R.env[k0] - R.envMin) / Math.max(1e-9, R.envMax - R.envMin))), n = lvl < 0.08 ? 0 : lvl < 0.4 ? 1 : lvl < 0.72 ? 2 : 3;
-  const u = W / 152, z = u * 0.75, x0 = W / 2 - 9.5 * u, cy = H / 2;   /* u : l'unité du dessin ; le tout fait 19 u de large, un huitième de l'image */
+  const u = W / 152, x0 = W / 2 - 9.5 * u, cy = H / 2;   /* u : l'unité du dessin ; le tout fait 19 u de large, un huitième de l'image */
   c.save(); c.globalAlpha = alpha; c.fillStyle = "#fff"; c.strokeStyle = "#fff"; c.lineWidth = 1.25 * u; c.lineCap = "round"; c.lineJoin = "round";
   const draw = () => {
     c.beginPath(); c.moveTo(x0, cy - 3 * u); c.lineTo(x0 + 4 * u, cy - 3 * u); c.lineTo(x0 + 9 * u, cy - 7 * u); c.lineTo(x0 + 9 * u, cy + 7 * u); c.lineTo(x0 + 4 * u, cy + 3 * u); c.lineTo(x0, cy + 3 * u); c.closePath(); c.fill();
     if (!n) { c.beginPath(); c.moveTo(x0 + 12.5 * u, cy - 2.5 * u); c.lineTo(x0 + 17.5 * u, cy + 2.5 * u); c.moveTo(x0 + 17.5 * u, cy - 2.5 * u); c.lineTo(x0 + 12.5 * u, cy + 2.5 * u); c.stroke(); }
     for (let q = 0; q < n; q++) { c.beginPath(); c.arc(x0 + 9 * u, cy, (3.2 + 2.9 * q) * u, -0.62, 0.62); c.stroke(); }
   };
-  for (const [col, blur, dy] of [["rgba(0,0,0,.5)", 7 * z, z], ["rgba(0,0,0,.85)", 4 * z, 0], ["#000", 2 * z, 0], ["#000", z, 0]]) { c.shadowColor = col; c.shadowBlur = blur; c.shadowOffsetY = dy; draw(); }
+  /* Une seule ombre, douce et légère, comme celle des pictogrammes qu'Instagram pose sur la vidéo. */
+  c.shadowColor = "rgba(0,0,0,.4)"; c.shadowBlur = 1.5 * u; c.shadowOffsetY = 0.15 * u; draw();
   c.shadowColor = "rgba(0,0,0,0)"; c.shadowBlur = 0; c.shadowOffsetY = 0; draw();   /* un dernier passage sans ombre : le blanc reste plein, sans gris à l'intérieur */
   c.restore();
 }
@@ -2156,6 +2156,10 @@ async function filmOffline(me, base) {
      sert de modèle à tous les suivants. */
   const spkEnd = me.tall ? SPK_PART * turns * n0 / SR : 0, drawn = me.tall ? Math.min(turns, Math.floor(spkEnd / (n0 / SR)) + 2) : 1;
   if (turns > 1) { const L = new Float32Array(turns * n0), Rr = new Float32Array(turns * n0); for (let q = 0; q < turns; q++) { L.set(au.L, q * n0); Rr.set(au.R, q * n0); } au.L = L; au.R = Rr; }
+  /* Vertical : un fondu de 80 ms à l'ouverture et à la fin. Un Reel n'est pas monté bout à bout, il est lancé puis
+     relancé par le lecteur, et démarrer en pleine onde s'y entend comme un petit grésillement. [ ● ], fait pour le
+     montage, garde son son brut. (au.L et au.R sont ici des copies, la boucle écoutée n'est pas touchée.) */
+  if (me.tall) { const nfd = Math.min(n0 >> 2, Math.round(0.08 * SR)), NN = au.L.length; for (let j = 0; j < nfd; j++) { const g = 0.5 - 0.5 * Math.cos(Math.PI * (j + 0.5) / nfd); au.L[j] *= g; au.R[j] *= g; au.L[NN - 1 - j] *= g; au.R[NN - 1 - j] *= g; } }
   /* Chaque tour compte le même nombre d'images et dure exactement la boucle : sa dernière image absorbe l'écart. */
   const N = au.L.length, TS = 90000, fps = cfg.fps, tick = TS / fps, total = Math.round(n0 * TS / SR), nfT = Math.max(1, Math.round(n0 / SR * fps)), nf = nfT * drawn;
   let err = null, avcC = null; const vs = [];

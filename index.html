@@ -190,7 +190,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><a href="https://github.com/pierrepomiers/image2saw" target="_blank" rel="noopener">https://github.com/pierrepomiers/image2saw</a></p>
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
-<p class="ver">A · c37380a</p>
+<p class="ver">A · 062645b</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -253,7 +253,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, function, sound, drm&amp;bss, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · c37380a</p>
+  <p class="ver">version A · 062645b</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -314,7 +314,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, fonction, son, drm&amp;bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · c37380a</p>
+  <p class="ver">version A · 062645b</p>
   </div>
 </article>
 <main>
@@ -2058,14 +2058,15 @@ function filmFrame(u, intro) {
        de sections (les quatre ombres de --halo, à l'échelle). */
     if (!R.envMax) { let mx = -1e9, mn = 1e9; for (let q = 0; q < R.env.length; q++) { if (R.env[q] > mx) mx = R.env[q]; if (R.env[q] < mn) mn = R.env[q]; } R.envMax = mx; R.envMin = mn; }
     const lvl = Math.min(1, Math.max(0, (R.env[k0] - R.envMin) / Math.max(1e-9, R.envMax - R.envMin))), n = lvl < 0.08 ? 0 : lvl < 0.4 ? 1 : lvl < 0.72 ? 2 : 3;
-    const u = W / 170, z = u * 0.75, x0 = W / 2 - 9.5 * u, cy = H / 2;   /* u : l'unité du dessin ; le tout fait 19 u de large, un neuvième de l'image */
+    const u = W / 152, z = u * 0.75, x0 = W / 2 - 9.5 * u, cy = H / 2;   /* u : l'unité du dessin ; le tout fait 19 u de large, un huitième de l'image */
     c.save(); c.globalAlpha = 1 - end; c.fillStyle = "#fff"; c.strokeStyle = "#fff"; c.lineWidth = 1.25 * u; c.lineCap = "round"; c.lineJoin = "round";
     const draw = () => {
-      c.beginPath(); c.moveTo(x0, cy - 3 * u); c.lineTo(x0 + 4 * u, cy - 3 * u); c.lineTo(x0 + 9 * u, cy - 7 * u); c.lineTo(x0 + 9 * u, cy + 7 * u); c.lineTo(x0 + 4 * u, cy + 3 * u); c.lineTo(x0, cy + 3 * u); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(x0, cy - 3 * u); c.lineTo(x0 + 4 * u, cy - 3 * u); c.lineTo(x0 + 9 * u, cy - 7 * u); c.lineTo(x0 + 9 * u, cy + 7 * u); c.lineTo(x0 + 4 * u, cy + 3 * u); c.lineTo(x0, cy + 3 * u); c.closePath(); c.fill();
       if (!n) { c.beginPath(); c.moveTo(x0 + 12.5 * u, cy - 2.5 * u); c.lineTo(x0 + 17.5 * u, cy + 2.5 * u); c.moveTo(x0 + 17.5 * u, cy - 2.5 * u); c.lineTo(x0 + 12.5 * u, cy + 2.5 * u); c.stroke(); }
       for (let q = 0; q < n; q++) { c.beginPath(); c.arc(x0 + 9 * u, cy, (3.2 + 2.9 * q) * u, -0.62, 0.62); c.stroke(); }
     };
     for (const [col, blur, dy] of [["rgba(0,0,0,.5)", 7 * z, z], ["rgba(0,0,0,.85)", 4 * z, 0], ["#000", 2 * z, 0], ["#000", z, 0]]) { c.shadowColor = col; c.shadowBlur = blur; c.shadowOffsetY = dy; draw(); }
+    c.shadowColor = "rgba(0,0,0,0)"; c.shadowBlur = 0; c.shadowOffsetY = 0; draw();   /* un dernier passage sans ombre : le blanc reste plein, sans gris à l'intérieur */
     c.restore();
   }
 }

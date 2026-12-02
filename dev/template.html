@@ -2058,14 +2058,15 @@ function filmFrame(u, intro) {
        de sections (les quatre ombres de --halo, à l'échelle). */
     if (!R.envMax) { let mx = -1e9, mn = 1e9; for (let q = 0; q < R.env.length; q++) { if (R.env[q] > mx) mx = R.env[q]; if (R.env[q] < mn) mn = R.env[q]; } R.envMax = mx; R.envMin = mn; }
     const lvl = Math.min(1, Math.max(0, (R.env[k0] - R.envMin) / Math.max(1e-9, R.envMax - R.envMin))), n = lvl < 0.08 ? 0 : lvl < 0.4 ? 1 : lvl < 0.72 ? 2 : 3;
-    const u = W / 170, z = u * 0.75, x0 = W / 2 - 9.5 * u, cy = H / 2;   /* u : l'unité du dessin ; le tout fait 19 u de large, un neuvième de l'image */
+    const u = W / 152, z = u * 0.75, x0 = W / 2 - 9.5 * u, cy = H / 2;   /* u : l'unité du dessin ; le tout fait 19 u de large, un huitième de l'image */
     c.save(); c.globalAlpha = 1 - end; c.fillStyle = "#fff"; c.strokeStyle = "#fff"; c.lineWidth = 1.25 * u; c.lineCap = "round"; c.lineJoin = "round";
     const draw = () => {
-      c.beginPath(); c.moveTo(x0, cy - 3 * u); c.lineTo(x0 + 4 * u, cy - 3 * u); c.lineTo(x0 + 9 * u, cy - 7 * u); c.lineTo(x0 + 9 * u, cy + 7 * u); c.lineTo(x0 + 4 * u, cy + 3 * u); c.lineTo(x0, cy + 3 * u); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(x0, cy - 3 * u); c.lineTo(x0 + 4 * u, cy - 3 * u); c.lineTo(x0 + 9 * u, cy - 7 * u); c.lineTo(x0 + 9 * u, cy + 7 * u); c.lineTo(x0 + 4 * u, cy + 3 * u); c.lineTo(x0, cy + 3 * u); c.closePath(); c.fill();
       if (!n) { c.beginPath(); c.moveTo(x0 + 12.5 * u, cy - 2.5 * u); c.lineTo(x0 + 17.5 * u, cy + 2.5 * u); c.moveTo(x0 + 17.5 * u, cy - 2.5 * u); c.lineTo(x0 + 12.5 * u, cy + 2.5 * u); c.stroke(); }
       for (let q = 0; q < n; q++) { c.beginPath(); c.arc(x0 + 9 * u, cy, (3.2 + 2.9 * q) * u, -0.62, 0.62); c.stroke(); }
     };
     for (const [col, blur, dy] of [["rgba(0,0,0,.5)", 7 * z, z], ["rgba(0,0,0,.85)", 4 * z, 0], ["#000", 2 * z, 0], ["#000", z, 0]]) { c.shadowColor = col; c.shadowBlur = blur; c.shadowOffsetY = dy; draw(); }
+    c.shadowColor = "rgba(0,0,0,0)"; c.shadowBlur = 0; c.shadowOffsetY = 0; draw();   /* un dernier passage sans ombre : le blanc reste plein, sans gris à l'intérieur */
     c.restore();
   }
 }

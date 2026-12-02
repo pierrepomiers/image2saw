@@ -41,6 +41,7 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 - `zoom` : avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.
 - `images/s` : avec la caméra, nombre de rafraîchissements du son et de l'image par seconde, de 1 à 30. Une valeur basse donne un résultat saccadé, stroboscopique.
 - `résolution` : nombre de pixels sur le grand côté de la zone, de 1 à 64. Tous sont parcourus : plus il y en a, plus la fenêtre va vite et plus le calcul est long. Avec la caméra, elle est plafonnée à 32.
+- `vivacité` : un gros pixel est la moyenne de tout ce qu'il recouvre, et une moyenne de couleurs différentes tire vers le gris : les teintes se ressemblent, donc les notes aussi. Avec la vivacité, plus un point de la photo est coloré, plus il pèse dans la moyenne de son pixel (poids 1 + 120·v²·c², c étant l'écart entre la plus forte et la plus faible des trois couleurs du point) ; à 100 %, la couleur la plus vive de chaque pixel l'emporte presque seule ; à 0, la moyenne simple. 50 % par défaut. Un fichier de réglages ou un projet enregistré avant ce réglage est rouvert à 0, pour garder son son.
 - `parcours` : trajet de la fenêtre, choisi avec `<` et `>`.
   - `h-snake`, `v-snake` : serpentin qui passe une fois par chaque pixel, par lignes ou par colonnes.
   - `aller-retour` : serpentin à l'aller, même chemin au retour.

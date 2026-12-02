@@ -203,7 +203,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Drag on the image to select the area to play. Drag inside the frame to move it, drag a corner to resize it.</li>
     <li>The four signs in the bottom left corner of the image: [ ▶ ] plays (it becomes [ ▮▮ ] to pause; the space bar does the same), [ .wav ] exports, [ ● ] films, [ 9:16 ] films in vertical format.</li>
     <li>Change the settings. The sound is recomputed after each change, and a bar shows progress. When a loop takes long to compute, a rough preview plays first and the full-quality loop replaces it.</li>
-    <li>[ .wav ] exports the loop as a 16-bit stereo wav file. [ ● ] records one loop of the moving image with its sound; it turns red while recording, and pressing it again cancels. [ 9:16 ] makes a vertical 1080 × 1920 video, the full screen of an Instagram Reel or story, in two presses. The first crops the selection to 9:16 (the largest frame that fits inside it, centred) and recomputes the sound; you can then move the selection. The second, once the selection has the right shape, makes the video, which fills the whole frame with no bars. It lasts two turns of the loop. In the first, it opens on your original photo, sharp, and the playhead transforms it as it passes, along the path, while in the centre a loudspeaker shows the volume, from a cross to three waves; the grid thumbnail therefore shows the subject. The second turn is the whole video, as on the page.</li>
+    <li>[ .wav ] exports the loop as a 16-bit stereo wav file. [ ● ] records one loop of the moving image with its sound; it turns red while recording, and pressing it again cancels. [ 9:16 ] makes a vertical 1080 × 1920 video, the full screen of an Instagram Reel or story, in two presses. The first crops the selection to 9:16 (the largest frame that fits inside it, centred) and recomputes the sound; you can then move the selection. The second, once the selection has the right shape, makes the video, which fills the whole frame with no bars. It lasts several turns of the loop, to come close to 30 seconds. In the first, it opens on your original photo, sharp, and the playhead transforms it as it passes, along the path, while in the centre a loudspeaker shows the volume, from a cross to three waves; the grid thumbnail therefore shows the subject. Then comes the whole video, as on the page, repeated as many times as needed: an 8 s loop gives 32 s, a 2 s loop gives 30. Only two turns are computed; the following ones are copies.</li>
   </ol>
   <h2>what the image does</h2>
   <dl>
@@ -244,7 +244,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>good to know</h2>
   <ul>
     <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
-    <li>The video is built by the page itself, like the .wav: each frame is drawn at its exact moment and at the very size of the video, with the sound already computed. [ ● ] runs at 60 frames per second; [ 9:16 ] at 30, the rate of Reels, because its frames are larger and it lasts two turns: on a phone, allow a few times the length of the loop. The file lasts exactly one loop, and its end joins its start with no fade and no silence: laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
+    <li>The video is built by the page itself, like the .wav: each frame is drawn at its exact moment and at the very size of the video, with the sound already computed. [ ● ] runs at 60 frames per second; [ 9:16 ] at 30, the rate of Reels, because its frames are larger and two turns are computed: on a phone, allow a few times the length of the loop. The file lasts exactly one loop, and its end joins its start with no fade and no silence: laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
     <li>The top bar shows the loop length and the size of the selection in pixels. When computing the sound takes more than half a second, a progress bar replaces it for that time.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
@@ -264,7 +264,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Glisse sur l'image pour sélectionner la zone à jouer. Glisse à l'intérieur du cadre pour le déplacer, tire un coin pour le redimensionner.</li>
     <li>Les quatre signes dans le coin bas gauche de l'image : [ ▶ ] lance l'écoute (il devient [ ▮▮ ] pour mettre en pause ; la barre d'espace fait de même), [ .wav ] exporte, [ ● ] filme, [ 9:16 ] filme au format vertical.</li>
     <li>Change les réglages. Le son est recalculé à chaque changement, et une barre montre l'avancement. Quand le calcul est long, un aperçu est joué d'abord, puis remplacé par le son complet.</li>
-    <li>[ .wav ] exporte la boucle en fichier wav 16 bits stéréo. [ ● ] filme un tour de boucle, l'image qui ondule avec le son ; il passe au rouge pendant l'enregistrement, et un nouvel appui annule. [ 9:16 ] fait une vidéo verticale de 1080 × 1920, l'écran entier d'un Reel ou d'une story Instagram, en deux appuis. Le premier recadre la sélection en 9:16 (le plus grand cadre qui tient dedans, centré) et recalcule le son ; tu peux alors déplacer la sélection. Le second, une fois la sélection au bon format, fait la vidéo, qui remplit tout le cadre, sans bandes. Elle dure deux tours de boucle. Au premier, elle s'ouvre sur ta photo d'origine, nette, et la tête de lecture la transforme sur son passage, le long du parcours, pendant qu'au centre un haut-parleur montre le volume, d'une croix à trois ondes ; la vignette de la grille montre donc le sujet. Le second tour est la vidéo entière, comme dans la page.</li>
+    <li>[ .wav ] exporte la boucle en fichier wav 16 bits stéréo. [ ● ] filme un tour de boucle, l'image qui ondule avec le son ; il passe au rouge pendant l'enregistrement, et un nouvel appui annule. [ 9:16 ] fait une vidéo verticale de 1080 × 1920, l'écran entier d'un Reel ou d'une story Instagram, en deux appuis. Le premier recadre la sélection en 9:16 (le plus grand cadre qui tient dedans, centré) et recalcule le son ; tu peux alors déplacer la sélection. Le second, une fois la sélection au bon format, fait la vidéo, qui remplit tout le cadre, sans bandes. Elle dure plusieurs tours de boucle, pour approcher 30 secondes. Au premier, elle s'ouvre sur ta photo d'origine, nette, et la tête de lecture la transforme sur son passage, le long du parcours, pendant qu'au centre un haut-parleur montre le volume, d'une croix à trois ondes ; la vignette de la grille montre donc le sujet. Viennent ensuite la vidéo entière, comme dans la page, répétée autant de fois qu'il faut : une boucle de 8 s donne 32 s, une boucle de 2 s en donne 30. Seuls deux tours sont calculés, les suivants sont des copies.</li>
   </ol>
   <h2>ce que fait l'image</h2>
   <dl>
@@ -305,7 +305,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>bon à savoir</h2>
   <ul>
     <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
-    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : chaque image est dessinée à son instant exact et à la taille même de la vidéo, avec le son déjà calculé. [ ● ] tourne à 60 images par seconde ; [ 9:16 ] à 30, la cadence des Reels, car ses images sont plus grandes et elle dure deux tours : sur téléphone, compte quelques fois la durée de la boucle. Le fichier dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
+    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : chaque image est dessinée à son instant exact et à la taille même de la vidéo, avec le son déjà calculé. [ ● ] tourne à 60 images par seconde ; [ 9:16 ] à 30, la cadence des Reels, car ses images sont plus grandes et deux tours sont calculés : sur téléphone, compte quelques fois la durée de la boucle. Le fichier dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels. Quand le calcul du son dure plus d'une demi-seconde, une barre de progression le remplace le temps du calcul.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
@@ -2018,6 +2018,7 @@ function mp4Build(v, a) {
    pour que le second tour (la vidéo normale, entière) s'enchaîne sans saut. Au centre, un haut-parleur suit le
    volume tant que la photo n'est pas entièrement transformée. */
 let mcan = null, tcan = null, maskK = 0;
+const REEL_SEC = 30;   /* durée visée d'une vidéo verticale, en secondes : assez pour regarder, pas assez pour lasser */
 function filmFrame(u, intro) {
   const W = xcan.width, H = xcan.height, amp = Math.min(1, P.wobble / 100), wavy = amp > 0, bl = Math.min(1, Math.max(0, P.pix / 100));
   const sx = sel.x * src.width, sy = sel.y * src.height, sw = Math.max(1, sel.w * src.width), sh = Math.max(1, sel.h * src.height);
@@ -2078,7 +2079,7 @@ async function filmConfig(w, h, maxFps) {
     let ac = { codec: "mp4a.40.2", sampleRate: SR, numberOfChannels: 2, bitrate: 192000 };
     try { if (!window.AudioEncoder || !window.AudioData || !(await AudioEncoder.isConfigSupported(ac)).supported) ac = null; } catch (e) { ac = null; }
     for (const fps of (maxFps === 30 ? [30] : [60, 30])) for (const codec of ["avc1.42E02A", "avc1.42002A", "avc1.42E033", "avc1.4D402A", "avc1.64002A"]) {
-      const vc = { codec, width: w, height: h, bitrate: Math.round(Math.min(16e6, Math.max(5e6, w * h * 12))), framerate: fps, avc: { format: "avc" } };
+      const vc = { codec, width: w, height: h, bitrate: Math.round(Math.min(10e6, Math.max(5e6, w * h * 12))), framerate: fps, avc: { format: "avc" } };
       if ((await VideoEncoder.isConfigSupported(vc)).supported) return { vc, ac, fps };
     }
   } catch (e) {}
@@ -2140,11 +2141,15 @@ async function filmOffline(me, base) {
   const gone = () => rec !== me || me.cancelled || R !== R0, sleep = ms => new Promise(r => setTimeout(r, ms));
   filmProg = 0; paintLine();
   const au = await finalAudio(); if (!au) return "death impossible hors écoute"; if (gone()) { me.cancelled = true; return true; }
-  /* Vertical : deux tours. Le premier, où la tête transforme la photo sur son passage ; le second, la vidéo entière.
-     Le son joue simplement la boucle deux fois, qui se raccorde sur elle-même. */
-  const turns = me.tall ? 2 : 1;
-  if (turns > 1) { const n0 = au.L.length, L = new Float32Array(turns * n0), Rr = new Float32Array(turns * n0); for (let q = 0; q < turns; q++) { L.set(au.L, q * n0); Rr.set(au.R, q * n0); } au.L = L; au.R = Rr; }
-  const N = au.L.length, TS = 90000, fps = cfg.fps, tick = TS / fps, total = Math.round(N * TS / SR), nf = Math.max(1, Math.round(N / SR * fps));
+  /* Vertical : un premier tour où la tête transforme la photo sur son passage, puis la vidéo entière, répétée autant
+     de fois qu'il faut pour approcher REEL_SEC secondes : sur une boucle courte, un seul tour ne laisse pas le temps
+     de regarder l'image transformée avant que le Reel ne reboucle. Seuls deux tours sont dessinés et compressés ; les
+     suivants reprennent tels quels les images compressées du second (il commence par une image complète, donc il se
+     relit seul). Le son joue la boucle autant de fois, et se raccorde sur lui-même. */
+  const n0 = au.L.length, reps = me.tall ? Math.max(1, Math.round(REEL_SEC / (n0 / SR)) - 1) : 0, turns = 1 + reps, drawn = me.tall ? 2 : 1;
+  if (turns > 1) { const L = new Float32Array(turns * n0), Rr = new Float32Array(turns * n0); for (let q = 0; q < turns; q++) { L.set(au.L, q * n0); Rr.set(au.R, q * n0); } au.L = L; au.R = Rr; }
+  /* Chaque tour compte le même nombre d'images et dure exactement la boucle : sa dernière image absorbe l'écart. */
+  const N = au.L.length, TS = 90000, fps = cfg.fps, tick = TS / fps, total = Math.round(n0 * TS / SR), nfT = Math.max(1, Math.round(n0 / SR * fps)), nf = nfT * drawn;
   let err = null, avcC = null; const vs = [];
   const venc = new VideoEncoder({ error: e => { err = e; }, output: (c, m) => { const d = new Uint8Array(c.byteLength); c.copyTo(d); vs.push({ data: d, key: c.type === "key", t: c.timestamp }); const ds = m && m.decoderConfig && m.decoderConfig.description; if (!avcC && ds) avcC = new Uint8Array(ds instanceof ArrayBuffer ? ds.slice(0) : ds.buffer.slice(ds.byteOffset, ds.byteOffset + ds.byteLength)); } });
   try {
@@ -2152,10 +2157,10 @@ async function filmOffline(me, base) {
     /* L'image : chaque vue à son instant exact dans le tour. */
     for (let i = 0; i < nf; i++) {
       if (err) throw err; if (gone()) { try { venc.close(); } catch (e) {} me.cancelled = true; return true; }
-      const pos = i * tick / total * turns, turn = Math.min(turns - 1, Math.floor(pos));
-      filmFrame(pos - turn, turns > 1 && turn === 0 ? (i === 0 ? "new" : true) : false);
+      const turn = Math.floor(i / nfT), k = i - turn * nfT;
+      filmFrame(k * tick / total, me.tall && turn === 0 ? (i === 0 ? "new" : true) : false);
       const f = new VideoFrame(xcan, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
-      venc.encode(f, { keyFrame: i % fps === 0 }); f.close();
+      venc.encode(f, { keyFrame: k % fps === 0 }); f.close();
       while (venc.encodeQueueSize > 2 && !err) await sleep(2);
       if (i % 4 === 0) { filmProg = 0.97 * (i + 1) / nf; paintLine(); await sleep(0); }   /* les 3 % restants : le son et l'écriture du fichier */
     }
@@ -2167,7 +2172,10 @@ async function filmOffline(me, base) {
   for (let i = 1; i < nf; i++) if (vs[i].t <= vs[i - 1].t) return "images dans le désordre";
   let a = cfg.ac ? await filmAac(au, cfg.ac).catch(() => null) : null;
   if (!a) { const pcm = new Int16Array(2 * N), q = x => Math.round(32767 * (x > 1 ? 1 : x < -1 ? -1 : x)); for (let j = 0; j < N; j++) { pcm[2 * j] = q(au.L[j]); pcm[2 * j + 1] = q(au.R[j]); } a = { sr: SR, ch: 2, len: N, pcm: new Uint8Array(pcm.buffer) }; }
-  const bytes = mp4Build({ w: W, h: H, ts: TS, avcC, samples: vs.map((x, i) => ({ data: x.data, key: x.key, dur: i < nf - 1 ? tick : Math.max(1, total - (nf - 1) * tick) })) }, a);
+  if (me.tall && !vs[nfT].key) return "tour sans image complète";
+  const one = q => vs.slice(q * nfT, (q + 1) * nfT).map((x, k) => ({ data: x.data, key: x.key, dur: k < nfT - 1 ? tick : Math.max(1, total - (nfT - 1) * tick) }));
+  let samples = one(0); if (me.tall) { const again = one(1); for (let q = 0; q < reps; q++) samples = samples.concat(again); }
+  const bytes = mp4Build({ w: W, h: H, ts: TS, avcC, samples }, a);
   if (gone()) { me.cancelled = true; return true; }
   rec = null; setPlayUI(); filmProg = -1; paintLine();
   const name = base + (a.pcm ? ".mov" : ".mp4"), type = a.pcm ? "video/quicktime" : "video/mp4";

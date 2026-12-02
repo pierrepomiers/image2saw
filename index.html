@@ -192,7 +192,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><a href="https://github.com/pierrepomiers/image2saw" target="_blank" rel="noopener">https://github.com/pierrepomiers/image2saw</a></p>
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
-<p class="ver">A · 8a7d3b1</p>
+<p class="ver">A · 9ae9eec</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -219,7 +219,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
-    <dt>vividness</dt><dd>A big pixel is the average of everything it covers, and an average of different colours drifts towards grey: hues look alike, and so do the notes. With vividness, the more colourful a point of the photo, the more it weighs in its pixel; at 100 %, the most vivid colour of each pixel almost wins outright. At 0, the plain average. More contrast between hues, so between notes.</dd>
+    <dt>vividness</dt><dd>A big pixel is the average of everything it covers, and an average of different colours drifts towards grey: hues look alike, and so do the notes. With vividness, the more colourful a point of the photo, the more it weighs in its pixel; at 100 %, the most vivid colour of each pixel almost wins outright. The colour obtained is then brightened: its saturation is pushed up, all the more as the setting is high, without touching true greys. At 0, the plain average. More contrast between hues, so between notes.</dd>
     <dt>spread</dt><dd>Stretches the colours of the grid so that the selection uses the whole register: the lowest hue present slides towards red, the highest towards violet, and the others spread out in between, in rainbow order; likewise the darkest goes towards black and the lightest towards white, so from almost silent to loudest. A photo of a single mood then plays a wide range of notes. The pixels change colour on screen: what you see is still what you hear. A nearly plain image stays nearly plain.</dd>
     <dt>hue</dt><dd>Turns all the colours together around the colour wheel, from 0 to 360°. The notes slide with them, but not as one block: what goes past violet comes back in the low register. The same photo gives several pieces.</dd>
     <dt>negative</dt><dd>The B-side of the image: light becomes dark, so what was loud falls almost silent and the reverse, and each hue switches to its opposite.</dd>
@@ -262,7 +262,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, grid, function, sound, drm&amp;bss, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · 8a7d3b1</p>
+  <p class="ver">version A · 9ae9eec</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -287,7 +287,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
-    <dt>vivacité</dt><dd>Un gros pixel est la moyenne de tout ce qu'il recouvre, et une moyenne de couleurs différentes tire vers le gris : les teintes se ressemblent, donc les notes aussi. Avec la vivacité, plus un point de la photo est coloré, plus il pèse dans son pixel ; à 100 %, la couleur la plus vive de chaque pixel l'emporte presque seule. À 0, la moyenne simple. Plus d'écart entre les teintes, donc entre les notes.</dd>
+    <dt>vivacité</dt><dd>Un gros pixel est la moyenne de tout ce qu'il recouvre, et une moyenne de couleurs différentes tire vers le gris : les teintes se ressemblent, donc les notes aussi. Avec la vivacité, plus un point de la photo est coloré, plus il pèse dans son pixel ; à 100 %, la couleur la plus vive de chaque pixel l'emporte presque seule. La couleur obtenue est ensuite ravivée : sa saturation est poussée vers le haut, d'autant plus que le réglage est fort, sans toucher aux vrais gris. À 0, la moyenne simple. Plus d'écart entre les teintes, donc entre les notes.</dd>
     <dt>étendue</dt><dd>Étire les couleurs de la grille pour que la sélection occupe tout le registre : la teinte la plus grave présente glisse vers le rouge, la plus aiguë vers le violet, les autres se répartissent entre les deux, dans l'ordre de l'arc-en-ciel ; de même le plus sombre va vers le noir et le plus clair vers le blanc, donc du presque muet au plus fort. Une photo d'une seule ambiance joue alors un large éventail de notes. Les pixels changent de couleur à l'écran : ce que tu vois reste ce que tu entends. Une image presque unie reste presque unie.</dd>
     <dt>teinte</dt><dd>Fait tourner toutes les couleurs ensemble sur le cercle des teintes, de 0 à 360°. Les notes glissent avec elles, mais pas d'un bloc : ce qui dépasse le violet repasse par le grave. Une même photo donne plusieurs morceaux.</dd>
     <dt>négatif</dt><dd>La face B de l'image : le clair devient sombre, donc ce qui chantait fort se tait presque et inversement, et chaque teinte passe à son opposée.</dd>
@@ -330,7 +330,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, grille, fonction, son, drm&amp;bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · 8a7d3b1</p>
+  <p class="ver">version A · 9ae9eec</p>
   </div>
 </article>
 <main>
@@ -1153,7 +1153,7 @@ const fmtHz = v => String(Number(v.toFixed(v < 100 ? 2 : v < 1000 ? 1 : 0)));
 /* Réglages retirés de l'interface et figés à leur ancienne valeur par défaut : sommet 50 %, découverte 100 %, dynamique 60 %. */
 const FIXED = { shape: 2.5, disc: 1, dyn: 0.6 };
 
-const P = { silence: 0, grid: 16, vivid: 50, spread: 0, pal: "0", hue: 0, neg: "0", edges: 0, motion: 0, path: "cycleH", sigma: 15, ring: 0.25, infl: 60,
+const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: "0", edges: 0, motion: 0, path: "cycleH", sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
   sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
@@ -1414,7 +1414,7 @@ function refreshPixels(tick) {
   /* Vivacité. Un gros pixel est la moyenne de tout ce qu'il recouvre, et une moyenne de couleurs différentes tire vers
      le gris : les teintes se ressemblent, donc les notes aussi. Ici chaque point de la photo pèse d'autant plus dans
      la moyenne de sa case qu'il est coloré ; à 100 %, c'est presque la couleur la plus vive de la case qui l'emporte.
-     À 0, on garde la moyenne simple. La photo est relue à S points par case dans chaque sens. */
+     La couleur obtenue est ensuite ravivée. À 0, on garde la moyenne simple. La photo est relue à S points par case dans chaque sens. */
   const viv = Math.min(1, Math.max(0, P.vivid / 100));
   if (viv > 0) {
     const S = Math.max(2, Math.min(8, Math.floor(384 / Math.max(gw, gh)))), W2 = gw * S, H2 = gh * S;
@@ -1428,7 +1428,10 @@ function refreshPixels(tick) {
         const R1 = f[q], G1 = f[q + 1], B1 = f[q + 2], c = (Math.max(R1, G1, B1) - Math.min(R1, G1, B1)) / 255, w = 1 + K * c * c;
         r += w * R1; g += w * G1; b += w * B1; ws += w;
       }
-      const i = 4 * (cy * gw + cx); out[i] = r / ws; out[i + 1] = g / ws; out[i + 2] = b / ws; out[i + 3] = 255;
+      /* Puis on ravive la couleur obtenue : sa saturation est poussée vers le haut, d'autant plus que le réglage est
+         fort, sans toucher aux vrais gris (ils n'ont pas de teinte à raviver, et en inventer une ferait de fausses notes). */
+      const hsl = rgbHsl(r / ws, g / ws, b / ws), sat = hsl[1], lift = smoothstep(0.02, 0.1, sat), c = hslRgb(hsl[0], sat + lift * (1 - Math.pow(1 - sat, 1 + 3 * viv) - sat), hsl[2]);
+      const i = 4 * (cy * gw + cx); out[i] = c[0]; out[i + 1] = c[1]; out[i + 2] = c[2]; out[i + 3] = 255;
     }
     o.putImageData(img, 0, 0); data = out;
   }

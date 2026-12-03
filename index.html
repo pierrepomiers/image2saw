@@ -194,7 +194,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">A · b13686b</p>
+<p class="ver">A · c72316d</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -266,7 +266,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version A · b13686b</p>
+  <p class="ver">version A · c72316d</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -336,7 +336,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version A · b13686b</p>
+  <p class="ver">version A · c72316d</p>
   </div>
 </article>
 <main>
@@ -1619,12 +1619,18 @@ const gcMute = (() => {
     if (localStorage.getItem("image2saw.nocount")) return gcSelf = true;
   } catch (e) {}
   try { if (window.top !== window) return true; } catch (e) { return true; }
+  /* Robots : ceux qui se nomment, et les vérificateurs de liens (celui d'Instagram se présente comme un Android « Dalvik »
+     sur un écran plus large qu'un moniteur HD, ce qu'aucun téléphone ni tablette n'a). */
+  const ua = navigator.userAgent || "";
+  if (/bot|crawl|spider|headless|dalvik|facebookexternalhit|meta-external/i.test(ua) || (/android/i.test(ua) && screen.width > 1920)) return true;
   return !!navigator.webdriver || location.protocol === "file:" || document.visibilityState === "prerender" || /^(localhost$|127\.|10\.|192\.168\.|0\.0\.0\.0$)/.test(location.hostname);
 })();
 function hit(path, kind) {
   if (!GC || gcMute) return;
   try {
-    const q = new URLSearchParams(location.search), d = { p: path, t: path.replace(/^\//, ""), r: (q.get("ref") || q.get("utm_source") || document.referrer || "").split("?")[0], s: screen.width };
+    const q = new URLSearchParams(location.search); let r = (q.get("ref") || q.get("utm_source") || document.referrer || "").split("?")[0];
+    if (/^ig(_|$)|instagram/i.test(r)) r = "instagram";   /* Instagram étiquette lui-même ses liens « ig… » : une seule ligne dans les statistiques */
+    const d = { p: path, t: path.replace(/^\//, ""), r, s: screen.width };
     if (kind !== "page") { d.e = "true"; if (kind !== "once") d.ns = "true"; }
     d.rnd = Math.random().toString(36).slice(2, 7);
     const url = "https://" + GC + ".goatcounter.com/count?" + Object.keys(d).filter(k => d[k] !== "").map(k => k + "=" + encodeURIComponent(d[k])).join("&");

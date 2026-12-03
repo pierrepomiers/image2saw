@@ -1619,12 +1619,18 @@ const gcMute = (() => {
     if (localStorage.getItem("image2saw.nocount")) return gcSelf = true;
   } catch (e) {}
   try { if (window.top !== window) return true; } catch (e) { return true; }
+  /* Robots : ceux qui se nomment, et les vérificateurs de liens (celui d'Instagram se présente comme un Android « Dalvik »
+     sur un écran plus large qu'un moniteur HD, ce qu'aucun téléphone ni tablette n'a). */
+  const ua = navigator.userAgent || "";
+  if (/bot|crawl|spider|headless|dalvik|facebookexternalhit|meta-external/i.test(ua) || (/android/i.test(ua) && screen.width > 1920)) return true;
   return !!navigator.webdriver || location.protocol === "file:" || document.visibilityState === "prerender" || /^(localhost$|127\.|10\.|192\.168\.|0\.0\.0\.0$)/.test(location.hostname);
 })();
 function hit(path, kind) {
   if (!GC || gcMute) return;
   try {
-    const q = new URLSearchParams(location.search), d = { p: path, t: path.replace(/^\//, ""), r: (q.get("ref") || q.get("utm_source") || document.referrer || "").split("?")[0], s: screen.width };
+    const q = new URLSearchParams(location.search); let r = (q.get("ref") || q.get("utm_source") || document.referrer || "").split("?")[0];
+    if (/^ig(_|$)|instagram/i.test(r)) r = "instagram";   /* Instagram étiquette lui-même ses liens « ig… » : une seule ligne dans les statistiques */
+    const d = { p: path, t: path.replace(/^\//, ""), r, s: screen.width };
     if (kind !== "page") { d.e = "true"; if (kind !== "once") d.ns = "true"; }
     d.rnd = Math.random().toString(36).slice(2, 7);
     const url = "https://" + GC + ".goatcounter.com/count?" + Object.keys(d).filter(k => d[k] !== "").map(k => k + "=" + encodeURIComponent(d[k])).join("&");

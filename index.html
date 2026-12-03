@@ -113,7 +113,7 @@ section h2 i{font-style:normal;letter-spacing:0;order:3}
 .row > label,.row > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.off{opacity:.3;pointer-events:none}
 /* En direct : ce qui n'a pas de sens sans boucle figée est grisé (la basse du rythme, les exports). */
-body.live #row_rhythm,body.live #row_rnew,body.live #row_doom,body.live #row_fill,body.live #row_hicut{opacity:.3;pointer-events:none}
+body.live #row_rhythm,body.live #row_rnew,body.live #row_doom,body.live #row_fill,body.live #row_hicut,body.live #row_melody{opacity:.3;pointer-events:none}
 body.live #export,body.live #video,body.live #tall{opacity:.35}
 .num{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;color:var(--dim)}
 .num input{font:inherit;width:5ch;text-align:right;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
@@ -192,7 +192,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><a href="https://github.com/pierrepomiers/image2saw" target="_blank" rel="noopener">https://github.com/pierrepomiers/image2saw</a></p>
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
-<p class="ver">A · 2f9b073</p>
+<p class="ver">A · 1d151d5</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -237,11 +237,12 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>tuning</dt><dd>Leaves pitches free, or snaps them to the chromatic or pentatonic scale.</dd>
     <dt>stereo</dt><dd>Stereo width. The left of the image plays in the left speaker.</dd>
     <dt>death</dt><dd>Distortion of the sound of the pixels, from 0 (off) to 12. The bass of the rhythm has its own, <b>doom</b>. The deep bass stays clean; everything above it is driven through a tube-style saturation, then from 6 upwards through a stage that folds the wave over itself, then a speaker-like filter and a heavy compressor. The higher the value, the thicker and more torn the sound. It comes before the equalizer, and the overall level stays close to the level without it. The line turns red and shakes near the top.</dd>
-    <dt>pattern</dt><dd>The whole section plays one rhythmic pattern, drawn from the whole selection. <b>[ new rhythm ]</b> shifts where it starts. Below, <b>rhythm</b> sets the volume of the bass that plays it, <b>fill</b> how full the bar is, <b>doom</b> its weight, <b>hi-cut</b> its high end.</dd>
-    <dt>rhythm</dt><dd>Optional bass line, off at 0. It has two layers, as in dub: a sub (30 to 60 Hz) holding long notes on the beats, and above it a more mobile bass, plucked and rich in harmonics so that it stays audible on small speakers, that plays the detailed pattern with its syncopations. The sub reads the image at a larger scale (one slice per beat), the bass in sixteenth notes. The setting is a mix: the higher it goes, the louder the bass and the further back the sound of the pixels (down to half as loud at 100 %), so at high values the bass comes forward. Past the point where the total would clip, everything is turned down together. The pattern comes from the whole selection, with no chance involved: the same path as the window is followed, cut into sixteenth notes, and each step sums up a whole slice of the image. A hit falls where the image changes most from one slice to the next (light, colour, saturation). A busy image gives many hits, large flat areas give few, and a perfectly flat one a plain pulse on the beats. A vivid, bright slice hits harder. The average colour of the slice picks the note, compared with the other slices, so that even an image of a single hue gives a small melody. These correspondences (image density and rhythm density, size and duration, vivid colour and energy) come from research on the links between vision and music. The whole is tuned from <b>low</b>, loops exactly with the main sound and goes into the exports. <b>doom</b> makes it heavier. While it plays, the pixel in the middle of each struck slice lights up on the image and stays marked until the bar ends. In the moving image, and so in the exported video, a wide area around each struck pixel also swells for the length of its hit, on top of the ripple (it follows <b>wobble</b>); <b>doom</b> makes this area wider, stronger, longer and shaky. [ new rhythm ] shifts where the bar starts along the path, which gives another pattern from the same image. Greyed out in camera mode, where it does not play.</dd>
+    <dt>pattern</dt><dd>The whole section plays one rhythmic pattern, drawn from the whole selection. <b>[ new rhythm ]</b> shifts where it starts. Two instruments play it: <b>drums</b>, a bass and a sub added under the sound, with <b>fill</b> (how full the bar is), <b>doom</b> (its weight) and <b>hi-cut</b> (its high end); and <b>melody</b>, which brings the sound of the pixels itself into the rhythm.</dd>
+    <dt>drums</dt><dd>Optional bass line, off at 0, kept to the low end: everything happens below 500 Hz. It has two layers, as in dub: a sub (30 to 60 Hz) holding long notes on the beats, and above it a more mobile bass, plucked and rich in harmonics so that it stays audible on small speakers, that plays the detailed pattern with its syncopations. The sub reads the image at a larger scale (one slice per beat), the bass in sixteenth notes. The setting is a mix: the higher it goes, the louder the bass and the further back the sound of the pixels (down to half as loud at 100 %), so at high values the bass comes forward. Past the point where the total would clip, everything is turned down together. The pattern comes from the whole selection, with no chance involved: the same path as the window is followed, cut into sixteenth notes, and each step sums up a whole slice of the image. A hit falls where the image changes most from one slice to the next (light, colour, saturation). A busy image gives many hits, large flat areas give few, and a perfectly flat one a plain pulse on the beats. A vivid, bright slice hits harder. The average colour of the slice picks the note, compared with the other slices, so that even an image of a single hue gives a small melody. These correspondences (image density and rhythm density, size and duration, vivid colour and energy) come from research on the links between vision and music. The whole is tuned from <b>low</b>, loops exactly with the main sound and goes into the exports. <b>doom</b> makes it heavier. While it plays, the pixel in the middle of each struck slice lights up on the image and stays marked until the bar ends. In the moving image, and so in the exported video, a wide area around each struck pixel also swells for the length of its hit, on top of the ripple (it follows <b>wobble</b>); <b>doom</b> makes this area wider, stronger, longer and shaky. [ new rhythm ] shifts where the bar starts along the path, which gives another pattern from the same image. Greyed out in camera mode, where it does not play.</dd>
     <dt>fill</dt><dd>How full the bar is, from 0 to 100 %. At 50 %, the density the image suggests, in sixteenth notes. Below, the hits thin out and settle on the beats: eighth notes, then quarter notes, then the first beat alone. Above, the upper bass fills up (the sub keeps its long notes) and, only now and then, a burst of thirty-second or sixty-fourth notes starts where the image is most broken up, on a single note, like a chain gun; the higher it goes, the more numerous, longer and faster the bursts.</dd>
     <dt>doom</dt><dd>From ø (off) to 666, turns the bass of the rhythm into a very low, very heavy roar, in the spirit of riddim dubstep basses. On each hit: a dull thud, a saturated crash that falls back into a rough layer, and the low note that cuts out for an instant, then swells back while sliding down and holds until the next hit, which gives a pumping effect. The notes are brought right down, between 31 and 62 Hz, and pulled together: the bass moves by a fourth at most. A heavy compressor lets the impact through, then squashes everything, which slowly comes back up. The travel is gradual: at the bottom of the setting, doom slips gently under the original bass, and the heavy part only comes in the last third. The higher it goes, the more violent the impact and the more crushed the low end. It acts fully on the sub, and only a little on the bass above it, which stays readable without sounding too clean. It does not change the number of hits: <b>fill</b> sets how full the bar is. It works at the source, on the bass alone; <b>death</b> stays for the sound of the pixels.</dd>
-    <dt>hi-cut</dt><dd>Cuts the high end of the bass, so mostly the crash of <b>doom</b>, without touching the main equalizer or the sound of the pixels. It sets the frequency above which the bass is filtered, from 200 Hz (very muffled, only the low end remains) to 2 kHz (almost everything passes); it starts at 500 Hz. Above that frequency the sound drops fast: 24 dB per octave. The more it cuts, the more the bass is raised and the sound of the pixels pulled back, so that the rhythm keeps the same place in the mix.</dd>
+    <dt>hi-cut</dt><dd>Cuts the high end of the bass, so mostly the crash of <b>doom</b>, without touching the main equalizer or the sound of the pixels. It sets the frequency above which the bass is filtered, from 100 Hz (very muffled, only the sub remains) to 500 Hz, where it starts: the bass never goes higher, which leaves the rest of the spectrum to the sound of the pixels. Above that frequency the sound drops fast: 24 dB per octave. The more it cuts, the more the bass is raised and the sound of the pixels pulled back, so that the rhythm keeps the same place in the mix.</dd>
+    <dt>melody</dt><dd>Turns the sound of the pixels, normally a gliding layer, into notes. A rhythmic pattern opens and closes it: on each hit a note starts, holds, then stops before the next one. As the window keeps moving, each note takes the pitch of the pixels of the moment: a fixed rhythm, changing notes, in the register chosen in the sound section. At 0, the continuous layer; at 100 %, detached notes with silence between them; in between, the layer stays underneath. When <b>drums</b> plays, the melody stays silent on the hits of the bass and answers in the gaps.</dd>
     <dt>equalizer</dt><dd>Seven output faders, one per octave, each from −12 to +12 dB with a mark every 6 dB. The bass of the rhythm goes through it too. The first one sets everything below 30 Hz. The last one sets everything above 2 kHz. The sliders stop at B6, just below, so it mostly shapes the harmonics that make the saw and square waves bright; only a pitch typed by hand can reach higher. The overall level is kept steady and never clips: cutting the lowest bands trades inaudible rumble for more level in the rest. [ flat ] sets all bands back to 0 dB.</dd>
     <dt>time sig., bars, tempo</dt><dd><b>time sig.</b> is the time signature (3/4, 4/4…) and <b>bars</b> the number of bars. Together with the tempo they set the loop length, so that samples line up on the beat: a slower tempo makes a longer loop. Choose free to set a length in seconds with <b>length</b>, from half a second up to 60 s, the length of an Instagram story; long loops take longer to compute and to export.</dd>
     <dt>wobble</dt><dd>Ripple of the image while it plays, from 0 to 100 %. Raising it mostly widens the area that ripples around the window; the strength grows only a little. The ripple follows the real loudness and pitch of the sound.</dd>
@@ -259,10 +260,10 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
     <li>Beyond the edges, the image is mirrored, so the window is never half empty.</li>
     <li>The video is not filmed: it is computed, often faster than the loop lasts. A bar under the image shows the progress; the sound stays silent meanwhile, keep the page visible. The file is a .mp4, or a .mov with uncompressed sound when the browser cannot compress sound (iPhone before iOS 26). Only when the browser cannot compress the picture either is the loop recorded in real time, less smoothly; the page then says so, and why.</li>
-    <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, grid, function, sound, drm&amp;bss, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
+    <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, grid, function, sound, rhythm, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · 2f9b073</p>
+  <p class="ver">version A · 1d151d5</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -305,11 +306,12 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>accord</dt><dd>Laisse les hauteurs libres, ou les cale sur la gamme chromatique ou pentatonique.</dd>
     <dt>stéréo</dt><dd>Largeur stéréo. La gauche de l'image joue dans le haut-parleur gauche.</dd>
     <dt>death</dt><dd>Distorsion du son des pixels, de 0 (coupée) à 12. La basse du rythme a la sienne, <b>doom</b>. Le grave profond reste propre ; tout ce qui est au-dessus passe dans une saturation de type lampe, puis à partir de 6 dans un étage qui replie l'onde sur elle-même, puis dans un filtre façon haut-parleur et un compresseur lourd. Plus la valeur est haute, plus le son est épais et déchiré. Elle agit avant l'égaliseur, et le niveau d'ensemble reste proche du niveau sans elle. La ligne passe au rouge et tremble vers le haut de la course.</dd>
-    <dt>motif</dt><dd>Toute la section joue un même motif rythmique, tiré de toute la sélection. <b>[ autre rythme ]</b> en décale le départ. Dessous, <b>rythme</b> règle le volume de la basse qui le joue, <b>fill</b> le remplissage de la mesure, <b>doom</b> son poids, <b>hi-cut</b> son aigu.</dd>
-    <dt>rythme</dt><dd>Ligne de basse optionnelle, coupée à 0. Elle a deux couches, comme en dub : un sub (30 à 60 Hz) qui tient de longues notes sur les temps, et au-dessus une basse plus mobile, pincée et riche en harmoniques pour rester audible sur de petits haut-parleurs, qui joue le motif détaillé avec ses syncopes. Le sub lit l'image à plus grande échelle (une tranche par temps), la basse en doubles croches. Le réglage est un mélange : plus il monte, plus la basse est forte et plus le son des pixels recule (jusqu'à moitié moins fort à 100 %), si bien qu'aux valeurs hautes la basse passe devant. Quand le total saturerait, l'ensemble est baissé d'un bloc. Le motif vient de toute la sélection, sans hasard : on suit le même trajet que la fenêtre, découpé en doubles croches, et chaque pas résume une tranche entière de l'image. Une frappe tombe là où l'image change le plus d'une tranche à la suivante (lumière, couleur, saturation). Une image chargée donne beaucoup de frappes, de grands aplats en donnent peu, et un aplat parfait une simple pulsation sur les temps. Une tranche vive et claire frappe plus fort. La couleur moyenne de la tranche choisit la note, comparée aux autres tranches : même une image d'une seule teinte donne une petite mélodie. Ces correspondances (densité de l'image et densité du rythme, taille et durée, couleur vive et énergie) viennent de la recherche sur les liens entre vision et musique. L'ensemble est accordé d'après <b>grave</b>, boucle exactement avec le son principal et part dans les exports. <b>doom</b> l'alourdit. Pendant la lecture, le pixel au milieu de chaque tranche frappée s'allume sur l'image et reste marqué jusqu'à la fin de la mesure. Dans l'image animée, donc dans la vidéo exportée, une large zone autour de chaque pixel frappé gonfle aussi le temps de sa frappe, par-dessus l'onde (il suit <b>wobble</b>) ; <b>doom</b> élargit cette zone, l'amplifie, la fait durer et trembler. [ autre rythme ] décale le départ de la mesure le long du trajet, ce qui donne un autre motif de la même image. Grisé en mode caméra, où elle ne joue pas.</dd>
+    <dt>motif</dt><dd>Toute la section joue un même motif rythmique, tiré de toute la sélection. <b>[ autre rythme ]</b> en décale le départ. Deux instruments le jouent : <b>drums</b>, une basse et un sub ajoutés sous le son, avec <b>fill</b> (le remplissage de la mesure), <b>doom</b> (son poids) et <b>hi-cut</b> (son aigu) ; et <b>melody</b>, qui fait entrer le son des pixels lui-même dans le rythme.</dd>
+    <dt>drums</dt><dd>Ligne de basse optionnelle, coupée à 0, cantonnée au grave : tout se passe sous 500 Hz. Elle a deux couches, comme en dub : un sub (30 à 60 Hz) qui tient de longues notes sur les temps, et au-dessus une basse plus mobile, pincée et riche en harmoniques pour rester audible sur de petits haut-parleurs, qui joue le motif détaillé avec ses syncopes. Le sub lit l'image à plus grande échelle (une tranche par temps), la basse en doubles croches. Le réglage est un mélange : plus il monte, plus la basse est forte et plus le son des pixels recule (jusqu'à moitié moins fort à 100 %), si bien qu'aux valeurs hautes la basse passe devant. Quand le total saturerait, l'ensemble est baissé d'un bloc. Le motif vient de toute la sélection, sans hasard : on suit le même trajet que la fenêtre, découpé en doubles croches, et chaque pas résume une tranche entière de l'image. Une frappe tombe là où l'image change le plus d'une tranche à la suivante (lumière, couleur, saturation). Une image chargée donne beaucoup de frappes, de grands aplats en donnent peu, et un aplat parfait une simple pulsation sur les temps. Une tranche vive et claire frappe plus fort. La couleur moyenne de la tranche choisit la note, comparée aux autres tranches : même une image d'une seule teinte donne une petite mélodie. Ces correspondances (densité de l'image et densité du rythme, taille et durée, couleur vive et énergie) viennent de la recherche sur les liens entre vision et musique. L'ensemble est accordé d'après <b>grave</b>, boucle exactement avec le son principal et part dans les exports. <b>doom</b> l'alourdit. Pendant la lecture, le pixel au milieu de chaque tranche frappée s'allume sur l'image et reste marqué jusqu'à la fin de la mesure. Dans l'image animée, donc dans la vidéo exportée, une large zone autour de chaque pixel frappé gonfle aussi le temps de sa frappe, par-dessus l'onde (il suit <b>wobble</b>) ; <b>doom</b> élargit cette zone, l'amplifie, la fait durer et trembler. [ autre rythme ] décale le départ de la mesure le long du trajet, ce qui donne un autre motif de la même image. Grisé en mode caméra, où elle ne joue pas.</dd>
     <dt>fill</dt><dd>Remplissage de la mesure, de 0 à 100 %. À 50 %, le remplissage que propose l'image, en doubles croches. En dessous, les frappes se raréfient et se rangent sur les temps : des croches, puis des noires, puis le seul premier temps. Au-dessus, la basse du dessus se remplit (le sub garde ses longues notes) et, de temps en temps seulement, une rafale de triples ou de quadruples croches part là où l'image est la plus émiettée, sur une même note, comme une mitrailleuse ; plus on monte, plus les rafales sont nombreuses, longues et rapides.</dd>
     <dt>doom</dt><dd>De ø (coupé) à 666, fait de la basse du rythme un grondement très grave et très lourd, façon basse de dubstep riddim. À chaque frappe : un choc sourd, un fracas saturé qui retombe en nappe râpeuse, et le grave qui se coupe un instant puis revient en enflant, en glissant vers le bas, et tient jusqu'à la frappe suivante, ce qui donne un effet de pompe. Les notes sont ramenées tout en bas, entre 31 et 62 Hz, et resserrées : la basse ne bouge plus que d'une quarte au plus. Un gros compresseur laisse passer l'impact puis écrase tout, qui remonte ensuite lentement. La course est progressive : en bas du réglage, doom se glisse doucement sous la basse d'origine, et le dur n'arrive que dans le dernier tiers. Plus il monte, plus l'impact est violent et le grave écrasé. Il agit pleinement sur le sub, et un peu seulement sur la basse du dessus, qui reste lisible sans sonner trop propre. Il ne change pas le nombre de frappes : c'est <b>fill</b> qui règle le remplissage de la mesure. Il agit à la source, sur la basse seule ; <b>death</b> reste pour le son des pixels.</dd>
-    <dt>hi-cut</dt><dd>Coupe l'aigu de la basse, donc surtout le fracas de <b>doom</b>, sans toucher à l'égaliseur général ni au son des pixels. Il règle la fréquence au-dessus de laquelle la basse est filtrée, de 200 Hz (très sourd, il ne reste que le grave) à 2 kHz (presque tout passe) ; il démarre à 500 Hz. Au-dessus de cette fréquence, le son baisse vite : 24 dB par octave. Plus il coupe, plus la basse est remontée et le son des pixels reculé, pour que le rythme garde la même place dans le mélange.</dd>
+    <dt>hi-cut</dt><dd>Coupe l'aigu de la basse, donc surtout le fracas de <b>doom</b>, sans toucher à l'égaliseur général ni au son des pixels. Il règle la fréquence au-dessus de laquelle la basse est filtrée, de 100 Hz (très sourd, il ne reste que le sub) à 500 Hz, où il démarre : la basse ne monte jamais plus haut, ce qui laisse le reste du spectre au son des pixels. Au-dessus de cette fréquence, le son baisse vite : 24 dB par octave. Plus il coupe, plus la basse est remontée et le son des pixels reculé, pour que le rythme garde la même place dans le mélange.</dd>
+    <dt>melody</dt><dd>Fait du son des pixels, d'ordinaire une nappe qui glisse, une suite de notes. Un motif rythmique l'ouvre et la referme : à chaque frappe une note part, tient, puis s'arrête avant la suivante. Comme la fenêtre continue d'avancer, chaque note prend la hauteur des pixels du moment : un rythme fixe, des notes qui changent, dans le registre choisi dans la section son. À 0, la nappe continue ; à 100 %, des notes détachées avec du silence entre elles ; entre les deux, la nappe reste en dessous. Quand <b>drums</b> joue, la mélodie se tait sur les frappes de la basse et lui répond dans les creux.</dd>
     <dt>égaliseur</dt><dd>Sept faders de sortie, un par octave, chacun de −12 à +12 dB avec un repère tous les 6 dB. La basse du rythme y passe aussi. Le premier règle tout ce qui est sous 30 Hz. Le dernier règle tout ce qui est au-dessus de 2 kHz. Les curseurs de note s'arrêtent à B6, juste en dessous : il façonne donc surtout les harmoniques qui rendent brillantes les ondes scie et carré ; seule une hauteur tapée à la main peut monter plus haut. Le niveau d'ensemble est tenu stable et ne sature jamais : couper les bandes les plus graves échange un grondement inaudible contre du niveau pour le reste. [ plat ] remet toutes les bandes à 0 dB.</dd>
     <dt>mesure, mesures, tempo</dt><dd>Durée de la boucle en mesures, pour que les échantillons tombent sur le temps : un tempo plus lent donne une boucle plus longue. Choisis libre pour fixer une durée en secondes avec <b>durée</b>, d'une demi-seconde à 60 s, la durée d'une story Instagram ; une longue boucle demande plus de temps de calcul et d'export.</dd>
     <dt>wobble</dt><dd>Ondulation de l'image pendant la lecture, de 0 à 100 %. En montant, c'est surtout la zone qui ondule autour de la fenêtre qui s'élargit ; la force augmente peu. L'ondulation suit le volume et la hauteur réels du son.</dd>
@@ -327,10 +329,10 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
     <li>Au-delà des bords, l'image est prolongée en miroir : la fenêtre n'est jamais à moitié vide.</li>
     <li>La vidéo n'est pas filmée : elle est calculée, souvent plus vite que la durée de la boucle. Une barre sous l'image montre l'avancement ; le son reste muet pendant ce temps, garde la page affichée. Le fichier est un .mp4, ou un .mov au son non compressé quand le navigateur ne sait pas compresser le son (iPhone avant iOS 26). C'est seulement si le navigateur ne sait pas non plus compresser l'image que la boucle est filmée en temps réel, moins fluide ; la page le dit alors, et dit pourquoi.</li>
-    <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, grille, fonction, son, drm&amp;bss, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
+    <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, grille, fonction, son, rythme, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · 2f9b073</p>
+  <p class="ver">version A · 1d151d5</p>
   </div>
 </article>
 <main>
@@ -396,12 +398,13 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div data-s="death"></div>
     </section>
     <section>
-      <h2>drm&amp;bss</h2>
+      <h2>rythme</h2>
       <div class="row wide" id="row_rnew"><span>motif</span><div class="seg"><button id="rnew" class="cmd">autre rythme</button></div></div>
       <div data-s="rhythm"></div>
       <div data-s="fill"></div>
       <div data-s="doom"></div>
       <div data-s="hicut"></div>
+      <div data-s="melody"></div>
     </section>
     <section>
       <h2>EQLZR</h2>
@@ -1155,7 +1158,7 @@ const FIXED = { shape: 2.5, disc: 1, dyn: 0.6 };
 
 const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
-  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500,
+  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
@@ -1176,10 +1179,11 @@ const SLIDERS = {
   fmin:    { label: "grave", min: 0.5, max: 4000, step: 0.01, unit: "Hz", note: true },
   fmax:    { label: "aigu", min: 0.5, max: 4000, step: 0.01, unit: "Hz", note: true },
   stereo:  { label: "stéréo", min: 0, max: 100, step: 1, unit: "%" },
-  rhythm:  { label: "rythme", min: 0, max: 100, step: 1, unit: "%", rh: true },
+  rhythm:  { label: "drums", min: 0, max: 100, step: 1, unit: "%", rh: true },
   doom:    { label: "doom", min: 0, max: 666, step: 1, unit: "/666", rh: true, zero: "ø" },
   fill:    { label: "fill", min: 0, max: 100, step: 1, unit: "%", rh: true },
-  hicut:   { label: "hi-cut", min: 200, max: 2000, step: 1, unit: "Hz", log: true, rh: true },
+  hicut:   { label: "hi-cut", min: 100, max: 500, step: 1, unit: "Hz", log: true, rh: true },
+  melody:  { label: "melody", min: 0, max: 100, step: 1, unit: "%", rh: true },
   death:   { label: "death", min: 0, max: 12, step: 1, unit: "/12", dth: true },
   bpm:     { label: "tempo", min: 40, max: 240, step: 1, unit: "bpm" },
   freeDur: { label: "durée", min: 0.5, max: 60, step: 0.5, unit: "s" },
@@ -1275,7 +1279,7 @@ const DEFAULTS = Object.assign({}, P);
 function changed(liveOnly) {
   shareCheck();
   const free = P.sig === "libre";
-  $("row_bpm").classList.toggle("off", free); $("row_bars").classList.toggle("off", free); $("row_freeDur").classList.toggle("off", !free); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
+  $("row_bpm").classList.toggle("off", free); $("row_bars").classList.toggle("off", free); $("row_freeDur").classList.toggle("off", !free); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (cam) camTimer();
   if (liveOnly) return;
   if (cam) { refreshPixels(); camCfg(); return; }   /* en direct, rien à recalculer : le moteur reçoit les nouveaux réglages */
@@ -1703,11 +1707,41 @@ function rhythmSteps() {
   const [a, b] = P.sig.split("/").map(Number), bars = Number(P.bars);
   return { n: Math.round(a * 16 / b), reps: bars };
 }
+/* Melody : le son des pixels, d'ordinaire une nappe qui glisse, est découpé en notes par un motif rythmique. À chaque
+   frappe du motif la nappe s'ouvre (attaque de 5 ms), tient, puis se referme avant la frappe suivante ; entre deux, le
+   silence. Comme la fenêtre continue d'avancer, chaque note prend la hauteur des pixels du moment : rythme fixe, notes
+   qui changent. Le motif est tiré de l'image comme celui de la basse, avec un autre départ ; quand drums joue, la
+   mélodie se tait sur les frappes de la basse et lui répond dans les creux. Renvoie le volume (0 à 1) à chaque instant. */
+function melodyGate(Ls, sr, n, reps, mel, bass) {
+  const vel = Float32Array.from(mel.vel); let left = 0;
+  if (bass) { for (let k = 0; k < n; k++) if (bass.vel[k] > 0) vel[k] = 0; for (let k = 0; k < n; k++) if (vel[k] > 0) left++; if (left < 3) vel.set(mel.vel); }
+  const G = new Float32Array(Ls), step = Ls / (n * reps), hits = [];
+  for (let r = 0; r < reps; r++) for (let k = 0; k < n; k++) if (vel[k] > 0) { const q = Math.max(1, mel.rat[k]); for (let u = 0; u < q; u++) hits.push([(r * n + k + u / q) * step, 0.7 + 0.3 * vel[k]]); }
+  const att = Math.max(1, Math.round(0.005 * sr));
+  for (let h = 0; h < hits.length; h++) {
+    const t0 = Math.round(hits[h][0]), gap = (h + 1 < hits.length ? hits[h + 1][0] : Ls + hits[0][0]) - hits[h][0], len = Math.round(Math.min(0.8 * gap, 1.6 * step)), rel = Math.max(att, Math.round(len * 0.45)), v = hits[h][1];   /* une note dure au plus une croche pointée, et s'arrête toujours avant la suivante */
+    for (let j = 0; j < len; j++) { const g = j < att ? j / att : j > len - rel ? 0.5 + 0.5 * Math.cos(Math.PI * (j - (len - rel)) / rel) : 1; G[(t0 + j) % Ls] = v * g; }
+  }
+  return G;
+}
 function mixRhythm(res) {
   if (!res.dryL) { res.dryL = res.L; res.dryR = res.R; res.dryEnv = res.env; }
-  res.L = res.dryL; res.R = res.dryR; res.env = res.dryEnv; res.steps = null; res.mg = 1; res.bass = null;
-  const lvl = P.rhythm / 100, a = res.an || an; if (!(lvl > 0) || !a || !(res.peak > 0)) return;
+  res.L = res.dryL; res.R = res.dryR; res.env = res.dryEnv; res.steps = null; res.mg = 1; res.bass = null; res.mainL = res.dryL; res.mainR = res.dryR;
+  const lvl = P.rhythm / 100, mel = Math.min(1, P.melody / 100), a = res.an || an; if ((!(lvl > 0) && !(mel > 0)) || !a || !(res.peak > 0)) return;
   const { n, reps } = rhythmSteps(), pat = rhythmPattern(a, P.rseed, n, P.fill / 100, pathPoints(a.gw, a.gh)), sr = res.sr || SR, Ls = res.dryL.length;
+  /* Le son des pixels, découpé ou non par melody, et le volume qu'il garde le long de la boucle (pour l'image). */
+  let mainL = res.dryL, mainR = res.dryR, envM = res.dryEnv;
+  if (mel > 0) {
+    const G = melodyGate(Ls, sr, n, reps, rhythmPattern(a, P.rseed + 3, n, 0.45, pathPoints(a.gw, a.gh)), lvl > 0 ? pat : null), K0 = res.K, hop0 = Ls / K0;
+    mainL = new Float32Array(Ls); mainR = new Float32Array(Ls); envM = new Float32Array(K0);
+    let pk0 = 0, pk1 = 0;
+    for (let j = 0; j < Ls; j++) { const g = 1 - mel + mel * G[j], l = res.dryL[j], r = res.dryR[j]; mainL[j] = l * g; mainR[j] = r * g; pk0 = Math.max(pk0, Math.abs(l), Math.abs(r)); pk1 = Math.max(pk1, Math.abs(l * g), Math.abs(r * g)); }
+    /* Découpé, le son perd ses passages les plus forts au hasard des frappes : on le ramène à sa crête d'origine. */
+    const up = pk1 > 0 ? Math.min(1.6, pk0 / pk1) : 1; if (up > 1.001) for (let j = 0; j < Ls; j++) { mainL[j] *= up; mainR[j] *= up; }
+    for (let k = 0; k < K0; k++) { let m = 0; const j1 = Math.min(Ls, Math.round((k + 1) * hop0)); for (let j = Math.round(k * hop0); j < j1; j += 16) if (G[j] > m) m = G[j]; envM[k] = res.dryEnv[k] * (1 - mel + mel * m); }
+    res.mainL = mainL; res.mainR = mainR;
+    if (!(lvl > 0)) { res.L = mainL; res.R = mainR; res.env = envM; return; }
+  }
   /* Deux couches, comme en dub. Le sub (30 à 60 Hz) tient de longues notes sur les temps et reçoit tout doom. La basse,
      une octave au-dessus (60 à 120 Hz et ses notes), joue la ligne mobile, avec ses rafales, et ne reçoit qu'un peu de
      doom, pour ne pas sonner trop propre à côté. Mélange fixe. */
@@ -1724,22 +1758,22 @@ function mixRhythm(res) {
   /* hi-cut retire la partie de la basse qu'on entend le mieux : pour que le rythme garde sa place, on remonte la basse
      et on recule le son des pixels, chacun pour moitié de ce qui manque (comp). */
   const md = (1 - 0.5 * Math.min(1, lvl)) / comp;
-  for (let j = 0; j < Ls; j++) { const x = b[j] * amp, l = res.dryL[j] * md + x, r = res.dryR[j] * md + x; L[j] = l; R2[j] = r; const m = Math.max(Math.abs(l), Math.abs(r)); if (m > peak) peak = m; }
+  for (let j = 0; j < Ls; j++) { const x = b[j] * amp, l = mainL[j] * md + x, r = mainR[j] * md + x; L[j] = l; R2[j] = r; const m = Math.max(Math.abs(l), Math.abs(r)); if (m > peak) peak = m; }
   /* L'image respire aussi avec la basse. */
   const K = res.K, env = new Float32Array(K), hop = Ls / K;
-  for (let k = 0; k < K; k++) { let m = 0; const j1 = Math.min(Ls, Math.round((k + 1) * hop)); for (let j = Math.round(k * hop); j < j1; j += 8) { const v = Math.abs(b[j]); if (v > m) m = v; } env[k] = Math.min(1.5, res.dryEnv[k] + 0.9 * Math.min(1, lvl) * m); }
+  for (let k = 0; k < K; k++) { let m = 0; const j1 = Math.min(Ls, Math.round((k + 1) * hop)); for (let j = Math.round(k * hop); j < j1; j += 8) { const v = Math.abs(b[j]); if (v > m) m = v; } env[k] = Math.min(1.5, envM[k] + 0.9 * Math.min(1, lvl) * m); }
   const g = peak > 0.89 ? 0.89 / peak : 1;
   if (g < 1) for (let j = 0; j < Ls; j++) { L[j] *= g; R2[j] *= g; }
   /* Les deux parts sont gardées séparément, au même niveau que dans le mélange : death peut n'en traiter qu'une. */
   const ga = g * amp;
   for (let j = 0; j < Ls; j++) b[j] *= ga;
-  res.mg = g * md; res.bass = b;   /* le son seul n'est pas recopié : c'est la boucle d'origine, jouée au gain mg */
+  res.mg = g * md; res.bass = b;   /* le son seul n'est pas recopié : c'est mainL / mainR, joué au gain mg */
   res.L = L; res.R = R2; res.env = env;
 }
 let rhTimer = 0;
 function rhythmChanged() {
   paintDeath();
-  $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
+  $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (cam || !R) return;
   clearTimeout(rhTimer); rhTimer = setTimeout(() => {
     if (cam || !R) return;
@@ -1827,7 +1861,7 @@ function startSource(offset, opt) {
     list.push({ s, g }); return s;
   };
   let s;
-  if (key) { s = mk({ L: R.dryL, R: R.dryR, sr: R.sr }, fx.input, R.mg || 1); mk({ L: R.bass, R: R.bass, sr: R.sr }, stemB, 1); } else s = mk(R, fx.input, 1);
+  if (key) { s = mk({ L: R.mainL, R: R.mainR, sr: R.sr }, fx.input, R.mg || 1); mk({ L: R.bass, R: R.bass, sr: R.sr }, stemB, 1); } else s = mk(R, fx.input, 1);
   stopSource(0.04);
   cur = { s, list, key }; startAt = now - offset; clkInit = false;
 }
@@ -1906,7 +1940,7 @@ async function renderFx(res, brief, stem) {
     const sr = res.sr || SR, m = Math.round(8 * sr), Ls = res.L.length;
     const cut = x => { if (!x) return null; const o = new Float32Array(4 * m); for (let q = 0; q < 4; q++) o.set(x.subarray(Math.floor(q * Ls / 4), Math.floor(q * Ls / 4) + m), q * m); return o; };
     const bass = cut(res.bass);
-    v = { L: cut(res.L), R: cut(res.R), dryL: res.bass ? cut(res.dryL) : null, dryR: res.bass ? cut(res.dryR) : null, bass, mg: res.mg, sr, dur: 32 };
+    v = { L: cut(res.L), R: cut(res.R), dryL: res.bass ? cut(res.mainL) : null, dryR: res.bass ? cut(res.mainR) : null, bass, mg: res.mg, sr, dur: 32 };
   }
   const n = Math.round(v.dur * SR), lead = Math.min(v.dur * 0.999, 1.5), pre = Math.round(lead * SR), oc = new OC(2, pre + n, SR), s = oc.createBufferSource(), f = buildFx(oc), eq = buildEq(oc);
   eq[eq.length - 1].connect(oc.destination);
@@ -2415,6 +2449,7 @@ function saveParams(full) {
 function applyParams(data) {
   const p = data && data.reglages; if (!p || typeof p !== "object") { say("Ce fichier ne contient pas de réglages image2saw."); return; }
   /* Un fichier d'avant ces réglages : on lui garde ses couleurs, donc son son. */
+  if (!("melody" in p)) SETTERS.melody(0);
   if (!("vivid" in p)) SETTERS.vivid(0); if (!("spread" in p)) SETTERS.spread(0); if (!("pal" in p)) SETTERS.pal("0");
   if (!("hue" in p)) SETTERS.hue(0); if (!("neg" in p)) SETTERS.neg(0); else if (typeof p.neg === "string") p.neg = p.neg === "1" ? 100 : 0;   /* négatif a d'abord été un simple oui/non */
   if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0);
@@ -2422,7 +2457,7 @@ function applyParams(data) {
   const s = data.selection;
   if (s && [s.x, s.y, s.w, s.h].every(v => typeof v === "number" && v >= 0 && v <= 1) && s.w >= 0.04 && s.h >= 0.04) sel = { x: Math.min(s.x, 1 - s.w), y: Math.min(s.y, 1 - s.h), w: s.w, h: s.h };
   const own = typeof data.pixels === "string" && data.pixels.startsWith("data:image/");   /* un projet : il apporte sa propre image */
-  say(own ? "Projet chargé." : "Réglages chargés."); eqChanged(); deathChanged(); paintDeath(); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
+  say(own ? "Projet chargé." : "Réglages chargés."); eqChanged(); deathChanged(); paintDeath(); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (own) loadURL(data.pixels, typeof data.image === "string" && data.image ? data.image : "projet", sel);
   else if (typeof data.image === "string" && DEMOS[data.image] && data.image !== imgName) { const keep = sel; loadURL("data:image/jpeg;base64," + DEMOS[data.image], data.image, keep); }
   else changed(false);

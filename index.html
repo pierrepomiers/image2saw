@@ -47,6 +47,7 @@ body:not(.athome) #home{display:none}
 #doc dd{margin:0;color:var(--dim)}
 .ver{color:var(--dim);margin:18px 0 0}
 .ver.copy{margin-top:2px}
+.made{color:var(--ink);margin:18px 0 -8px}
 header small{color:var(--dim);font-size:13px}
 header h1{display:inline;font-size:13px;font-weight:400;margin:0;color:var(--ink)}
 main{display:grid;gap:8px}
@@ -192,7 +193,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><a href="https://github.com/pierrepomiers/image2saw" target="_blank" rel="noopener">https://github.com/pierrepomiers/image2saw</a></p>
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
-<p class="ver">A · 6c2cf28</p>
+<p id="made" class="made" hidden></p>
+<p class="ver">A · e2859a0</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -262,8 +264,9 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>The video is not filmed: it is computed, often faster than the loop lasts. A bar under the image shows the progress; the sound stays silent meanwhile, keep the page visible. The file is a .mp4, or a .mov with uncompressed sound when the browser cannot compress sound (iPhone before iOS 26). Only when the browser cannot compress the picture either is the loop recorded in real time, less smoothly; the page then says so, and why.</li>
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, grid, function, sound, rhythm, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
+    <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version A · 6c2cf28</p>
+  <p class="ver">version A · e2859a0</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -331,8 +334,9 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>La vidéo n'est pas filmée : elle est calculée, souvent plus vite que la durée de la boucle. Une barre sous l'image montre l'avancement ; le son reste muet pendant ce temps, garde la page affichée. Le fichier est un .mp4, ou un .mov au son non compressé quand le navigateur ne sait pas compresser le son (iPhone avant iOS 26). C'est seulement si le navigateur ne sait pas non plus compresser l'image que la boucle est filmée en temps réel, moins fluide ; la page le dit alors, et dit pourquoi.</li>
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, grille, fonction, son, rythme, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
+    <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version A · 6c2cf28</p>
+  <p class="ver">version A · e2859a0</p>
   </div>
 </article>
 <main>
@@ -1600,6 +1604,51 @@ function applyLang() {
   $("msg").textContent = tr(say.fr || ""); paintLine(); shareUI();
 }
 function setLang(l) { LANG = l; try { localStorage.setItem("image2saw.lang", l); } catch (e) {} applyLang(); }
+/* ── Mesure d'usage, anonyme (GoatCounter) ──
+   La page envoie de simples noms de gestes (« export-wav », « source-camera »…), jamais un nom de fichier, une image, un
+   son ni un réglage. Pas de cookie. Rien ne part depuis une copie locale, une page encadrée (l'artefact Claude), un
+   robot, ni depuis un appareil ouvert une fois avec #moi (pour revenir en arrière : #compte-moi).
+   kind : "page" = une visite ; "once" = un geste compté une fois par visite ; sinon, compté à chaque fois. */
+const GC = "image2saw";   /* code du compte GoatCounter (ce qui précède .goatcounter.com) ; vide : rien n'est compté ni affiché */
+const GC_MADE = ["export-wav", "export-video", "export-video-9x16"];   /* ce qu'additionne le compteur de l'accueil */
+let gcSelf = false;
+const gcMute = (() => {
+  try {
+    if (location.hash === "#moi") localStorage.setItem("image2saw.nocount", "1");
+    if (location.hash === "#compte-moi") localStorage.removeItem("image2saw.nocount");
+    if (localStorage.getItem("image2saw.nocount")) return gcSelf = true;
+  } catch (e) {}
+  try { if (window.top !== window) return true; } catch (e) { return true; }
+  return !!navigator.webdriver || location.protocol === "file:" || document.visibilityState === "prerender" || /^(localhost$|127\.|10\.|192\.168\.|0\.0\.0\.0$)/.test(location.hostname);
+})();
+function hit(path, kind) {
+  if (!GC || gcMute) return;
+  try {
+    const q = new URLSearchParams(location.search), d = { p: path, t: path.replace(/^\//, ""), r: (q.get("ref") || q.get("utm_source") || document.referrer || "").split("?")[0], s: screen.width };
+    if (kind !== "page") { d.e = "true"; if (kind !== "once") d.ns = "true"; }
+    d.rnd = Math.random().toString(36).slice(2, 7);
+    const url = "https://" + GC + ".goatcounter.com/count?" + Object.keys(d).filter(k => d[k] !== "").map(k => k + "=" + encodeURIComponent(d[k])).join("&");
+    if (!navigator.sendBeacon || !navigator.sendBeacon(url)) new Image().src = url;
+  } catch (e) {}
+}
+/* Accueil : « ░ 1 234 soundscapes made ░ », la somme des exports, lue sur le compteur public de GoatCounter (qui la
+   garde en cache jusqu'à quatre heures). Rien ne s'affiche sous 100, ni si le chiffre ne peut pas être lu. */
+function gcCounter() {
+  const el = $("made"); if (!el) return;
+  if (gcSelf && /^#(moi)$/.test(location.hash)) { el.textContent = "░ this device is not counted ░"; el.hidden = false; return; }
+  if (!GC) return;
+  const show = n => { if (n >= 100) { el.textContent = "░ " + String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + " soundscapes made ░"; el.hidden = false; } };
+  let old = { n: 0, t: 0 }; try { old = JSON.parse(localStorage.getItem("image2saw.made")) || old; } catch (e) {}
+  show(old.n | 0); if (Date.now() - old.t < 3600e3) return;
+  Promise.all(GC_MADE.map(p => fetch("https://" + GC + ".goatcounter.com/counter/" + encodeURIComponent(p) + ".json")
+    .then(r => r.ok ? r.json().then(j => parseInt(String(j.count).replace(/\D/g, ""), 10) || 0) : r.status === 404 ? 0 : null).catch(() => null)))
+    .then(a => {
+      if (a.every(x => x === null)) return;
+      const n = Math.max(old.n | 0, a.reduce((x, y) => x + (y || 0), 0));
+      try { localStorage.setItem("image2saw.made", JSON.stringify({ n, t: Date.now() })); } catch (e) {}
+      show(n);
+    });
+}
 function say(t) { say.fr = t || ""; $("msg").textContent = tr(say.fr); }
 /* Ligne d'état sous l'image : les chiffres de la boucle au repos, une barre bien visible pendant le calcul. */
 /* ── Partage de la vidéo verticale ──
@@ -1622,7 +1671,7 @@ function shareDrop() { if (!shareReady) return; shareReady = null; shareUI(); if
 function shareCheck() { if (shareReady && (shareReady.src !== src || shareReady.sig !== shareSig())) shareDrop(); }
 function shareNow() {
   const s = shareReady, ok = copyCaption(); shareReady = null; shareUI();
-  navigator.share({ files: [s.file] }).then(() => say(ok ? "Légende copiée : colle-la dans ton post." : ""))
+  navigator.share({ files: [s.file] }).then(() => { hit("partage"); say(ok ? "Légende copiée : colle-la dans ton post." : ""); })
     .catch(e => { if (e && e.name === "AbortError") { shareReady = s; shareUI(); say("Partage annulé : la vidéo reste prête."); } else deliver(s.file.name, s.file, null); });
 }
 let filmProg = -1;   /* avancement du calcul de la vidéo, de 0 à 1 ; -1 hors export */
@@ -2055,11 +2104,11 @@ function wakeAudio() {
 function setPlayUI() { $("play").setAttribute("aria-pressed", String(playing)); $("video").setAttribute("aria-pressed", String(!!rec && !rec.tall)); $("tall").setAttribute("aria-pressed", String(!!rec && !!rec.tall)); }
 function togglePlay() {
   if (rec) { rec.cancelled = true; try { rec.mr.stop(); } catch (e) {} return; }
-  if (cam) { cam.on = playing = !cam.on; camCfg(); setPlayUI(); return; }
+  if (cam) { cam.on = playing = !cam.on; if (playing) hit("lecture"); camCfg(); setPlayUI(); return; }
   if (playing) { playing = false; stopSource(0.05); }
   else {
     if (!wakeAudio()) return;
-    playing = true; clkInit = false;
+    playing = true; clkInit = false; hit("lecture");
     if (R) startSource(0);
     setTimeout(() => { if (playing && actx.state !== "running") say("Le navigateur retient le son. Touche Stop puis Lecture, et vérifie que le téléphone n'est pas en mode silencieux."); }, 1200);
   }
@@ -2076,12 +2125,13 @@ async function deliver(filename, blob, zipName) {
     try {
       if (zipName) await dl.save({ filename: zipName, data: new Blob([zipStore(filename, new Uint8Array(await blob.arrayBuffer()))]) });
       else await dl.save({ filename, data: blob });
-      say(zipName ? "Export terminé : " + filename + " est dans l'archive " + zipName + "." : "Export terminé : " + filename);
+      say(zipName ? "Export terminé : " + filename + " est dans l'archive " + zipName + "." : "Export terminé : " + filename); return true;
     } catch (e) { say(e && e.code === "declined" ? "" : "L'export a échoué (" + ((e && e.code) || "erreur") + "). Réessaie dans un instant."); }
   } else {
-    try { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click(); a.remove(); say("Export terminé : " + filename); }
+    try { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click(); a.remove(); say("Export terminé : " + filename); return true; }
     catch (e) { say("L'export n'est pas disponible dans cette vue."); }
   }
+  return false;
 }
 /* Le son final, tel qu'on l'entend : la boucle, puis death, l'égaliseur et la mise à niveau. Sert au .wav et à la vidéo. */
 async function finalAudio() {
@@ -2104,7 +2154,7 @@ async function exportWav() {
   if (!R || R.preview || busy) { say("Le calcul complet n'est pas terminé : attends la fin de la barre."); return; }
   const base = baseName(), au = await finalAudio();
   if (!au) { say("Ce navigateur ne sait pas appliquer death à l'export. Remets death à 0 pour exporter."); return; }
-  await deliver(base + ".wav", new Blob([wavBytes(au.L, au.R)], { type: "audio/wav" }), dl ? base + ".zip" : null);
+  if (await deliver(base + ".wav", new Blob([wavBytes(au.L, au.R)], { type: "audio/wav" }), dl ? base + ".zip" : null)) hit("export-wav");
 }
 
 /* Vidéo : un tour de boucle, image animée seule (sans cadre ni tête) avec le son.
@@ -2396,9 +2446,9 @@ async function filmOffline(me, base) {
   if (me.tall && !dl && navigator.share && navigator.canShare) {
     /* Téléphone : la vidéo verticale attend sur le bouton [ partager ]. */
     let file = null; try { file = new File([bytes], name, { type }); if (!navigator.canShare({ files: [file] })) file = null; } catch (e) { file = null; }
-    if (file) { shareReady = { file, sig: shareSig(), src }; shareUI(); say("Prête : [ partager ] puis colle la légende."); return true; }
+    if (file) { shareReady = { file, sig: shareSig(), src }; shareUI(); say("Prête : [ partager ] puis colle la légende."); hit("export-video-9x16"); return true; }
   }
-  await deliver(name, new Blob([bytes], { type }), null);
+  if (await deliver(name, new Blob([bytes], { type }), null)) hit(me.tall ? "export-video-9x16" : "export-video");
   if (me.tall && capCopied && /^Export terminé/.test(say.fr)) say(say.fr + " · légende copiée");
   return true;
 }
@@ -2424,7 +2474,7 @@ function filmLive(tall, base) {
     const r = rec; rec = null; playing = false; stopSource(0.02); setPlayUI(); try { trimNode.disconnect(dest); } catch (e) {}
     if (r.cancelled) { say("Enregistrement annulé."); return; }
     const type = mime.split(";")[0], blob = new Blob(chunks, { type });
-    deliver(base + ext, blob, null);
+    deliver(base + ext, blob, null).then(ok => { if (ok) hit(tall ? "export-video-9x16" : "export-video"); });
   };
   rec = { mr, cancelled: false, n: 0, tall };
   trimNode.connect(dest);
@@ -2445,7 +2495,7 @@ function saveParams(full) {
     data.image = imgName; data.selection = sel;
     try { data.pixels = src.toDataURL("image/png");   /* sans perte : le projet rouvert redonne les mêmes pixels, donc le même son */ } catch (e) { say("L'image n'a pas pu être jointe au projet."); return; }
   }
-  deliver(base + (full ? "_projet.json" : "_reglages.json"), new Blob([JSON.stringify(data, null, full ? 0 : 2)], { type: "application/json" }), null);
+  deliver(base + (full ? "_projet.json" : "_reglages.json"), new Blob([JSON.stringify(data, null, full ? 0 : 2)], { type: "application/json" }), null).then(ok => { if (ok) hit(full ? "projet-sauver" : "reglages-sauver"); });
 }
 function applyParams(data) {
   const p = data && data.reglages; if (!p || typeof p !== "object") { say("Ce fichier ne contient pas de réglages image2saw."); return; }
@@ -2547,6 +2597,7 @@ async function startCam(facing) {
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 320 }, height: { ideal: 240 } } }); }
   catch (e) { say("La caméra n'a pas pu s'ouvrir. Autorise-la pour cette page, ou ouvre la page dans Safari ou Chrome."); return; }
   /* La demande d'autorisation peut mettre le son en pause (vu sur Android) : on le relance dès qu'elle se referme. */
+  if (!cam) hit("source-camera");
   if (actx.state !== "running") actx.resume().catch(() => {});
   try {
     if (!liveLoaded) {
@@ -2959,7 +3010,9 @@ cv.addEventListener("pointerup", endDrag); cv.addEventListener("pointercancel", 
 
 /* ── Démarrage ── */
 /* Page d'accueil : [ enjoy \\m/ ] (ou Entrée) fait entrer. Ce premier geste réveille aussi le son sur téléphone. */
-$("enter").addEventListener("click", () => { document.body.classList.remove("athome"); try { iosPlayback(); } catch (e) {} });
+$("enter").addEventListener("click", () => { document.body.classList.remove("athome"); try { iosPlayback(); } catch (e) {} hit("/outil", "page"); hit("langue-" + LANG, "once"); });
+document.querySelectorAll("#home a").forEach(a => a.addEventListener("click", () => hit(/instagram/.test(a.href) ? "clic-instagram" : "clic-github")));
+hit("/accueil", "page"); gcCounter();
 $("enter").focus();
 buildControls();
 $("play").addEventListener("click", togglePlay);
@@ -3011,15 +3064,15 @@ $("flat").addEventListener("click", () => { EQ_BANDS.forEach((b, i) => SETTERS["
 $("reset").addEventListener("click", () => applyParams({ reglages: DEFAULTS }));
 $("open").addEventListener("change", e => {
   const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
-  f.text().then(txt => { let d = null; try { d = JSON.parse(txt); } catch (err) {} applyParams(d); }).catch(() => say("Ce fichier n'a pas pu être lu."));
+  f.text().then(txt => { let d = null; try { d = JSON.parse(txt); } catch (err) {} if (d && d.reglages) hit(d.pixels ? "projet-ouvrir" : "reglages-ouvrir"); applyParams(d); }).catch(() => say("Ce fichier n'a pas pu être lu."));
 });
 $("file").addEventListener("change", e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
-  loadURL(URL.createObjectURL(f), f.name.replace(/\.[^.]+$/, ""));
+  hit("source-image"); loadURL(URL.createObjectURL(f), f.name.replace(/\.[^.]+$/, ""));
 });
-document.querySelectorAll("[data-demo]").forEach(b => b.addEventListener("click", () => loadURL("data:image/jpeg;base64," + DEMOS[b.dataset.demo], b.dataset.demo)));
+document.querySelectorAll("[data-demo]").forEach(b => b.addEventListener("click", () => { hit("source-exemple-" + b.dataset.demo); loadURL("data:image/jpeg;base64," + DEMOS[b.dataset.demo], b.dataset.demo); }));
 document.addEventListener("dragover", e => e.preventDefault());
-document.addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f && f.type.startsWith("image/")) loadURL(URL.createObjectURL(f), f.name.replace(/\.[^.]+$/, "")); });
+document.addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f && f.type.startsWith("image/")) { hit("source-image"); loadURL(URL.createObjectURL(f), f.name.replace(/\.[^.]+$/, "")); } });
 document.addEventListener("keydown", e => { if (e.code === "Space" && !/INPUT|BUTTON|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); togglePlay(); } });
 new ResizeObserver(resize).observe(cv); resize();
 if (window.claude && window.claude.use) window.claude.use("downloads").then(d => { dl = d; }).catch(() => {});

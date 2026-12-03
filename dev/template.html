@@ -110,7 +110,11 @@ section h2::before{content:"░░░";letter-spacing:0;margin-right:1ch}
 section h2::after{content:"░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░";letter-spacing:0;flex:1;min-width:0;overflow:hidden;order:2;margin-left:1ch;direction:rtl}
 section h2 i{font-style:normal;letter-spacing:0;order:3}
 .row{display:grid;grid-template-columns:11ch minmax(0,1fr) 9ch;gap:10px;align-items:center;min-height:36px}
-.row.wide{grid-template-columns:11ch minmax(0,1fr)}
+/* En ligne souple plutôt qu'en grille : sur iPhone, la grille mesurait parfois la hauteur de la ligne comme si ses
+   boutons passaient sur deux lignes, et la ligne restait deux fois trop haute. */
+.row.wide{display:flex}
+.row.wide > span:first-child{flex:0 0 11ch}
+.row.wide > .seg{flex:1 1 0;min-width:0}
 .row > label,.row > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.off{opacity:.3;pointer-events:none}
 /* En direct : ce qui n'a pas de sens sans boucle figée est grisé (la basse du rythme, les exports). */

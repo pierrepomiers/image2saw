@@ -67,7 +67,7 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 
 **son**
 - `onde` : sinus, triangle, scie ou carré. La pointe de la scie est légèrement arrondie, pour garder son mordant sans les aigus stridents.
-- `grave`, `aigu` : note la plus basse et la plus haute. Les curseurs avancent par demi-tons de C0 à B6 et affichent le nom de la note. Une valeur en hertz tapée à la main reste libre (par exemple 5 pour des grondements).
+- `grave`, `aigu` : note la plus basse et la plus haute. Les curseurs avancent par demi-tons de C0 à B6 et affichent le nom de la note. Une valeur en hertz tapée à la main reste libre (par exemple 5 pour des grondements). Si `grave` est réglé plus haut qu'`aigu`, les notes s'inversent : le rouge joue la plus haute, le violet la plus basse.
 - `échelle` : répartition des notes entre ces deux limites, linéaire (plus claire) ou log (régulière en octaves, plus sombre).
 - `accord` : notes libres, ou ramenées sur la gamme chromatique ou pentatonique.
 - `stéréo` : largeur de la scène. La gauche de l'image sonne à gauche.

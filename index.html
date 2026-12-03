@@ -192,7 +192,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><a href="https://github.com/pierrepomiers/image2saw" target="_blank" rel="noopener">https://github.com/pierrepomiers/image2saw</a></p>
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
-<p class="ver">A · b35c352</p>
+<p class="ver">A · fd995aa</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -232,7 +232,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>influence</dt><dd>How far the image is allowed to change <b>width</b> and <b>resonance</b> while the window travels. At 0 %, it does not touch them: the window keeps the same size everywhere and every voice rings for the same time. As it rises, the width follows the detail of the image (flat area: wider window, so a wash; busy area: narrower window, so single notes) and the resonance follows how vivid the colours are (vivid colour: held note; dull colour: short note). At 100 %, the spread goes up to four times each way around your setting. On a very uniform image, hardly any difference can be heard.</dd>
     <dt>silence</dt><dd>Share of the loop, from 0 to 90 %, during which the window touches nothing. The moments of the path are ranked from lowest to highest, after the colour of the pixels crossed, and the chosen share is cut starting with the lowest: at 30 %, the lowest 30 % fall silent. Only the resonances remain, so <b>resonance</b> decides whether these gaps are clean or haunted. The silences depend on the image and the path, not on the tempo; the rhythm keeps playing. On an image with no difference in pitch, the setting has no effect.</dd>
     <dt>wave</dt><dd>Waveform of every voice: sine, triangle, saw or square. The tip of the saw is slightly rounded, to keep its bite without the shrill highs.</dd>
-    <dt>low, high</dt><dd>Lowest and highest pitch. The sliders move by semitones from C0 to B6, and the note name is shown next to the value. To set any other frequency, type it in hertz: for example 5 for rumbles and beats.</dd>
+    <dt>low, high</dt><dd>Lowest and highest pitch. The sliders move by semitones from C0 to B6, and the note name is shown next to the value. To set any other frequency, type it in hertz: for example 5 for rumbles and beats. If <b>low</b> is set above <b>high</b>, the notes flip: red plays the highest, violet the lowest.</dd>
     <dt>scale</dt><dd>Linear or logarithmic (log) spread of the pitches between those two limits.</dd>
     <dt>tuning</dt><dd>Leaves pitches free, or snaps them to the chromatic or pentatonic scale.</dd>
     <dt>stereo</dt><dd>Stereo width. The left of the image plays in the left speaker.</dd>
@@ -263,7 +263,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, grid, function, sound, rhythm, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
   </ul>
-  <p class="ver">version A · b35c352</p>
+  <p class="ver">version A · fd995aa</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -301,7 +301,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>influence</dt><dd>À quel point l'image a le droit de modifier <b>largeur</b> et <b>résonance</b> pendant que la fenêtre avance. À 0 %, elle n'y touche pas : la fenêtre garde partout la même taille et chaque voix sonne le même temps. En montant, la largeur suit le détail de l'image (zone unie : fenêtre plus large, donc une nappe ; zone chargée : fenêtre plus étroite, donc des notes isolées) et la résonance suit la vivacité des couleurs (couleur vive : note tenue ; couleur terne : note brève). À 100 %, l'écart va jusqu'à quatre fois dans chaque sens autour de ton réglage. Sur une image très uniforme, on n'entend presque aucune différence.</dd>
     <dt>silence</dt><dd>Part de la boucle, de 0 à 90 %, pendant laquelle la fenêtre ne touche plus rien. Les instants du trajet sont classés du plus grave au plus aigu, d'après la couleur des pixels traversés, et la part choisie est coupée en commençant par les plus graves : à 30 %, les 30 % les plus graves se taisent. Seules les résonances restent : c'est <b>résonance</b> qui décide si ces trous sont nets ou habités. Les silences tiennent à l'image et au parcours, pas au tempo ; le rythme, lui, continue de jouer. Sur une image sans différence de hauteur, le réglage n'a pas d'effet.</dd>
     <dt>onde</dt><dd>Forme d'onde de chaque voix : sinus, triangle, scie ou carré. La pointe de la scie est légèrement arrondie, pour garder son mordant sans les aigus stridents.</dd>
-    <dt>grave, aigu</dt><dd>Note la plus basse et la plus haute. Les curseurs avancent par demi-tons de C0 à B6, et le nom de la note s'affiche à côté de la valeur. Pour toute autre fréquence, tape-la en hertz : par exemple 5 pour des grondements et des battements.</dd>
+    <dt>grave, aigu</dt><dd>Note la plus basse et la plus haute. Les curseurs avancent par demi-tons de C0 à B6, et le nom de la note s'affiche à côté de la valeur. Pour toute autre fréquence, tape-la en hertz : par exemple 5 pour des grondements et des battements. Si <b>grave</b> est réglé plus haut qu'<b>aigu</b>, les notes s'inversent : le rouge joue la plus haute, le violet la plus basse.</dd>
     <dt>échelle</dt><dd>Répartition linéaire ou logarithmique (log) des hauteurs entre ces deux limites.</dd>
     <dt>accord</dt><dd>Laisse les hauteurs libres, ou les cale sur la gamme chromatique ou pentatonique.</dd>
     <dt>stéréo</dt><dd>Largeur stéréo. La gauche de l'image joue dans le haut-parleur gauche.</dd>
@@ -332,7 +332,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, grille, fonction, son, rythme, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
   </ul>
-  <p class="ver">version A · b35c352</p>
+  <p class="ver">version A · fd995aa</p>
   </div>
 </article>
 <main>
@@ -581,10 +581,11 @@ function chaosPath(gw, gh, seed) {
    au long du trajet (adoucie sur à peu près un pixel, en tournant : pas de couture), puis on ferme la porte sous le
    seuil qui correspond à la part demandée. Renvoie, pour K instants, un gain de 0 (silence) à 1, aux bords adoucis
    sur 25 ms dans les deux sens ; ou null si l'image n'offre aucune différence de hauteur à exploiter. */
-function silenceGate(an, pts, K, silence, hopSec) {
+function silenceGate(an, pts, K, silence, hopSec, flip) {
   if (!(silence > 0)) return null;
   const M = 2048, flat = samplePath(pts, M), h = new Float32Array(M), { gw, gh } = an;
   for (let m = 0; m < M; m++) h[m] = pixelPitch(an, Math.min(gh - 1, Math.max(0, Math.floor(flat.hy[m]))) * gw + Math.min(gw - 1, Math.max(0, Math.floor(flat.hx[m]))));
+  if (flip) for (let m = 0; m < M; m++) h[m] = 1 - h[m];   /* notes inversées : le silence suit toujours les plus graves */
   const w = Math.max(1, Math.round(M / Math.max(2, pts.length) * 0.75)), sm = new Float32Array(M); let lo = Infinity, hi = -Infinity;
   for (let m = 0; m < M; m++) { let a = 0; for (let d = -w; d <= w; d++) a += h[(m + d + M * 8) % M]; sm[m] = a / (2 * w + 1); if (sm[m] < lo) lo = sm[m]; if (sm[m] > hi) hi = sm[m]; }
   const span = hi - lo; if (!(span > 1e-6)) return null;
@@ -686,7 +687,7 @@ function prep(an, p) {
   const Ls = Math.max(hop * 8, Math.round(p.dur * sr)), D = Ls / sr;
   const K = Math.max(8, Math.round(Ls / hop)), hopSec = D / K;
   const pts = p.pts || buildPath(p.path, gw, gh);   /* p.pts : parcours déjà tracé (chaos) */
-  const gate = silenceGate(an, pts, K, p.silence || 0, hopSec);
+  const gate = silenceGate(an, pts, K, p.silence || 0, hopSec, p.fmin > p.fmax);
   const { hx, hy } = samplePath(pts, K);
 
   /* Largeur de la gaussienne le long du trajet : zone unie → large, zone contrastée → étroite. */
@@ -751,7 +752,7 @@ function wakeShape(sg, disc, st, o) {
 
 /* Note d'un pixel, en hertz : la teinte en couleur, la luminosité en noir et blanc, placée entre lo et hi puis accordée. */
 function noteOf(an, i, p, lo, hi) {
-  const pp = pixelPitch(an, i);
+  const q = pixelPitch(an, i), pp = p.fmin > p.fmax ? 1 - q : q;   /* grave réglé plus haut qu'aigu : les notes s'inversent */
   return tuneFreq(p.scale === "log" ? lo * Math.pow(hi / lo, pp) : lo + (hi - lo) * pp, p.tune);
 }
 
@@ -1748,7 +1749,7 @@ function mixRhythm(res) {
   const pts = pathPoints(a.gw, a.gh), sub = subPattern(a, P.rseed, n, P.fill / 100, pts), shown = new Float32Array(n), sidx = Int32Array.from(pat.idx);
   for (let k = 0; k < n; k++) { shown[k] = Math.max(pat.vel[k], sub.vel[k]); if (sub.vel[k] > pat.vel[k]) sidx[k] = sub.idx[k]; }
   res.steps = { n, reps, vel: shown, idx: sidx, gw: a.gw, gh: a.gh, doom: P.doom / 666 };   /* pour l'image : les frappes qui s'allument et gonflent */
-  let root = Math.max(1, P.fmin); while (root < 30) root *= 2; while (root >= 60) root /= 2;   /* fondamentale du sub, ramenée entre 30 et 60 Hz */
+  let root = Math.max(1, Math.min(P.fmin, P.fmax)); while (root < 30) root *= 2; while (root >= 60) root /= 2;   /* fondamentale du sub, ramenée entre 30 et 60 Hz */
   const dm = P.doom / 666, bSub = bassRender(Ls, sr, sub, reps, root, dm, P.rseed, P.hicut, { oct: 1, sustain: true }), bTop = bassRender(Ls, sr, pat, reps, 2 * root, 0.4 * dm, P.rseed + 7, P.hicut, { oct: 2 });
   const b = bSub; for (let j = 0; j < Ls; j++) b[j] = 0.95 * bSub[j] + 0.6 * bTop[j];
   b.comp = 0.5 * ((bSub.comp || 1) + (bTop.comp || 1));
@@ -2613,13 +2614,13 @@ function camTick() {
   /* Silence en direct : l'image change sans cesse, donc la porte aussi. On glisse de l'ancienne vers la nouvelle
      en quelques images, pour que les silences ne sautent pas d'un endroit à l'autre. */
   const wkey = gw + "x" + gh + P.path + P.seed + "/" + P.silence;
-  const gate = P.silence > 0 && pathPts && pathPts.length ? silenceGate(an, pathPts, 2048, P.silence / 100, getDur() / 2048) : null;
+  const gate = P.silence > 0 && pathPts && pathPts.length ? silenceGate(an, pathPts, 2048, P.silence / 100, getDur() / 2048, P.fmin > P.fmax) : null;
   if (gate) {
     if (c.gate && c.wkey === wkey) for (let k = 0; k < 2048; k++) c.gate[k] += 0.3 * (gate[k] - c.gate[k]); else c.gate = gate;
     c.wkey = wkey; camCfg();
   } else if (c.gate) { c.gate = null; camCfg(); }
   if (c.dims !== gw + "x" + gh) camCfg();
-  const n = gw * gh, lo = Math.max(0.05, Math.min(P.fmin, P.fmax)), hi = Math.max(lo + 0.01, Math.max(P.fmin, P.fmax)), infl = P.infl / 100, p = { scale: P.scale, tune: P.tune };
+  const n = gw * gh, lo = Math.max(0.05, Math.min(P.fmin, P.fmax)), hi = Math.max(lo + 0.01, Math.max(P.fmin, P.fmax)), infl = P.infl / 100, p = { scale: P.scale, tune: P.tune, fmin: P.fmin, fmax: P.fmax };
   const freq = new Float32Array(n), vol = new Float32Array(n), tau = new Float32Array(n), con = Float32Array.from(an.con), lf0 = Math.log(lo), lf1 = Math.log(hi);
   c.note = new Float32Array(n);
   for (let i = 0; i < n; i++) {

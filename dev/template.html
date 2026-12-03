@@ -215,7 +215,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>settings</h2>
   <dl>
-    <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, what needs a frozen loop is greyed out: the whole <b>drm&amp;bss</b> section (rhythm, fill, doom, hi-cut) and the export signs. Every other setting works the same. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
+    <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, what needs a frozen loop is greyed out: the whole <b>rhythm</b> section (drums, fill, doom, hi-cut, melody) and the export signs. Every other setting works the same. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
@@ -284,7 +284,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>réglages</h2>
   <dl>
-    <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, ce qui demande une boucle figée est grisé : toute la section <b>drm&amp;bss</b> (rythme, fill, doom, hi-cut) et les signes d'export. Tous les autres réglages agissent de la même façon. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
+    <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, ce qui demande une boucle figée est grisé : toute la section <b>rythme</b> (drums, fill, doom, hi-cut, melody) et les signes d'export. Tous les autres réglages agissent de la même façon. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
@@ -1009,7 +1009,7 @@ function bassRender(Ls, sr, pat, reps, root, doom, seed, cut, opt) {
   const fc = Math.min(2000, cut || 2000); let eRef = 0, eCut = 0;
   if (fc < 1990) { const t = Float32Array.from(out); lowpass4(t, 2000); eRef = presence(t); lowpass4(out, fc); eCut = presence(out); }
   else { lowpass4(out, fc); eRef = eCut = presence(out); }
-  /* Même poids que la basse sèche jouant le même motif (un peu plus à fond de course) : la balance réglée par « rythme » tient. */
+  /* Même poids que la basse sèche jouant le même motif (un peu plus à fond de course) : la balance réglée par « drums » tient. */
   const dry = d > 0 ? bassRender(Ls, sr, pat, reps, root, 0, seed, cut, opt) : null, ref = dry ? rmsOf1(dry) : 0, got = rmsOf1(out);
   const k = d > 0 && got > 1e-9 && ref > 1e-9 ? ref * (1 + 0.5 * d) / got : 0.78;
   /* En bas de course, doom se glisse sous la basse sèche au lieu de la remplacer d'un coup. */
@@ -1699,7 +1699,7 @@ function previewParams(p, est) {
   while (div > 2 && SR / div < 5 * hi) div /= 2;
   return Object.assign({}, p, { sr: SR / div });
 }
-/* ── Rythme : la basse (rythme, doom), posée sur la boucle déjà calculée ── */
+/* ── Rythme : la basse (drums, doom) posée sur la boucle déjà calculée, et le son des pixels découpé en notes (melody) ── */
 /* Rythme : la basse est ajoutée par-dessus la boucle déjà calculée. Changer son niveau ou tirer un autre motif
    ne recalcule donc pas les pixels : c'est immédiat. */
 function rhythmSteps() {
@@ -1991,7 +1991,7 @@ function deathChanged() {
 }
 /* Équilibre entre le son et le rythme. Chaque distorsion change le niveau du flux qu'elle traite ; sans correction,
    monter death ferait reculer la basse et monter doom la ferait passer devant. On mesure donc chaque flux seul,
-   avant et après sa distorsion, et on le ramène à son niveau d'origine : la balance réglée par « rythme » tient. */
+   avant et après sa distorsion, et on le ramène à son niveau d'origine : la balance réglée par « drums » tient. */
 let stemG = { m: 1, b: 1 }, stemM = null, stemB = null;
 async function stemGains(res) {
   const g = { m: 1, b: 1 }; if (!routeKey(res)) return g;

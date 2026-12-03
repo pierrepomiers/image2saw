@@ -194,7 +194,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">A · 76d92f8</p>
+<p class="ver">A · e350e78</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -266,7 +266,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version A · 76d92f8</p>
+  <p class="ver">version A · e350e78</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -336,7 +336,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version A · 76d92f8</p>
+  <p class="ver">version A · e350e78</p>
   </div>
 </article>
 <main>
@@ -1632,18 +1632,20 @@ function hit(path, kind) {
   } catch (e) {}
 }
 /* Accueil : « ░ 1 234 soundscapes made ░ », la somme des exports, lue sur le compteur public de GoatCounter (qui la
-   garde en cache jusqu'à quatre heures). Rien ne s'affiche sous 100, ni si le chiffre ne peut pas être lu. */
+   garde en cache jusqu'à quatre heures). Rien ne s'affiche sous 100, ni si le chiffre ne peut pas être lu.
+   Contrôle : ouverte avec #compteur, la page relit le chiffre et l'affiche quel qu'il soit, ou dit qu'elle n'y arrive pas. */
 function gcCounter() {
   const el = $("made"); if (!el) return;
   if (gcSelf && /^#(moi)$/.test(location.hash)) { el.textContent = "░ this device is not counted ░"; el.hidden = false; return; }
   if (!GC) return;
-  const show = n => { if (n >= 100) { el.textContent = "░ " + String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + " soundscapes made ░"; el.hidden = false; } };
+  const test = location.hash === "#compteur";
+  const show = n => { if (n >= 100 || test) { el.textContent = "░ " + String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + " soundscapes made ░"; el.hidden = false; } };
   let old = { n: 0, t: 0 }; try { old = JSON.parse(localStorage.getItem("image2saw.made")) || old; } catch (e) {}
-  show(old.n | 0); if (Date.now() - old.t < 3600e3) return;
+  if (!test) { show(old.n | 0); if (Date.now() - old.t < 3600e3) return; }
   Promise.all(GC_MADE.map(p => fetch("https://" + GC + ".goatcounter.com/counter/" + encodeURIComponent(p) + ".json")
     .then(r => r.ok ? r.json().then(j => parseInt(String(j.count).replace(/\D/g, ""), 10) || 0) : r.status === 404 ? 0 : null).catch(() => null)))
     .then(a => {
-      if (a.every(x => x === null)) return;
+      if (a.every(x => x === null)) { if (test) { el.textContent = "░ counter unreachable ░"; el.hidden = false; } return; }
       const n = Math.max(old.n | 0, a.reduce((x, y) => x + (y || 0), 0));
       try { localStorage.setItem("image2saw.made", JSON.stringify({ n, t: Date.now() })); } catch (e) {}
       show(n);

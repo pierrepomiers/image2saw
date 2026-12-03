@@ -1632,18 +1632,20 @@ function hit(path, kind) {
   } catch (e) {}
 }
 /* Accueil : « ░ 1 234 soundscapes made ░ », la somme des exports, lue sur le compteur public de GoatCounter (qui la
-   garde en cache jusqu'à quatre heures). Rien ne s'affiche sous 100, ni si le chiffre ne peut pas être lu. */
+   garde en cache jusqu'à quatre heures). Rien ne s'affiche sous 100, ni si le chiffre ne peut pas être lu.
+   Contrôle : ouverte avec #compteur, la page relit le chiffre et l'affiche quel qu'il soit, ou dit qu'elle n'y arrive pas. */
 function gcCounter() {
   const el = $("made"); if (!el) return;
   if (gcSelf && /^#(moi)$/.test(location.hash)) { el.textContent = "░ this device is not counted ░"; el.hidden = false; return; }
   if (!GC) return;
-  const show = n => { if (n >= 100) { el.textContent = "░ " + String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + " soundscapes made ░"; el.hidden = false; } };
+  const test = location.hash === "#compteur";
+  const show = n => { if (n >= 100 || test) { el.textContent = "░ " + String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + " soundscapes made ░"; el.hidden = false; } };
   let old = { n: 0, t: 0 }; try { old = JSON.parse(localStorage.getItem("image2saw.made")) || old; } catch (e) {}
-  show(old.n | 0); if (Date.now() - old.t < 3600e3) return;
+  if (!test) { show(old.n | 0); if (Date.now() - old.t < 3600e3) return; }
   Promise.all(GC_MADE.map(p => fetch("https://" + GC + ".goatcounter.com/counter/" + encodeURIComponent(p) + ".json")
     .then(r => r.ok ? r.json().then(j => parseInt(String(j.count).replace(/\D/g, ""), 10) || 0) : r.status === 404 ? 0 : null).catch(() => null)))
     .then(a => {
-      if (a.every(x => x === null)) return;
+      if (a.every(x => x === null)) { if (test) { el.textContent = "░ counter unreachable ░"; el.hidden = false; } return; }
       const n = Math.max(old.n | 0, a.reduce((x, y) => x + (y || 0), 0));
       try { localStorage.setItem("image2saw.made", JSON.stringify({ n, t: Date.now() })); } catch (e) {}
       show(n);

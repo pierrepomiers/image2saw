@@ -118,7 +118,6 @@ section h2 i{font-style:normal;letter-spacing:0;order:3}
 .row > label,.row > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.off{opacity:.3;pointer-events:none}
 /* En direct : ce qui n'a pas de sens sans boucle figée est grisé (la basse du rythme, les exports). */
-body.live #row_rhythm,body.live #row_rnew,body.live #row_doom,body.live #row_fill,body.live #row_hicut,body.live #row_melody{opacity:.3;pointer-events:none}
 body.live #export,body.live #video,body.live #tall{opacity:.35}
 .num{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;color:var(--dim)}
 .num input{font:inherit;width:5ch;text-align:right;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
@@ -198,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">A · 9cf6e6f</p>
+<p class="ver">A · 24eb9cf</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -221,7 +220,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>settings</h2>
   <dl>
-    <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, what needs a frozen loop is greyed out: the whole <b>rhythm</b> section (drums, fill, doom, hi-cut, melody) and the export signs. Every other setting works the same. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
+    <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, the export signs are greyed out: they need a frozen loop. Every other setting works the same. The <b>rhythm</b> section plays too: its pattern is drawn from the picture seen when it starts, holds for one whole lap (the chosen number of bars), then is drawn again from what the camera shows at that moment, so the rhythm follows what you film without ever changing in the middle of a bar. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
@@ -270,7 +269,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version A · 9cf6e6f</p>
+  <p class="ver">version A · 24eb9cf</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -291,7 +290,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>réglages</h2>
   <dl>
-    <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, ce qui demande une boucle figée est grisé : toute la section <b>rythme</b> (drums, fill, doom, hi-cut, melody) et les signes d'export. Tous les autres réglages agissent de la même façon. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
+    <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, les signes d'export sont grisés : ils demandent une boucle figée. Tous les autres réglages agissent de la même façon. La section <b>rythme</b> joue aussi : son motif est tiré de l'image vue au moment où il démarre, tient un tour entier (le nombre de mesures choisi), puis est retiré de ce que la caméra montre à cet instant. Le rythme suit donc ce qu'on filme, sans jamais changer au milieu d'une mesure. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
@@ -340,7 +339,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version A · 9cf6e6f</p>
+  <p class="ver">version A · 24eb9cf</p>
   </div>
 </article>
 <main>
@@ -1100,6 +1099,49 @@ function* engine(an, p) {
   return finish(an, p, c, L, R, freq);
 }
 
+/* Melody : le son des pixels, d'ordinaire une nappe qui glisse, est découpé en notes par un motif rythmique. À chaque
+   frappe du motif la nappe s'ouvre (attaque de 5 ms), tient, puis se referme avant la frappe suivante ; entre deux, le
+   silence. Comme la fenêtre continue d'avancer, chaque note prend la hauteur des pixels du moment : rythme fixe, notes
+   qui changent. Le motif est tiré de l'image comme celui de la basse, avec un autre départ ; quand drums joue, la
+   mélodie se tait sur les frappes de la basse et lui répond dans les creux. Renvoie le volume (0 à 1) à chaque instant. */
+function melodyGate(Ls, sr, n, reps, mel, bass) {
+  const vel = Float32Array.from(mel.vel); let left = 0;
+  if (bass) { for (let k = 0; k < n; k++) if (bass.vel[k] > 0) vel[k] = 0; for (let k = 0; k < n; k++) if (vel[k] > 0) left++; if (left < 3) vel.set(mel.vel); }
+  const G = new Float32Array(Ls), step = Ls / (n * reps), hits = [];
+  for (let r = 0; r < reps; r++) for (let k = 0; k < n; k++) if (vel[k] > 0) { const q = Math.max(1, mel.rat[k]); for (let u = 0; u < q; u++) hits.push([(r * n + k + u / q) * step, 0.7 + 0.3 * vel[k]]); }
+  const att = Math.max(1, Math.round(0.005 * sr));
+  for (let h = 0; h < hits.length; h++) {
+    const t0 = Math.round(hits[h][0]), gap = (h + 1 < hits.length ? hits[h + 1][0] : Ls + hits[0][0]) - hits[h][0], len = Math.round(Math.min(0.8 * gap, 1.6 * step)), rel = Math.max(att, Math.round(len * 0.45)), v = hits[h][1];   /* une note dure au plus une croche pointée, et s'arrête toujours avant la suivante */
+    for (let j = 0; j < len; j++) { const g = j < att ? j / att : j > len - rel ? 0.5 + 0.5 * Math.cos(Math.PI * (j - (len - rel)) / rel) : 1; G[(t0 + j) % Ls] = v * g; }
+  }
+  return G;
+}
+/* Un tour de rythme pour la caméra, calculé d'un bloc : la porte de melody (ramenée autour de 0 : elle s'ajoute au gain
+   de repos), la basse (sub et basse mêlés), les frappes à montrer sur l'image, et ce que hi-cut fait perdre (comp).
+   q : n, reps, pts (le trajet), seed, fill, doom, hicut, fmin, Ls, sr, drums et mel (vrai si le curseur n'est pas à 0). */
+function rhythmTurn(a, q) {
+  const pat = rhythmPattern(a, q.seed, q.n, q.fill, q.pts), out = { gate: null, bass: null, steps: null, comp: 1 };
+  if (q.mel) {
+    const G = melodyGate(q.Ls, q.sr, q.n, q.reps, rhythmPattern(a, q.seed + 3, q.n, 0.45, q.pts), q.drums ? pat : null);
+    for (let j = 0; j < q.Ls; j++) G[j] -= 1;
+    out.gate = G;
+  }
+  if (q.drums) {
+    const sub = subPattern(a, q.seed, q.n, q.fill, q.pts), shown = new Float32Array(q.n), sidx = Int32Array.from(pat.idx);
+    for (let k = 0; k < q.n; k++) { shown[k] = Math.max(pat.vel[k], sub.vel[k]); if (sub.vel[k] > pat.vel[k]) sidx[k] = sub.idx[k]; }
+    out.steps = { n: q.n, reps: q.reps, vel: shown, idx: sidx, gw: a.gw, gh: a.gh, doom: q.doom };
+    let root = Math.max(1, q.fmin); while (root < 30) root *= 2; while (root >= 60) root /= 2;
+    const b = bassRender(q.Ls, q.sr, sub, q.reps, root, q.doom, q.seed, q.hicut, { oct: 1, sustain: true }), top = bassRender(q.Ls, q.sr, pat, q.reps, 2 * root, 0.4 * q.doom, q.seed + 7, q.hicut, { oct: 2 });
+    out.comp = Math.sqrt(0.5 * ((b.comp || 1) + (top.comp || 1)));
+    const mix = new Float32Array(q.Ls); for (let j = 0; j < q.Ls; j++) mix[j] = 0.95 * b[j] + 0.6 * top[j];
+    out.bass = mix;
+  }
+  return out;
+}
+function rhythmWorkerMain() {
+  self.onmessage = e => { const r = rhythmTurn(e.data.a, e.data.q); r.id = e.data.id; self.postMessage(r, [r.gate, r.bass].filter(Boolean).map(x => x.buffer)); };
+}
+
 /* Dans un fil de calcul (worker), ce même fichier reçoit une part des voix et renvoie sa somme. */
 function workerMain() {
   self.onmessage = e => {
@@ -1768,23 +1810,6 @@ function rhythmSteps() {
   if (P.sig === "libre") return { n: 16, reps: Math.max(1, Math.round(getDur() / 2)) };
   const [a, b] = P.sig.split("/").map(Number), bars = Number(P.bars);
   return { n: Math.round(a * 16 / b), reps: bars };
-}
-/* Melody : le son des pixels, d'ordinaire une nappe qui glisse, est découpé en notes par un motif rythmique. À chaque
-   frappe du motif la nappe s'ouvre (attaque de 5 ms), tient, puis se referme avant la frappe suivante ; entre deux, le
-   silence. Comme la fenêtre continue d'avancer, chaque note prend la hauteur des pixels du moment : rythme fixe, notes
-   qui changent. Le motif est tiré de l'image comme celui de la basse, avec un autre départ ; quand drums joue, la
-   mélodie se tait sur les frappes de la basse et lui répond dans les creux. Renvoie le volume (0 à 1) à chaque instant. */
-function melodyGate(Ls, sr, n, reps, mel, bass) {
-  const vel = Float32Array.from(mel.vel); let left = 0;
-  if (bass) { for (let k = 0; k < n; k++) if (bass.vel[k] > 0) vel[k] = 0; for (let k = 0; k < n; k++) if (vel[k] > 0) left++; if (left < 3) vel.set(mel.vel); }
-  const G = new Float32Array(Ls), step = Ls / (n * reps), hits = [];
-  for (let r = 0; r < reps; r++) for (let k = 0; k < n; k++) if (vel[k] > 0) { const q = Math.max(1, mel.rat[k]); for (let u = 0; u < q; u++) hits.push([(r * n + k + u / q) * step, 0.7 + 0.3 * vel[k]]); }
-  const att = Math.max(1, Math.round(0.005 * sr));
-  for (let h = 0; h < hits.length; h++) {
-    const t0 = Math.round(hits[h][0]), gap = (h + 1 < hits.length ? hits[h + 1][0] : Ls + hits[0][0]) - hits[h][0], len = Math.round(Math.min(0.8 * gap, 1.6 * step)), rel = Math.max(att, Math.round(len * 0.45)), v = hits[h][1];   /* une note dure au plus une croche pointée, et s'arrête toujours avant la suivante */
-    for (let j = 0; j < len; j++) { const g = j < att ? j / att : j > len - rel ? 0.5 + 0.5 * Math.cos(Math.PI * (j - (len - rel)) / rel) : 1; G[(t0 + j) % Ls] = v * g; }
-  }
-  return G;
 }
 function mixRhythm(res) {
   if (!res.dryL) { res.dryL = res.L; res.dryR = res.R; res.dryEnv = res.env; }
@@ -2623,7 +2648,7 @@ async function startCam(facing) {
     if (!keep) {
       /* On quitte le mode boucle : plus de calcul en cours, plus de boucle en lecture. */
       ++job; killWorkers(); busy = false; if (playing) stopSource(0.05);
-      node.connect(fx.input);
+      node.connect(liveBus().gate);
     }
     const K = 256, z = () => new Float32Array(K + 1);
     cam = { stream, video, facing, node, timer: 0, on: keep ? keep.on : true, cfg: null, ref: null, rms: 0, sg: 2, pnS: 0.5, phase: 0, last: performance.now(), note: new Float32Array(0), dims: "",
@@ -2634,8 +2659,89 @@ async function startCam(facing) {
     playing = cam.on; imgName = "camera"; say("");
     setText($("cam"), "figer"); $("flip").hidden = false; $("row_fps").hidden = false; $("row_zoom").hidden = false; $("row_motion").hidden = false; document.body.classList.add("live"); setPlayUI(); setTrim();
     if (meter) { meter.pw = 0; meter.pk = 0; } if (!keep) { trim = Math.min(trim, 0.4); trimNode.gain.setTargetAtTime(trim, actx.currentTime, 0.02); }
-    cam.lvT = setInterval(camLevel, 50); camTick(); camTimer();
+    cam.lvT = setInterval(() => { camLevel(); camRhythm(); }, 50); camTick(); camTimer();
   } catch (e) { stream.getTracks().forEach(tr => tr.stop()); say("Le moteur en direct n'a pas pu démarrer dans ce navigateur."); }
+}
+/* ── Caméra : le rythme en direct ──
+   Le motif est tiré de l'image du moment où il démarre, puis tient tout un tour du trajet (le nombre de mesures
+   choisi). À chaque nouveau tour, il est retiré de l'image que la caméra montre un peu avant la fin du tour : le
+   rythme suit ce qu'on filme, mais ne change jamais au milieu d'une mesure. Un réglage du rythme touché en cours de
+   tour recalcule le tour en cours sur la même image.
+   Le son des pixels passe par une porte (melody) puis un gain (il recule quand la basse monte) avant death ; la basse
+   rejoint le son après death, comme pour une boucle. La porte est un signal sonore branché sur le gain : elle tombe
+   au bon échantillon, sans automation à reprogrammer.
+   Chaque tour est calculé dans un fil à part (rhythmTurn), pour ne pas figer l'image ni la caméra pendant le calcul ;
+   le tour suivant est donc demandé un peu avant la fin de celui qui joue. */
+let liveMix = null, camRh = null, rhJob = null, rhWorker = null, rhId = 0;
+const LIVE_SR = 22050, LIVE_BASS = 0.7;   /* la basse n'a rien au-dessus de 500 Hz ; son poids face au moteur en direct, tenu à un niveau fixe */
+function liveBus() {
+  if (!liveMix) {
+    const gate = actx.createGain(), main = actx.createGain(), bass = actx.createGain(), mel = actx.createGain();
+    gate.connect(main); main.connect(fx.input); bass.gain.value = 0; bass.connect(stemB); mel.gain.value = 0; mel.connect(gate.gain);
+    liveMix = { gate, main, bass, mel };
+  }
+  return liveMix;
+}
+function rhStop(turn, fade) {
+  if (!turn || !actx) return; const now = actx.currentTime;
+  for (const x of turn.live.concat(turn.next ? turn.next.live : [])) try { x.g.gain.cancelScheduledValues(now); x.g.gain.setValueAtTime(x.g.gain.value, now); x.g.gain.linearRampToValueAtTime(0, now + fade); x.s.stop(now + fade + 0.02); } catch (e) {}
+}
+function camRhythmOff(fade) {
+  rhStop(camRh, fade); camRh = null; rhJob = null;
+  if (actx && liveMix) { const now = actx.currentTime; liveMix.main.gain.setTargetAtTime(1, now, 0.02); liveMix.bass.gain.setTargetAtTime(0, now, 0.02); }
+}
+/* Demande un tour : calculé sur l'image a, à jouer à partir de l'instant t0 (qui peut être déjà passé). */
+function rhAsk(a, t0, dur, key, next) {
+  const { n, reps } = rhythmSteps(), id = ++rhId;
+  const q = { n, reps, pts: pathPoints(a.gw, a.gh), seed: P.rseed, fill: P.fill / 100, doom: P.doom / 666, hicut: P.hicut, fmin: P.fmin, Ls: Math.max(64, Math.round(dur * LIVE_SR)), sr: LIVE_SR, drums: P.rhythm > 0, mel: P.melody > 0 };
+  rhJob = { id, a, t0, dur, key, next };
+  try {
+    if (!rhWorker) { rhWorker = new Worker(URL.createObjectURL(new Blob([$("engine").textContent + "\nrhythmWorkerMain();"], { type: "text/javascript" }))); rhWorker.onmessage = e => rhGot(e.data); }
+    rhWorker.postMessage({ id, a, q });
+  } catch (e) { const r = rhythmTurn(a, q); r.id = id; rhGot(r); }   /* pas de fil de calcul : on calcule sur place */
+}
+/* Le tour est calculé : on le lance, calé sur la tête de lecture. */
+function rhGot(r) {
+  const job = rhJob; if (!job || r.id !== job.id) return;   /* une demande plus récente l'a remplacé */
+  rhJob = null; if (!cam || !cam.on || !actx) return;
+  const m = liveBus(), now = actx.currentTime, late = now - job.t0; if (late >= job.dur - 0.05) return;   /* arrivé trop tard pour ce tour : le suivant sera demandé */
+  const turn = { t0: job.t0, dur: job.dur, key: job.key, an: job.a, live: [], steps: r.steps, comp: r.comp, next: null };
+  const play = (data, to) => {
+    const buf = actx.createBuffer(1, data.length, LIVE_SR); buf.copyToChannel(data, 0);
+    const s = actx.createBufferSource(), g = actx.createGain(); s.buffer = buf; s.connect(g); g.connect(to);
+    if (late < 0) s.start(job.t0); else { g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(1, now + 0.02); s.start(now, Math.min(buf.duration - 0.001, late)); }
+    turn.live.push({ s, g });
+  };
+  if (r.gate) play(r.gate, m.mel);
+  if (r.bass) play(r.bass, m.bass);
+  if (job.next && camRh && late < 0) camRh.next = turn; else { rhStop(camRh, 0.03); camRh = turn; }
+}
+function camRhythm() {
+  const c = cam; if (!c || !actx) return;
+  const lvl = P.rhythm / 100, mel = Math.min(1, P.melody / 100);
+  if (!c.on || !(lvl > 0 || mel > 0) || !c.cfg || !c.ref || !an || !gw || actx.state !== "running") { if (camRh || rhJob) camRhythmOff(0.04); return; }
+  const m = liveBus(), now = actx.currentTime, dur = c.cfg.dur, t = c.ref.t + (now - c.ref.now), t0 = now - (((t % dur) + dur) % dur);
+  const key = [lvl > 0, mel > 0, P.fill, P.doom, P.hicut, P.rseed, P.sig, P.bars, P.fmin, dur, P.path, P.seed].join("|");
+  const snap = () => { const a = {}; for (const k in an) a[k] = ArrayBuffer.isView(an[k]) ? an[k].slice() : an[k]; return a; };
+  const off = x => Math.abs((((t0 - x) % dur) + 1.5 * dur) % dur - 0.5 * dur);   /* écart entre la tête de lecture et un tour commencé à x */
+  let h = camRh;
+  if (h && h.next && now >= h.next.t0) h = camRh = h.next;   /* le tour préparé d'avance a commencé */
+  if (h && (h.dur !== dur || off(h.t0) > 0.03)) { rhStop(h, 0.03); h = camRh = null; }   /* la tête et le rythme ne sont plus ensemble (pause, durée changée) */
+  const j = rhJob;
+  if (!h || h.key !== key) {
+    /* Rien ne joue, ou un réglage a changé : on (re)calcule le tour en cours. Tant que le résultat n'est pas là, l'ancien continue. */
+    if (!j || j.next || j.key !== key || j.dur !== dur || off(j.t0) > 0.03) rhAsk(h && h.an.gw === gw && h.an.gh === gh ? h.an : snap(), t0, dur, key, false);
+  } else if (!h.next && !j && now > h.t0 + dur - Math.min(1.2, 0.5 * dur)) rhAsk(snap(), h.t0 + dur, dur, key, true);
+  /* Les niveaux suivent les curseurs sans rien recalculer. Quand la basse monte, le son des pixels recule. */
+  const comp = h ? h.comp : 1;
+  m.mel.gain.setTargetAtTime(h ? mel : 0, now, 0.02);
+  m.main.gain.setTargetAtTime(h && lvl > 0 ? (1 - 0.5 * Math.min(1, lvl)) / comp : 1, now, 0.03);
+  m.bass.gain.setTargetAtTime(h ? 0.75 * lvl * comp * LIVE_BASS : 0, now, 0.03);
+}
+/* Le motif qui joue et l'endroit où il en est : celui de la boucle, ou celui du tour en cours avec la caméra. */
+function stepsNow(fk) {
+  if (cam) { const h = camRh; if (!h || !h.steps || !actx) return null; const st = h.steps, u = Math.min(0.999999, Math.max(0, (actx.currentTime - h.t0) / h.dur)); return { st, pos: u * st.n * st.reps % st.n, stepSec: h.dur / (st.n * st.reps) }; }
+  const st = R && R.steps; return st ? { st, pos: fk / R.K * st.n * st.reps % st.n, stepSec: R.dur / (st.n * st.reps) } : null;
 }
 /* Niveau en direct : on écoute ce qui sort réellement (après death et l'égaliseur) et on le mesure comme une
    boucle figée (même filtre, même cible, même plafond de crête). Le passage direct ↔ figé garde ainsi le même volume. */
@@ -2716,6 +2822,7 @@ function camHead() {
 function stopCam(quiet) {
   const c = cam; if (!c) return;
   clearInterval(c.timer); clearInterval(c.lvT); c.stream.getTracks().forEach(tr => tr.stop()); try { c.node.port.postMessage({ cfg: Object.assign({}, c.cfg, { on: false }) }); c.node.disconnect(); } catch (e) {}
+  camRhythmOff(0.05);
   cam = null; setText($("cam"), "caméra"); $("flip").hidden = true; $("row_fps").hidden = true; $("row_zoom").hidden = true; $("row_motion").hidden = true; camA = camB = null; document.body.classList.remove("live");
   if (!quiet) changed(false);   /* la dernière image devient l'image de travail : la boucle se calcule, et la lecture reprend dessus */
 }
@@ -2874,9 +2981,10 @@ function paint() {
     ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(0,0,0,.4)"; ctx.lineWidth = 3; ctx.stroke();
     ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 1; ctx.stroke();
   }
-  if (!cam && live && playing && R.steps && R.steps.gw === gw && R.steps.gh === gh) {
+  const sn = live && playing ? stepsNow(fkNow) : null;
+  if (sn && sn.st.gw === gw && sn.st.gh === gh) {
     /* Rythme : chaque pixel frappé s'allume à l'instant où il joue, puis reste marqué jusqu'à la fin de la mesure. */
-    const st = R.steps, pos = fkNow / R.K * st.n * st.reps % st.n, stepSec = R.dur / (st.n * st.reps);
+    const st = sn.st, pos = sn.pos, stepSec = sn.stepSec;
     for (let k = 0; k < st.n; k++) {
       if (!st.vel[k] || k > pos) continue;
       const a = 0.22 + 0.7 * st.vel[k] * Math.exp(-(pos - k) * stepSec / 0.22), x = rx + (st.idx[k] % gw) * cw, y = ry + Math.floor(st.idx[k] / gw) * ch;
@@ -2911,8 +3019,8 @@ let RS = null;   /* ce qui anime l'image : la boucle calculée, ou la mémoire d
 let PUNCH = [];   /* frappes du rythme en cours : centre x, centre y, force, 1 / rayon² */
 function punches(fk, amp) {
   PUNCH = [];
-  const st = R && R.steps; if (cam || !st || st.gw !== gw || st.gh !== gh) return;
-  const pos = fk / R.K * st.n * st.reps % st.n, stepSec = R.dur / (st.n * st.reps), dm = st.doom || 0, rad = Math.max(2.5, (0.24 + 0.26 * dm) * Math.max(gw, gh)), boost = Math.min(1, Math.sqrt(amp)), tau = 0.16 + 0.4 * dm;   /* zone large ; doom l'élargit, l'amplifie et la fait durer */
+  const sn = stepsNow(fk), st = sn && sn.st; if (!st || st.gw !== gw || st.gh !== gh) return;
+  const pos = sn.pos, stepSec = sn.stepSec, dm = st.doom || 0, rad = Math.max(2.5, (0.24 + 0.26 * dm) * Math.max(gw, gh)), boost = Math.min(1, Math.sqrt(amp)), tau = 0.16 + 0.4 * dm;   /* zone large ; doom l'élargit, l'amplifie et la fait durer */
   for (let k = 0; k < st.n; k++) {
     if (!st.vel[k]) continue;
     const age = ((pos - k + st.n) % st.n) * stepSec;

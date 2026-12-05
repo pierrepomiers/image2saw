@@ -60,6 +60,7 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
   - `/-snake`, `\-snake` : serpentin le long des diagonales, à 45° et à −45°, d'un coin au coin opposé, puis retour par le même chemin.
   - `aller-retour` : serpentin à l'aller, même chemin au retour.
   - `spirale` : vers le centre, puis retour.
+  - `lissajous` : courbe lisse en entrelacs, sans aucun angle, qui se referme d'elle-même. `rapport` règle combien de fois elle traverse la largeur et la hauteur en un tour (5:4, 3:2…), du plus simple au plus serré ; `phase` la déforme. Elle ne passe pas une fois par chaque pixel : elle tisse l'image, plus serrée près des bords qu'au centre.
   - `chaos` : chemin tiré au hasard, de voisin en voisin, qui passe quand même une fois par chaque pixel avant de boucler. `[ autre ]` tire un autre chemin.
 - `largeur` : taille de la fenêtre, en proportion de la zone. Vers 50 %, presque tous les pixels chantent en même temps.
 - `résonance` : temps pendant lequel une voix sonne encore après le passage de la fenêtre. Comme pour `largeur`, la course du curseur est logarithmique : sa moitié basse détaille les petites valeurs.

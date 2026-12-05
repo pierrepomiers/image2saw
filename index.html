@@ -197,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">A · 8cacf9f</p>
+<p class="ver">A · a74fe8e</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -231,7 +231,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>edges</dt><dd>The derivative of the grid: flat areas turn black, so silent, and only the places where the image changes light up. At 100 %, only the edges sound, as isolated notes in silence; in between, a blend with the grid. Their colour tells which colours change there.</dd>
     <dt>motion</dt><dd>With the camera only: the difference with the previous picture. What stays still turns black, so silent; what moves lights up and sounds. At 100 %, a still scene is silent and a gesture triggers the sound.</dd>
     <dt>colours</dt><dd>Keeps only 3, 5, 8 or 12 colours in the grid: the pixels are grouped by likeness and each takes the average colour of its group. As many colours, as many notes: the cloud of pitches becomes a chord or a scale, more melodic. <b>all</b> leaves the grid as it is.</dd>
-    <dt>path</dt><dd>Path of the window. Step through the seven paths with &lt; and &gt;. h-snake and v-snake snake through every pixel once, by rows or by columns. /-snake and \-snake snake along the diagonals, at 45° and −45°, from one corner to the opposite one, then come back the same way. pong goes there and back. spiral winds to the centre and back out. chaos wanders at random from one pixel to a neighbour, still crossing every pixel once before it loops; [ another ] draws another random path.</dd>
+    <dt>path</dt><dd>Path of the window. Step through the eight paths with &lt; and &gt;. h-snake and v-snake snake through every pixel once, by rows or by columns. /-snake and \-snake snake along the diagonals, at 45° and −45°, from one corner to the opposite one, then come back the same way. pong goes there and back. spiral winds to the centre and back out. lissajous draws a smooth woven curve, with no corner at all, that closes on itself: <b>ratio</b> sets how many times it crosses the width and the height in one lap (5:4, 3:2…), from the simplest to the tightest, and <b>phase</b> reshapes it. It does not pass once through every pixel as the snakes do: it weaves the picture, tighter near the edges than in the middle. chaos wanders at random from one pixel to a neighbour, still crossing every pixel once before it loops; [ another ] draws another random path.</dd>
     <dt>width</dt><dd>Width of the window, as a share of the area. Around 50 %, nearly every pixel sings at once.</dd>
     <dt>resonance</dt><dd>How long a voice keeps ringing after the window has passed. Like width, the slider is logarithmic: its lower half details the small values.</dd>
     <dt>influence</dt><dd>How far the image is allowed to change <b>width</b> and <b>resonance</b> while the window travels. At 0 %, it does not touch them: the window keeps the same size everywhere and every voice rings for the same time. As it rises, the width follows the detail of the image (flat area: wider window, so a wash; busy area: narrower window, so single notes) and the resonance follows how vivid the colours are (vivid colour: held note; dull colour: short note). At 100 %, the spread goes up to four times each way around your setting. On a very uniform image, hardly any difference can be heard.</dd>
@@ -269,7 +269,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version A · 8cacf9f</p>
+  <p class="ver">version A · a74fe8e</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -301,7 +301,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>contours</dt><dd>La dérivée de la grille : les aplats deviennent noirs, donc muets, et seuls les endroits où l'image change s'allument. À 100 %, il ne reste que les contours, des notes isolées dans du silence ; entre les deux, un mélange avec la grille. Leur couleur dit quelles couleurs changent à cet endroit.</dd>
     <dt>mouvement</dt><dd>Avec la caméra seulement : la différence avec l'image précédente. Ce qui ne bouge pas devient noir, donc muet ; ce qui bouge s'allume et sonne. À 100 %, une scène immobile est silencieuse et un geste déclenche le son.</dd>
     <dt>couleurs</dt><dd>Ne garde que 3, 5, 8 ou 12 couleurs dans la grille : les pixels sont regroupés par ressemblance et chacun prend la couleur moyenne de son groupe. Autant de couleurs, autant de notes : le nuage de hauteurs devient un accord ou une gamme, plus mélodique. <b>toutes</b> laisse la grille telle quelle.</dd>
-    <dt>parcours</dt><dd>Trajet de la fenêtre. On passe d'un parcours à l'autre avec &lt; et &gt;. h-snake et v-snake serpentent une fois par chaque pixel, par lignes ou par colonnes. /-snake et \-snake serpentent le long des diagonales, à 45° et à −45°, d'un coin au coin opposé, puis reviennent par le même chemin. aller-retour va au bout et revient. spirale s'enroule jusqu'au centre et en ressort. chaos erre au hasard d'un pixel à son voisin, en passant quand même une fois par chaque pixel avant de boucler ; [ autre ] tire un autre trajet au hasard.</dd>
+    <dt>parcours</dt><dd>Trajet de la fenêtre. On passe d'un parcours à l'autre avec &lt; et &gt;. h-snake et v-snake serpentent une fois par chaque pixel, par lignes ou par colonnes. /-snake et \-snake serpentent le long des diagonales, à 45° et à −45°, d'un coin au coin opposé, puis reviennent par le même chemin. aller-retour va au bout et revient. spirale s'enroule jusqu'au centre et en ressort. lissajous trace une courbe lisse en entrelacs, sans aucun angle, qui se referme d'elle-même : <b>rapport</b> règle combien de fois elle traverse la largeur et la hauteur en un tour (5:4, 3:2…), du plus simple au plus serré, et <b>phase</b> la déforme. Elle ne passe pas une fois par chaque pixel comme les serpentins : elle tisse l'image, plus serrée près des bords qu'au centre. chaos erre au hasard d'un pixel à son voisin, en passant quand même une fois par chaque pixel avant de boucler ; [ autre ] tire un autre trajet au hasard.</dd>
     <dt>largeur</dt><dd>Largeur de la fenêtre, en part de la zone. Vers 50 %, presque tous les pixels chantent en même temps.</dd>
     <dt>résonance</dt><dd>Durée pendant laquelle une voix continue de sonner après le passage de la fenêtre. Comme pour largeur, la course du curseur est logarithmique : sa moitié basse détaille les petites valeurs.</dd>
     <dt>influence</dt><dd>À quel point l'image a le droit de modifier <b>largeur</b> et <b>résonance</b> pendant que la fenêtre avance. À 0 %, elle n'y touche pas : la fenêtre garde partout la même taille et chaque voix sonne le même temps. En montant, la largeur suit le détail de l'image (zone unie : fenêtre plus large, donc une nappe ; zone chargée : fenêtre plus étroite, donc des notes isolées) et la résonance suit la vivacité des couleurs (couleur vive : note tenue ; couleur terne : note brève). À 100 %, l'écart va jusqu'à quatre fois dans chaque sens autour de ton réglage. Sur une image très uniforme, on n'entend presque aucune différence.</dd>
@@ -339,7 +339,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version A · 8cacf9f</p>
+  <p class="ver">version A · a74fe8e</p>
   </div>
 </article>
 <main>
@@ -389,6 +389,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <section>
       <h2>fonction</h2>
       <div class="row wide"><span>parcours</span><div class="seg"><button id="pathprev" aria-label="parcours précédent">&lt;</button><span id="pathname"></span><button id="pathnext" aria-label="parcours suivant">&gt;</button><button id="reroll" class="cmd" hidden>autre</button></div></div>
+      <div data-s="lissR"></div>
+      <div data-s="lissP"></div>
       <div data-s="sigma"></div>
       <div data-s="ring"></div>
       <div data-s="infl"></div>
@@ -702,7 +704,7 @@ function prep(an, p) {
   const { gw, gh } = an;
   const Ls = Math.max(hop * 8, Math.round(p.dur * sr)), D = Ls / sr;
   const K = Math.max(8, Math.round(Ls / hop)), hopSec = D / K;
-  const pts = p.pts || buildPath(p.path, gw, gh);   /* p.pts : parcours déjà tracé (chaos) */
+  const pts = p.pts || buildPath(p.path, gw, gh);   /* p.pts : parcours déjà tracé (chaos, lissajous) */
   const gate = silenceGate(an, pts, K, p.silence || 0, hopSec, p.fmin > p.fmax);
   const { hx, hy } = samplePath(pts, K);
 
@@ -1216,12 +1218,14 @@ const fmtHz = v => String(Number(v.toFixed(v < 100 ? 2 : v < 1000 ? 1 : 0)));
 /* Réglages retirés de l'interface et figés à leur ancienne valeur par défaut : sommet 50 %, découverte 100 %, dynamique 60 %. */
 const FIXED = { shape: 2.5, disc: 1, dyn: 0.6 };
 
-const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", sigma: 15, ring: 0.25, infl: 60,
+const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
   sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
+/* Lissajous : nombre d'allers-retours en largeur et en hauteur pendant un tour, du plus simple au plus serré. */
+const LISS = [[1, 1], [2, 1], [1, 2], [3, 1], [1, 3], [3, 2], [2, 3], [4, 3], [3, 4], [5, 3], [3, 5], [5, 4], [4, 5], [7, 5], [5, 7], [7, 6], [6, 7], [9, 8], [8, 9]];
 const SLIDERS = {
   fps:     { label: "images/s", min: 1, max: 30, step: 1, unit: "", live: true },
   zoom:    { label: "zoom", min: 1, max: 8, step: 0.1, unit: "×", live: true },
@@ -1232,6 +1236,8 @@ const SLIDERS = {
   neg:     { label: "négatif", min: 0, max: 100, step: 1, unit: "%" },
   edges:   { label: "contours", min: 0, max: 100, step: 1, unit: "%" },
   motion:  { label: "mouvement", min: 0, max: 100, step: 1, unit: "%" },
+  lissR:   { label: "rapport", min: 0, max: LISS.length - 1, step: 1, unit: "", names: LISS.map(r => r.join(":")) },
+  lissP:   { label: "phase", min: 0, max: 360, step: 1, unit: "°" },
   sigma:   { label: "largeur", min: 2, max: 100, step: 1, unit: "%", log: true },
   ring:    { label: "résonance", min: 0, max: 2, step: 0.01, unit: "s", log: true, off: 0.05 },
   infl:    { label: "influence", min: 0, max: 100, step: 1, unit: "%" },
@@ -1258,7 +1264,7 @@ const SLIDERS = {
   eq6:     { label: ">2k", min: -12, max: 12, step: 1, unit: "dB", fx: true }
 };
 const SEGS = {
-  path:  [["cycleH", "h-snake"], ["cycleV", "v-snake"], ["diagUp", "/-snake"], ["diagDown", "\\-snake"], ["pong", "aller-retour"], ["spirale", "spirale"], ["chaos", "chaos"]],
+  path:  [["cycleH", "h-snake"], ["cycleV", "v-snake"], ["diagUp", "/-snake"], ["diagDown", "\\-snake"], ["pong", "aller-retour"], ["spirale", "spirale"], ["liss", "lissajous"], ["chaos", "chaos"]],
   wave:  [["sine", "sinus"], ["triangle", "triangle"], ["saw", "scie"], ["square", "carré"]],
   pal:   [["0", "toutes"], ["3", "3"], ["5", "5"], ["8", "8"], ["12", "12"]],
   scale: [["lin", "linéaire"], ["log", "log"]],
@@ -1291,7 +1297,8 @@ function buildControls() {
     host.className = d.fx ? "fader" : "row"; host.id = "row_" + id;
     const lab = document.createElement("label"); lab.htmlFor = "n_" + id; lab.textContent = d.label;
     const num = document.createElement("span"); num.className = "num";
-    const ni = document.createElement("input"); ni.type = "number"; ni.id = "n_" + id; if (d.min >= 0) ni.inputMode = "decimal"; ni.min = d.min; ni.max = d.max; ni.step = d.note ? "any" : d.step;
+    const ni = document.createElement("input"); ni.type = "number"; ni.id = "n_" + id; if (d.names) { ni.type = "text"; ni.readOnly = true; ni.tabIndex = -1; }   /* le réglage affiche un nom, pas un nombre : il se règle au curseur */
+    if (d.min >= 0) ni.inputMode = "decimal"; ni.min = d.min; ni.max = d.max; ni.step = d.note ? "any" : d.step;
     const un = document.createElement("i"); un.textContent = d.unit; if (d.zero) ni.placeholder = d.zero; num.append(ni); if (!d.fx) num.append(un);
     const ri = document.createElement("input"); ri.type = "range"; ri.id = "s_" + id; ri.setAttribute("aria-label", d.label + (d.fx ? " Hz" : ""));
     if (d.note) { ri.min = 0; ri.max = NOTE_MAX; ri.step = 1; }   /* le curseur avance par demi-tons */
@@ -1303,7 +1310,7 @@ function buildControls() {
     const lg = d.log ? (d.off ? Math.log(1 + d.max / d.off) : Math.log(d.max / d.min)) : 0;
     const toPos = v => d.note ? Math.min(NOTE_MAX, Math.max(0, Math.round(12 * Math.log2(v / NOTE0)))) : d.off ? 1000 * Math.log(1 + v / d.off) / lg : d.log ? 1000 * Math.log(v / d.min) / lg : v;
     const fromPos = x => d.note ? noteHz(Number(x)) : d.off ? Math.round(d.off * (Math.exp(lg * x / 1000) - 1) / d.step) * d.step : d.log ? d.min * Math.exp(lg * x / 1000) : Number(x);
-    const show = v => d.note ? fmtHz(v) : fmt(v, d.step);
+    const show = v => d.names ? d.names[Math.round(v)] : d.note ? fmtHz(v) : fmt(v, d.step);
     const paint = () => {
       const lo = Number(ri.min), hi = Number(ri.max), f = 100 * (Number(ri.value) - lo) / (hi - lo);
       ri.style.setProperty("--f", f + "%");
@@ -1347,9 +1354,18 @@ function changed(liveOnly) {
   clearTimeout(timer); timer = setTimeout(rerender, getDur() > 45 ? 800 : 260);   /* longue boucle : on laisse finir le geste avant de recalculer */
 }
 
+/* Lissajous : la tête suit x = sin(a·t + phase), y = sin(b·t). La courbe n'a aucun angle et se referme d'elle-même ;
+   elle touche les quatre bords de la zone. Elle ne passe pas une fois par pixel comme les serpentins : elle tisse
+   l'image, plus serrée près des bords qu'au centre. */
+function lissPath(w, h, r, deg) {
+  const a = r[0], b = r[1], N = Math.max(256, 96 * (a + b)), ph = deg * Math.PI / 180, pts = [];
+  for (let i = 0; i <= N; i++) { const t = 6.283185307179586 * (i % N) / N; pts.push([0.5 + (w - 1) * (0.5 + 0.5 * Math.sin(a * t + ph)), 0.5 + (h - 1) * (0.5 - 0.5 * Math.sin(b * t))]); }
+  return pts;
+}
 /* ── Parcours : choix par flèches, tracé du chaos gardé en mémoire ── */
 let chaosKey = "", chaosPts = null;
 function pathPoints(w, h) {
+  if (P.path === "liss") return lissPath(w, h, LISS[P.lissR] || LISS[0], P.lissP);
   if (P.path !== "chaos") return buildPath(P.path, w, h);
   const key = w + "x" + h + "/" + P.seed;
   if (key !== chaosKey) { chaosPts = chaosPath(w, h, P.seed); chaosKey = key; }
@@ -1357,7 +1373,7 @@ function pathPoints(w, h) {
 }
 function setPath(v, quiet) {
   const o = SEGS.path.find(x => x[0] === v); if (!o) return;
-  P.path = v; setText($("pathname"), o[1]); $("reroll").hidden = v !== "chaos";
+  P.path = v; setText($("pathname"), o[1]); $("reroll").hidden = v !== "chaos"; $("row_lissR").hidden = $("row_lissP").hidden = v !== "liss";
   if (!quiet) changed(false);
 }
 function stepPath(d) { const i = SEGS.path.findIndex(x => x[0] === P.path), n = SEGS.path.length; setPath(SEGS.path[(i + d + n) % n][0]); }
@@ -1533,6 +1549,7 @@ const EN = {
   "résolution": "resolution",
   "parcours": "path",
   "aller-retour": "pong",
+  "rapport": "ratio",
   "spirale": "spiral",
   "autre": "another",
   "largeur": "width",
@@ -1895,7 +1912,7 @@ async function rerender() {
   killWorkers();
   const my = ++job, a = an;
   const tag = r => { if (r) r.an = a; return r; };
-  const p = { dur: getDur(), path: P.path, pts: P.path === "chaos" ? pathPoints(a.gw, a.gh) : null, sigma: P.sigma / 100 * Math.max(a.gw, a.gh), autoSigma: P.infl / 100, silence: P.silence / 100, shape: FIXED.shape, disc: FIXED.disc, ring: P.ring, autoRing: P.infl / 100,
+  const p = { dur: getDur(), path: P.path, pts: P.path === "chaos" || P.path === "liss" ? pathPoints(a.gw, a.gh) : null, sigma: P.sigma / 100 * Math.max(a.gw, a.gh), autoSigma: P.infl / 100, silence: P.silence / 100, shape: FIXED.shape, disc: FIXED.disc, ring: P.ring, autoRing: P.infl / 100,
     wave: P.wave, fmin: P.fmin, fmax: P.fmax, scale: P.scale, tune: P.tune, dyn: FIXED.dyn, stereo: P.stereo / 100 };
   const show = v => { if (my === job) { prog = v; paintLine(); } };
   busy = true; prog = 0; runAt = performance.now(); paintLine(); setTimeout(paintLine, 520);

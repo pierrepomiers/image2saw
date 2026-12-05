@@ -1078,9 +1078,9 @@ function eqCoef(type, f, q, db, sr) {
    À a = 0 le son n'est pas touché. Le même code sert à l'écoute (en continu, jamais deux fois pareil) et à l'export :
    avec loop (durée du tour), chaque oscillation fait un nombre entier de cycles par tour, pour que la boucle se
    raccorde sans saut. */
-const TAPE_MOD = [[0.5, 0.0035, 0], [0.23, 0.002, 1.7], [6.3, 0.0012, 4.1], [11.7, 0.0006, 2.9]];   /* fréquence (Hz), écart de hauteur à fond, phase */
+const TAPE_MOD = [[0.5, 0.009, 0], [0.23, 0.005, 1.7], [6.3, 0.003, 4.1], [11.7, 0.0012, 2.9]];   /* fréquence (Hz), écart de hauteur à fond, phase */
 const TAPE_DIP = [[0.9, 0.3], [2.3, 2.2], [3.7, 5]];
-const TAPE_LAG = 0.005;   /* retard moyen à l'écoute, en secondes : la place qu'il faut au pleurage pour osciller */
+const TAPE_LAG = 0.01;   /* retard moyen à l'écoute, en secondes : la place qu'il faut au pleurage pour osciller */
 class Tape {
   constructor(sr, loop) {
     const W = 6.283185307179586, snap = f => loop > 0 ? Math.max(1, Math.round(f * loop)) / loop : f;
@@ -1098,7 +1098,7 @@ class Tape {
     z[0] += al * (yl - z[0]); z[1] += al * (z[0] - z[1]); z[2] += al * (yr - z[2]); z[3] += al * (z[2] - z[3]); yl = z[1]; yr = z[3];
     const lv = Math.max(Math.abs(yl), Math.abs(yr)); this.env += (lv - this.env) * (lv > this.env ? 0.01 : 6 / sr);   /* le souffle s'éteint avec le son */
     let dip = 0; for (const q of this.d) dip += Math.sin(q[0] * t + q[1]); dip = Math.max(0, dip / 3 - 0.45) / 0.55;
-    const g = 1 - 0.2 * a * dip, hiss = 0.0052 * Math.pow(a, 1.5) * Math.min(1, this.env / 0.02), gr = 0.05 * a;
+    const g = 1 - 0.2 * a * dip, hiss = 0.0024 * Math.pow(a, 1.5) * Math.min(1, this.env / 0.02), gr = 0.03 * a;   /* le bruit reste en retrait : à fond, il ne couvre pas le flottement */
     const nl = this.rnd(), nr = this.rnd(), bl = nl - 0.5 * h[0], br = nr - 0.5 * h[1]; h[0] = nl; h[1] = nr;
     this.l = g * (yl + bl * (hiss + gr * Math.abs(yl))); this.r = g * (yr + br * (hiss + gr * Math.abs(yr)));
   }

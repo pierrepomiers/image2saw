@@ -74,6 +74,7 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 - `accord` : notes libres, ou ramenées sur la gamme chromatique ou pentatonique.
 - `stéréo` : largeur de la scène. La gauche de l'image sonne à gauche.
 - `death` : distorsion du son des pixels, de 0 (coupée) à 12. La basse du rythme a la sienne, `doom`. Le grave profond reste propre ; tout le reste passe par une saturation « à lampe », puis à partir de 6 par un étage qui replie l'onde sur elle-même, puis par un filtre de baffle et un compresseur lourd. Plus la valeur monte, plus le son est épais et déchiré.
+- `cassette` : le grain d'une bande magnétique, posé sur tout le son, basse comprise. À 0 rien ne change. En montant : la hauteur flotte lentement et tremble un peu, les crêtes se tassent en douceur, les aigus s'éteignent, un souffle léger et un grain qui suit le son apparaissent, avec de brefs creux de volume. À l'écoute, le flottement ne se répète jamais à l'identique ; dans un export, il est calé sur la durée de la boucle pour qu'elle se raccorde sans saut.
   Elle agit avant l'égaliseur, et le niveau d'ensemble reste maîtrisé. La ligne rougit et tremble en approchant de 12.
 
 **rythme**

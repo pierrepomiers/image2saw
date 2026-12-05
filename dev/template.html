@@ -242,6 +242,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>tuning</dt><dd>Leaves pitches free, or snaps them to the chromatic or pentatonic scale.</dd>
     <dt>stereo</dt><dd>Stereo width. The left of the image plays in the left speaker.</dd>
     <dt>death</dt><dd>Distortion of the sound of the pixels, from 0 (off) to 12. The bass of the rhythm has its own, <b>doom</b>. The deep bass stays clean; everything above it is driven through a tube-style saturation, then from 6 upwards through a stage that folds the wave over itself, then a speaker-like filter and a heavy compressor. The higher the value, the thicker and more torn the sound. It comes before the equalizer, and the overall level stays close to the level without it. The line turns red and shakes near the top.</dd>
+    <dt>cassette</dt><dd>The grain of magnetic tape, laid over the whole sound, bass included. At 0 nothing changes. As it rises: the pitch drifts slowly and flutters a little, like a tape that does not run quite evenly; the peaks are gently squashed; the highs fade; a light hiss and a grain that follows the sound appear, with brief dips in volume. While listening, the drift never repeats exactly; in an export it is fitted to the length of the loop so that it joins without a jump.</dd>
     <dt>pattern</dt><dd>The whole section plays one rhythmic pattern, drawn from the whole selection. <b>[ new rhythm ]</b> shifts where it starts. Two instruments play it: <b>drums</b>, a bass and a sub added under the sound, with <b>fill</b> (how full the bar is), <b>doom</b> (its weight) and <b>hi-cut</b> (its high end); and <b>melody</b>, which brings the sound of the pixels itself into the rhythm.</dd>
     <dt>drums</dt><dd>Optional bass line, off at 0, kept to the low end: everything happens below 500 Hz. It has two layers, as in dub: a sub (30 to 60 Hz) holding long notes on the beats, and above it a more mobile bass, plucked and rich in harmonics so that it stays audible on small speakers, that plays the detailed pattern with its syncopations. The sub reads the image at a larger scale (one slice per beat), the bass in sixteenth notes. The setting is a mix: the higher it goes, the louder the bass and the further back the sound of the pixels (down to half as loud at 100 %), so at high values the bass comes forward. Past the point where the total would clip, everything is turned down together. The pattern comes from the whole selection, with no chance involved: the same path as the window is followed, cut into sixteenth notes, and each step sums up a whole slice of the image. A hit falls where the image changes most from one slice to the next (light, colour, saturation). A busy image gives many hits, large flat areas give few, and a perfectly flat one a plain pulse on the beats. A vivid, bright slice hits harder. The average colour of the slice picks the note, compared with the other slices, so that even an image of a single hue gives a small melody. These correspondences (image density and rhythm density, size and duration, vivid colour and energy) come from research on the links between vision and music. The whole is tuned from <b>low</b>, loops exactly with the main sound and goes into the exports. <b>doom</b> makes it heavier. While it plays, the pixel in the middle of each struck slice lights up on the image and stays marked until the bar ends. In the moving image, and so in the exported video, a wide area around each struck pixel also swells for the length of its hit, on top of the ripple (it follows <b>wobble</b>); <b>doom</b> makes this area wider, stronger, longer and shaky. [ new rhythm ] shifts where the bar starts along the path, which gives another pattern from the same image. Greyed out in camera mode, where it does not play.</dd>
     <dt>fill</dt><dd>How full the bar is, from 0 to 100 %. At 50 %, the density the image suggests, in sixteenth notes. Below, the hits thin out and settle on the beats: eighth notes, then quarter notes, then the first beat alone. Above, the upper bass fills up (the sub keeps its long notes) and, only now and then, a burst of thirty-second or sixty-fourth notes starts where the image is most broken up, on a single note, like a chain gun; the higher it goes, the more numerous, longer and faster the bursts.</dd>
@@ -312,6 +313,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>accord</dt><dd>Laisse les hauteurs libres, ou les cale sur la gamme chromatique ou pentatonique.</dd>
     <dt>stéréo</dt><dd>Largeur stéréo. La gauche de l'image joue dans le haut-parleur gauche.</dd>
     <dt>death</dt><dd>Distorsion du son des pixels, de 0 (coupée) à 12. La basse du rythme a la sienne, <b>doom</b>. Le grave profond reste propre ; tout ce qui est au-dessus passe dans une saturation de type lampe, puis à partir de 6 dans un étage qui replie l'onde sur elle-même, puis dans un filtre façon haut-parleur et un compresseur lourd. Plus la valeur est haute, plus le son est épais et déchiré. Elle agit avant l'égaliseur, et le niveau d'ensemble reste proche du niveau sans elle. La ligne passe au rouge et tremble vers le haut de la course.</dd>
+    <dt>cassette</dt><dd>Le grain d'une bande magnétique, posé sur tout le son, basse comprise. À 0 rien ne change. En montant : la hauteur flotte lentement et tremble un peu, comme une bande qui ne défile pas tout à fait régulièrement ; les crêtes se tassent en douceur ; les aigus s'éteignent ; un souffle léger et un grain qui suit le son apparaissent, avec de brefs creux de volume. À l'écoute, le flottement ne se répète jamais à l'identique ; dans un export, il est calé sur la durée de la boucle pour qu'elle se raccorde sans saut.</dd>
     <dt>motif</dt><dd>Toute la section joue un même motif rythmique, tiré de toute la sélection. <b>[ autre rythme ]</b> en décale le départ. Deux instruments le jouent : <b>drums</b>, une basse et un sub ajoutés sous le son, avec <b>fill</b> (le remplissage de la mesure), <b>doom</b> (son poids) et <b>hi-cut</b> (son aigu) ; et <b>melody</b>, qui fait entrer le son des pixels lui-même dans le rythme.</dd>
     <dt>drums</dt><dd>Ligne de basse optionnelle, coupée à 0, cantonnée au grave : tout se passe sous 500 Hz. Elle a deux couches, comme en dub : un sub (30 à 60 Hz) qui tient de longues notes sur les temps, et au-dessus une basse plus mobile, pincée et riche en harmoniques pour rester audible sur de petits haut-parleurs, qui joue le motif détaillé avec ses syncopes. Le sub lit l'image à plus grande échelle (une tranche par temps), la basse en doubles croches. Le réglage est un mélange : plus il monte, plus la basse est forte et plus le son des pixels recule (jusqu'à moitié moins fort à 100 %), si bien qu'aux valeurs hautes la basse passe devant. Quand le total saturerait, l'ensemble est baissé d'un bloc. Le motif vient de toute la sélection, sans hasard : on suit le même trajet que la fenêtre, découpé en doubles croches, et chaque pas résume une tranche entière de l'image. Une frappe tombe là où l'image change le plus d'une tranche à la suivante (lumière, couleur, saturation). Une image chargée donne beaucoup de frappes, de grands aplats en donnent peu, et un aplat parfait une simple pulsation sur les temps. Une tranche vive et claire frappe plus fort. La couleur moyenne de la tranche choisit la note, comparée aux autres tranches : même une image d'une seule teinte donne une petite mélodie. Ces correspondances (densité de l'image et densité du rythme, taille et durée, couleur vive et énergie) viennent de la recherche sur les liens entre vision et musique. L'ensemble est accordé d'après <b>grave</b>, boucle exactement avec le son principal et part dans les exports. <b>doom</b> l'alourdit. Pendant la lecture, le pixel au milieu de chaque tranche frappée s'allume sur l'image et reste marqué jusqu'à la fin de la mesure. Dans l'image animée, donc dans la vidéo exportée, une large zone autour de chaque pixel frappé gonfle aussi le temps de sa frappe, par-dessus l'onde (il suit <b>wobble</b>) ; <b>doom</b> élargit cette zone, l'amplifie, la fait durer et trembler. [ autre rythme ] décale le départ de la mesure le long du trajet, ce qui donne un autre motif de la même image. Grisé en mode caméra, où elle ne joue pas.</dd>
     <dt>fill</dt><dd>Remplissage de la mesure, de 0 à 100 %. À 50 %, le remplissage que propose l'image, en doubles croches. En dessous, les frappes se raréfient et se rangent sur les temps : des croches, puis des noires, puis le seul premier temps. Au-dessus, la basse du dessus se remplit (le sub garde ses longues notes) et, de temps en temps seulement, une rafale de triples ou de quadruples croches part là où l'image est la plus émiettée, sur une même note, comme une mitrailleuse ; plus on monte, plus les rafales sont nombreuses, longues et rapides.</dd>
@@ -405,6 +407,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide"><span>accord</span><div class="seg" data-seg="tune"></div></div>
       <div data-s="stereo"></div>
       <div data-s="death"></div>
+      <div data-s="tape"></div>
     </section>
     <section>
       <h2>rythme</h2>
@@ -1065,6 +1068,52 @@ function eqCoef(type, f, q, db, sr) {
   }
   return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
 }
+/* ── Cassette : le grain d'une bande ──
+   Quatre défauts d'un magnétophone, dosés ensemble par un seul réglage a (0 à 1) :
+     1. le pleurage : la bande ne défile pas tout à fait régulièrement, la hauteur flotte lentement (0,2 et 0,5 Hz) et
+        tremble un peu plus vite (6 et 12 Hz). C'est un retard qui varie ;
+     2. la bande sature en douceur : les crêtes se tassent ;
+     3. les aigus s'éteignent (jusqu'à 5,5 kHz à fond) ;
+     4. le souffle, plus un grain qui suit le son, et de brefs creux de volume.
+   À a = 0 le son n'est pas touché. Le même code sert à l'écoute (en continu, jamais deux fois pareil) et à l'export :
+   avec loop (durée du tour), chaque oscillation fait un nombre entier de cycles par tour, pour que la boucle se
+   raccorde sans saut. */
+const TAPE_MOD = [[0.5, 0.0035, 0], [0.23, 0.002, 1.7], [6.3, 0.0012, 4.1], [11.7, 0.0006, 2.9]];   /* fréquence (Hz), écart de hauteur à fond, phase */
+const TAPE_DIP = [[0.9, 0.3], [2.3, 2.2], [3.7, 5]];
+const TAPE_LAG = 0.005;   /* retard moyen à l'écoute, en secondes : la place qu'il faut au pleurage pour osciller */
+class Tape {
+  constructor(sr, loop) {
+    const W = 6.283185307179586, snap = f => loop > 0 ? Math.max(1, Math.round(f * loop)) / loop : f;
+    this.sr = sr; this.m = TAPE_MOD.map(q => [W * snap(q[0]), q[1] / (W * q[0]), q[2]]); this.d = TAPE_DIP.map(q => [W * snap(q[0]), q[1]]);
+    this.s = 0x2545f491; this.z = [0, 0, 0, 0]; this.h = [0, 0]; this.env = 0; this.l = 0; this.r = 0;
+  }
+  /* De combien la lecture s'écarte de sa place à l'instant t, en secondes, pour a = 1. */
+  mod(t) { let v = 0; for (const q of this.m) v += q[1] * Math.sin(q[0] * t + q[2]); return v; }
+  rnd() { let s = this.s; s ^= s << 13; s ^= s >>> 17; s ^= s << 5; this.s = s; return s / 2147483648; }   /* entre −1 et 1 */
+  /* Ce que la bande fait à un échantillon déjà lu à sa place flottante. Résultat dans this.l et this.r. */
+  post(xl, xr, a, t) {
+    const sr = this.sr, d2 = 1.21 * a * a, mk = 1 + 0.03 * a, z = this.z, h = this.h;
+    let yl = xl / Math.sqrt(1 + d2 * xl * xl) * mk, yr = xr / Math.sqrt(1 + d2 * xr * xr) * mk;
+    const al = 1 - Math.exp(-6.283185307179586 * 20000 * Math.pow(0.275, a) / sr);
+    z[0] += al * (yl - z[0]); z[1] += al * (z[0] - z[1]); z[2] += al * (yr - z[2]); z[3] += al * (z[2] - z[3]); yl = z[1]; yr = z[3];
+    const lv = Math.max(Math.abs(yl), Math.abs(yr)); this.env += (lv - this.env) * (lv > this.env ? 0.01 : 6 / sr);   /* le souffle s'éteint avec le son */
+    let dip = 0; for (const q of this.d) dip += Math.sin(q[0] * t + q[1]); dip = Math.max(0, dip / 3 - 0.45) / 0.55;
+    const g = 1 - 0.2 * a * dip, hiss = 0.0052 * Math.pow(a, 1.5) * Math.min(1, this.env / 0.02), gr = 0.05 * a;
+    const nl = this.rnd(), nr = this.rnd(), bl = nl - 0.5 * h[0], br = nr - 0.5 * h[1]; h[0] = nl; h[1] = nr;
+    this.l = g * (yl + bl * (hiss + gr * Math.abs(yl))); this.r = g * (yr + br * (hiss + gr * Math.abs(yr)));
+  }
+}
+/* La cassette sur une boucle entière ; renvoie de nouveaux tableaux. */
+function tapeApply(L, R, sr, a, dur) {
+  const N = L.length, tp = new Tape(sr, dur), oL = new Float32Array(N), oR = new Float32Array(N), pre = Math.min(N, Math.round(0.3 * sr));
+  for (let j = N - pre; j < 2 * N; j++) {   /* un court élan sur la fin de la boucle, puis le tour gardé */
+    const i = j % N, t = i / sr; let pos = i - a * tp.mod(t) * sr; pos = ((pos % N) + N) % N;
+    const k = Math.floor(pos), f = pos - k, k1 = k + 1 < N ? k + 1 : 0;
+    tp.post(L[k] + (L[k1] - L[k]) * f, R[k] + (R[k1] - R[k]) * f, a, t);
+    if (j >= N) { oL[i] = tp.l; oR[i] = tp.r; }
+  }
+  return { L: oL, R: oR };
+}
 /* Applique l'égaliseur à une boucle et renvoie de nouveaux tableaux. Chaque filtre prend d'abord son élan
    sur la fin de la boucle, pour que le début et la fin se raccordent toujours sans clic. */
 function eqApply(L, R, sr, gains) {
@@ -1220,7 +1269,7 @@ const FIXED = { shape: 2.5, disc: 1, dyn: 0.6 };
 
 const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
-  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
+  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, tape: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
@@ -1251,6 +1300,7 @@ const SLIDERS = {
   hicut:   { label: "hi-cut", min: 100, max: 500, step: 1, unit: "Hz", log: true, rh: true },
   melody:  { label: "melody", min: 0, max: 100, step: 1, unit: "%", rh: true },
   death:   { label: "death", min: 0, max: 12, step: 1, unit: "/12", dth: true },
+  tape:    { label: "cassette", min: 0, max: 100, step: 1, unit: "%", tp: true },
   bpm:     { label: "tempo", min: 40, max: 240, step: 1, unit: "bpm" },
   freeDur: { label: "durée", min: 0.5, max: 60, step: 0.5, unit: "s" },
   wobble:  { label: "wobble", min: 0, max: 100, step: 1, unit: "%", live: true },
@@ -1322,7 +1372,7 @@ function buildControls() {
       if (from !== "range") ri.value = toPos(v);
       if (from !== "num") ni.value = d.zero && !P[id] ? "" : show(v);
       if (d.note) un.textContent = noteName(v) || "Hz";   /* une valeur tapée à la main hors des notes reste en hertz */
-      paint(); if (!quiet) { if (d.dth) deathChanged(); else if (d.fx) eqChanged(); else if (d.rh) rhythmChanged(); else changed(d.live); }
+      paint(); if (!quiet) { if (d.dth) deathChanged(); else if (d.tp) tapeChanged(); else if (d.fx) eqChanged(); else if (d.rh) rhythmChanged(); else changed(d.live); }
     };
     SETTERS[id] = v => set(Number(v), "any", true);
     ri.addEventListener("input", () => set(fromPos(ri.value), "range"));
@@ -2163,16 +2213,34 @@ function softCeil(ctx, to) {
   pre.gain.value = 0.25; sh.curve = c; pre.connect(sh); sh.connect(post); post.connect(to);   /* la courbe couvre de −4 à 4 */
   return pre;
 }
+/* Cassette : un étage de plus tout au bout de la sortie, après la mise à niveau. Il n'est branché qu'à la première
+   fois où le réglage quitte zéro ; ensuite il reste en place et suit le curseur. */
+let tapeNode = null, tapeBusy = false, ceilIn = null;
+async function tapeChanged() {
+  shareCheck();
+  if (!actx || !ceilIn) return;
+  if (tapeNode) { tapeNode.port.postMessage({ a: P.tape / 100 }); return; }
+  if (!(P.tape > 0) || tapeBusy || !window.AudioWorkletNode || !actx.audioWorklet) return;
+  tapeBusy = true;
+  try {
+    await liveModule();
+    const n = new AudioWorkletNode(actx, "tape", { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: "explicit" });
+    n.port.postMessage({ a: P.tape / 100 }); n.connect(ceilIn); trimNode.connect(n); trimNode.disconnect(ceilIn); tapeNode = n;
+  } catch (e) {}
+  tapeBusy = false;
+}
+const outNode = () => tapeNode || trimNode;   /* ce qu'on entend, juste avant le garde-fou : ce que la vidéo en temps réel enregistre */
 function wakeAudio() {
   iosPlayback();
   try {
     if (!actx) {
       actx = new (window.AudioContext || window.webkitAudioContext)(); master = actx.createGain(); master.gain.value = 0.9; master.connect(actx.destination);
       /* Sortie : source → death → 7 filtres de l'égaliseur → gain de mise à niveau → écoute (et enregistrement vidéo). */
-      trimNode = actx.createGain(); trimNode.gain.value = trim; trimNode.connect(softCeil(actx, master));
+      trimNode = actx.createGain(); trimNode.gain.value = trim; ceilIn = softCeil(actx, master); trimNode.connect(ceilIn);
       eqNodes = buildEq(actx); eqNodes[eqNodes.length - 1].connect(trimNode);
       stemM = actx.createGain(); stemB = actx.createGain(); stemM.connect(eqNodes[0]); stemB.connect(eqNodes[0]);
       fx = buildFx(actx); fx.set(P.death); fx.output.connect(stemM);
+      tapeChanged();
     }
     if (actx.state !== "running") actx.resume();
     return true;
@@ -2224,6 +2292,7 @@ async function finalAudio() {
     const e = eqApply(L, Rr, SR, eqGains()), g = levelGain(e.L, e.R, SR).g; L = e.L; Rr = e.R;
     for (let j = 0; j < L.length; j++) { L[j] *= g; Rr[j] *= g; }
   }
+  if (P.tape > 0) { const t = tapeApply(L, Rr, SR, P.tape / 100, R.dur); L = t.L; Rr = t.R; }   /* la cassette en dernier, comme à l'écoute */
   return { L, R: Rr };
 }
 async function exportWav() {
@@ -2548,13 +2617,13 @@ function filmLive(tall, base) {
   const isMp4 = mime.indexOf("mp4") >= 0, ext = isMp4 ? ".mp4" : ".webm";
   mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   mr.onstop = () => {
-    const r = rec; rec = null; playing = false; stopSource(0.02); setPlayUI(); try { trimNode.disconnect(dest); } catch (e) {}
+    const r = rec; rec = null; playing = false; stopSource(0.02); setPlayUI(); try { r.tap.disconnect(dest); } catch (e) {}
     if (r.cancelled) { say("Enregistrement annulé."); return; }
     const type = mime.split(";")[0], blob = new Blob(chunks, { type });
     deliver(base + ext, blob, null).then(ok => { if (ok) hit(tall ? "export-video-9x16" : "export-video"); });
   };
-  rec = { mr, cancelled: false, n: 0, tall };
-  trimNode.connect(dest);
+  rec = { mr, cancelled: false, n: 0, tall, tap: outNode() };
+  rec.tap.connect(dest);
   playing = true; startSource(0, { once: true }); mr.start(250);
   /* On laisse l'enregistreur finir de recevoir le son avant de l'arrêter. Safari le reçoit sans retard (20 ms suffisent) ;
      les autres navigateurs perdent la fin si on arrête trop tôt. Ce reste devient un court silence en fin de vidéo. */
@@ -2577,7 +2646,7 @@ function saveParams(full) {
 function applyParams(data) {
   const p = data && data.reglages; if (!p || typeof p !== "object") { say("Ce fichier ne contient pas de réglages image2saw."); return; }
   /* Un fichier d'avant ces réglages : on lui garde ses couleurs, donc son son. */
-  if (!("melody" in p)) SETTERS.melody(0);
+  if (!("melody" in p)) SETTERS.melody(0); if (!("tape" in p)) SETTERS.tape(0);
   if (!("vivid" in p)) SETTERS.vivid(0); if (!("spread" in p)) SETTERS.spread(0); if (!("pal" in p)) SETTERS.pal("0");
   if (!("hue" in p)) SETTERS.hue(0); if (!("neg" in p)) SETTERS.neg(0); else if (typeof p.neg === "string") p.neg = p.neg === "1" ? 100 : 0;   /* négatif a d'abord été un simple oui/non */
   if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0);
@@ -2585,7 +2654,7 @@ function applyParams(data) {
   const s = data.selection;
   if (s && [s.x, s.y, s.w, s.h].every(v => typeof v === "number" && v >= 0 && v <= 1) && s.w >= 0.04 && s.h >= 0.04) sel = { x: Math.min(s.x, 1 - s.w), y: Math.min(s.y, 1 - s.h), w: s.w, h: s.h };
   const own = typeof data.pixels === "string" && data.pixels.startsWith("data:image/");   /* un projet : il apporte sa propre image */
-  say(own ? "Projet chargé." : "Réglages chargés."); eqChanged(); deathChanged(); paintDeath(); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
+  say(own ? "Projet chargé." : "Réglages chargés."); eqChanged(); deathChanged(); tapeChanged(); paintDeath(); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (own) loadURL(data.pixels, typeof data.image === "string" && data.image ? data.image : "projet", sel);
   else if (typeof data.image === "string" && DEMOS[data.image] && data.image !== imgName) { const keep = sel; loadURL("data:image/jpeg;base64," + DEMOS[data.image], data.image, keep); }
   else changed(false);
@@ -2665,8 +2734,29 @@ class LiveChoir extends AudioWorkletProcessor {
     return true;
   }
 }
-registerProcessor("live-choir", LiveChoir);`;
-let cam = null, liveURL = null, liveLoaded = false;
+registerProcessor("live-choir", LiveChoir);
+/* La cassette à l'écoute : le son entre dans une courte mémoire tournante et en ressort lu à une place qui flotte. */
+class TapeLive extends AudioWorkletProcessor {
+  constructor() { super(); this.tp = new Tape(sampleRate, 0); this.a = 0; this.to = 0; this.bl = new Float32Array(8192); this.br = new Float32Array(8192); this.w = 0; this.n = 0; this.port.onmessage = e => { this.to = Math.min(1, Math.max(0, +e.data.a || 0)); }; }
+  process(inputs, outputs) {
+    const il = inputs[0][0], ir = inputs[0][1] || il, L = outputs[0][0], R = outputs[0][1], N = L.length, sr = sampleRate, tp = this.tp, bl = this.bl, br = this.br, lag = TAPE_LAG * sr;
+    for (let j = 0; j < N; j++) {
+      this.a += (this.to - this.a) * 0.0005;
+      const w = this.w; bl[w] = il ? il[j] : 0; br[w] = ir ? ir[j] : 0; this.w = (w + 1) & 8191;
+      const t = this.n++ / sr, a = this.a < 1e-4 ? 0 : this.a; let pos = w - lag - a * tp.mod(t) * sr; if (pos < 0) pos += 8192;
+      const k = Math.floor(pos), f = pos - k, k0 = k & 8191, k1 = (k + 1) & 8191, xl = bl[k0] + (bl[k1] - bl[k0]) * f, xr = br[k0] + (br[k1] - br[k0]) * f;
+      if (a > 0) { tp.post(xl, xr, a, t); L[j] = tp.l; R[j] = tp.r; } else { L[j] = xl; R[j] = xr; }
+    }
+    return true;
+  }
+}
+registerProcessor("tape", TapeLive);`;
+let cam = null, liveMod = null;
+/* Le module des deux moteurs d'écoute (caméra, cassette), chargé une seule fois. */
+function liveModule() {
+  if (!liveMod) { liveMod = actx.audioWorklet.addModule(URL.createObjectURL(new Blob([$("engine").textContent + LIVE_SRC], { type: "text/javascript" }))); liveMod.catch(() => { liveMod = null; }); }
+  return liveMod;
+}
 const camSupported = () => !(window.claude && window.claude.use) && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.AudioWorkletNode);
 async function startCam(facing) {
   if (!wakeAudio()) return;
@@ -2677,10 +2767,7 @@ async function startCam(facing) {
   if (!cam) hit("source-camera");
   if (actx.state !== "running") actx.resume().catch(() => {});
   try {
-    if (!liveLoaded) {
-      liveURL = URL.createObjectURL(new Blob([$("engine").textContent + LIVE_SRC], { type: "text/javascript" }));
-      await actx.audioWorklet.addModule(liveURL); liveLoaded = true;
-    }
+    await liveModule();
     const video = document.createElement("video"); video.muted = true; video.playsInline = true; video.setAttribute("playsinline", ""); video.srcObject = stream;
     await video.play();
     const keep = cam; if (keep) { keep.stream.getTracks().forEach(tr => tr.stop()); clearInterval(keep.timer); clearInterval(keep.lvT); }

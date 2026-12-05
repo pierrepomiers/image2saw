@@ -99,7 +99,7 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 **animation**
 - `wobble` : ondulation de l'image pendant la lecture, de 0 à 100 %. En montant, c'est surtout la zone qui ondule autour de la fenêtre qui s'élargit ; la force augmente peu. Elle suit le volume et la hauteur réels du son.
 - `pixels` : fondu entre la version en pixels et l'image d'origine dans la sélection : à 100 % on ne voit que les pixels, à 0 % que l'image d'origine, et entre les deux un mélange. L'ondulation et les frappes du rythme déforment les deux ensemble. Purement visuel : le son ne change pas. Il part aussi dans la vidéo exportée.
-- `vhs` : l'image d'une cassette vidéo usée, de 0 à 100 %. Les couleurs bavent (le rouge glisse d'un côté, le bleu de l'autre, et l'écart vibre un peu) ; une neige grouille sur toute l'image, avec de temps en temps un bref trait blanc. Purement visuel, et présent dans la vidéo exportée.
+- `vhs` : l'image d'une cassette vidéo usée, de 0 à 100 %. Les couleurs bavent (le rouge glisse d'un côté, le bleu de l'autre, et l'écart vibre un peu) ; une neige grouille sur toute l'image, avec de temps en temps un bref trait blanc ; son grain a la finesse d'un téléviseur à tube, une ligne de balayage sur 576. Purement visuel, et présent dans la vidéo exportée.
 
 **fichier**
 - `sauver` `[ réglages ]` : enregistre seulement les valeurs des réglages (parcours compris) dans un fichier `.json`, à réutiliser sur n'importe quelle image.

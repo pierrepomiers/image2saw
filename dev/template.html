@@ -253,6 +253,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>time sig., bars, tempo</dt><dd><b>time sig.</b> is the time signature (3/4, 4/4…) and <b>bars</b> the number of bars. Together with the tempo they set the loop length, so that samples line up on the beat: a slower tempo makes a longer loop. Choose free to set a length in seconds with <b>length</b>, from half a second up to 60 s, the length of an Instagram story; long loops take longer to compute and to export.</dd>
     <dt>wobble</dt><dd>Ripple of the image while it plays, from 0 to 100 %. Raising it mostly widens the area that ripples around the window; the strength grows only a little. The ripple follows the real loudness and pitch of the sound.</dd>
     <dt>pixels</dt><dd>Blend between the pixel version and the original image inside the selection: at 100 % only the pixels show, at 0 % only the original image, with a crossfade in between. The ripple and the hits of the rhythm bend both together. Purely visual: the sound does not change. It also goes into the exported video.</dd>
+    <dt>vhs</dt><dd>The picture of a worn video tape, from 0 to 100 %. The colours bleed: red slides to one side, blue to the other. Now and then a tracking band climbs through the picture, its lines torn sideways and sprinkled with snow; at the very bottom, a few lines shake all the time. Purely visual: the sound does not change (for that, see <b>cassette</b>). It also goes into the exported video.</dd>
     <dt>save, open, defaults</dt><dd><b>save [ settings ]</b> stores only the values of the settings (path included) in a .json file, to reuse on any image. <b>save [ project ]</b> stores everything needed to get exactly the same sound and image back: the settings, the image itself (embedded in the file, 1024 points at most on the long side) and the position of the selection frame. <b>[ open ]</b> reads either one: a settings file keeps the current image, a project also restores its image and frame. <b>[ defaults ]</b> returns to the starting values.</dd>
     <dt>caption</dt><dd>The text that goes with the <b>[ 9:16 ]</b> video on Instagram: a few words, the account mention and five hashtags (Instagram accepts no more per post). Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ share ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. You can rewrite it: it is kept on this device; If you change a setting or the selection before sharing, the button goes back to <b>[ 9:16 ]</b> so you can make the video again. <b>[ original ]</b> restores the starting text. Left empty, nothing is copied.</dd>
     <dt>language</dt><dd>Shows the page in French (français) or in English. By default it follows the language of the device.</dd>
@@ -324,6 +325,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>mesure, mesures, tempo</dt><dd>Durée de la boucle en mesures, pour que les échantillons tombent sur le temps : un tempo plus lent donne une boucle plus longue. Choisis libre pour fixer une durée en secondes avec <b>durée</b>, d'une demi-seconde à 60 s, la durée d'une story Instagram ; une longue boucle demande plus de temps de calcul et d'export.</dd>
     <dt>wobble</dt><dd>Ondulation de l'image pendant la lecture, de 0 à 100 %. En montant, c'est surtout la zone qui ondule autour de la fenêtre qui s'élargit ; la force augmente peu. L'ondulation suit le volume et la hauteur réels du son.</dd>
     <dt>pixels</dt><dd>Fondu entre la version en pixels et l'image d'origine dans la sélection : à 100 % on ne voit que les pixels, à 0 % que l'image d'origine, et entre les deux un mélange. L'ondulation et les frappes du rythme déforment les deux ensemble. Purement visuel : le son ne change pas. Il part aussi dans la vidéo exportée.</dd>
+    <dt>vhs</dt><dd>L'image d'une cassette vidéo usée, de 0 à 100 %. Les couleurs bavent : le rouge glisse d'un côté, le bleu de l'autre. De temps en temps, une bande de tracking monte à travers l'image, ses lignes arrachées sur le côté et semées de neige ; tout en bas, quelques lignes tremblent en permanence. Purement visuel : le son ne change pas (pour lui, voir <b>cassette</b>). Il part aussi dans la vidéo exportée.</dd>
     <dt>sauver, ouvrir, défauts</dt><dd><b>sauver [ réglages ]</b> enregistre seulement les valeurs des réglages (parcours compris) dans un fichier .json, à réutiliser sur n'importe quelle image. <b>sauver [ projet ]</b> enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection. <b>[ ouvrir ]</b> relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. <b>[ défauts ]</b> revient aux valeurs de départ.</dd>
     <dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ 9:16 ]</b> sur Instagram : quelques mots, la mention du compte et cinq hashtags (Instagram n'en accepte pas plus par publication). Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ partager ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Tu peux la réécrire : elle est gardée sur cet appareil ; Si tu changes un réglage ou la sélection avant de partager, le bouton redevient <b>[ 9:16 ]</b> pour refaire la vidéo. <b>[ d'origine ]</b> remet le texte de départ. Vide, rien n'est copié.</dd>
     <dt>langue</dt><dd>Affiche la page en français ou en anglais (english). Par défaut, elle suit la langue de l'appareil.</dd>
@@ -447,6 +449,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <h2>animation</h2>
       <div data-s="wobble"></div>
       <div data-s="pix"></div>
+      <div data-s="vhs"></div>
     </section>
     <section>
       <h2>fichier</h2>
@@ -1276,7 +1279,7 @@ const FIXED = { shape: 2.5, disc: 1, dyn: 0.6 };
 
 const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
-  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 50, pix: 100, seed: 1, death: 0, tape: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
+  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, pix: 100, vhs: 0, seed: 1, death: 0, tape: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
@@ -1311,6 +1314,7 @@ const SLIDERS = {
   bpm:     { label: "tempo", min: 40, max: 240, step: 1, unit: "bpm" },
   freeDur: { label: "durée", min: 0.5, max: 60, step: 0.5, unit: "s" },
   wobble:  { label: "wobble", min: 0, max: 100, step: 1, unit: "%", live: true },
+  vhs:     { label: "vhs", min: 0, max: 100, step: 1, unit: "%", live: true },
   pix:     { label: "pixels", min: 0, max: 100, step: 1, unit: "%", live: true },
   eq0:     { label: "<30", min: -12, max: 12, step: 1, unit: "dB", fx: true },
   eq1:     { label: "60", min: -12, max: 12, step: 1, unit: "dB", fx: true },
@@ -2422,7 +2426,7 @@ let mcan = null, tcan = null, maskK = 0;
 const REEL_SEC = 30;   /* durée visée d'une vidéo verticale, en secondes : assez pour regarder, pas assez pour lasser */
 const SPK_PART = 1 / 3;   /* part de cette vidéo, depuis le début, où le haut-parleur reste affiché */
 function filmFrame(u, intro, spk) {
-  const W = xcan.width, H = xcan.height, amp = Math.min(1, P.wobble / 100), wavy = amp > 0, bl = Math.min(1, Math.max(0, P.pix / 100));
+  const W = xcan.width, H = xcan.height, amp = WOB * Math.min(1, P.wobble / 100), wavy = amp > 0, bl = Math.min(1, Math.max(0, P.pix / 100));
   const sx = sel.x * src.width, sy = sel.y * src.height, sw = Math.max(1, sel.w * src.width), sh = Math.max(1, sel.h * src.height);
   RS = R;
   const fk = u * R.K, k0 = Math.min(R.K - 1, Math.floor(fk)), k1 = (k0 + 1) % R.K, fr = fk - k0;
@@ -2436,7 +2440,9 @@ function filmFrame(u, intro, spk) {
     c.imageSmoothingEnabled = false; c.drawImage(off, 0, 0, W, H);
     if (bl < 1) { c.globalAlpha = 1 - bl; c.imageSmoothingEnabled = true; c.drawImage(src, sx, sy, sw, sh, 0, 0, W, H); c.globalAlpha = 1; }
   };
-  if (!intro) { drawSel(xctx); if (spk > 0) filmSpeaker(xctx, k0, spk); return; }
+  /* VHS : posé sur l'image entière, sous le haut-parleur. */
+  const vhs = () => { if (P.vhs > 0) { vhsSize(W, H).drawImage(xcan, 0, 0); vhsDraw(xctx, 0, 0, W, H, u * R.dur, R.dur, Math.min(1, P.vhs / 100)); } };
+  if (!intro) { drawSel(xctx); vhs(); if (spk > 0) filmSpeaker(xctx, k0, spk); return; }
   const mw = Math.round(W / 4), mh = Math.round(H / 4);
   if (!mcan) { mcan = document.createElement("canvas"); tcan = document.createElement("canvas"); }
   if (mcan.width !== mw || mcan.height !== mh) { mcan.width = mw; mcan.height = mh; maskK = 0; }
@@ -2455,6 +2461,7 @@ function filmFrame(u, intro, spk) {
   if (end < 1) { t.globalCompositeOperation = "destination-in"; t.imageSmoothingEnabled = true; t.drawImage(mcan, 0, 0, W, H); t.globalCompositeOperation = "source-over"; }
   c.drawImage(tcan, 0, 0);
   if (end > 0 && end < 1) { drawSel(t); c.globalAlpha = end; c.drawImage(tcan, 0, 0); c.globalAlpha = 1; }
+  vhs();
   if (spk > 0) filmSpeaker(c, k0, spk);
 }
 /* Le haut-parleur que tout le monde connaît, pile au centre de l'image : il rappelle de mettre le son. alpha : son
@@ -2653,7 +2660,7 @@ function saveParams(full) {
 function applyParams(data) {
   const p = data && data.reglages; if (!p || typeof p !== "object") { say("Ce fichier ne contient pas de réglages image2saw."); return; }
   /* Un fichier d'avant ces réglages : on lui garde ses couleurs, donc son son. */
-  if (!("melody" in p)) SETTERS.melody(0); if (!("tape" in p)) SETTERS.tape(0);
+  if (!("melody" in p)) SETTERS.melody(0); if (!("tape" in p)) SETTERS.tape(0); if (!("vhs" in p)) SETTERS.vhs(0);
   if (!("vivid" in p)) SETTERS.vivid(0); if (!("spread" in p)) SETTERS.spread(0); if (!("pal" in p)) SETTERS.pal("0");
   if (!("hue" in p)) SETTERS.hue(0); if (!("neg" in p)) SETTERS.neg(0); else if (typeof p.neg === "string") p.neg = p.neg === "1" ? 100 : 0;   /* négatif a d'abord été un simple oui/non */
   if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0);
@@ -3084,7 +3091,7 @@ function paint() {
   /* Pas de cadre : l'image posée sur sa version floue, assombrie hors de la sélection. */
   ctx.imageSmoothingEnabled = true; ctx.drawImage(src, g.ox, g.oy, g.iw, g.ih); ctx.fillStyle = "rgba(0,0,0,.5)"; ctx.fillRect(g.ox, g.oy, g.iw, g.ih);
   const rx = g.ox + sel.x * g.iw, ry = g.oy + sel.y * g.ih, rw = sel.w * g.iw, rh = sel.h * g.ih, cw = rw / gw, ch = rh / gh;
-  const amp = Math.min(1, P.wobble / 100);
+  const amp = WOB * Math.min(1, P.wobble / 100);
   let live = R && R.gw === gw && R.gh === gh, moving = playing, hx = 0, hy = 0, sg = 1, fkNow = 0;
   RS = R;
   if (cam) {
@@ -3109,10 +3116,13 @@ function paint() {
     c.imageSmoothingEnabled = false; c.drawImage(off, x, y, w, h);
     if (bl < 1) { c.globalAlpha = 1 - bl; c.imageSmoothingEnabled = true; c.drawImage(src, sel.x * src.width, sel.y * src.height, Math.max(1, sel.w * src.width), Math.max(1, sel.h * src.height), x, y, w, h); c.globalAlpha = 1; }
   };
-  drawSel(ctx, rx, ry, rw, rh);
+  const vh = Math.min(1, P.vhs / 100), vT = !cam && live && playing && actx ? playTime() : performance.now() / 1000, vD = cam ? (cam.cfg ? cam.cfg.dur : 8) : live ? R.dur : 8;
+  if (vh > 0) { const d = Math.min(2, window.devicePixelRatio || 1); drawSel(vhsSize(rw * d, rh * d), 0, 0, vhsCan.width, vhsCan.height); vhsDraw(ctx, rx, ry, rw, rh, vT, vD, vh); }
+  else drawSel(ctx, rx, ry, rw, rh);
   if (rec && !rec.offline) {
     /* Image filmée (enregistrement en temps réel) : la sélection seule, plein cadre. */
     drawSel(xctx, 0, 0, xcan.width, xcan.height);
+    if (vh > 0) { vhsSize(xcan.width, xcan.height).drawImage(xcan, 0, 0); vhsDraw(xctx, 0, 0, xcan.width, xcan.height, vT, vD, vh); }
     if (rec.n++ % 12 === 0 && live && actx) say("Enregistrement en temps réel (" + filmWhy + ") : " + Math.min(R.dur, Math.max(0, playTime())).toFixed(1) + " / " + R.dur.toFixed(1) + " s. Garde la page affichée.");
   }
   if (pathPts.length) {
@@ -3150,6 +3160,58 @@ function paint() {
   for (const [x, y] of [[rx, ry], [rx + rw, ry], [rx, ry + rh], [rx + rw, ry + rh]]) ctx.fillRect(x - 3, y - 3, 6, 6);
 }
 
+/* ── VHS : l'image d'une cassette vidéo usée ──
+   Deux défauts, dosés par un seul réglage a (0 à 1), posés sur la sélection une fois dessinée :
+     1. les couleurs bavent : le rouge glisse d'un côté, le bleu de l'autre, et l'écart respire ;
+     2. le tracking décroche : de temps en temps une bande monte à travers l'image, ses lignes arrachées sur le côté
+        et semées de neige ; en bas de l'image, quelques lignes tremblent en permanence, comme sur une vraie bande.
+   Tout dépend de l'instant t : la même image revient au même moment de la boucle, la vidéo exportée se raccorde.
+   L'image propre est d'abord dessinée dans vhsCan (vhsSize), puis vhsDraw la recompose à sa place. */
+const vhsCan = document.createElement("canvas"), vhsTmp = document.createElement("canvas");
+function vhsSize(w, h) {
+  w = Math.max(2, Math.round(w)); h = Math.max(2, Math.round(h));
+  if (vhsCan.width !== w || vhsCan.height !== h) { vhsCan.width = w; vhsCan.height = h; vhsTmp.width = Math.ceil(w / 2); vhsTmp.height = Math.ceil(h / 2); }
+  return vhsCan.getContext("2d");
+}
+function vhsDraw(c, x, y, w, h, t, dur, a) {
+  const sw = vhsCan.width, sh = vhsCan.height, k = vhsTmp.getContext("2d"), f = Math.floor(t * 20), ky = sh / h;
+  const rnd = i => { let v = Math.imul((f * 7919 + i) ^ 0x9e3779b9, 0x85ebca6b); v ^= v >>> 13; v = Math.imul(v, 0xc2b2ae35); v ^= v >>> 16; return (v >>> 0) / 4294967296; };
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  c.globalAlpha = 1; c.imageSmoothingEnabled = true;
+  /* Le vert reste en place et net ; le rouge et le bleu, pris à demi-finesse (sur une bande, la couleur est toujours
+     plus floue que le dessin), sont rajoutés décalés chacun de son côté. */
+  const d = a * w * (0.014 * (0.7 + 0.3 * Math.sin(4.4 * t)) + 0.004 * (rnd(1) - 0.5)), tw = vhsTmp.width, th = vhsTmp.height;
+  c.drawImage(vhsCan, x, y, w, h); c.globalCompositeOperation = "multiply"; c.fillStyle = "#0f0"; c.fillRect(x, y, w, h);
+  c.globalCompositeOperation = "lighter"; k.imageSmoothingEnabled = true;
+  for (const [col, dx] of [["#f00", d], ["#00f", -d]]) {
+    k.globalCompositeOperation = "copy"; k.drawImage(vhsCan, 0, 0, tw, th); k.globalCompositeOperation = "multiply"; k.fillStyle = col; k.fillRect(0, 0, tw, th);
+    c.drawImage(vhsTmp, x + dx, y, w, h);
+  }
+  c.globalCompositeOperation = "source-over";
+  /* Une tranche de l'image propre, redessinée décalée sur le côté. */
+  const st = Math.max(1.5, h / 180), strip = (yy, ox) => { const y0 = Math.max(y, yy), y1 = Math.min(y + h, yy + st); if (y1 > y0) c.drawImage(vhsCan, 0, (y0 - y) * ky, sw, Math.max(1, (y1 - y0) * ky), x + ox, y0, w, y1 - y0); };
+  /* Bas de l'image : la tête de lecture change de piste, les dernières lignes tremblent. */
+  const hb = h * 0.035 * Math.sqrt(a);
+  for (let yy = y + h - hb, i = 0; yy < y + h; yy += st, i++) strip(yy, a * w * (0.02 + 0.07 * rnd(100 + i)) * (yy - (y + h - hb)) / hb);
+  /* La bande de tracking : elle passe de bas en haut, puis l'image reste tranquille jusqu'au passage suivant. */
+  const per = dur / Math.max(1, Math.round(dur / 5)), bp = (((t % per) + per) % per) / per, vis = Math.min(0.5, 1.4 / per);
+  if (bp < vis) {
+    const bh = h * (0.06 + 0.08 * a), by = y + h - (h + bh) * (bp / vis);
+    for (let yy = by, i = 0; yy < by + bh; yy += st, i++) {
+      const bell = Math.sin(3.14159 * (yy - by) / bh); strip(yy, a * w * bell * (0.03 + 0.2 * (rnd(200 + i) - 0.5)));
+    }
+    const y0 = Math.max(y, by), y1 = Math.min(y + h, by + bh);
+    if (y1 > y0) {
+      c.fillStyle = "rgba(190,190,190," + (0.1 + 0.12 * a).toFixed(3) + ")"; c.fillRect(x, y0, w, y1 - y0);
+      for (let i = 0, n = Math.round(10 + 50 * a); i < n; i++) {
+        const yy = by + bh * rnd(300 + 3 * i); if (yy < y || yy + st > y + h) continue;
+        c.fillStyle = "rgba(255,255,255," + (0.35 + 0.6 * rnd(301 + 3 * i)).toFixed(2) + ")"; c.fillRect(x + w * rnd(302 + 3 * i), yy, w * (0.01 + 0.07 * rnd(303 + 3 * i)), st);
+      }
+    }
+  }
+  c.restore();
+}
+const WOB = 0.6;   /* force de l'ondulation quand wobble est à fond : au-delà, l'image devenait illisible */
 /* Wobble : la surface de l'image ondule comme de l'eau, soulevée par la gaussienne.
    Hauteur = enveloppe de la gaussienne × onde qui s'éloigne de la tête. L'onde vient du son réel : sa force suit le
    volume mesuré dans la boucle (retardé avec la distance, donc les pulsations partent en anneaux), son rythme et sa

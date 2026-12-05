@@ -3164,7 +3164,7 @@ function paint() {
    Deux défauts, dosés par un seul réglage a (0 à 1), posés sur la sélection une fois dessinée :
      1. les couleurs bavent : le rouge glisse d'un côté, le bleu de l'autre ; l'écart respire et vibre d'une image à
         l'autre ;
-     2. la neige : un grain qui grouille sur toute l'image, et quelques traits blancs très brefs.
+     2. la neige : des points clairs qui grouillent sur toute l'image, et quelques traits blancs très brefs.
    Tout dépend de l'instant t : la même image revient au même moment de la boucle, la vidéo exportée se raccorde.
    L'image propre est d'abord dessinée dans vhsCan (vhsSize), puis vhsDraw la recompose à sa place. */
 const vhsCan = document.createElement("canvas"), vhsTmp = document.createElement("canvas"); let vhsSnow = null;
@@ -3188,12 +3188,19 @@ function vhsDraw(c, x, y, w, h, t, dur, a) {
     c.drawImage(vhsTmp, x + dx, y + dy, w, h);
   }
   c.globalCompositeOperation = "source-over";
-  /* La neige : un carreau de points clairs et sombres, tiré une fois pour toutes, reposé à chaque image à un autre
+  /* La neige : un carreau de points clairs, tiré une fois pour toutes, reposé à chaque image à un autre
      endroit. Le grain garde la même taille par rapport à l'image, à l'écran comme dans la vidéo. */
   if (!vhsSnow) {
     vhsSnow = document.createElement("canvas"); vhsSnow.width = vhsSnow.height = 128;
     const q = vhsSnow.getContext("2d"), im = q.createImageData(128, 128), o = im.data; let z = 12345;
-    for (let i = 0; i < o.length; i += 4) { z = Math.imul(z ^ (z >>> 15), 0x2c1b3c6d) + 0x9e3779b9 | 0; const r = (z >>> 8) & 255, on = r < 40; o[i] = o[i + 1] = o[i + 2] = r < 28 ? 255 : 0; o[i + 3] = on ? 90 + ((z >>> 16) & 127) : 0; }
+    /* Rien que des points clairs, plus ou moins vifs, étirés sur un à trois points en largeur : la neige d'une image
+       analogique s'ajoute en lumière et bave le long des lignes ; elle ne fait pas de points noirs. */
+    for (let i = 0; i < o.length; i += 4) { o[i] = o[i + 1] = o[i + 2] = 255; o[i + 3] = 0; }
+    for (let i = 0; i < 128 * 128; i++) {
+      z = Math.imul(z ^ (z >>> 15), 0x2c1b3c6d) + 0x9e3779b9 | 0; if (((z >>> 8) & 255) >= 22) continue;
+      const al = 70 + ((z >>> 16) & 127), len = 1 + ((z >>> 24) & 3) % 3, row = i - i % 128;
+      for (let q = 0; q < len; q++) { const j = (row + (i + q) % 128) * 4 + 3; o[j] = Math.max(o[j], Math.round(al * (1 - 0.3 * q))); }
+    }
     q.putImageData(im, 0, 0);
   }
   const g = Math.max(1, Math.max(w, h) / 260), ts = 128 * g, ox = -Math.floor(rnd(3) * ts), oy = -Math.floor(rnd(4) * ts);

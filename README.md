@@ -57,6 +57,7 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 **fonction**
 - `parcours` : trajet de la fenêtre, choisi avec `<` et `>`.
   - `h-snake`, `v-snake` : serpentin qui passe une fois par chaque pixel, par lignes ou par colonnes.
+  - `/-snake`, `\-snake` : serpentin le long des diagonales, à 45° et à −45°, d'un coin au coin opposé, puis retour par le même chemin.
   - `aller-retour` : serpentin à l'aller, même chemin au retour.
   - `spirale` : vers le centre, puis retour.
   - `chaos` : chemin tiré au hasard, de voisin en voisin, qui passe quand même une fois par chaque pixel avant de boucler. `[ autre ]` tire un autre chemin.

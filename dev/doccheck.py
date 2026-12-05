@@ -12,6 +12,7 @@ sl=re.search(r'const SLIDERS = \{(.*?)\n\};',t,re.S).group(1)
 labels=[m.group(1) for m in re.finditer(r'\{ label: "([^"]+)"[^}]*\}',sl) if 'fx: true' not in m.group(0)]
 segs=re.search(r'const SEGS = \{(.*?)\n\};',t,re.S).group(1)
 paths=re.findall(r'"([^"]+)"\]',re.search(r'path:\s*\[(.*?)\]\],',segs).group(1)+']')
+paths=[x.replace('\\\\','\\') for x in paths]   # un nom de parcours peut contenir « \ », doublé dans le code
 rows=[r for r in re.findall(r'<div class="row wide"[^>]*><span>([^<]+)</span>',t)]
 buttons=[b for b in re.findall(r'class="(?:filebtn )?cmd"[^>]*>([^<]+)<',t) if b!='?']
 terms=sorted(set(labels+paths+rows+buttons+['égaliseur']))

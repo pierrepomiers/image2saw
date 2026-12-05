@@ -197,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">A · 474db47</p>
+<p class="ver">A · 9c6f8e0</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -231,7 +231,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>edges</dt><dd>The derivative of the grid: flat areas turn black, so silent, and only the places where the image changes light up. At 100 %, only the edges sound, as isolated notes in silence; in between, a blend with the grid. Their colour tells which colours change there.</dd>
     <dt>motion</dt><dd>With the camera only: the difference with the previous picture. What stays still turns black, so silent; what moves lights up and sounds. At 100 %, a still scene is silent and a gesture triggers the sound.</dd>
     <dt>colours</dt><dd>Keeps only 3, 5, 8 or 12 colours in the grid: the pixels are grouped by likeness and each takes the average colour of its group. As many colours, as many notes: the cloud of pitches becomes a chord or a scale, more melodic. <b>all</b> leaves the grid as it is.</dd>
-    <dt>path</dt><dd>Path of the window. Step through the five paths with &lt; and &gt;. h-snake and v-snake snake through every pixel once, by rows or by columns. pong goes there and back. spiral winds to the centre and back out. chaos wanders at random from one pixel to a neighbour, still crossing every pixel once before it loops; [ another ] draws another random path.</dd>
+    <dt>path</dt><dd>Path of the window. Step through the seven paths with &lt; and &gt;. h-snake and v-snake snake through every pixel once, by rows or by columns. /-snake and \-snake snake along the diagonals, at 45° and −45°, from one corner to the opposite one, then come back the same way. pong goes there and back. spiral winds to the centre and back out. chaos wanders at random from one pixel to a neighbour, still crossing every pixel once before it loops; [ another ] draws another random path.</dd>
     <dt>width</dt><dd>Width of the window, as a share of the area. Around 50 %, nearly every pixel sings at once.</dd>
     <dt>resonance</dt><dd>How long a voice keeps ringing after the window has passed. Like width, the slider is logarithmic: its lower half details the small values.</dd>
     <dt>influence</dt><dd>How far the image is allowed to change <b>width</b> and <b>resonance</b> while the window travels. At 0 %, it does not touch them: the window keeps the same size everywhere and every voice rings for the same time. As it rises, the width follows the detail of the image (flat area: wider window, so a wash; busy area: narrower window, so single notes) and the resonance follows how vivid the colours are (vivid colour: held note; dull colour: short note). At 100 %, the spread goes up to four times each way around your setting. On a very uniform image, hardly any difference can be heard.</dd>
@@ -269,7 +269,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version A · 474db47</p>
+  <p class="ver">version A · 9c6f8e0</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -301,7 +301,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>contours</dt><dd>La dérivée de la grille : les aplats deviennent noirs, donc muets, et seuls les endroits où l'image change s'allument. À 100 %, il ne reste que les contours, des notes isolées dans du silence ; entre les deux, un mélange avec la grille. Leur couleur dit quelles couleurs changent à cet endroit.</dd>
     <dt>mouvement</dt><dd>Avec la caméra seulement : la différence avec l'image précédente. Ce qui ne bouge pas devient noir, donc muet ; ce qui bouge s'allume et sonne. À 100 %, une scène immobile est silencieuse et un geste déclenche le son.</dd>
     <dt>couleurs</dt><dd>Ne garde que 3, 5, 8 ou 12 couleurs dans la grille : les pixels sont regroupés par ressemblance et chacun prend la couleur moyenne de son groupe. Autant de couleurs, autant de notes : le nuage de hauteurs devient un accord ou une gamme, plus mélodique. <b>toutes</b> laisse la grille telle quelle.</dd>
-    <dt>parcours</dt><dd>Trajet de la fenêtre. On passe d'un parcours à l'autre avec &lt; et &gt;. h-snake et v-snake serpentent une fois par chaque pixel, par lignes ou par colonnes. aller-retour va au bout et revient. spirale s'enroule jusqu'au centre et en ressort. chaos erre au hasard d'un pixel à son voisin, en passant quand même une fois par chaque pixel avant de boucler ; [ autre ] tire un autre trajet au hasard.</dd>
+    <dt>parcours</dt><dd>Trajet de la fenêtre. On passe d'un parcours à l'autre avec &lt; et &gt;. h-snake et v-snake serpentent une fois par chaque pixel, par lignes ou par colonnes. /-snake et \-snake serpentent le long des diagonales, à 45° et à −45°, d'un coin au coin opposé, puis reviennent par le même chemin. aller-retour va au bout et revient. spirale s'enroule jusqu'au centre et en ressort. chaos erre au hasard d'un pixel à son voisin, en passant quand même une fois par chaque pixel avant de boucler ; [ autre ] tire un autre trajet au hasard.</dd>
     <dt>largeur</dt><dd>Largeur de la fenêtre, en part de la zone. Vers 50 %, presque tous les pixels chantent en même temps.</dd>
     <dt>résonance</dt><dd>Durée pendant laquelle une voix continue de sonner après le passage de la fenêtre. Comme pour largeur, la course du curseur est logarithmique : sa moitié basse détaille les petites valeurs.</dd>
     <dt>influence</dt><dd>À quel point l'image a le droit de modifier <b>largeur</b> et <b>résonance</b> pendant que la fenêtre avance. À 0 %, elle n'y touche pas : la fenêtre garde partout la même taille et chaque voix sonne le même temps. En montant, la largeur suit le détail de l'image (zone unie : fenêtre plus large, donc une nappe ; zone chargée : fenêtre plus étroite, donc des notes isolées) et la résonance suit la vivacité des couleurs (couleur vive : note tenue ; couleur terne : note brève). À 100 %, l'écart va jusqu'à quatre fois dans chaque sens autour de ton réglage. Sur une image très uniforme, on n'entend presque aucune différence.</dd>
@@ -339,7 +339,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version A · 474db47</p>
+  <p class="ver">version A · 9c6f8e0</p>
   </div>
 </article>
 <main>
@@ -541,6 +541,15 @@ function buildPath(type, gw, gh) {
       P(right, top); P(right, bot); right--; if (left > right) break;
       P(right, bot); P(left, bot); bot--; if (top > bot) break;
       P(left, bot); P(left, top); left++;
+    }
+    pong = true;
+  } else if (type === "diagUp" || type === "diagDown") {
+    /* Serpentin en diagonale : chaque diagonale d'un bout à l'autre, dans un sens puis dans l'autre, de coin en coin.
+       diagUp suit des diagonales en « / » (45°) ; diagDown est son miroir, en « \ » (−45°). */
+    const flip = type === "diagDown", put = q => P(flip ? gw - 1 - q[0] : q[0], q[1]);
+    for (let d = 0; d <= gw + gh - 2; d++) {
+      const r0 = Math.min(d, gh - 1), c1 = Math.min(d, gw - 1), a = [d - r0, r0], b = [c1, d - c1], s = d % 2 ? b : a, e = d % 2 ? a : b;
+      put(s); if (s[0] !== e[0] || s[1] !== e[1]) put(e);
     }
     pong = true;
   } else {
@@ -1249,7 +1258,7 @@ const SLIDERS = {
   eq6:     { label: ">2k", min: -12, max: 12, step: 1, unit: "dB", fx: true }
 };
 const SEGS = {
-  path:  [["cycleH", "h-snake"], ["cycleV", "v-snake"], ["pong", "aller-retour"], ["spirale", "spirale"], ["chaos", "chaos"]],
+  path:  [["cycleH", "h-snake"], ["cycleV", "v-snake"], ["diagUp", "/-snake"], ["diagDown", "\\-snake"], ["pong", "aller-retour"], ["spirale", "spirale"], ["chaos", "chaos"]],
   wave:  [["sine", "sinus"], ["triangle", "triangle"], ["saw", "scie"], ["square", "carré"]],
   pal:   [["0", "toutes"], ["3", "3"], ["5", "5"], ["8", "8"], ["12", "12"]],
   scale: [["lin", "linéaire"], ["log", "log"]],

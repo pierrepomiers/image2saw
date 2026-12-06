@@ -197,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">A · 6221225</p>
+<p class="ver">A · be23a40</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -272,7 +272,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version A · 6221225</p>
+  <p class="ver">version A · be23a40</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -345,7 +345,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version A · 6221225</p>
+  <p class="ver">version A · be23a40</p>
   </div>
 </article>
 <main>
@@ -3185,7 +3185,7 @@ function vhsDraw(c, x, y, w, h, t, dur, a) {
   c.globalAlpha = 1; c.imageSmoothingEnabled = true;
   /* Le vert reste en place et net ; le rouge et le bleu, pris à demi-finesse (sur une bande, la couleur est toujours
      plus floue que le dessin), sont rajoutés décalés chacun de son côté, avec un léger tremblement en hauteur. */
-  const d = a * w * (0.024 * (0.75 + 0.25 * Math.sin(4.4 * t)) + 0.012 * (rnd(1) - 0.5)), dv = a * h * 0.004 * (rnd(2) - 0.5), tw = vhsTmp.width, th = vhsTmp.height;
+  const d = a * w * (0.048 * (0.75 + 0.25 * Math.sin(4.4 * t)) + 0.024 * (rnd(1) - 0.5)), dv = a * h * 0.008 * (rnd(2) - 0.5), tw = vhsTmp.width, th = vhsTmp.height;
   c.drawImage(vhsCan, x, y, w, h); c.globalCompositeOperation = "multiply"; c.fillStyle = "#0f0"; c.fillRect(x, y, w, h);
   c.globalCompositeOperation = "lighter"; k.imageSmoothingEnabled = true;
   for (const [col, dx, dy] of [["#f00", d, dv], ["#00f", -d, -dv]]) {
@@ -3213,9 +3213,12 @@ function vhsDraw(c, x, y, w, h, t, dur, a) {
      distinguer le long d'une ligne, environ 320 points. Jamais moins d'un point de l'écran. */
   const px = 1 / ((c.getTransform && c.getTransform().a) || 1), gx = Math.max(px, w / 320), gy = Math.max(px, h / 576), g = gy;
   const tx = 128 * gx, ty = 128 * gy, ox = -Math.floor(rnd(3) * 128) * gx, oy = -Math.floor(rnd(4) * 128) * gy;
-  c.imageSmoothingEnabled = false; c.globalAlpha = 0.6 * a;
+  c.imageSmoothingEnabled = false; c.globalAlpha = Math.min(1, 1.2 * a);
   for (let yy = oy; yy < h; yy += ty) for (let xx = ox; xx < w; xx += tx) c.drawImage(vhsSnow, x + xx, y + yy, tx, ty);
-  for (let i = 0, n = Math.round(5 * a * rnd(5) * 2); i < n; i++) {
+  /* Une seconde couche, posée ailleurs, s'épaissit avec le réglage : à fond, deux fois plus de points. */
+  const ox2 = -Math.floor(rnd(6) * 128) * gx, oy2 = -Math.floor(rnd(7) * 128) * gy; c.globalAlpha = Math.min(1, 1.2 * a) * a;
+  for (let yy = oy2; yy < h; yy += ty) for (let xx = ox2; xx < w; xx += tx) c.drawImage(vhsSnow, x + xx, y + yy, tx, ty);
+  for (let i = 0, n = Math.round(20 * a * rnd(5)); i < n; i++) {
     c.globalAlpha = 0.4 + 0.5 * rnd(10 + 3 * i); c.fillStyle = "#fff"; c.fillRect(x + w * rnd(11 + 3 * i), y + Math.floor(h * rnd(12 + 3 * i) / g) * g, w * (0.01 + 0.06 * rnd(13 + 3 * i)), g);
   }
   c.restore();

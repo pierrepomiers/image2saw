@@ -197,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">A · a2b50ce</p>
+<p class="ver">A · a039a3a</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -253,6 +253,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>time sig., bars, tempo</dt><dd><b>time sig.</b> is the time signature (3/4, 4/4…) and <b>bars</b> the number of bars. Together with the tempo they set the loop length, so that samples line up on the beat: a slower tempo makes a longer loop. Choose free to set a length in seconds with <b>length</b>, from half a second up to 60 s, the length of an Instagram story; long loops take longer to compute and to export.</dd>
     <dt>wobble</dt><dd>Strength of the ripple of the image while it plays, from 0 to 100 %. The ripple follows the real loudness and pitch of the sound.</dd>
     <dt>zone</dt><dd>Size of the area that ripples around the playhead, as a percentage of the image: from very tight to the whole picture. It does not depend on <b>width</b>: the listening window can be narrow and the ripple wide, or the other way round. Purely visual.</dd>
+    <dt>punch</dt><dd>Strength of the bumps that the rhythm's hits make in the image, from 0 to 100 %. It does not depend on <b>wobble</b>: the picture can stay smooth and move only on the hits, or ripple without marking the rhythm. No effect when <b>drums</b> is at 0. Purely visual.</dd>
     <dt>pixels</dt><dd>Blend between the pixel version and the original image inside the selection: at 100 % only the pixels show, at 0 % only the original image, with a crossfade in between. The ripple and the hits of the rhythm bend both together. Purely visual: the sound does not change. It also goes into the exported video.</dd>
     <dt>vhs</dt><dd>The picture of a worn video tape, from 0 to 150 %. The colours bleed: red slides to one side, blue to the other, and the gap quivers a little. Snow crawls over the whole picture, with a brief white streak now and then; it stops growing above 60 %, and its grain is as fine as a tube television, one scan line out of 576. Above 100 %, the colours stop growing too: flagging sets in, as with a tired tape: the top of the picture bends sideways and flutters in irregular jolts, lines tear away, and streaks and bands of snow cross the warped area. Purely visual: the sound does not change (for that, see <b>cassette</b>). It also goes into the exported video.</dd>
     <dt>save, open, defaults</dt><dd><b>save [ settings ]</b> stores only the values of the settings (path included) in a .json file, to reuse on any image. <b>save [ project ]</b> stores everything needed to get exactly the same sound and image back: the settings, the image itself (embedded in the file, 1024 points at most on the long side) and the position of the selection frame. <b>[ open ]</b> reads either one: a settings file keeps the current image, a project also restores its image and frame. <b>[ defaults ]</b> returns to the starting values.</dd>
@@ -272,7 +273,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version A · a2b50ce</p>
+  <p class="ver">version A · a039a3a</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -326,6 +327,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>mesure, mesures, tempo</dt><dd>Durée de la boucle en mesures, pour que les échantillons tombent sur le temps : un tempo plus lent donne une boucle plus longue. Choisis libre pour fixer une durée en secondes avec <b>durée</b>, d'une demi-seconde à 60 s, la durée d'une story Instagram ; une longue boucle demande plus de temps de calcul et d'export.</dd>
     <dt>wobble</dt><dd>Force de l'ondulation de l'image pendant la lecture, de 0 à 100 %. L'ondulation suit le volume et la hauteur réels du son.</dd>
     <dt>zone</dt><dd>Taille de la zone qui ondule autour de la tête de lecture, en pourcentage de l'image : de très serrée à toute l'image. Elle ne dépend pas de <b>largeur</b> : la fenêtre d'écoute peut être étroite et l'ondulation large, ou l'inverse. Purement visuel.</dd>
+    <dt>punch</dt><dd>Force des bosses que les frappes du rythme font dans l'image, de 0 à 100 %. Il ne dépend pas de <b>wobble</b> : l'image peut rester lisse et ne bouger qu'aux frappes, ou onduler sans marquer le rythme. Sans effet si <b>drums</b> est à 0. Purement visuel.</dd>
     <dt>pixels</dt><dd>Fondu entre la version en pixels et l'image d'origine dans la sélection : à 100 % on ne voit que les pixels, à 0 % que l'image d'origine, et entre les deux un mélange. L'ondulation et les frappes du rythme déforment les deux ensemble. Purement visuel : le son ne change pas. Il part aussi dans la vidéo exportée.</dd>
     <dt>vhs</dt><dd>L'image d'une cassette vidéo usée, de 0 à 150 %. Les couleurs bavent : le rouge glisse d'un côté, le bleu de l'autre, et l'écart vibre un peu. Une neige grouille sur toute l'image, avec de temps en temps un bref trait blanc ; elle n'augmente plus au-delà de 60 %, et son grain a la finesse d'un téléviseur à tube, une ligne de balayage sur 576. Au-delà de 100 %, les couleurs n'augmentent plus non plus : c'est l'effet drapeau qui arrive, comme avec une bande fatiguée : le haut de l'image se courbe sur le côté et flotte par à-coups irréguliers, des lignes se déchirent, et des stries et des bandes de neige traversent la zone déformée. Purement visuel : le son ne change pas (pour lui, voir <b>cassette</b>). Il part aussi dans la vidéo exportée.</dd>
     <dt>sauver, ouvrir, défauts</dt><dd><b>sauver [ réglages ]</b> enregistre seulement les valeurs des réglages (parcours compris) dans un fichier .json, à réutiliser sur n'importe quelle image. <b>sauver [ projet ]</b> enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection. <b>[ ouvrir ]</b> relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. <b>[ défauts ]</b> revient aux valeurs de départ.</dd>
@@ -345,7 +347,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version A · a2b50ce</p>
+  <p class="ver">version A · a039a3a</p>
   </div>
 </article>
 <main>
@@ -451,6 +453,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <h2>animation</h2>
       <div data-s="wobble"></div>
       <div data-s="wzone"></div>
+      <div data-s="punch"></div>
       <div data-s="pix"></div>
       <div data-s="vhs"></div>
     </section>
@@ -1282,7 +1285,7 @@ const FIXED = { shape: 2.5, disc: 1, dyn: 0.6 };
 
 const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
-  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, pix: 100, vhs: 0, seed: 1, death: 0, tape: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
+  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, punch: 85, pix: 100, vhs: 0, seed: 1, death: 0, tape: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
@@ -1317,6 +1320,7 @@ const SLIDERS = {
   bpm:     { label: "tempo", min: 40, max: 240, step: 1, unit: "bpm" },
   freeDur: { label: "durée", min: 0.5, max: 60, step: 0.5, unit: "s" },
   wobble:  { label: "wobble", min: 0, max: 100, step: 1, unit: "%", live: true },
+  punch:   { label: "punch", min: 0, max: 100, step: 1, unit: "%", live: true },
   wzone:   { label: "zone", min: 2, max: 100, step: 1, unit: "%", log: true, live: true },
   vhs:     { label: "vhs", min: 0, max: 150, step: 1, unit: "%", live: true },
   pix:     { label: "pixels", min: 0, max: 100, step: 1, unit: "%", live: true },
@@ -2430,12 +2434,12 @@ let mcan = null, tcan = null, maskK = 0;
 const REEL_SEC = 30;   /* durée visée d'une vidéo verticale, en secondes : assez pour regarder, pas assez pour lasser */
 const SPK_PART = 1 / 3;   /* part de cette vidéo, depuis le début, où le haut-parleur reste affiché */
 function filmFrame(u, intro, spk) {
-  const W = xcan.width, H = xcan.height, amp = WOB * Math.min(1, P.wobble / 100), wavy = amp > 0, bl = Math.min(1, Math.max(0, P.pix / 100));
+  const W = xcan.width, H = xcan.height, amp = WOB * Math.min(1, P.wobble / 100), pun = Math.min(1, P.punch / 100), wavy = amp > 0 || (pun > 0 && !!R.steps), bl = Math.min(1, Math.max(0, P.pix / 100));
   const sx = sel.x * src.width, sy = sel.y * src.height, sw = Math.max(1, sel.w * src.width), sh = Math.max(1, sel.h * src.height);
   RS = R;
   const fk = u * R.K, k0 = Math.min(R.K - 1, Math.floor(fk)), k1 = (k0 + 1) % R.K, fr = fk - k0;
   if (wavy) {
-    punches(fk, amp);
+    if (pun > 0) punches(fk, pun); else PUNCH = [];
     ripple(R.hx[k0] + (R.hx[k1] - R.hx[k0]) * fr, R.hy[k0] + (R.hy[k1] - R.hy[k0]) * fr, R.sg[k0] + (R.sg[k1] - R.sg[k0]) * fr, amp, sw, sh, fk, Math.max(W, H));
   }
   const drawSel = c => {
@@ -2665,7 +2669,8 @@ function applyParams(data) {
   const p = data && data.reglages; if (!p || typeof p !== "object") { say("Ce fichier ne contient pas de réglages image2saw."); return; }
   /* Un fichier d'avant ces réglages : on lui garde ses couleurs, donc son son. */
   if (!("melody" in p)) SETTERS.melody(0); if (!("tape" in p)) SETTERS.tape(0); if (!("vhs" in p)) SETTERS.vhs(0);
-  if (!("wzone" in p) && +p.sigma > 0) SETTERS.wzone(+p.sigma);   /* avant, la zone qui ondule suivait la largeur : un ancien fichier garde son allure */
+  if (!("wzone" in p) && +p.sigma > 0) SETTERS.wzone(+p.sigma);
+  if (!("punch" in p)) SETTERS.punch(+p.wobble > 0 ? Math.round(50 + 50 * Math.sqrt(WOB * Math.min(100, +p.wobble) / 100)) : 0);   /* avant, la force des frappes suivait wobble */   /* avant, la zone qui ondule suivait la largeur : un ancien fichier garde son allure */
   if (!("vivid" in p)) SETTERS.vivid(0); if (!("spread" in p)) SETTERS.spread(0); if (!("pal" in p)) SETTERS.pal("0");
   if (!("hue" in p)) SETTERS.hue(0); if (!("neg" in p)) SETTERS.neg(0); else if (typeof p.neg === "string") p.neg = p.neg === "1" ? 100 : 0;   /* négatif a d'abord été un simple oui/non */
   if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0);
@@ -3109,9 +3114,9 @@ function paint() {
     const u = playing ? (((t % R.dur) + R.dur) % R.dur) / R.dur : 0, fk = u * R.K, k0 = Math.min(R.K - 1, Math.floor(fk)), k1 = (k0 + 1) % R.K, fr = fk - k0;
     fkNow = fk; hx = R.hx[k0] + (R.hx[k1] - R.hx[k0]) * fr; hy = R.hy[k0] + (R.hy[k1] - R.hy[k0]) * fr; sg = R.sg[k0] + (R.sg[k1] - R.sg[k0]) * fr;
   }
-  const wavy = live && amp > 0 && moving;
+  const pun = Math.min(1, P.punch / 100), wavy = live && moving && (amp > 0 || (pun > 0 && !!stepsNow(fkNow)));   /* l'image se déforme si elle ondule ou si un rythme la frappe */
   if (wavy) {
-    punches(fkNow, amp);
+    if (pun > 0) punches(fkNow, pun); else PUNCH = [];
     ripple(hx, hy, sg, amp, rw, rh, fkNow, rec && !rec.offline ? 480 : Math.min(256, Math.round(Math.max(rw, rh) * Math.min(2, window.devicePixelRatio || 1))));
   }
   /* La sélection : ondulée (le fondu est déjà fait dedans), ou fixe en pixels avec l'image d'origine fondue par-dessus. */
@@ -3275,14 +3280,16 @@ const WOB = 0.6;   /* force de l'ondulation quand wobble est à fond : au-delà,
 const wcan = document.createElement("canvas"); let wimg = null;
 let RS = null;   /* ce qui anime l'image : la boucle calculée, ou la mémoire du moteur en direct */
 let PUNCH = [];   /* frappes du rythme en cours : centre x, centre y, force, 1 / rayon² */
-function punches(fk, amp) {
+/* Les frappes du rythme bossellent l'image là où elles tombent. Leur force a son propre réglage (punch, de 0 à 1),
+   sans lien avec wobble. */
+function punches(fk, pun) {
   PUNCH = [];
   const sn = stepsNow(fk), st = sn && sn.st; if (!st || st.gw !== gw || st.gh !== gh) return;
-  const pos = sn.pos, stepSec = sn.stepSec, dm = st.doom || 0, rad = Math.max(2.5, (0.24 + 0.26 * dm) * Math.max(gw, gh)), boost = Math.min(1, Math.sqrt(amp)), tau = 0.16 + 0.4 * dm;   /* zone large ; doom l'élargit, l'amplifie et la fait durer */
+  const pos = sn.pos, stepSec = sn.stepSec, dm = st.doom || 0, rad = Math.max(2.5, (0.24 + 0.26 * dm) * Math.max(gw, gh)), tau = 0.16 + 0.4 * dm;   /* zone large ; doom l'élargit, l'amplifie et la fait durer */
   for (let k = 0; k < st.n; k++) {
     if (!st.vel[k]) continue;
     const age = ((pos - k + st.n) % st.n) * stepSec;
-    const f = Math.min(0.96, (0.72 + 0.5 * dm) * (0.5 + 0.5 * boost) * (0.6 + 0.4 * st.vel[k])) * Math.exp(-age / tau) * Math.min(1, age / 0.02) * (1 - 0.35 * dm + 0.35 * dm * Math.cos(44 * age));   /* avec doom, la bosse tremble en retombant */
+    const f = Math.min(0.96, (0.72 + 0.5 * dm) * pun * (0.6 + 0.4 * st.vel[k])) * Math.exp(-age / tau) * Math.min(1, age / 0.02) * (1 - 0.35 * dm + 0.35 * dm * Math.cos(44 * age));   /* avec doom, la bosse tremble en retombant */
     if (f > 0.02) PUNCH.push((st.idx[k] % gw) + 0.5, Math.floor(st.idx[k] / gw) + 0.5, f, 1 / (rad * rad));
   }
 }

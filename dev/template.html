@@ -251,7 +251,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>melody</dt><dd>Turns the sound of the pixels, normally a gliding layer, into notes. A rhythmic pattern opens and closes it: on each hit a note starts, holds, then stops before the next one. As the window keeps moving, each note takes the pitch of the pixels of the moment: a fixed rhythm, changing notes, in the register chosen in the sound section. At 0, the continuous layer; at 100 %, detached notes with silence between them; in between, the layer stays underneath. When <b>drums</b> plays, the melody stays silent on the hits of the bass and answers in the gaps.</dd>
     <dt>equalizer</dt><dd>Seven output faders, one per octave, each from −12 to +12 dB with a mark every 6 dB. The bass of the rhythm goes through it too. The first one sets everything below 30 Hz. The last one sets everything above 2 kHz. The sliders stop at B6, just below, so it mostly shapes the harmonics that make the saw and square waves bright; only a pitch typed by hand can reach higher. The overall level is kept steady and never clips: cutting the lowest bands trades inaudible rumble for more level in the rest. [ flat ] sets all bands back to 0 dB.</dd>
     <dt>time sig., bars, tempo</dt><dd><b>time sig.</b> is the time signature (3/4, 4/4…) and <b>bars</b> the number of bars. Together with the tempo they set the loop length, so that samples line up on the beat: a slower tempo makes a longer loop. Choose free to set a length in seconds with <b>length</b>, from half a second up to 60 s, the length of an Instagram story; long loops take longer to compute and to export.</dd>
-    <dt>wobble</dt><dd>Ripple of the image while it plays, from 0 to 100 %. Raising it mostly widens the area that ripples around the window; the strength grows only a little. The ripple follows the real loudness and pitch of the sound.</dd>
+    <dt>wobble</dt><dd>Strength of the ripple of the image while it plays, from 0 to 100 %. The ripple follows the real loudness and pitch of the sound.</dd>
+    <dt>zone</dt><dd>Size of the area that ripples around the playhead, as a percentage of the image: from very tight to the whole picture. It does not depend on <b>width</b>: the listening window can be narrow and the ripple wide, or the other way round. Purely visual.</dd>
     <dt>pixels</dt><dd>Blend between the pixel version and the original image inside the selection: at 100 % only the pixels show, at 0 % only the original image, with a crossfade in between. The ripple and the hits of the rhythm bend both together. Purely visual: the sound does not change. It also goes into the exported video.</dd>
     <dt>vhs</dt><dd>The picture of a worn video tape, from 0 to 100 %. The colours bleed: red slides to one side, blue to the other, and the gap quivers a little. Snow crawls over the whole picture, with a brief white streak now and then; its grain is as fine as a tube television, one scan line out of 576. Purely visual: the sound does not change (for that, see <b>cassette</b>). It also goes into the exported video.</dd>
     <dt>save, open, defaults</dt><dd><b>save [ settings ]</b> stores only the values of the settings (path included) in a .json file, to reuse on any image. <b>save [ project ]</b> stores everything needed to get exactly the same sound and image back: the settings, the image itself (embedded in the file, 1024 points at most on the long side) and the position of the selection frame. <b>[ open ]</b> reads either one: a settings file keeps the current image, a project also restores its image and frame. <b>[ defaults ]</b> returns to the starting values.</dd>
@@ -323,7 +324,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>melody</dt><dd>Fait du son des pixels, d'ordinaire une nappe qui glisse, une suite de notes. Un motif rythmique l'ouvre et la referme : à chaque frappe une note part, tient, puis s'arrête avant la suivante. Comme la fenêtre continue d'avancer, chaque note prend la hauteur des pixels du moment : un rythme fixe, des notes qui changent, dans le registre choisi dans la section son. À 0, la nappe continue ; à 100 %, des notes détachées avec du silence entre elles ; entre les deux, la nappe reste en dessous. Quand <b>drums</b> joue, la mélodie se tait sur les frappes de la basse et lui répond dans les creux.</dd>
     <dt>égaliseur</dt><dd>Sept faders de sortie, un par octave, chacun de −12 à +12 dB avec un repère tous les 6 dB. La basse du rythme y passe aussi. Le premier règle tout ce qui est sous 30 Hz. Le dernier règle tout ce qui est au-dessus de 2 kHz. Les curseurs de note s'arrêtent à B6, juste en dessous : il façonne donc surtout les harmoniques qui rendent brillantes les ondes scie et carré ; seule une hauteur tapée à la main peut monter plus haut. Le niveau d'ensemble est tenu stable et ne sature jamais : couper les bandes les plus graves échange un grondement inaudible contre du niveau pour le reste. [ plat ] remet toutes les bandes à 0 dB.</dd>
     <dt>mesure, mesures, tempo</dt><dd>Durée de la boucle en mesures, pour que les échantillons tombent sur le temps : un tempo plus lent donne une boucle plus longue. Choisis libre pour fixer une durée en secondes avec <b>durée</b>, d'une demi-seconde à 60 s, la durée d'une story Instagram ; une longue boucle demande plus de temps de calcul et d'export.</dd>
-    <dt>wobble</dt><dd>Ondulation de l'image pendant la lecture, de 0 à 100 %. En montant, c'est surtout la zone qui ondule autour de la fenêtre qui s'élargit ; la force augmente peu. L'ondulation suit le volume et la hauteur réels du son.</dd>
+    <dt>wobble</dt><dd>Force de l'ondulation de l'image pendant la lecture, de 0 à 100 %. L'ondulation suit le volume et la hauteur réels du son.</dd>
+    <dt>zone</dt><dd>Taille de la zone qui ondule autour de la tête de lecture, en pourcentage de l'image : de très serrée à toute l'image. Elle ne dépend pas de <b>largeur</b> : la fenêtre d'écoute peut être étroite et l'ondulation large, ou l'inverse. Purement visuel.</dd>
     <dt>pixels</dt><dd>Fondu entre la version en pixels et l'image d'origine dans la sélection : à 100 % on ne voit que les pixels, à 0 % que l'image d'origine, et entre les deux un mélange. L'ondulation et les frappes du rythme déforment les deux ensemble. Purement visuel : le son ne change pas. Il part aussi dans la vidéo exportée.</dd>
     <dt>vhs</dt><dd>L'image d'une cassette vidéo usée, de 0 à 100 %. Les couleurs bavent : le rouge glisse d'un côté, le bleu de l'autre, et l'écart vibre un peu. Une neige grouille sur toute l'image, avec de temps en temps un bref trait blanc ; son grain a la finesse d'un téléviseur à tube, une ligne de balayage sur 576. Purement visuel : le son ne change pas (pour lui, voir <b>cassette</b>). Il part aussi dans la vidéo exportée.</dd>
     <dt>sauver, ouvrir, défauts</dt><dd><b>sauver [ réglages ]</b> enregistre seulement les valeurs des réglages (parcours compris) dans un fichier .json, à réutiliser sur n'importe quelle image. <b>sauver [ projet ]</b> enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection. <b>[ ouvrir ]</b> relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. <b>[ défauts ]</b> revient aux valeurs de départ.</dd>
@@ -448,6 +450,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <section>
       <h2>animation</h2>
       <div data-s="wobble"></div>
+      <div data-s="wzone"></div>
       <div data-s="pix"></div>
       <div data-s="vhs"></div>
     </section>
@@ -1279,7 +1282,7 @@ const FIXED = { shape: 2.5, disc: 1, dyn: 0.6 };
 
 const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
-  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, pix: 100, vhs: 0, seed: 1, death: 0, tape: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
+  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, pix: 100, vhs: 0, seed: 1, death: 0, tape: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
@@ -1314,6 +1317,7 @@ const SLIDERS = {
   bpm:     { label: "tempo", min: 40, max: 240, step: 1, unit: "bpm" },
   freeDur: { label: "durée", min: 0.5, max: 60, step: 0.5, unit: "s" },
   wobble:  { label: "wobble", min: 0, max: 100, step: 1, unit: "%", live: true },
+  wzone:   { label: "zone", min: 2, max: 100, step: 1, unit: "%", log: true, live: true },
   vhs:     { label: "vhs", min: 0, max: 100, step: 1, unit: "%", live: true },
   pix:     { label: "pixels", min: 0, max: 100, step: 1, unit: "%", live: true },
   eq0:     { label: "<30", min: -12, max: 12, step: 1, unit: "dB", fx: true },
@@ -2661,6 +2665,7 @@ function applyParams(data) {
   const p = data && data.reglages; if (!p || typeof p !== "object") { say("Ce fichier ne contient pas de réglages image2saw."); return; }
   /* Un fichier d'avant ces réglages : on lui garde ses couleurs, donc son son. */
   if (!("melody" in p)) SETTERS.melody(0); if (!("tape" in p)) SETTERS.tape(0); if (!("vhs" in p)) SETTERS.vhs(0);
+  if (!("wzone" in p) && +p.sigma > 0) SETTERS.wzone(+p.sigma);   /* avant, la zone qui ondule suivait la largeur : un ancien fichier garde son allure */
   if (!("vivid" in p)) SETTERS.vivid(0); if (!("spread" in p)) SETTERS.spread(0); if (!("pal" in p)) SETTERS.pal("0");
   if (!("hue" in p)) SETTERS.hue(0); if (!("neg" in p)) SETTERS.neg(0); else if (typeof p.neg === "string") p.neg = p.neg === "1" ? 100 : 0;   /* négatif a d'abord été un simple oui/non */
   if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0);
@@ -3237,9 +3242,10 @@ function punches(fk, amp) {
 }
 let WSX = 0, WSY = 0, WFX = null, WFY = null, WPX = null, WPXsrc = null;   /* sortie de warp ; la déformation aux points de la trame ; la grille de couleurs lue par mots de 32 bits */
 function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
+  sg = Math.max(0.3, P.wzone / 100 * Math.max(gw, gh));   /* la zone qui ondule a sa propre taille (zone), sans lien avec la largeur de la fenêtre d'écoute */
   const kd0 = Math.min(RS.K - 1, Math.floor(fk)), wkU = RS.dir.ux[kd0], wkV = RS.dir.uy[kd0], wkOn = RS.disc < 0.999, wo = [0, 0, 0];
-  /* wobble élargit surtout la zone qui ondule autour de la fenêtre ; l'amplitude, elle, monte peu. */
-  const sp = 1 + 2 * Math.min(1, amp), sp2 = sp * sp;
+  /* L'ondulation déborde de sa zone : elle s'étend sur le double. wobble ne règle plus que sa force. */
+  const sp = 2, sp2 = sp * sp;
   wakeShape(sg, RS.disc, RS.dir.st[kd0], wo); const wkF = 1 / (2 * wo[0] * wo[0] * sp2), wkB = 1 / (2 * wo[1] * wo[1] * sp2), wkL = 1 / (2 * wo[2] * wo[2] * sp2);
   const sc = side / Math.max(rw, rh), ww = Math.max(8, Math.round(rw * sc)), wh = Math.max(8, Math.round(rh * sc));
   if (!wimg || wimg.width !== ww || wimg.height !== wh) { wcan.width = ww; wcan.height = wh; wimg = wcan.getContext("2d").createImageData(ww, wh); }

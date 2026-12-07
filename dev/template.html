@@ -1734,6 +1734,7 @@ const EN = {
   "Prête : [ partager ] puis colle la légende.": "Ready: [ share ] then paste the caption.",
   "Légende copiée : colle-la dans ton post.": "Caption copied: paste it into your post.",
   "Partage annulé : la vidéo reste prête.": "Sharing cancelled: video still ready.",
+  "Claude refuse d'enregistrer cette vidéo (.mov).\nOuvre la page hors de Claude pour l'exporter.": "Claude will not save this video (.mov).\nOpen the page outside Claude to export it.",
   "fonction": "function",
   "images/s": "frames/s",
   "langue": "language",
@@ -2354,7 +2355,10 @@ async function deliver(filename, blob, zipName) {
       if (zipName) await dl.save({ filename: zipName, data: new Blob([zipStore(filename, new Uint8Array(await blob.arrayBuffer()))]) });
       else await dl.save({ filename, data: blob });
       say(zipName ? "Export terminé : " + filename + " est dans l'archive " + zipName + "." : "Export terminé : " + filename); return true;
-    } catch (e) { say(e && e.code === "declined" ? "" : "L'export a échoué (" + ((e && e.code) || "erreur") + "). Réessaie dans un instant."); }
+    } catch (e) {
+      /* not_signed : Claude n'enregistre un fichier .mov que s'il l'a fabriqué lui-même. Réessayer ne sert à rien. */
+      say(e && e.code === "declined" ? "" : e && e.code === "not_signed" ? "Claude refuse d'enregistrer cette vidéo (.mov).\nOuvre la page hors de Claude pour l'exporter." : "L'export a échoué (" + ((e && e.code) || "erreur") + "). Réessaie dans un instant.");
+    }
   } else {
     try { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click(); a.remove(); say("Export terminé : " + filename); return true; }
     catch (e) { say("L'export n'est pas disponible dans cette vue."); }

@@ -239,7 +239,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>wave</dt><dd>Waveform of every voice, chosen with &lt; and &gt;: sine, triangle, saw, square, rectified, voice or bell. Rectified is a sine of which only the upper half is kept: round, with body, as if through a valve amp. Voice shapes a buzz into the vowel “a”; the vowel stays the same from low to high. Bell has a metallic tone, with partials that do not fall on the scale. No waveform turns shrill in the highs: their harmonics are capped at 3 kHz. In the lows and mids each one keeps its character; the higher the note, the purer its tone, until it is almost a sine at the very top. On a phone speaker, very low notes in saw or square sound gritty, as if distorted: the speaker cannot play their low end and only their harmonics remain, rubbing against each other. Triangle softens them without losing any note.</dd>
     <dt>low, high</dt><dd>Lowest and highest pitch. The sliders move by semitones from C0 to B6, and the note name is shown next to the value. To set any other frequency, type it in hertz: for example 5 for rumbles and beats. If <b>low</b> is set above <b>high</b>, the notes flip: red plays the highest, violet the lowest. The rhythm's bass stays tuned to <b>low</b>, so its key changes too.</dd>
     <dt>scale</dt><dd>Linear or logarithmic (log) spread of the pitches between those two limits.</dd>
-    <dt>tuning</dt><dd>Leaves pitches free, or snaps them to the chromatic or pentatonic scale.</dd>
+    <dt>tuning</dt><dd>Leaves pitches free, or snaps them to a scale, chosen with &lt; and &gt;. Chromatic: the twelve notes of the piano. Pentatonic: five notes, always consonant. Phrygian: dark and tense, with a semitone just above the root, the colour of metal and flamenco. Harm. minor (harmonic minor): dramatic, slightly oriental. Whole tone: six evenly spaced notes, with no centre, floating. Hirajoshi: a five-note Japanese scale, harsher than the pentatonic. The root of the scale is the note of the <b>low</b> slider, as for the bass of the rhythm: moving low transposes the scale.</dd>
     <dt>stereo</dt><dd>Stereo width. The left of the image plays in the left speaker.</dd>
     <dt>death</dt><dd>Distortion of the sound of the pixels, from 0 (off) to 12. The bass of the rhythm has its own, <b>doom</b>. The deep bass stays clean; everything above it is driven through a tube-style saturation, then from 6 upwards through a stage that folds the wave over itself, then a speaker-like filter and a heavy compressor. The higher the value, the thicker and more torn the sound. It comes before the equalizer, and the overall level stays close to the level without it. The line turns red and shakes near the top.</dd>
     <dt>cassette</dt><dd>The grain of magnetic tape, laid over the whole sound, bass included. At 0 nothing changes. As it rises: the pitch drifts slowly and flutters a little, like a tape that does not run quite evenly; the peaks are gently squashed; the highs fade; a soft hiss and a grain that follows the sound appear, with brief dips in volume and, now and then, a puff of brighter noise. While listening, the drift never repeats exactly; in an export it is fitted to the length of the loop so that it joins without a jump.</dd>
@@ -313,7 +313,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>onde</dt><dd>Forme d'onde de chaque voix, à choisir avec &lt; et &gt; : sinus, triangle, scie, carré, redressé, voix ou cloche. Redressé est une sinusoïde dont on ne garde que la moitié haute : rond, avec du corps, comme passé dans un ampli à lampes. Voix sculpte un bourdonnement en voyelle « a » ; la voyelle reste la même du grave à l'aigu. Cloche a un timbre de métal, avec des partiels qui ne tombent pas juste dans la gamme. Aucune forme ne devient stridente dans l'aigu : leurs harmoniques sont plafonnés à 3 kHz. Dans le grave et le médium chacune garde son caractère ; plus la note monte, plus son timbre s'épure, jusqu'à n'être presque plus qu'un sinus tout en haut. Sur un haut-parleur de téléphone, des notes très graves en scie ou en carré grésillent, comme saturées : le haut-parleur ne restitue pas leur grave et il n'en reste que les harmoniques, qui frottent entre eux. Triangle les adoucit sans perdre de notes.</dd>
     <dt>grave, aigu</dt><dd>Note la plus basse et la plus haute. Les curseurs avancent par demi-tons de C0 à B6, et le nom de la note s'affiche à côté de la valeur. Pour toute autre fréquence, tape-la en hertz : par exemple 5 pour des grondements et des battements. Si <b>grave</b> est réglé plus haut qu'<b>aigu</b>, les notes s'inversent : le rouge joue la plus haute, le violet la plus basse. La basse du rythme reste accordée sur <b>grave</b> : elle change alors de tonalité.</dd>
     <dt>échelle</dt><dd>Répartition linéaire ou logarithmique (log) des hauteurs entre ces deux limites.</dd>
-    <dt>accord</dt><dd>Laisse les hauteurs libres, ou les cale sur la gamme chromatique ou pentatonique.</dd>
+    <dt>accord</dt><dd>Laisse les hauteurs libres, ou les cale sur une gamme, à choisir avec &lt; et &gt;. Chromatique : les douze notes du piano. Pentatonique : cinq notes, toujours consonantes. Phrygien : sombre et tendu, avec un demi-ton juste au-dessus de la note de base, la couleur du metal et du flamenco. Mineur harm. (mineur harmonique) : dramatique, un peu oriental. Par tons : six notes à distance égale, sans centre, flottant. Hirajōshi : gamme japonaise à cinq notes, plus âpre que la pentatonique. La note de base de la gamme est celle du curseur <b>grave</b>, comme pour la basse du rythme : déplacer grave transpose la gamme.</dd>
     <dt>stéréo</dt><dd>Largeur stéréo. La gauche de l'image joue dans le haut-parleur gauche.</dd>
     <dt>death</dt><dd>Distorsion du son des pixels, de 0 (coupée) à 12. La basse du rythme a la sienne, <b>doom</b>. Le grave profond reste propre ; tout ce qui est au-dessus passe dans une saturation de type lampe, puis à partir de 6 dans un étage qui replie l'onde sur elle-même, puis dans un filtre façon haut-parleur et un compresseur lourd. Plus la valeur est haute, plus le son est épais et déchiré. Elle agit avant l'égaliseur, et le niveau d'ensemble reste proche du niveau sans elle. La ligne passe au rouge et tremble vers le haut de la course.</dd>
     <dt>cassette</dt><dd>Le grain d'une bande magnétique, posé sur tout le son, basse comprise. À 0 rien ne change. En montant : la hauteur flotte lentement et tremble un peu, comme une bande qui ne défile pas tout à fait régulièrement ; les crêtes se tassent en douceur ; les aigus s'éteignent ; un souffle feutré et un grain qui suit le son apparaissent, avec de brefs creux de volume et, par moments, une bouffée de bruit plus aigu. À l'écoute, le flottement ne se répète jamais à l'identique ; dans un export, il est calé sur la durée de la boucle pour qu'elle se raccorde sans saut.</dd>
@@ -410,7 +410,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div data-s="fmin"></div>
       <div data-s="fmax"></div>
       <div class="row wide"><span>échelle</span><div class="seg" data-seg="scale"></div></div>
-      <div class="row wide"><span>accord</span><div class="seg" data-seg="tune"></div></div>
+      <div class="row wide"><span>accord</span><div class="seg" data-seg="tune" data-arrows></div></div>
       <div data-s="stereo"></div>
       <div data-s="death"></div>
       <div data-s="tape"></div>
@@ -667,15 +667,19 @@ function pixelPitch(an, i) {
   if (!an.colour) return an.lum[i];
   const cw = smoothstep(0.05, 0.2, an.chr[i]); return an.lum[i] * (1 - cw) + hueToPitch(an.hue[i]) * cw;
 }
-const PENTA = [0, 3, 5, 7, 10, 12];
-function tuneFreq(f, mode) {
+/* Accord : la hauteur de chaque pixel est ramenée sur la note la plus proche d'une gamme. Les gammes sont données en
+   demi-tons au-dessus de la note de base, et la note de base est celle du curseur grave (root) : la gamme et la basse
+   du rythme, qui s'accorde elle aussi sur grave, restent ensemble. */
+const SCALES = { penta: [0, 3, 5, 7, 10], phrygien: [0, 1, 3, 5, 7, 8, 10], harmonique: [0, 2, 3, 5, 7, 8, 11], tons: [0, 2, 4, 6, 8, 10], hirajoshi: [0, 2, 3, 7, 8] };
+function tuneFreq(f, mode, root) {
   if (mode === "libre" || f < 8) return f;
-  const st = 12 * Math.log2(f / 440);
-  if (mode === "chromatique") return 440 * Math.pow(2, Math.round(st) / 12);
-  const oct = Math.floor(st / 12), r = st - 12 * oct;
-  let best = 0, bd = 99;
-  for (const p of PENTA) { const d = Math.abs(p - r); if (d < bd) { bd = d; best = p; } }
-  return 440 * Math.pow(2, (12 * oct + best) / 12);
+  if (!(root > 0)) root = 440;
+  const st = 12 * Math.log2(f / root);
+  if (mode === "chromatique") return root * Math.pow(2, Math.round(st) / 12);
+  const sc = SCALES[mode] || SCALES.penta, oct = Math.floor(st / 12), r = st - 12 * oct;
+  let best = 12, bd = 12 - r;   /* l'octave du dessus compte parmi les notes voisines */
+  for (const d of sc) { const e = Math.abs(d - r); if (e < bd) { bd = e; best = d; } }
+  return root * Math.pow(2, (12 * oct + best) / 12);
 }
 /* ── Formes d'onde : des tables, avec un plafond d'harmoniques ──
    Toutes les formes sauf le sinus sont un cycle (ou deux) calculé une fois et lu par interpolation.
@@ -824,7 +828,7 @@ function wakeShape(sg, disc, st, o) {
 /* Note d'un pixel, en hertz : la teinte en couleur, la luminosité en noir et blanc, placée entre lo et hi puis accordée. */
 function noteOf(an, i, p, lo, hi) {
   const q = pixelPitch(an, i), pp = p.fmin > p.fmax ? 1 - q : q;   /* grave réglé plus haut qu'aigu : les notes s'inversent */
-  return tuneFreq(p.scale === "log" ? lo * Math.pow(hi / lo, pp) : lo + (hi - lo) * pp, p.tune);
+  return tuneFreq(p.scale === "log" ? lo * Math.pow(hi / lo, pp) : lo + (hi - lo) * pp, p.tune, p.fmin);
 }
 
 /* Ajoute dans L et R les voix d'indice start, start + step, … Générateur : émet la progression (0..1).
@@ -1380,7 +1384,7 @@ const SEGS = {
   wave:  [["sine", "sinus"], ["triangle", "triangle"], ["saw", "scie"], ["square", "carré"], ["rect", "redressé"], ["vox", "voix"], ["bell", "cloche"]],
   pal:   [["0", "toutes"], ["3", "3"], ["5", "5"], ["8", "8"], ["12", "12"]],
   scale: [["lin", "linéaire"], ["log", "log"]],
-  tune:  [["libre", "libre"], ["chromatique", "chromatique"], ["penta", "pentatonique"]],
+  tune:  [["libre", "libre"], ["chromatique", "chromatique"], ["penta", "pentatonique"], ["phrygien", "phrygien"], ["harmonique", "mineur harm."], ["tons", "par tons"], ["hirajoshi", "hirajōshi"]],
   sig:   [["3/4", "3/4"], ["4/4", "4/4"], ["5/4", "5/4"], ["6/8", "6/8"], ["7/8", "7/8"], ["libre", "libre"]],
   bars:  [["1", "1"], ["2", "2"], ["4", "4"], ["8", "8"], ["16", "16"]]
 };
@@ -1691,6 +1695,10 @@ const EN = {
   "libre": "free",
   "chromatique": "chromatic",
   "pentatonique": "pentatonic",
+  "phrygien": "phrygian",
+  "mineur harm.": "harm. minor",
+  "par tons": "whole tone",
+  "hirajōshi": "hirajoshi",
   "stéréo": "stereo",
   "rythme": "rhythm",
   "autre rythme": "new rhythm",

@@ -55,7 +55,7 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 - `couleurs` : `toutes`, ou 3, 5, 8, 12. Ne garde que ce nombre de couleurs dans la grille, donc autant de notes : les pixels sont regroupés par ressemblance (méthode des k-moyennes, au départ fixe pour un résultat reproductible) et chacun prend la couleur moyenne de son groupe. Le nuage de hauteurs devient un accord ou une gamme.
 
 **fonction**
-- `parcours` : trajet de la fenêtre, choisi avec `<` et `>`.
+- `parcours` : trajet de la fenêtre, choisi avec `<` et `>`. Sur téléphone, son tracé ne s'affiche sur l'image que dans les sections source, grille et fonction ; il s'efface dans les suivantes, pour laisser voir l'image telle qu'elle sera dans la vidéo.
   - `h-snake`, `v-snake` : serpentin qui passe une fois par chaque pixel, par lignes ou par colonnes.
   - `/-snake`, `\-snake` : serpentin le long des diagonales, à 45° et à −45°, d'un coin au coin opposé, puis retour par le même chemin.
   - `aller-retour` : serpentin à l'aller, même chemin au retour.

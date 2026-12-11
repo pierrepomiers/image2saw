@@ -197,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · ffe2622</p>
+<p class="ver">B · 37f1e87</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -221,7 +221,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>settings</h2>
   <dl>
     <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, the export signs are greyed out: they need a frozen loop. Every other setting works the same. The <b>rhythm</b> section plays too: its pattern is drawn from the picture seen when it starts, holds for one whole lap (the chosen number of bars), then is drawn again from what the camera shows at that moment, so the rhythm follows what you film without ever changing in the middle of a bar. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
-    <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 12 frames per second of it, over its first 60 seconds at most, scaled down as for the camera. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment. <b>motion</b> works with a video too. For now, the rhythm is drawn from the first frame of the video, and the video's own sound is not used yet. Computing takes longer than with a still image.</dd>
+    <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 12 frames per second of it, over its first 60 seconds at most, scaled down as for the camera. To do so, the page plays it once, fast and silent; if the phone asks (Low Power Mode, for example), tap the screen to start that reading. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment. <b>motion</b> works with a video too. For now, the rhythm is drawn from the first frame of the video, and the video's own sound is not used yet. Computing takes longer than with a still image.</dd>
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
@@ -276,7 +276,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · ffe2622</p>
+  <p class="ver">version B · 37f1e87</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -298,7 +298,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>réglages</h2>
   <dl>
     <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, les signes d'export sont grisés : ils demandent une boucle figée. Tous les autres réglages agissent de la même façon. La section <b>rythme</b> joue aussi : son motif est tiré de l'image vue au moment où il démarre, tient un tour entier (le nombre de mesures choisi), puis est retiré de ce que la caméra montre à cet instant. Le rythme suit donc ce qu'on filme, sans jamais changer au milieu d'une mesure. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
-    <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 12 images par seconde, sur ses 60 premières secondes au plus, réduites comme pour la caméra. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment. <b>mouvement</b> marche aussi avec une vidéo. Pour l'instant, le rythme est tiré de la première image de la vidéo, et le son d'origine n'est pas encore repris. Le calcul est plus long qu'avec une image fixe.</dd>
+    <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 12 images par seconde, sur ses 60 premières secondes au plus, réduites comme pour la caméra. Pour cela, la page la lit une fois en accéléré, sans le son ; si le téléphone le demande (mode économie d'énergie, par exemple), touche l'écran pour lancer cette lecture. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment. <b>mouvement</b> marche aussi avec une vidéo. Pour l'instant, le rythme est tiré de la première image de la vidéo, et le son d'origine n'est pas encore repris. Le calcul est plus long qu'avec une image fixe.</dd>
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
@@ -353,7 +353,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · ffe2622</p>
+  <p class="ver">version B · 37f1e87</p>
   </div>
 </article>
 <main>
@@ -1536,52 +1536,70 @@ function dropVideo() {
   if (vid) { for (const b of vid.frames) try { b.close && b.close(); } catch (e) {} vid = null; }
   vidRef = null; $("row_motion").hidden = !cam;
 }
-/* Va à l'instant t ; vrai si la vidéo y est bien allée (« seeked »), faux si elle n'a pas répondu à temps. */
-function seekTo(v, t, rvfc) {
-  return new Promise(ok => {
-    let done = false; const fin = r => { if (!done) { done = true; v.removeEventListener("seeked", seek); ok(r); } };
-    /* Après « seeked », Safari peut ne pas avoir encore peint l'image : on attend aussi qu'elle soit présentée, si le navigateur sait le dire. */
-    const seek = () => { if (rvfc && v.requestVideoFrameCallback) { v.requestVideoFrameCallback(() => fin(true)); setTimeout(() => fin(true), 250); } else fin(true); };
-    v.addEventListener("seeked", seek); v.currentTime = t; setTimeout(() => fin(false), 4000);
-  });
-}
+/* Lecture d'une vidéo en images. On ne saute pas d'instant en instant (sur iPhone, une vidéo arrêtée répond mal aux
+   sauts) : on la joue, muette et en accéléré, et on garde l'image affichée chaque fois que la lecture passe l'instant
+   voulu. Si le téléphone refuse de lancer la vidéo tout seul (mode économie d'énergie, par exemple), la page demande
+   de toucher l'écran : ce geste suffit à la lancer. */
 async function loadVideo(file, name) {
   const my = ++vidJob, url = URL.createObjectURL(file), v = document.createElement("video");
-  /* iPhone : Safari ne charge une vidéo que si elle est lancée, et seulement pendant le geste qui l'a choisie. On la
-     lance donc tout de suite, muette, avant toute attente ; elle est posée dans la page, invisible, le temps de la lecture. */
   v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.preload = "auto";
   v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
   document.body.append(v); v.src = url;
-  const started = v.play(); if (started && started.catch) started.catch(() => {});
-  const end = () => { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); URL.revokeObjectURL(url); };
+  let tapWait = false;
+  const tap = () => { const r = v.play(); if (r && r.catch) r.catch(() => {}); };
+  const play = () => { const r = v.play(); if (r && r.catch) r.catch(() => { if (my === vidJob && !tapWait) { tapWait = true; say("Touche l'écran pour lire la vidéo."); } }); };
+  addEventListener("pointerdown", tap, true); addEventListener("touchend", tap, true);
+  v.addEventListener("playing", () => { tapWait = false; });
+  const end = () => {
+    removeEventListener("pointerdown", tap, true); removeEventListener("touchend", tap, true);
+    v.pause(); v.removeAttribute("src"); v.load(); v.remove(); URL.revokeObjectURL(url);
+  };
   const fail = why => { if (my === vidJob) say("Cette vidéo n'a pas pu être lue (" + why + "). Essaie un MP4 ou un MOV."); end(); };
   say("Lecture de la vidéo : 0 %");
-  try {
-    await new Promise((ok, no) => {
-      const go = () => { if (v.readyState >= 2 && v.videoWidth) ok(); };
-      v.addEventListener("loadeddata", go); v.addEventListener("canplay", go); v.addEventListener("playing", go);
-      v.addEventListener("error", () => no(new Error("format")));
-      setTimeout(() => no(new Error("ouverture")), 20000); go();
-    });
-  } catch (e) { fail(e.message === "format" ? "format" : "ouverture"); return; }
-  v.pause();
+  play();
+  /* 1. Ouverture : la vidéo doit montrer sa taille et sa durée (60 s pour toucher l'écran si on le demande). */
+  const open = await new Promise(ok => {
+    const go = () => { if (v.readyState >= 1 && v.videoWidth && v.duration > 0) ok("ok"); };
+    for (const ev of ["loadedmetadata", "loadeddata", "canplay", "playing"]) v.addEventListener(ev, go);
+    v.addEventListener("error", () => ok("format"));
+    const wait = setInterval(() => { if (my !== vidJob) { clearInterval(wait); ok("stop"); } }, 300);
+    setTimeout(() => ok(tapWait ? "pas lancée" : "ouverture"), 60000); go();
+  });
+  if (open !== "ok") { if (open === "stop") end(); else fail(open); return; }
   const full = v.duration, dur = Math.min(VID_MAX, full);
-  if (!(dur > 0.05) || !v.videoWidth) { fail("durée"); return; }
   const F = Math.max(2, Math.min(VID_FRAMES, Math.round(dur * VID_FPS))), s = Math.min(1, VID_SIDE / Math.max(v.videoWidth, v.videoHeight));
   const w = Math.max(1, Math.round(v.videoWidth * s)), h = Math.max(1, Math.round(v.videoHeight * s));
-  const frames = [], tmp = document.createElement("canvas"); tmp.width = w; tmp.height = h;
-  const tc = tmp.getContext("2d"); let rvfc = !!v.requestVideoFrameCallback, misses = 0;
-  try {
-    for (let j = 0; j < F; j++) {
-      if (my !== vidJob) { for (const b of frames) try { b.close && b.close(); } catch (e) {} end(); return; }
-      if (!(await seekTo(v, (j + 0.5) * dur / F, rvfc)) && (++misses > 2 || j === 0)) { for (const b of frames) try { b.close && b.close(); } catch (e) {} fail("recherche"); return; }
-      tc.drawImage(v, 0, 0, w, h);
-      let b = null; try { b = window.createImageBitmap ? await createImageBitmap(tmp) : null; } catch (e) { b = null; }
-      if (!b) { b = document.createElement("canvas"); b.width = w; b.height = h; b.getContext("2d").drawImage(tmp, 0, 0); }
-      frames.push(b);
-      say("Lecture de la vidéo : " + Math.round(100 * (j + 1) / F) + " %");
-    }
-  } catch (e) { fail("images"); return; }
+  /* 2. Lecture accélérée, du début : l'image j est prise quand la lecture passe le milieu de son intervalle. */
+  const frames = [];
+  const grab = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(v, 0, 0, w, h); frames.push(c); };
+  v.pause(); try { v.currentTime = 0; } catch (e) {}
+  v.playbackRate = dur > 20 ? 4 : 2; play();
+  const got = await new Promise(ok => {
+    let last = -1, lastMove = performance.now(), done = false;
+    const finish = r => { if (!done) { done = true; ok(r); } };
+    const step = () => {
+      if (done) return;
+      if (my !== vidJob) return finish("stop");
+      const tNow = v.ended ? Infinity : v.currentTime;
+      if (tNow !== last) { last = tNow; lastMove = performance.now(); }
+      if (v.readyState >= 2) while (frames.length < F && tNow >= (frames.length + 0.5) * dur / F) grab();
+      say(tapWait && v.paused ? "Touche l'écran pour lire la vidéo." : "Lecture de la vidéo : " + Math.round(100 * frames.length / F) + " %");
+      if (frames.length >= F) return finish("ok");
+      if (v.ended || tNow >= dur) { while (frames.length && frames.length < F) frames.push(frames[frames.length - 1]); return finish(frames.length ? "ok" : "images"); }
+      if (performance.now() - lastMove > (tapWait ? 60000 : 8000)) return finish(tapWait ? "pas lancée" : "lecture");
+      if (v.paused && !tapWait) play();
+      next();
+    };
+    /* Un seul rappel à la fois : l'image suivante présentée par la vidéo, ou à défaut le prochain affichage. */
+    let pending = false;
+    const next = () => {
+      if (pending) return; pending = true;
+      const run = () => { if (pending) { pending = false; step(); } };
+      if (v.requestVideoFrameCallback && !v.paused) { v.requestVideoFrameCallback(run); setTimeout(run, 120); } else requestAnimationFrame(run);
+    };
+    v.addEventListener("ended", step); step();
+  });
+  if (got !== "ok") { if (got === "stop") end(); else fail(got); return; }
   end();
   if (my !== vidJob) return;
   if (cam) stopCam(true);
@@ -1874,6 +1892,7 @@ const EN = {
   "Image et sélection. Glisser pour sélectionner la zone à jouer.": "Image and selection. Drag to select the area to play.",
   "Cette image n'a pas pu être lue. Essaie un JPEG ou un PNG.": "This image could not be read. Try a JPEG or a PNG.",
   "Vidéo longue : seules ses 60 premières secondes sont gardées.": "Long video: only its first 60 seconds are kept.",
+  "Touche l'écran pour lire la vidéo.": "Tap the screen to read the video.",
   "Cette sélection ne produit aucun son : augmente la largeur.": "This selection makes no sound: increase the width.",
   "Le calcul n'a pas abouti. Change un réglage pour le relancer.": "The computation failed. Change a setting to start it again.",
   "Le son n'a pas pu démarrer dans ce navigateur.": "Sound could not start in this browser.",

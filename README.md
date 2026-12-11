@@ -2,13 +2,13 @@
 
 **Creative pixels to soundscape generator.**
 
-Version A. Transforme une image en boucle sonore. Chaque pixel de la zone sélectionnée est une voix ; une fenêtre (une gaussienne) parcourt l'image et fait chanter les pixels qu'elle recouvre.
+Version B, en essai. Transforme une image, ou une vidéo courte, en boucle sonore. Chaque pixel de la zone sélectionnée est une voix ; une fenêtre (une gaussienne) parcourt l'image et fait chanter les pixels qu'elle recouvre.
 
-**Essayer en ligne :** https://pierrepomiers.github.io/image2saw/
+**Essayer en ligne :** version A https://pierrepomiers.github.io/image2saw/ · version B en essai https://pierrepomiers.github.io/image2saw/b/
 
 *English speakers: the page and its built-in help `[ ? ]` are available in English. It follows your device language; you can switch under settings → language.*
 
-La version exacte est affichée en bas de la page (`A · numéro de commit`). L'aide intégrée s'ouvre avec `[ ? ]`, en français ou en anglais.
+La version exacte est affichée en bas de la page (`A · numéro de commit`, ou `B · …` pour la page d'essai). L'aide intégrée s'ouvre avec `[ ? ]`, en français ou en anglais.
 
 ## Principe
 
@@ -26,7 +26,7 @@ La version exacte est affichée en bas de la page (`A · numéro de commit`). L'
 
 La page s'ouvre sur un écran d'accueil (logo, liens GitHub et Instagram) : `[ enjoy \m/ ]` fait entrer.
 
-1. Charger une image avec `[ charger ]`, filmer en direct avec `[ caméra ]`, ou choisir un des trois exemples (manekineko, sunset, damier).
+1. Charger une image ou une vidéo courte avec `[ charger ]`, filmer en direct avec `[ caméra ]`, ou choisir un des trois exemples (manekineko, sunset, damier).
 2. Glisser sur l'image pour sélectionner la zone à jouer. Glisser à l'intérieur du cadre le déplace, tirer un coin le redimensionne.
 3. Les quatre signes dans le coin bas gauche de l'image : `[ ▶ ]` lance l'écoute (il devient `[ ▮▮ ]` pour mettre en pause ; la barre d'espace fait de même), `[ .wav ]` exporte, `[ ● ]` filme, `[ 9:16 ]` filme au format vertical.
 4. Changer les réglages : le son est recalculé à chaque changement ; si le calcul dure plus d'une demi-seconde, une barre montre l'avancement. Quand le calcul est long, un aperçu est joué d'abord, puis remplacé par le son complet.
@@ -37,9 +37,10 @@ La page s'ouvre sur un écran d'accueil (logo, liens GitHub et Instagram) : `[ e
 Sur un téléphone tenu debout, les sections de réglages sont des pages côte à côte : on les feuillette en glissant de côté, ou en touchant leur nom sous l'image (source, grille, fonction, son, rythme, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.
 
 **source**
-- `image` : `[ charger ]` ouvre une image de l'appareil, `[ caméra ]` passe en direct. Ce sont les deux vraies entrées, affichées en blanc.
+- `image` : `[ charger ]` ouvre une image ou une vidéo de l'appareil, `[ caméra ]` passe en direct. Ce sont les deux vraies entrées, affichées en blanc.
 - `exemples` : trois images fournies pour essayer tout de suite (manekineko, sunset, damier).
 - `[ caméra ]` : joue en direct l'image de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe. On bouge la caméra, le son suit aussitôt. `[ retourner ]` passe de la caméra arrière à la caméra avant. `[ figer ]` garde l'image du moment et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, les signes d'export sont grisés : ils demandent une boucle figée ; tous les autres réglages agissent de la même façon. La section rythme joue aussi : son motif est tiré de l'image vue au moment où il démarre, tient un tour entier (le nombre de mesures choisi), puis est retiré de ce que la caméra montre à cet instant. Le rythme suit donc ce qu'on filme, sans jamais changer au milieu d'une mesure. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur (Safari, Chrome), pas à l'intérieur de Claude.
+- `vidéo` : `[ charger ]` ouvre aussi une vidéo courte (MP4, MOV), vue comme une image qui change. La page en garde 12 images par seconde, sur ses 60 premières secondes au plus, réduites à 360 points sur le grand côté comme pour la caméra. La vidéo entière est étirée sur la durée de la boucle (section `temps`) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue ; elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse (sur environ 30 ms), son volume et sa résonance suivent, et toutes ses fréquences sont ajustées de quelques millièmes pour qu'il fasse un nombre entier de cycles sur la boucle, qui se referme donc sans clic. L'image animée, le `.wav` et la vidéo exportée suivent la vidéo. `mouvement` marche aussi avec une vidéo (l'image d'avant la première est la dernière). Pour l'instant, le rythme est tiré de la première image, et le son d'origine de la vidéo n'est pas repris. Le calcul est plus long qu'avec une image fixe.
 - `zoom` : avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.
 - `images/s` : avec la caméra, nombre de rafraîchissements du son et de l'image par seconde, de 1 à 30. Une valeur basse donne un résultat saccadé, stroboscopique.
 
@@ -50,7 +51,7 @@ Sur un téléphone tenu debout, les sections de réglages sont des pages côte �
 - `teinte` : fait tourner toutes les couleurs ensemble sur le cercle des teintes, de 0 à 360°. Les notes glissent avec elles, mais pas d'un bloc : ce qui dépasse le violet repasse par le grave. Une même photo donne plusieurs morceaux.
 - `négatif` : de 0 à 100 %, par solarisation. Chacune des trois couleurs d'un pixel est inversée seulement là où elle dépasse un seuil, qui descend quand le réglage monte : les tons les plus clairs passent d'abord en négatif, puis une part de plus en plus grande de l'image. À 100 %, le négatif complet (la face B de l'image) : le clair devient sombre, donc ce qui chantait fort se tait presque et inversement, et chaque teinte passe à son opposée. Entre les deux, l'image est à moitié positive, à moitié négative.
 - `contours` : la dérivée de la grille, de 0 à 100 %. Pour chaque pixel et chaque couleur, la pente vers les voisins (filtre de Sobel) : les aplats deviennent noirs, donc muets, les bords s'allument, le plus fort ramené au blanc. À 100 %, seuls les contours sonnent ; entre les deux, un fondu avec la grille.
-- `mouvement` : avec la caméra seulement, de 0 à 100 %. La différence avec l'image précédente : ce qui ne bouge pas devient noir, donc muet, ce qui bouge s'allume et sonne.
+- `mouvement` : avec la caméra ou une vidéo seulement, de 0 à 100 %. La différence avec l'image précédente : ce qui ne bouge pas devient noir, donc muet, ce qui bouge s'allume et sonne.
 - Ces retouches s'appliquent dans cet ordre : vivacité, mouvement, contours, étendue, teinte, négatif, couleurs. Toutes modifient la grille elle-même : ce qu'on voit reste ce qu'on entend.
 - `couleurs` : `toutes`, ou 3, 5, 8, 12. Ne garde que ce nombre de couleurs dans la grille, donc autant de notes : les pixels sont regroupés par ressemblance (méthode des k-moyennes, au départ fixe pour un résultat reproductible) et chacun prend la couleur moyenne de son groupe. Le nuage de hauteurs devient un accord ou une gamme.
 
@@ -136,7 +137,7 @@ La page compte son utilisation de façon anonyme, avec [GoatCounter](https://www
 
 ## État du projet
 
-Prototype. La version A est figée le 11 décembre 2026 : l'étiquette git `version-A` la garde telle quelle. La version B se prépare à côté, sans toucher à la page en ligne tant qu'elle n'est pas prête. Restent à explorer : l'enchaînement des samples avec fondus, et un plugin audio.
+Prototype. La version A est figée le 11 décembre 2026 : l'étiquette git `version-A` la garde telle quelle. La version B (les vidéos courtes en entrée) se prépare dans la branche `b` ; sa page d'essai est publiée à part, dans le dossier `b/` de la branche `main`, par `dev/release-b.sh`, sans toucher à la page de la version A. Ses exports sont comptés à part (`b-…`). Restent à explorer : l'enchaînement des samples avec fondus, et un plugin audio.
 
 Cette version A repart de zéro : le code n'a plus rien de commun avec les versions Python précédentes (v2.x), qui généraient un WAV en ligne de commande à partir d'oscillateurs séquencés.
 

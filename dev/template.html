@@ -221,7 +221,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>settings</h2>
   <dl>
     <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, the export signs are greyed out: they need a frozen loop. Every other setting works the same. The <b>rhythm</b> section plays too: its pattern is drawn from the picture seen when it starts, holds for one whole lap (the chosen number of bars), then is drawn again from what the camera shows at that moment, so the rhythm follows what you film without ever changing in the middle of a bar. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
-    <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 12 frames per second of it, over its first 60 seconds at most, scaled down as for the camera. To do so, the page plays it once, fast and silent; if the phone asks (Low Power Mode, for example), tap the screen to start that reading. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment. <b>motion</b> works with a video too. For now, the rhythm is drawn from the first frame of the video, and the video's own sound is not used yet. Computing takes longer than with a still image.</dd>
+    <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 24 frames per second of it (240 at most), over its first 60 seconds at most, scaled down as for the camera. To do so, the page plays it once, fast and silent; if the phone asks (Low Power Mode, for example), tap the screen to start that reading. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment, blending smoothly from one kept frame into the next, so the motion stays fluid even when the video is slowed down; after the last frame, it blends into the first, so the loop joins up. <b>motion</b> works with a video too. For now, the rhythm is drawn from the first frame of the video, and the video's own sound is not used yet. Computing takes longer than with a still image.</dd>
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
@@ -298,7 +298,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>réglages</h2>
   <dl>
     <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, les signes d'export sont grisés : ils demandent une boucle figée. Tous les autres réglages agissent de la même façon. La section <b>rythme</b> joue aussi : son motif est tiré de l'image vue au moment où il démarre, tient un tour entier (le nombre de mesures choisi), puis est retiré de ce que la caméra montre à cet instant. Le rythme suit donc ce qu'on filme, sans jamais changer au milieu d'une mesure. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
-    <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 12 images par seconde, sur ses 60 premières secondes au plus, réduites comme pour la caméra. Pour cela, la page la lit une fois en accéléré, sans le son ; si le téléphone le demande (mode économie d'énergie, par exemple), touche l'écran pour lancer cette lecture. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment. <b>mouvement</b> marche aussi avec une vidéo. Pour l'instant, le rythme est tiré de la première image de la vidéo, et le son d'origine n'est pas encore repris. Le calcul est plus long qu'avec une image fixe.</dd>
+    <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 24 images par seconde (240 au plus), sur ses 60 premières secondes au plus, réduites comme pour la caméra. Pour cela, la page la lit une fois en accéléré, sans le son ; si le téléphone le demande (mode économie d'énergie, par exemple), touche l'écran pour lancer cette lecture. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment, en fondant doucement chaque image gardée dans la suivante : le mouvement reste fluide même quand la vidéo est ralentie. Après la dernière image, elle fond vers la première, pour que la boucle se raccorde. <b>mouvement</b> marche aussi avec une vidéo. Pour l'instant, le rythme est tiré de la première image de la vidéo, et le son d'origine n'est pas encore repris. Le calcul est plus long qu'avec une image fixe.</dd>
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
@@ -1530,7 +1530,7 @@ SETTERS.rseed = v => { P.rseed = (Number(v) >>> 0) || 1; };
    VID_MAX premières secondes), réduites à VID_SIDE points sur le grand côté, comme la caméra. Toute la vidéo est étirée
    sur la durée de la boucle : accélérée si la boucle est plus courte, ralentie si elle est plus longue. Chaque image a
    sa grille (vidGrids), et le moteur fait suivre à chaque voix la couleur de son pixel au fil des images. */
-const VID_MAX = 60, VID_SIDE = 360, VID_FPS = 12, VID_FRAMES = 240;
+const VID_MAX = 60, VID_SIDE = 360, VID_FPS = 24, VID_FRAMES = 240;
 let vid = null, vidRef = null, vidJob = 0, vidN = 0;   /* vid : { id, frames, F, dur, key, a, grids, shown } ; vidRef : grille avant retouches de l'image précédente (mouvement) */
 function dropVideo() {
   if (vid) { for (const b of vid.frames) try { b.close && b.close(); } catch (e) {} vid = null; }
@@ -1573,7 +1573,8 @@ async function loadVideo(file, name) {
   const frames = [];
   const grab = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(v, 0, 0, w, h); frames.push(c); };
   v.pause(); try { v.currentTime = 0; } catch (e) {}
-  v.playbackRate = dur > 20 ? 4 : 2; play();
+  /* Vitesse de lecture : au plus ~30 images à prendre par seconde, pour que le téléphone suive sans en sauter. */
+  v.playbackRate = Math.max(1, Math.min(4, Math.floor(30 / (F / dur)))); play();
   const got = await new Promise(ok => {
     let last = -1, lastMove = performance.now(), done = false;
     const finish = r => { if (!done) { done = true; ok(r); } };
@@ -1618,6 +1619,7 @@ const vidKey = () => [vid.id, P.grid, P.vivid, P.spread, P.hue, P.neg, P.edges, 
 function vidGrids() {
   const key = vidKey(); if (vid.key === key && vid.a) return vid.a;
   const sc = src.getContext("2d"), keep = Math.max(0, vid.shown), list = [], grids = [];
+  vid.mix = null;
   vidRef = null;
   if (P.motion > 0) { sc.drawImage(vid.frames[vid.F - 1], 0, 0, src.width, src.height); vidRef = gridNow().raw; }   /* la boucle : l'image d'avant la première est la dernière */
   let colour = 0;
@@ -1632,14 +1634,31 @@ function vidGrids() {
   vid.shown = -1; showFrame(keep);
   return vid.a;
 }
-/* Affiche l'image j de la vidéo : la photo (src), sa grille (off) et les couleurs que l'ondulation déforme. */
-function showFrame(j) {
-  if (!vid || !vid.grids || j === vid.shown || vid.key !== vidKey()) return;
-  const g = vid.grids[j]; if (!g || g.img.width !== gw || g.img.height !== gh) return;
-  vid.shown = j; src.getContext("2d").drawImage(vid.frames[j], 0, 0, src.width, src.height);
-  off.width = gw; off.height = gh; off.getContext("2d").putImageData(g.img, 0, 0);
-  if (an) an.rgba = g.data; hiAn = null;
+/* Affiche la vidéo à la position x, comptée en images (x = 2,25 : un quart du chemin entre l'image 2 et l'image 3) :
+   la photo (src), sa grille (off) et les couleurs que l'ondulation déforme. Entre deux images gardées, la page fond
+   l'une dans l'autre, ce qui rend le mouvement fluide même quand la vidéo est ralentie ; après la dernière, elle fond
+   vers la première, pour que la boucle se raccorde. */
+function showFrame(x) {
+  if (!vid || !vid.grids || vid.key !== vidKey()) return;
+  const F = vid.F, xi = ((x % F) + F) % F, j = Math.floor(xi), q = Math.round((xi - j) * 32) / 32, k = j + q;
+  if (k === vid.shown) return;
+  const j0 = q === 1 ? (j + 1) % F : j, j1 = (j0 + 1) % F, a = q === 1 ? 0 : q;
+  const g0 = vid.grids[j0], g1 = vid.grids[j1]; if (!g0 || g0.img.width !== gw || g0.img.height !== gh) return;
+  vid.shown = k;
+  const sc = src.getContext("2d"); sc.globalAlpha = 1; sc.drawImage(vid.frames[j0], 0, 0, src.width, src.height);
+  if (a > 0) { sc.globalAlpha = a; sc.drawImage(vid.frames[j1], 0, 0, src.width, src.height); sc.globalAlpha = 1; }
+  let data = g0.data, img = g0.img;
+  if (a > 0) {
+    if (!vid.mix || vid.mix.width !== gw || vid.mix.height !== gh) vid.mix = new ImageData(gw, gh);
+    const m = vid.mix.data, d0 = g0.data, d1 = g1.data;
+    for (let i = 0; i < m.length; i++) m[i] = d0[i] + (d1[i] - d0[i]) * a;
+    img = vid.mix; data = m;
+  }
+  off.width = gw; off.height = gh; off.getContext("2d").putImageData(img, 0, 0);
+  if (an) an.rgba = data; hiAn = null;
 }
+/* Position de la vidéo, en images, à l'instant u de la boucle (0 à 1) : l'image j est au milieu de son intervalle. */
+const vidPos = u => u * vid.F - 0.5;
 
 function setImage(image, name, keepSel) {
   const s = Math.min(1, 1024 / Math.max(image.naturalWidth, image.naturalHeight));
@@ -2647,7 +2666,7 @@ let mcan = null, tcan = null, maskK = 0;
 const REEL_SEC = 30;   /* durée visée d'une vidéo verticale, en secondes : assez pour regarder, pas assez pour lasser */
 const SPK_PART = 1 / 3;   /* part de cette vidéo, depuis le début, où le haut-parleur reste affiché */
 function filmFrame(u, intro, spk) {
-  if (vid && R.an === vid.a) showFrame(Math.min(vid.F - 1, Math.floor(u * vid.F)));   /* vidéo : l'image du moment */
+  if (vid && R.an === vid.a) showFrame(vidPos(u));   /* vidéo : l'image du moment */
   const W = xcan.width, H = xcan.height, amp = WOB * Math.min(1, P.wobble / 100), pun = Math.min(1, P.punch / 100), wavy = amp > 0 || (pun > 0 && !!R.steps), bl = Math.min(1, Math.max(0, P.pix / 100));
   const sx = sel.x * src.width, sy = sel.y * src.height, sw = Math.max(1, sel.w * src.width), sh = Math.max(1, sel.h * src.height);
   RS = R;
@@ -3328,7 +3347,7 @@ function paint() {
     /* Tête de lecture, interpolée entre deux points du parcours pour un mouvement continu. */
     const t = playing && actx ? playTime() : 0;
     const u = playing ? (((t % R.dur) + R.dur) % R.dur) / R.dur : 0, fk = u * R.K, k0 = Math.min(R.K - 1, Math.floor(fk)), k1 = (k0 + 1) % R.K, fr = fk - k0;
-    if (vid && R.an === vid.a) showFrame(Math.min(vid.F - 1, Math.floor(u * vid.F)));   /* vidéo : l'image du moment */
+    if (vid && R.an === vid.a) showFrame(vidPos(u));   /* vidéo : l'image du moment */
     fkNow = fk; hx = R.hx[k0] + (R.hx[k1] - R.hx[k0]) * fr; hy = R.hy[k0] + (R.hy[k1] - R.hy[k0]) * fr; sg = R.sg[k0] + (R.sg[k1] - R.sg[k0]) * fr;
   }
   const pun = Math.min(1, P.punch / 100), wavy = live && moving && (amp > 0 || (pun > 0 && !!stepsNow(fkNow)));   /* l'image se déforme si elle ondule ou si un rythme la frappe */

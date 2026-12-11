@@ -197,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · fe5bd3a</p>
+<p class="ver">B · ffe2622</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -276,7 +276,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · fe5bd3a</p>
+  <p class="ver">version B · ffe2622</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -353,7 +353,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · fe5bd3a</p>
+  <p class="ver">version B · ffe2622</p>
   </div>
 </article>
 <main>
@@ -1536,41 +1536,53 @@ function dropVideo() {
   if (vid) { for (const b of vid.frames) try { b.close && b.close(); } catch (e) {} vid = null; }
   vidRef = null; $("row_motion").hidden = !cam;
 }
+/* Va à l'instant t ; vrai si la vidéo y est bien allée (« seeked »), faux si elle n'a pas répondu à temps. */
 function seekTo(v, t, rvfc) {
   return new Promise(ok => {
-    let done = false; const fin = () => { if (!done) { done = true; v.removeEventListener("seeked", seek); ok(); } };
+    let done = false; const fin = r => { if (!done) { done = true; v.removeEventListener("seeked", seek); ok(r); } };
     /* Après « seeked », Safari peut ne pas avoir encore peint l'image : on attend aussi qu'elle soit présentée, si le navigateur sait le dire. */
-    const seek = () => { if (rvfc && v.requestVideoFrameCallback) { v.requestVideoFrameCallback(fin); setTimeout(fin, 250); } else fin(); };
-    v.addEventListener("seeked", seek); v.currentTime = t; setTimeout(fin, 4000);
+    const seek = () => { if (rvfc && v.requestVideoFrameCallback) { v.requestVideoFrameCallback(() => fin(true)); setTimeout(() => fin(true), 250); } else fin(true); };
+    v.addEventListener("seeked", seek); v.currentTime = t; setTimeout(() => fin(false), 4000);
   });
 }
 async function loadVideo(file, name) {
   const my = ++vidJob, url = URL.createObjectURL(file), v = document.createElement("video");
-  v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto"; v.src = url;
-  const fail = () => { if (my === vidJob) say("Cette vidéo n'a pas pu être lue. Essaie un MP4 ou un MOV."); URL.revokeObjectURL(url); };
+  /* iPhone : Safari ne charge une vidéo que si elle est lancée, et seulement pendant le geste qui l'a choisie. On la
+     lance donc tout de suite, muette, avant toute attente ; elle est posée dans la page, invisible, le temps de la lecture. */
+  v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.preload = "auto";
+  v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
+  document.body.append(v); v.src = url;
+  const started = v.play(); if (started && started.catch) started.catch(() => {});
+  const end = () => { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); URL.revokeObjectURL(url); };
+  const fail = why => { if (my === vidJob) say("Cette vidéo n'a pas pu être lue (" + why + "). Essaie un MP4 ou un MOV."); end(); };
   say("Lecture de la vidéo : 0 %");
   try {
-    await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = no; setTimeout(no, 15000); v.load(); });
-    try { await v.play(); v.pause(); } catch (e) {}   /* iPhone : une vidéo jamais lancée ne livre pas ses images */
-  } catch (e) { fail(); return; }
+    await new Promise((ok, no) => {
+      const go = () => { if (v.readyState >= 2 && v.videoWidth) ok(); };
+      v.addEventListener("loadeddata", go); v.addEventListener("canplay", go); v.addEventListener("playing", go);
+      v.addEventListener("error", () => no(new Error("format")));
+      setTimeout(() => no(new Error("ouverture")), 20000); go();
+    });
+  } catch (e) { fail(e.message === "format" ? "format" : "ouverture"); return; }
+  v.pause();
   const full = v.duration, dur = Math.min(VID_MAX, full);
-  if (!(dur > 0.05) || !v.videoWidth) { fail(); return; }
+  if (!(dur > 0.05) || !v.videoWidth) { fail("durée"); return; }
   const F = Math.max(2, Math.min(VID_FRAMES, Math.round(dur * VID_FPS))), s = Math.min(1, VID_SIDE / Math.max(v.videoWidth, v.videoHeight));
   const w = Math.max(1, Math.round(v.videoWidth * s)), h = Math.max(1, Math.round(v.videoHeight * s));
   const frames = [], tmp = document.createElement("canvas"); tmp.width = w; tmp.height = h;
-  const tc = tmp.getContext("2d"); let rvfc = !!v.requestVideoFrameCallback;
+  const tc = tmp.getContext("2d"); let rvfc = !!v.requestVideoFrameCallback, misses = 0;
   try {
     for (let j = 0; j < F; j++) {
-      if (my !== vidJob) { for (const b of frames) try { b.close && b.close(); } catch (e) {} return; }
-      await seekTo(v, (j + 0.5) * dur / F, rvfc);
+      if (my !== vidJob) { for (const b of frames) try { b.close && b.close(); } catch (e) {} end(); return; }
+      if (!(await seekTo(v, (j + 0.5) * dur / F, rvfc)) && (++misses > 2 || j === 0)) { for (const b of frames) try { b.close && b.close(); } catch (e) {} fail("recherche"); return; }
       tc.drawImage(v, 0, 0, w, h);
       let b = null; try { b = window.createImageBitmap ? await createImageBitmap(tmp) : null; } catch (e) { b = null; }
       if (!b) { b = document.createElement("canvas"); b.width = w; b.height = h; b.getContext("2d").drawImage(tmp, 0, 0); }
       frames.push(b);
       say("Lecture de la vidéo : " + Math.round(100 * (j + 1) / F) + " %");
     }
-  } catch (e) { fail(); return; }
-  URL.revokeObjectURL(url);
+  } catch (e) { fail("images"); return; }
+  end();
   if (my !== vidJob) return;
   if (cam) stopCam(true);
   dropVideo();
@@ -1861,7 +1873,6 @@ const EN = {
   "enregistrer la vidéo au format vertical 9:16": "record the video in vertical 9:16 format",
   "Image et sélection. Glisser pour sélectionner la zone à jouer.": "Image and selection. Drag to select the area to play.",
   "Cette image n'a pas pu être lue. Essaie un JPEG ou un PNG.": "This image could not be read. Try a JPEG or a PNG.",
-  "Cette vidéo n'a pas pu être lue. Essaie un MP4 ou un MOV.": "This video could not be read. Try an MP4 or a MOV.",
   "Vidéo longue : seules ses 60 premières secondes sont gardées.": "Long video: only its first 60 seconds are kept.",
   "Cette sélection ne produit aucun son : augmente la largeur.": "This selection makes no sound: increase the width.",
   "Le calcul n'a pas abouti. Change un réglage pour le relancer.": "The computation failed. Change a setting to start it again.",
@@ -1896,7 +1907,7 @@ const EN_PAT = [
   [/^La vidéo n'a pas pu être calculée ici \((.*)\)\. Appuie de nouveau sur le bouton : elle sera filmée en temps réel\.$/, "The video could not be computed here ($1). Press the button again: it will be recorded in real time."],
   [/ · légende copiée$/, " · caption copied"],
   [/^vidéo (?=[▓░])/, "video "], [/ · garde la page$/, " · keep the page"],
-  [/^Lecture de la vidéo : (\d+) %$/, "Reading the video: $1 %"], [/^vidéo · /, "video · "],
+  [/^Lecture de la vidéo : (\d+) %$/, "Reading the video: $1 %"], [/^Cette vidéo n'a pas pu être lue \((.+)\)\. Essaie un MP4 ou un MOV\.$/, "This video could not be read ($1). Try an MP4 or a MOV."], [/^vidéo · /, "video · "],
   [/^caméra arrière · /, "back camera · "], [/^caméra avant · /, "front camera · "], [/^calcul /, "computing "], [/ · aperçu$/, " · preview"], [/ img\/s/, " fps"]
 ];
 let LANG = "fr";

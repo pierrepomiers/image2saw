@@ -209,7 +209,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · beaf24e · 2026-12-12 18:34</p>
+<p class="ver">B · 2333758 · 2026-12-12 19:25</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -274,7 +274,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>save, open, defaults</dt><dd><b>save [ settings ]</b> stores only the values of the settings (path included) in a .json file, to reuse on any image. <b>save [ project ]</b> stores everything needed to get exactly the same sound and image back: the settings, the image itself (embedded in the file, 1024 points at most on the long side) and the position of the selection frame. <b>[ open ]</b> reads either one: a settings file keeps the current image, a project also restores its image and frame. <b>[ defaults ]</b> returns to the starting values.</dd>
     <dt>formats</dt><dd>The column just to the right of the picture, in the blurred part. At the top, what your finger sets: <b>crop</b>, the overall crop (the screen then shows the whole picture, the outside darkened, so you can widen it), or <b>zone</b>, the processed zone that makes the sound (the screen then shows the crop alone, enlarged; the zone stays inside it). Below, the format of what you set: <b>free</b>, <b>1:1</b>, <b>4:5</b>, <b>9:16</b>, Instagram's native formats; the chosen one is white. The crop and the zone each have their own; a format brings the frame to it and keeps it when you drag or move it. They also hold for the next picture or video you load. Moving the crop does not restart the computing, unless it pushes the zone. Exported videos follow the mode: in <b>crop</b>, [ ● ] and [ REEL ] show the whole crop, sharp, with the processed zone set in its place, like a picture in the picture, and the first tap on [ REEL ] sets the crop to 9:16; in <b>zone</b>, they show the processed zone alone, and the first tap on [ REEL ] sets the zone to 9:16.</dd>
 <dt>mixer</dt><dd>Output section. A slider between two sounds: on the left, <b>crop</b>, the video's own sound alone; on the right, <b>zone</b>, the sound of the zone's pixels alone; in between, a crossfade. The video's sound is brought to the same perceived level as the sound of the pixels. It is stretched with the video over the length of the loop: sped up, it rises; slowed down, it falls, like a tape. It comes in raw, without death, equalizer or tape; only the guard against saturation applies. You hear it while listening, and in the .wav and the exported videos. Changing it does not restart the computing. Greyed out without a video, or when its sound could not be read: tap the line to see why. The percentages beside <b>crop</b> and <b>zone</b> show the share of each. Double-tap the name: all zone.</dd>
-<dt>ping-pong</dt><dd>Output section, for a video that does not come back to its start (filmed with a phone, say). <b>source</b>: before the computation, the video plays forward then backward; everything follows (the preview, the sound of the pixels, the exports, degenerate) and the loop lasts twice the time set (twice the bars). <b>export</b>: the loop is computed as usual, and the exports (wav, [ ● ], REEL) add the same loop backward right after it, the head moving back too; playback does the same. With degenerate, each loop of the chain video goes forward then back. <b>no</b>: as before.</dd>
+<dt>ping-pong</dt><dd>Output section, for a video that does not come back to its start (filmed with a phone, say). <b>source</b>: before the computation, the video plays forward then backward; everything follows (the preview, the sound of the pixels, the exports, degenerate) and the loop lasts twice the time set (twice the bars). <b>export</b>: the loop is computed as usual, and the exports (wav, [ ● ], REEL) add the same loop backward right after it, the head moving back too; playback does the same. With degenerate, the whole chain plays backward to its first image: the video loops on itself. <b>no</b>: as before.</dd>
 <dt>ping-pong sound</dt><dd>Does the sound go back too? <b>yes</b>: in source, the original sound of the video (crop sound) plays forward then backward; in export, the loop sound plays backward on the way back. <b>no</b>: the sound keeps its direction: in source, the crop sound stays stretched in one go over the whole loop; in export, the loop sound plays forward again.</dd>
 <dt>degenerate</dt><dd>Output section. [ start ] plays a full loop, then feeds its result back as the source of the next loop, again and again: the picture and the sound wear away together. What goes back depends on the mode, like the export: in <b>crop</b>, the whole crop with the zone inset (the zone eats into the picture, in place); in <b>zone</b>, the zone alone, which becomes the whole picture. The sound of each loop becomes the <b>crop</b> sound of the next: <b>mixer</b> decides how much of it remains. The page stops by itself when three loops in a row barely differ, in picture or in sound, or at the latest after <b>max passes</b> (2 to 30, 8 by default). You get one video that chains every loop, from the original to the last: [ ENR ] on a phone, a download elsewhere. Then the page returns to your starting source. <b>reveal</b> chooses how each new loop appears in that video, over the previous one: <b>cut</b>, all at once; <b>head</b>, the cells already played by the head switch to the new loop; <b>soft head</b> (default), the head leaves brush strokes that reveal it bit by bit; <b>fade</b>, the whole picture glides from the old to the new. The sound follows: with fade it glides too; with head, the head plays the cell it has just revealed, so already the new loop. Only the video changes: the loops themselves are computed the same way. [ stop ] cancels. It takes time: about one loop's length or more per pass; keep the page visible.</dd>
 <dt>caption</dt><dd>The text that goes with the <b>[ REEL ]</b> video on Instagram: a few words, the account mention and five hashtags (Instagram accepts no more per post). Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ SHARE ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. You can rewrite it: it is kept on this device. If you change a setting or the selection before sharing, the button goes back to <b>[ REEL ]</b> so you can make the video again. <b>[ original ]</b> restores the starting text. Left empty, nothing is copied.</dd>
@@ -293,7 +293,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · beaf24e</p>
+  <p class="ver">version B · 2333758</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -356,7 +356,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>sauver, ouvrir, défauts</dt><dd><b>sauver [ réglages ]</b> enregistre seulement les valeurs des réglages (parcours compris) dans un fichier .json, à réutiliser sur n'importe quelle image. <b>sauver [ projet ]</b> enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection. <b>[ ouvrir ]</b> relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. <b>[ défauts ]</b> revient aux valeurs de départ.</dd>
     <dt>formats</dt><dd>La colonne juste à droite de l'image, dans la partie floue. En haut, ce qu'on règle au doigt : <b>crop</b>, le recadrage général (l'écran montre alors toute l'image, le hors-recadrage assombri, pour pouvoir l'élargir), ou <b>zone</b>, la zone traitée qui fait le son (l'écran montre alors le recadrage seul, agrandi ; la zone reste dedans). Dessous, le format de ce qu'on règle : <b>libre</b>, <b>1:1</b>, <b>4:5</b>, <b>9:16</b>, les formats natifs d'Instagram ; le choisi est en blanc. Le recadrage et la zone ont chacun le leur ; un format ramène le cadre à ce format et il le garde quand tu le tires ou le déplaces. Ils valent aussi pour la prochaine image ou vidéo chargée. Bouger le recadrage ne relance pas le calcul, sauf s'il pousse la zone. Les vidéos exportées suivent le mode : en <b>crop</b>, [ ● ] et [ REEL ] montrent tout le recadrage, net, avec la zone traitée posée à sa place, comme une image dans l'image, et le premier appui sur [ REEL ] met le recadrage en 9:16 ; en <b>zone</b>, ils montrent la zone traitée seule, et le premier appui sur [ REEL ] met la zone en 9:16.</dd>
 <dt>mixer</dt><dd>Section output. Un curseur entre deux sons : à gauche, <b>crop</b>, le son d'origine de la vidéo seul ; à droite, <b>zone</b>, le son des pixels de la zone seul ; entre les deux, un fondu enchaîné. Le son d'origine est mis au même niveau perçu que le son des pixels. Il est étiré avec la vidéo sur la durée de la boucle : accéléré, il monte ; ralenti, il descend, comme une bande. Il arrive brut, sans death, sans égaliseur ni cassette ; seul le garde-fou qui évite la saturation s'applique. Il s'entend à l'écoute et dans le .wav et les vidéos exportées. Le régler ne relance pas le calcul. Grisé sans vidéo, ou si son son n'a pas pu être lu : touche la ligne pour savoir pourquoi. Les pourcentages à côté de <b>crop</b> et <b>zone</b> montrent la part de chacun. Double-toucher le nom : tout zone.</dd>
-<dt>ping-pong</dt><dd>Section output, pour une vidéo qui ne revient pas à son début (filmée au téléphone, par exemple). <b>source</b> : avant le calcul, la vidéo va à l'endroit puis à l'envers ; tout suit (l'aperçu, le son des pixels, les exports, dégénérer) et la boucle dure deux fois le temps réglé (deux fois les mesures). <b>export</b> : la boucle est calculée comme d'habitude, et les exports (wav, [ ● ], REEL) y collent la même boucle à l'envers, la tête reculant aussi ; l'écoute fait de même. Avec dégénérer, chaque tour de la vidéo de la chaîne fait l'aller puis le retour. <b>non</b> : comme avant.</dd>
+<dt>ping-pong</dt><dd>Section output, pour une vidéo qui ne revient pas à son début (filmée au téléphone, par exemple). <b>source</b> : avant le calcul, la vidéo va à l'endroit puis à l'envers ; tout suit (l'aperçu, le son des pixels, les exports, dégénérer) et la boucle dure deux fois le temps réglé (deux fois les mesures). <b>export</b> : la boucle est calculée comme d'habitude, et les exports (wav, [ ● ], REEL) y collent la même boucle à l'envers, la tête reculant aussi ; l'écoute fait de même. Avec dégénérer, toute la chaîne revient à l'envers jusqu'à sa première image : la vidéo boucle sur elle-même. <b>non</b> : comme avant.</dd>
 <dt>ping-pong son</dt><dd>Le son revient-il aussi ? <b>oui</b> : en source, le son d'origine de la vidéo (son crop) va à l'endroit puis à l'envers ; en export, le son de la boucle est rejoué à l'envers au retour. <b>non</b> : le son garde son sens : en source, le son crop reste étiré d'un trait sur toute la boucle ; en export, le son de la boucle est rejoué à l'endroit.</dd>
 <dt>dégénérer</dt><dd>Section output. [ lancer ] joue une boucle entière, puis en fait la source de la boucle suivante, encore et encore : l'image et le son s'usent ensemble. Ce qui repasse suit le mode, comme l'export : en <b>crop</b>, tout le recadrage avec la zone incrustée (la zone ronge l'image, à sa place) ; en <b>zone</b>, la zone seule, qui devient l'image entière. Le son de chaque boucle devient le son <b>crop</b> de la suivante : <b>mixer</b> décide combien il en reste. La page s'arrête seule quand trois boucles de suite ne diffèrent presque plus, à l'image ou au son, ou au plus tard après <b>tours max</b> (2 à 30, 8 par défaut). Tu obtiens une seule vidéo qui enchaîne toutes les boucles, de l'original à la dernière : [ ENR ] sur téléphone, un téléchargement ailleurs. Ensuite la page revient à ta source de départ. <b>révéler</b> choisit comment chaque nouvelle boucle apparaît dans cette vidéo, par-dessus la précédente : <b>net</b>, d'un coup ; <b>tête</b>, les cases déjà jouées par la tête passent à la nouvelle boucle ; <b>tête douce</b> (par défaut), la tête laisse des touches de pinceau qui la dévoilent peu à peu ; <b>fondu</b>, toute l'image glisse de l'ancienne à la nouvelle. Le son suit : en fondu, il glisse aussi ; avec la tête, elle joue la case qu'elle vient de révéler, donc déjà la nouvelle boucle. Seule la vidéo change : les boucles elles-mêmes sont calculées pareil. [ stop ] annule. C'est long : environ la durée d'une boucle ou plus par tour ; garde la page affichée.</dd>
 <dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ REEL ]</b> sur Instagram : quelques mots, la mention du compte et cinq hashtags (Instagram n'en accepte pas plus par publication). Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ SHARE ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Tu peux la réécrire : elle est gardée sur cet appareil. Si tu changes un réglage ou la sélection avant de partager, le bouton redevient <b>[ REEL ]</b> pour refaire la vidéo. <b>[ d'origine ]</b> remet le texte de départ. Vide, rien n'est copié.</dd>
@@ -375,7 +375,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · beaf24e</p>
+  <p class="ver">version B · 2333758</p>
   </div>
 </article>
 <main>
@@ -2078,7 +2078,7 @@ const EN_PAT = [
   [/^Prête : \[ ENR \] puis « Enregistrer la vidéo »\. Dégénération : /, "Ready: [ ENR ] then « Save Video ». Degeneration: "], [/ · dégénération : /, " · degeneration: "], [/^Dégénération : tour (\d+) \/ (\d+)/, "Degeneration: pass $1 / $2"],
   [/ · écart image (\d+) % · son (\d+) %/, " · image change $1 % · sound change $2 %"], [/(\d+) tours \(/, "$1 passes ("], [/l'image ne change plus\)/, "the image no longer changes)"], [/le son ne change plus\)/, "the sound no longer changes)"], [/tours max atteint\)/, "max passes reached)"],
   [/^La dégénération n'a pas abouti \((.+)\)\.$/, "The degeneration did not finish ($1)."],
-  [/^vidéo (?=[▓░])/, "video "], [/^tour (\d+)\/(\d+) (?=[▓░])/, "pass $1/$2 "], [/ · garde la page$/, " · keep the page"],
+  [/^vidéo (?=[▓░])/, "video "], [/^tour (\d+)\/(\d+) (?=[▓░])/, "pass $1/$2 "], [/^retour (?=[▓░])/, "back "], [/ · garde la page$/, " · keep the page"],
   [/^Lecture de la vidéo : (\d+) %$/, "Reading the video: $1 %"], [/^Le son de cette vidéo n'a pas pu être lu \((.+)\)\.$/, "The sound of this video could not be read ($1)."], [/^Cette vidéo n'a pas pu être lue \((.+)\)\. Essaie un MP4 ou un MOV\.$/, "This video could not be read ($1). Try an MP4 or a MOV."], [/^vidéo · /, "video · "],
   [/^caméra arrière · /, "back camera · "], [/^caméra avant · /, "front camera · "], [/^calcul /, "computing "], [/ · aperçu$/, " · preview"], [/ img\/s/, " fps"]
 ];
@@ -2198,7 +2198,7 @@ let runAt = 0;        /* heure de départ du calcul du son en cours ; 0 quand ri
    Un calcul de moins d'une demi-seconde ne l'affiche pas : elle ne ferait que clignoter. La vidéo, elle, a sa propre
    barre, en grand sous l'image, là où l'on regarde pendant l'export. */
 function paintLine() {
-  if (filmProg >= 0) { const k = Math.round(filmProg * 12); say((rec && rec.degen ? "tour " + rec.pass + "/" + rec.max + " " : "vidéo ") + "▓".repeat(k) + "░".repeat(12 - k) + " " + String(Math.round(filmProg * 100)).padStart(3) + " % · garde la page"); }
+  if (filmProg >= 0) { const k = Math.round(filmProg * 12); say((rec && rec.degen ? (rec.pass === "↺" ? "retour " : "tour " + rec.pass + "/" + rec.max + " ") : "vidéo ") + "▓".repeat(k) + "░".repeat(12 - k) + " " + String(Math.round(filmProg * 100)).padStart(3) + " % · garde la page"); }
   const slow = busy && runAt > 0 && performance.now() - runAt >= 500, pc = String(Math.round(prog * 100)), bar = n => { const k = Math.round(prog * n); return "▓".repeat(k) + "░".repeat(n - k); };
   const heard = R && R.preview && R.gw === gw && R.gh === gh;
   const el = $("line"); el.textContent = tr(slow ? "calcul " + bar(20) + " " + pc.padStart(3) + " %" + (heard ? " · aperçu" : "") : statTxt); el.classList.toggle("busy", slow);
@@ -3373,7 +3373,7 @@ async function degenRun(me) {
   let err = null, avcC = null; const vs = [];
   const venc = new VideoEncoder({ error: e => { err = e; }, output: (c, m) => { const d = new Uint8Array(c.byteLength); c.copyTo(d); vs.push({ data: d, key: c.type === "key", t: c.timestamp }); const ds = m && m.decoderConfig && m.decoderConfig.description; if (ds && !avcC) avcC = new Uint8Array(ds instanceof ArrayBuffer ? ds : ds.buffer.slice(ds.byteOffset, ds.byteOffset + ds.byteLength)); } });
   venc.configure(cfg.vc);
-  const auL = [], auR = [], passes = []; let fi = 0, prev = null, stopWhy = "", calmI = 0, calmS = 0, pureL = null, pureR = null;
+  const auL = [], auR = [], passes = []; let fi = 0, prev = null, stopWhy = "", calmI = 0, calmS = 0, pureL = null, pureR = null; const keep = [];
   try {
     for (let p = 0; p < maxP; p++) {
       if (!(await degenReady(me))) { try { venc.close(); } catch (e) {} return true; }
@@ -3397,32 +3397,21 @@ async function degenRun(me) {
         if (rv) degenReveal(rv, i, nfT, old[Math.min(old.length - 1, Math.floor(i * old.length / nfT))], ccan, bcan, ncan, mk, hm);
         const f = new VideoFrame(rv ? bcan : ccan, { timestamp: Math.round(fi * 1e6 / fps), duration: Math.round(1e6 / fps) });
         venc.encode(f, { keyFrame: i % fps === 0 }); f.close(); fi++;
+        if (ppE) keep.push(new Promise(r => (rv ? bcan : ccan).toBlob(r, "image/jpeg", 0.92)));   /* pour le retour de la chaîne */
         if (i === 0 || Math.floor(i * K / nfT) !== Math.floor((i - 1) * K / nfT)) { const c = document.createElement("canvas"); c.width = fw; c.height = fh; c.getContext("2d").drawImage(ccan, 0, 0, fw, fh); next.push(c); }   /* au plus VID_FRAMES images gardées pour la source suivante */
         if (i % 8 === 0) { if (xlay) tc.drawImage(fcan, xlay.rx, xlay.ry, xlay.rw, xlay.rh, 0, 0, 24, 24); else tc.drawImage(ccan, 0, 0, 24, 24);   /* l'écart se mesure dans la zone : le reste du recadrage ne change pas */ const d = tc.getImageData(0, 0, 24, 24).data, g = new Uint8Array(576); for (let q = 0; q < 576; q++) g[q] = (d[4 * q] + d[4 * q + 1] + d[4 * q + 2]) / 3; thumbs.push(g); }
         while (venc.encodeQueueSize > 2 && !err) await sleepMs(2);
-        if (i % 4 === 0) { me.pass = p + 1; me.max = maxP; filmProg = Math.min(0.97, (p + (ppE ? 0.5 : 1) * (i + 1) / nfT) / maxP); paintLine(); await sleepMs(0); }
+        if (i % 4 === 0) { me.pass = p + 1; me.max = maxP; filmProg = Math.min(0.97, (ppE ? 0.8 : 1) * (p + (i + 1) / nfT) / maxP); paintLine(); await sleepMs(0); }
       }
-      /* Ping-pong export : chaque tour de la chaîne revient à l'envers, le nouveau résultat seul (révéler s'est achevé à
-         l'aller). Le retour finit sur la première image du tour, celle d'où part le tour suivant : la chaîne reste continue.
-         Ces images ne servent qu'à la vidéo ; le tour suivant part de l'aller. */
-      for (let i = 0; ppE && i < nfT; i++) {
-        if (err) throw err; if (me.cancelled) { degenFree(next); try { venc.close(); } catch (e) {} return true; }
-        filmFrame((nfT - 1 - i) / nfT, false, 0);
-        cc.drawImage(outCan(), 0, 0, W, H);
-        const f = new VideoFrame(ccan, { timestamp: Math.round(fi * 1e6 / fps), duration: Math.round(1e6 / fps) });
-        venc.encode(f, { keyFrame: i % fps === 0 }); f.close(); fi++;
-        while (venc.encodeQueueSize > 2 && !err) await sleepMs(2);
-        if (i % 4 === 0) { filmProg = Math.min(0.97, (p + 0.5 + 0.5 * (i + 1) / nfT) / maxP); paintLine(); await sleepMs(0); }
-      }
-      passes.push(ppE ? { nfT: 2 * nfT, tick, total: 2 * total } : { nfT, tick, total });
+      passes.push({ nfT, tick, total });
       /* Le son suit l'image : avec « fondu », il glisse lui aussi du tour d'avant au nouveau ; avec « tête », la tête
          joue la case qu'elle vient de révéler, donc déjà le nouveau tour. Le tour suivant et la mesure de l'écart
          partent du son pur. */
       if (rv === "fondu" && pureL) {
         const xL = new Float32Array(n0), xR = new Float32Array(n0);
         for (let j = 0; j < n0; j++) { const g = j / n0 * Math.PI / 2, a = Math.cos(g), b = Math.sin(g), oL = j < pureL.length ? pureL[j] : 0, oR = j < pureR.length ? pureR[j] : 0; xL[j] = a * oL + b * au.L[j]; xR[j] = a * oR + b * au.R[j]; }
-        const x = ppAudio({ L: xL, R: xR }); auL.push(x.L); auR.push(x.R);
-      } else { const x = ppAudio(au); auL.push(x.L); auR.push(x.R); }   /* ping-pong export : le son du tour, puis son retour */
+        auL.push(xL); auR.push(xR);
+      } else { auL.push(au.L); auR.push(au.R); }
       pureL = au.L; pureR = au.R;
       /* Écart avec le tour précédent : à l'image (pixels moyens, en vignettes) et au son (part d'énergie qui change). */
       let dImg = 1, dSnd = 1;
@@ -3446,6 +3435,17 @@ async function degenRun(me) {
       vid = nv; src.width = fw; src.height = fh; src.getContext("2d").drawImage(next[0], 0, 0); fitFrame(); $("row_motion").hidden = false;
       origChanged(); changed(false);
     }
+    /* Ping-pong export : toute la chaîne revient à l'envers, du dernier tour jusqu'à la toute première image, pour que la
+       vidéo boucle sur elle-même. Les images de l'aller ont été gardées en JPEG au fil des tours. */
+    for (let j = keep.length - 1, c = 0; j >= 0; j--, c++) {
+      if (err) throw err; if (me.cancelled) { try { venc.close(); } catch (e) {} return true; }
+      const bl = await keep[j]; keep[j] = null; if (!bl) throw new Error("image du retour perdue");
+      const bm = await createImageBitmap(bl); cc.drawImage(bm, 0, 0, W, H); if (bm.close) bm.close();
+      const f = new VideoFrame(ccan, { timestamp: Math.round(fi * 1e6 / fps), duration: Math.round(1e6 / fps) });
+      venc.encode(f, { keyFrame: c % fps === 0 }); f.close(); fi++;
+      while (venc.encodeQueueSize > 2 && !err) await sleepMs(2);
+      if (c % 4 === 0) { me.pass = "↺"; filmProg = Math.min(0.97, 0.8 + 0.17 * (c + 1) / keep.length); paintLine(); await sleepMs(0); }
+    }
     await venc.flush(); venc.close(); for (const c of [ccan, bcan, ncan, mk, hm]) c.width = c.height = 0; if (err) throw err;
   } catch (e) { try { venc.close(); } catch (e2) {} return "image : " + String(e && e.message || e).slice(0, 80); }
   if (me.cancelled) return true;
@@ -3453,11 +3453,13 @@ async function degenRun(me) {
   /* Le son : les tours bout à bout. */
   const N = auL.reduce((s, x) => s + x.length, 0), L = new Float32Array(N), Rr = new Float32Array(N);
   for (let q = 0, o = 0; q < auL.length; q++) { L.set(auL[q], o); Rr.set(auR[q], o); o += auL[q].length; }
-  const au = { L, R: Rr };
+  const au = ppE ? ppAudio({ L, R: Rr }) : { L, R: Rr };   /* ping-pong export : la chaîne, puis son retour (ou rejouée à l'endroit) */
   let a = cfg.ac ? await filmAac(au, cfg.ac).catch(() => null) : null;
-  if (!a) { const pcm = new Int16Array(2 * N), q = x => Math.round(32767 * (x > 1 ? 1 : x < -1 ? -1 : x)); for (let j = 0; j < N; j++) { pcm[2 * j] = q(L[j]); pcm[2 * j + 1] = q(Rr[j]); } a = { sr: SR, ch: 2, len: N, pcm: new Uint8Array(pcm.buffer) }; }
-  const samples = []; let v = 0;
-  for (const ps of passes) for (let k = 0; k < ps.nfT; k++, v++) samples.push({ data: vs[v].data, key: vs[v].key, dur: k < ps.nfT - 1 ? ps.tick : Math.max(1, ps.total - (ps.nfT - 1) * ps.tick) });
+  if (!a) { const N = au.L.length, L = au.L, Rr = au.R, pcm = new Int16Array(2 * N), q = x => Math.round(32767 * (x > 1 ? 1 : x < -1 ? -1 : x)); for (let j = 0; j < N; j++) { pcm[2 * j] = q(L[j]); pcm[2 * j + 1] = q(Rr[j]); } a = { sr: SR, ch: 2, len: N, pcm: new Uint8Array(pcm.buffer) }; }
+  const durs = []; for (const ps of passes) for (let k = 0; k < ps.nfT; k++) durs.push(k < ps.nfT - 1 ? ps.tick : Math.max(1, ps.total - (ps.nfT - 1) * ps.tick));
+  if (ppE) for (let k = durs.length - 1; k >= 0; k--) durs.push(durs[k]);   /* le retour : les mêmes durées, à rebours */
+  if (vs.length !== durs.length) return "images manquantes (" + vs.length + " / " + durs.length + ")";
+  const samples = vs.map((x, k) => ({ data: x.data, key: x.key, dur: durs[k] }));
   const bytes = mp4Build({ w: W, h: H, ts: TS, avcC, samples }, a);
   const name = baseName() + "_degen" + passes.length + (a.pcm ? ".mov" : ".mp4"), type = a.pcm ? "video/quicktime" : "video/mp4";
   rec = null; setPlayUI(); setDegenUI(); filmProg = -1; paintLine();

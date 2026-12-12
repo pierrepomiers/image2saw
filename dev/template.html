@@ -2573,7 +2573,12 @@ async function decodeVideoAudio(file, dur) {
   const late = (pr, ms) => Promise.race([pr, new Promise((ok, no) => setTimeout(() => no(new Error("délai")), ms))]);
   let buf = null, why = "";
   const aac = decodeVideoAudio.skipAac ? { why: "essai" } : aacFromMp4(new Uint8Array(ab));
-  if (aac.adts) try { buf = await late(dec(aac.adts.buffer), 15000); } catch (e) { why = "son AAC illisible (" + String(e && e.message || e).slice(0, 40) + ")"; }
+  if (aac.pcm) {
+    /* Son non compressé, déjà lu : ramené à la fréquence de la page. */
+    const p = aac.pcm, n = Math.max(1, Math.round(p.L.length * SR / p.sr)), k = p.L.length / n, L = new Float32Array(n), Rr = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = i * k, j = Math.floor(x), f = x - j, j1 = Math.min(p.L.length - 1, j + 1); L[i] = p.L[j] + (p.L[j1] - p.L[j]) * f; Rr[i] = p.R[j] + (p.R[j1] - p.R[j]) * f; }
+    buf = { length: n, numberOfChannels: 2, getChannelData: c => c ? Rr : L };
+  } else if (aac.adts) try { buf = await late(dec(aac.adts.buffer), 15000); } catch (e) { why = "son AAC illisible (" + String(e && e.message || e).slice(0, 40) + ")"; }
   else why = aac.why;
   if (!buf && !decodeVideoAudio.skipDirect) try { buf = await late(dec(ab), 15000); } catch (e) { why = why || "lecture impossible"; }
   if (!buf) return { why };
@@ -2600,7 +2605,9 @@ function aacFromMp4(b) {
     const minf = find(md, "minf"), stbl = minf && find(kids(minf.s, minf.e), "stbl"); if (!stbl) continue;
     const st = kids(stbl.s, stbl.e), stsd = find(st, "stsd"), stsz = find(st, "stsz"), stsc = find(st, "stsc"), stco = find(st, "stco") || find(st, "co64");
     if (!stsd || !stsz || !stsc || !stco) continue;
-    if (typ(stsd.s + 12) !== "mp4a") { other = typ(stsd.s + 12).trim(); continue; }   /* son spatial (apac) ou autre : on cherche une autre piste son */
+    const fmt = typ(stsd.s + 12);
+    if (PCM_FMTS.includes(fmt)) { const r = pcmFromTrack(b, stsd.s + 8, fmt, stsz, stsc, stco, u32, typ); if (r.pcm) return r; other = r.why; continue; }
+    if (fmt !== "mp4a") { other = fmt.trim(); continue; }   /* son spatial (apac) ou autre : on cherche une autre piste son */
     /* esds, parfois rangé plus loin (boîte « wave » des .mov) : on le cherche dans la description. */
     let es = -1; for (let o = stsd.s; o + 4 < stsd.e; o++) if (b[o] === 0x65 && typ(o) === "esds") { es = o + 8; break; }
     if (es < 0) return { why: "son sans réglages" };
@@ -2626,6 +2633,48 @@ function aacFromMp4(b) {
     return { adts: out.subarray(0, w).slice() };
   }
   return { why: other ? "son " + other + " non pris en charge" : "vidéo sans son" };
+}
+/* Son non compressé d'un .mov (enregistrements d'écran, certaines applis) : on lit les échantillons nous-mêmes.
+   e0 : début de la description du son dans stsd. Formats QuickTime : sowt (16 bits, petit-boutiste), twos (16 ou
+   8 bits, gros-boutiste), raw (8 bits non signés), in24, in32, fl32, fl64, et lpcm (décrit par ses drapeaux). */
+const PCM_FMTS = ["sowt", "twos", "raw ", "in24", "in32", "fl32", "fl64", "lpcm"];
+function pcmFromTrack(b, e0, fmt, stsz, stsc, stco, u32, typ) {
+  const u16 = o => (b[o] << 8) | b[o + 1], ver = u16(e0 + 16), dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  let ch, bits, sr, flt = false, big = true, sgn = true;
+  if (ver === 2) {
+    sr = dv.getFloat64(e0 + 40); ch = u32(e0 + 48); bits = u32(e0 + 56); const fl = u32(e0 + 60);
+    if (fmt === "lpcm") { flt = !!(fl & 1); big = !!(fl & 2); sgn = !!(fl & 4); }
+  } else { ch = u16(e0 + 24); bits = u16(e0 + 26); sr = u32(e0 + 32) / 65536; }
+  if (fmt === "sowt") { big = false; bits = 16; } else if (fmt === "twos") { bits = bits === 8 ? 8 : 16; }
+  else if (fmt === "raw ") { bits = 8; sgn = false; } else if (fmt === "in24") bits = 24; else if (fmt === "in32") bits = 32;
+  else if (fmt === "fl32") { bits = 32; flt = true; } else if (fmt === "fl64") { bits = 64; flt = true; }
+  /* Un .mov peut dire que ses entiers sont petit-boutistes (boîte « enda » dans la description). */
+  if (fmt !== "sowt" && fmt !== "lpcm") for (let o = e0; o + 10 < stsz.s && o < e0 + 200; o++) if (b[o] === 0x65 && typ(o) === "enda") { big = u16(o + 4) === 0; break; }
+  if (!(ch >= 1 && ch <= 8) || ![8, 16, 24, 32, 64].includes(bits) || !(sr >= 4000 && sr <= 192000)) return { why: "son " + fmt.trim() + " inhabituel" };
+  const fb = ch * bits / 8, fixed = u32(stsz.s + 4), cnt = u32(stsz.s + 8);
+  const nco = u32(stco.s + 4), co64 = stco.ty === "co64", off = i => co64 ? u32(stco.s + 8 + 8 * i) * 4294967296 + u32(stco.s + 12 + 8 * i) : u32(stco.s + 8 + 4 * i);
+  const nsc = u32(stsc.s + 4), sc = j => [u32(stsc.s + 8 + 12 * j), u32(stsc.s + 12 + 12 * j)];
+  /* Dans ces pistes, un « échantillon » est en général une trame (tous les canaux d'un instant). */
+  const per1 = fixed > 1 && fixed !== fb ? fixed / fb : 1;
+  const chunks = []; let frames = 0, si = 0;
+  for (let c = 0; c < nco && si < cnt; c++) {
+    let per = 0; for (let j = 0; j < nsc; j++) { const [first, spc] = sc(j); if (first - 1 <= c) per = spc; else break; }
+    per = Math.min(per, cnt - si); const nf = Math.round(per * per1); chunks.push([off(c), nf]); frames += nf; si += per;
+  }
+  const L = new Float32Array(frames), R = new Float32Array(frames), bpc = bits / 8;
+  const rd = o => {
+    if (flt) return bits === 32 ? dv.getFloat32(o, !big) : dv.getFloat64(o, !big);
+    if (bits === 8) return sgn ? ((b[o] << 24) >> 24) / 128 : (b[o] - 128) / 128;
+    if (bits === 16) return dv.getInt16(o, !big) / 32768;
+    if (bits === 24) { const v = big ? (b[o] << 16) | (b[o + 1] << 8) | b[o + 2] : (b[o + 2] << 16) | (b[o + 1] << 8) | b[o]; return ((v << 8) >> 8) / 8388608; }
+    return dv.getInt32(o, !big) / 2147483648;
+  };
+  let w = 0;
+  for (const [o0, nf] of chunks) {
+    if (o0 + nf * fb > b.length) return { why: "fichier incomplet" };
+    for (let f = 0; f < nf; f++, w++) { const o = o0 + f * fb; L[w] = rd(o); R[w] = ch > 1 ? rd(o + bpc) : L[w]; }
+  }
+  return { pcm: { L, R, sr } };
 }
 /* Cassette : un étage de plus tout au bout de la sortie, après la mise à niveau. Il n'est branché qu'à la première
    fois où le réglage quitte zéro ; ensuite il reste en place et suit le curseur. */

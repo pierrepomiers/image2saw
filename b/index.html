@@ -85,7 +85,7 @@ canvas{display:block;width:100%;height:min(calc(100vw - 32px),44vh);touch-action
 #play .i-play{font-size:1.25em;line-height:1;font-variant-emoji:text}
 #play[aria-pressed=true] .i-pause{display:inline}
 #video[aria-pressed=true] span,#tall[aria-pressed=true] span{color:#ff2a1f}
-#tall.ready span{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#tall.ready span,#video.ready span{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:no-preference){#video[aria-pressed=true] span,#tall[aria-pressed=true] span{animation:recblink 1s steps(2,start) infinite}}
 @keyframes recblink{to{opacity:.35}}
 button,.filebtn{font:inherit;color:var(--ink);background:none;border:0;border-radius:0;padding:8px 0;min-height:36px;cursor:pointer;white-space:nowrap}
@@ -206,7 +206,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · f0f61c8</p>
+<p class="ver">B · 382e865</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -219,7 +219,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Drag on the image to select the area to play. Drag inside the frame to move it, drag a corner to resize it.</li>
     <li>The four signs in the bottom left corner of the image: [ ▶ ] plays (it becomes [ ▮▮ ] to pause; the space bar does the same), [ .wav ] exports, [ ● ] films, [ REEL ] films in vertical format.</li>
     <li>Change the settings. The sound is recomputed after each change, and a bar shows progress. When a loop takes long to compute, a rough preview plays first and the full-quality loop replaces it.</li>
-    <li>[ .wav ] exports the loop as a 16-bit stereo wav file. [ ● ] records one loop of the moving image with its sound; it turns red while recording, and pressing it again cancels. [ REEL ] makes a vertical 1080 × 1920 video, the full screen of an Instagram Reel or story, in two presses. The first crops the selection to 9:16 (the largest frame that fits inside it, centred) and recomputes the sound; you can then move the selection. The second, once the selection has the right shape, makes the video, which fills the whole frame with no bars. It lasts several turns of the loop, to come close to 30 seconds. In the first, it opens on your original photo, sharp, and the playhead transforms it as it passes, along the path, while in the centre a loudspeaker shows the volume, from a cross to three waves, and stays for the first third of the video as a reminder to turn the sound on; the grid thumbnail therefore shows the subject. Then comes the whole video, as on the page, repeated as many times as needed: an 8 s loop gives 32 s, a 2 s loop gives 30. Only the first turns are computed; the following ones are copies.</li>
+    <li>[ .wav ] exports the loop as a 16-bit stereo wav file. [ ● ] records one loop of the moving image with its sound; it turns red while recording, and pressing it again cancels. On a phone, once the video is ready, it becomes [ save ]: tap it, then choose « Save Video » to put it in your photos. [ REEL ] makes a vertical 1080 × 1920 video, the full screen of an Instagram Reel or story, in two presses. The first crops the selection to 9:16 (the largest frame that fits inside it, centred) and recomputes the sound; you can then move the selection. The second, once the selection has the right shape, makes the video, which fills the whole frame with no bars. It lasts several turns of the loop, to come close to 30 seconds. In the first, it opens on your original photo, sharp, and the playhead transforms it as it passes, along the path, while in the centre a loudspeaker shows the volume, from a cross to three waves, and stays for the first third of the video as a reminder to turn the sound on; the grid thumbnail therefore shows the subject. Then comes the whole video, as on the page, repeated as many times as needed: an 8 s loop gives 32 s, a 2 s loop gives 30. Only the first turns are computed; the following ones are copies.</li>
   </ol>
   <h2>what the image does</h2>
   <dl>
@@ -287,7 +287,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · f0f61c8</p>
+  <p class="ver">version B · 382e865</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -298,7 +298,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Glisse sur l'image pour sélectionner la zone à jouer. Glisse à l'intérieur du cadre pour le déplacer, tire un coin pour le redimensionner.</li>
     <li>Les quatre signes dans le coin bas gauche de l'image : [ ▶ ] lance l'écoute (il devient [ ▮▮ ] pour mettre en pause ; la barre d'espace fait de même), [ .wav ] exporte, [ ● ] filme, [ REEL ] filme au format vertical.</li>
     <li>Change les réglages. Le son est recalculé à chaque changement, et une barre montre l'avancement. Quand le calcul est long, un aperçu est joué d'abord, puis remplacé par le son complet.</li>
-    <li>[ .wav ] exporte la boucle en fichier wav 16 bits stéréo. [ ● ] filme un tour de boucle, l'image qui ondule avec le son ; il passe au rouge pendant l'enregistrement, et un nouvel appui annule. [ REEL ] fait une vidéo verticale de 1080 × 1920, l'écran entier d'un Reel ou d'une story Instagram, en deux appuis. Le premier recadre la sélection en 9:16 (le plus grand cadre qui tient dedans, centré) et recalcule le son ; tu peux alors déplacer la sélection. Le second, une fois la sélection au bon format, fait la vidéo, qui remplit tout le cadre, sans bandes. Elle dure plusieurs tours de boucle, pour approcher 30 secondes. Au premier, elle s'ouvre sur ta photo d'origine, nette, et la tête de lecture la transforme sur son passage, le long du parcours, pendant qu'au centre un haut-parleur montre le volume, d'une croix à trois ondes, et reste affiché le premier tiers de la vidéo pour rappeler de mettre le son ; la vignette de la grille montre donc le sujet. Viennent ensuite la vidéo entière, comme dans la page, répétée autant de fois qu'il faut : une boucle de 8 s donne 32 s, une boucle de 2 s en donne 30. Seuls les premiers tours sont calculés, les suivants sont des copies.</li>
+    <li>[ .wav ] exporte la boucle en fichier wav 16 bits stéréo. [ ● ] filme un tour de boucle, l'image qui ondule avec le son ; il passe au rouge pendant l'enregistrement, et un nouvel appui annule. Sur téléphone, une fois la vidéo prête, il devient [ enregistrer ] : touche-le, puis choisis « Enregistrer la vidéo » pour la ranger dans tes photos. [ REEL ] fait une vidéo verticale de 1080 × 1920, l'écran entier d'un Reel ou d'une story Instagram, en deux appuis. Le premier recadre la sélection en 9:16 (le plus grand cadre qui tient dedans, centré) et recalcule le son ; tu peux alors déplacer la sélection. Le second, une fois la sélection au bon format, fait la vidéo, qui remplit tout le cadre, sans bandes. Elle dure plusieurs tours de boucle, pour approcher 30 secondes. Au premier, elle s'ouvre sur ta photo d'origine, nette, et la tête de lecture la transforme sur son passage, le long du parcours, pendant qu'au centre un haut-parleur montre le volume, d'une croix à trois ondes, et reste affiché le premier tiers de la vidéo pour rappeler de mettre le son ; la vignette de la grille montre donc le sujet. Viennent ensuite la vidéo entière, comme dans la page, répétée autant de fois qu'il faut : une boucle de 8 s donne 32 s, une boucle de 2 s en donne 30. Seuls les premiers tours sont calculés, les suivants sont des copies.</li>
   </ol>
   <h2>ce que fait l'image</h2>
   <dl>
@@ -366,7 +366,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · f0f61c8</p>
+  <p class="ver">version B · 382e865</p>
   </div>
 </article>
 <main>
@@ -1944,6 +1944,8 @@ const EN = {
   "Recadré en 9:16 : rappuie pour la vidéo.": "Cropped to 9:16: press again for the video.",
   "Recadrage mis en 9:16 : rappuie pour la vidéo.": "Crop set to 9:16: press again for the video.",
   "Prête : [ partager ] puis colle la légende.": "Ready: [ share ] then paste the caption.",
+  "Prête : [ enregistrer ] puis « Enregistrer la vidéo ».": "Ready: [ save ] then « Save Video ».",
+  "enregistrer": "save",
   "Légende copiée : colle-la dans ton post.": "Caption copied: paste it into your post.",
   "Partage annulé : la vidéo reste prête.": "Sharing cancelled: video still ready.",
   "Claude refuse d'enregistrer cette vidéo (.mov).\nOuvre la page hors de Claude pour l'exporter.": "Claude will not save this video (.mov).\nOpen the page outside Claude to export it.",
@@ -2094,18 +2096,24 @@ function say(t) { t = t || ""; if (t === say.fr && $("msg").textContent) return;
 /* Cinq hashtags au plus : c'est la limite d'Instagram par publication depuis décembre 2025. */
 const CAP_DEF = "what should I feed it next?\n\npixels to soundscape patterns \\m/\nmade with @image2saw — free, in your browser (link in bio)\n\n#image2saw #experimentalmusic #soundart #noisemusic #generativeart";
 var fitHint = "";   /* consigne affichée après un recadrage, tant que la vidéo n'est pas lancée */
-var shareReady = null, capCopied = false;   /* shareReady : { file, sig, src } quand une vidéo verticale attend d'être partagée */
+var shareReady = null, capCopied = false;   /* shareReady : { file, sig, src, tall } quand une vidéo attend d'être partagée ou enregistrée (tall : celle de [ REEL ]) */
 /* L'état dont dépend la vidéo : tous les réglages (son, rythme, égaliseur, animation) et la sélection. Dès qu'il
    bouge, la vidéo prête ne correspond plus à la page : le bouton redevient [ REEL ] pour la refaire. */
 function shareSig() { return JSON.stringify([P, sel, crop, editMode]); }
 function capText() { const el = $("caption"); return el ? el.value.trim() : ""; }
 function copyCaption() { const t = capText(); if (!t || !navigator.clipboard || !navigator.clipboard.writeText) return false; try { navigator.clipboard.writeText(t).catch(() => {}); return true; } catch (e) { return false; } }
-function shareUI() { const b = $("tall"); if (!b) return; b.firstElementChild.textContent = shareReady ? tr("partager") : "REEL"; b.classList.toggle("ready", !!shareReady); }
+function shareUI() {
+  const b = $("tall"), v = $("video"); if (!b || !v) return;
+  const rt = !!(shareReady && shareReady.tall), rv = !!(shareReady && !shareReady.tall);
+  b.firstElementChild.textContent = rt ? tr("partager") : "REEL"; b.classList.toggle("ready", rt);
+  /* [ ● ] sur téléphone : une fois la vidéo calculée, il devient [ enregistrer ], qui ouvre la feuille de partage (« Enregistrer la vidéo » la range dans Photos). */
+  v.firstElementChild.textContent = rv ? tr("enregistrer") : "\u25CF"; v.classList.toggle("ready", rv);
+}
 function shareDrop() { if (!shareReady) return; shareReady = null; shareUI(); if (/^(Prête|Partage annulé)/.test(say.fr || "")) say(""); }
 function shareCheck() { if (shareReady && (shareReady.src !== src || shareReady.sig !== shareSig())) shareDrop(); }
 function shareNow() {
-  const s = shareReady, ok = copyCaption(); shareReady = null; shareUI();
-  navigator.share({ files: [s.file] }).then(() => { hit("partage"); say(ok ? "Légende copiée : colle-la dans ton post." : ""); })
+  const s = shareReady, ok = s.tall && copyCaption(); shareReady = null; shareUI();
+  navigator.share({ files: [s.file] }).then(() => { hit(s.tall ? "partage" : "partage-video"); say(ok ? "Légende copiée : colle-la dans ton post." : ""); })
     .catch(e => { if (e && e.name === "AbortError") { shareReady = s; shareUI(); say("Partage annulé : la vidéo reste prête."); } else deliver(s.file.name, s.file, null); });
 }
 let filmProg = -1;   /* avancement du calcul de la vidéo, de 0 à 1 ; -1 hors export */
@@ -2818,6 +2826,7 @@ filmConfig(1080, 1080).then(c => { if (!c) filmWhy = "pas de compresseur d'image
 function exportVideo(tall) {
   fitHint = ""; tall = tall === true;
   if (rec) { togglePlay(); return; }
+  shareDrop();   /* une nouvelle vidéo remplace celle qui attendait */
   if (cam) { say("En direct, il n'y a pas de boucle à filmer : fige d'abord l'image avec [ figer ]."); return; }
   if (!R || R.preview || busy || R.gw !== gw || R.gh !== gh) { say("Le calcul complet n'est pas terminé : attends la fin de la barre."); return; }
   if (!wakeAudio()) return;
@@ -3107,7 +3116,14 @@ async function filmOffline(me, base) {
   if (me.tall && !dl && navigator.share && navigator.canShare) {
     /* Téléphone : la vidéo verticale attend sur le bouton [ partager ]. */
     let file = null; try { file = new File([bytes], name, { type }); if (!navigator.canShare({ files: [file] })) file = null; } catch (e) { file = null; }
-    if (file) { shareReady = { file, sig: shareSig(), src }; shareUI(); say("Prête : [ partager ] puis colle la légende."); hit("export-video-9x16"); return true; }
+    if (file) { shareReady = { file, sig: shareSig(), src, tall: true }; shareUI(); say("Prête : [ partager ] puis colle la légende."); hit("export-video-9x16"); return true; }
+  }
+  if (!me.tall && !dl && navigator.share && navigator.canShare && matchMedia("(pointer: coarse)").matches) {
+    /* Téléphone : la vidéo [ ● ] attend sur [ enregistrer ], qui ouvre la feuille de partage (il faut un nouvel
+       appui : le navigateur n'ouvre cette feuille que dans la foulée d'un geste). « Enregistrer la vidéo » la range
+       dans la photothèque. */
+    let file = null; try { file = new File([bytes], name, { type }); if (!navigator.canShare({ files: [file] })) file = null; } catch (e) { file = null; }
+    if (file) { shareReady = { file, sig: shareSig(), src, tall: false }; shareUI(); say("Prête : [ enregistrer ] puis « Enregistrer la vidéo »."); hit("export-video"); return true; }
   }
   if (await deliver(name, new Blob([bytes], { type }), null)) hit(me.tall ? "export-video-9x16" : "export-video");
   if (me.tall && capCopied && /^Export terminé/.test(say.fr)) say(say.fr + " · légende copiée");
@@ -4079,7 +4095,7 @@ $("help").addEventListener("click", () => {
   const open = $("doc").hidden; $("doc").hidden = !open; document.querySelector("main").hidden = open;
   $("help").setAttribute("aria-expanded", String(open)); $("help").textContent = open ? "×" : "?"; window.scrollTo(0, 0);
 });
-$("video").addEventListener("click", () => exportVideo(false));
+$("video").addEventListener("click", () => { shareCheck(); if (shareReady && !shareReady.tall && !rec) { shareNow(); return; } exportVideo(false); });
 /* Vertical 9:16 : deux appuis. Le premier recadre la sélection en 9:16 (le plus grand cadre qui tient dedans, centré)
    et recalcule le son ; on peut alors la déplacer. Le second, une fois la sélection au format, lance la vidéo, qui
    remplit tout le cadre. Sur téléphone, le bouton devient ensuite [ partager ]. */
@@ -4149,7 +4165,7 @@ function resetFrames() {
 paintRatios();
 $("tall").addEventListener("click", () => {
   shareCheck();
-  if (shareReady && !rec) { shareNow(); return; }
+  if (shareReady && shareReady.tall && !rec) { shareNow(); return; }
   if (rec || cam) { exportVideo(true); return; }
   /* Le premier appui met en 9:16 ce qu'on règle : le recadrage en mode crop, la zone en mode zone. */
   if (editMode === "zone" && fitSel(9 / 16)) { P.ratio = "9:16"; paintRatios(); return; }

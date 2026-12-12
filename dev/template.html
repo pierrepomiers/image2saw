@@ -73,6 +73,12 @@ canvas{display:block;width:100%;height:min(calc(100vw - 32px),44vh);touch-action
 .transport button{font:inherit;min-width:44px;height:38px;padding:0 2px;border:0;background:none;color:#fff;text-shadow:var(--halo);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .transport button::before{content:"[ ";color:#cfcfcf} .transport button::after{content:" ]";color:#cfcfcf}
 .transport button:focus-visible{outline:1px solid #fff;outline-offset:-3px}
+/* Colonne des formats de la sélection, à droite de l'image : grisés, le choisi en blanc ; halo sombre comme tout texte posé sur l'image. */
+.ratios{position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:flex-start;z-index:2}
+.ratios button{font:inherit;min-width:44px;height:32px;padding:0 4px;border:0;background:none;color:#8a8a8a;text-shadow:var(--halo);cursor:pointer;white-space:nowrap;text-align:left;-webkit-tap-highlight-color:transparent}
+.ratios button[aria-pressed=true]{color:#fff}
+.ratios button,.ratios button:hover{text-decoration:none}
+.ratios button:focus-visible{outline:1px solid #fff;outline-offset:-3px}
 #play .i-pause,#play[aria-pressed=true] .i-play{display:none}
 #play .i-play{font-size:1.25em;line-height:1;font-variant-emoji:text}
 #play[aria-pressed=true] .i-pause{display:inline}
@@ -208,9 +214,9 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <ol>
     <li>Load an image or a short video with [ load ], film with [ camera ], or pick one of the three examples (manekineko, sunset, damier).</li>
     <li>Drag on the image to select the area to play. Drag inside the frame to move it, drag a corner to resize it.</li>
-    <li>The four signs in the bottom left corner of the image: [ ▶ ] plays (it becomes [ ▮▮ ] to pause; the space bar does the same), [ .wav ] exports, [ ● ] films, [ 9:16 ] films in vertical format.</li>
+    <li>The four signs in the bottom left corner of the image: [ ▶ ] plays (it becomes [ ▮▮ ] to pause; the space bar does the same), [ .wav ] exports, [ ● ] films, [ REEL ] films in vertical format.</li>
     <li>Change the settings. The sound is recomputed after each change, and a bar shows progress. When a loop takes long to compute, a rough preview plays first and the full-quality loop replaces it.</li>
-    <li>[ .wav ] exports the loop as a 16-bit stereo wav file. [ ● ] records one loop of the moving image with its sound; it turns red while recording, and pressing it again cancels. [ 9:16 ] makes a vertical 1080 × 1920 video, the full screen of an Instagram Reel or story, in two presses. The first crops the selection to 9:16 (the largest frame that fits inside it, centred) and recomputes the sound; you can then move the selection. The second, once the selection has the right shape, makes the video, which fills the whole frame with no bars. It lasts several turns of the loop, to come close to 30 seconds. In the first, it opens on your original photo, sharp, and the playhead transforms it as it passes, along the path, while in the centre a loudspeaker shows the volume, from a cross to three waves, and stays for the first third of the video as a reminder to turn the sound on; the grid thumbnail therefore shows the subject. Then comes the whole video, as on the page, repeated as many times as needed: an 8 s loop gives 32 s, a 2 s loop gives 30. Only the first turns are computed; the following ones are copies.</li>
+    <li>[ .wav ] exports the loop as a 16-bit stereo wav file. [ ● ] records one loop of the moving image with its sound; it turns red while recording, and pressing it again cancels. [ REEL ] makes a vertical 1080 × 1920 video, the full screen of an Instagram Reel or story, in two presses. The first crops the selection to 9:16 (the largest frame that fits inside it, centred) and recomputes the sound; you can then move the selection. The second, once the selection has the right shape, makes the video, which fills the whole frame with no bars. It lasts several turns of the loop, to come close to 30 seconds. In the first, it opens on your original photo, sharp, and the playhead transforms it as it passes, along the path, while in the centre a loudspeaker shows the volume, from a cross to three waves, and stays for the first third of the video as a reminder to turn the sound on; the grid thumbnail therefore shows the subject. Then comes the whole video, as on the page, repeated as many times as needed: an 8 s loop gives 32 s, a 2 s loop gives 30. Only the first turns are computed; the following ones are copies.</li>
   </ol>
   <h2>what the image does</h2>
   <dl>
@@ -260,20 +266,22 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>ascii</dt><dd>Redraws the moving picture in coloured characters on a black background: each cell gets, among the 95 keyboard characters, the one whose shape is closest to it (a full one for a bright flat area, / or \ for a slanted edge, _ or " for an edge at the bottom or the top), which draws the outlines, and it takes the colour of the picture there. At 0 the picture stays as it is; above that the slider sets the size of the characters, from very fine (the picture stays readable) to very large (only a few signs remain). Purely visual, and present in the exported video. With <b>vhs</b>, the tape wears the picture already made of characters.</dd>
     <dt>vhs</dt><dd>The picture of a worn video tape, from 0 to 100 %. The colours bleed: red slides to one side, blue to the other, and the gap quivers a little; they bleed more and more up to two thirds of the range. A fine grain crawls over the whole picture: every point turns a little lighter or a little darker, never as far as white or black. Colour noise is added, in horizontal smears of red, blue, green or magenta, with rare and very brief white dashes. This noise rises up to one third of the range and then stops growing; its grain is as fine as a tube television, one scan line out of 576. The last third adds flagging, as with a tired tape: the top of the picture bends sideways and sways gently, a few lines tear away, and streaks and bands of snow cross the warped area; at the very top of the range, streaks reach the middle and the bottom of the picture too. Purely visual: the sound does not change (for that, see <b>cassette</b>). It also goes into the exported video.</dd>
     <dt>save, open, defaults</dt><dd><b>save [ settings ]</b> stores only the values of the settings (path included) in a .json file, to reuse on any image. <b>save [ project ]</b> stores everything needed to get exactly the same sound and image back: the settings, the image itself (embedded in the file, 1024 points at most on the long side) and the position of the selection frame. <b>[ open ]</b> reads either one: a settings file keeps the current image, a project also restores its image and frame. <b>[ defaults ]</b> returns to the starting values.</dd>
-    <dt>frame</dt><dd>What the exported video shows, [ ● ] as well as [ 9:16 ]. <b>zone</b>: the selected zone alone, filling the video (in 9:16, the first tap crops the selection to the vertical format). <b>whole</b>: the whole photo or the whole video, sharp, with the processed zone set in its place, like a picture in the picture; in 9:16, the original picture is cropped vertically around the zone, without touching the selection (if the zone is too wide for a vertical frame, black bars fill in). This choice does not change the sound.</dd>
-<dt>caption</dt><dd>The text that goes with the <b>[ 9:16 ]</b> video on Instagram: a few words, the account mention and five hashtags (Instagram accepts no more per post). Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ share ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. You can rewrite it: it is kept on this device. If you change a setting or the selection before sharing, the button goes back to <b>[ 9:16 ]</b> so you can make the video again. <b>[ original ]</b> restores the starting text. Left empty, nothing is copied.</dd>
+    <dt>formats</dt><dd>The column to the right of the picture (in the blurred margin when there is room): <b>free</b>, <b>1:1</b>, <b>4:5</b>, <b>9:16</b>, Instagram's native formats (square, portrait, vertical). The chosen format is white. It brings the selection to that format, centred on itself, and keeps it when you drag or move it; <b>free</b> lets it take any shape. It also holds for the next picture or video you load. [ REEL ] sets the column to 9:16 when it crops the selection.</dd>
+<dt>video sound</dt><dd>Output section. The loaded video's own sound, added to the sound of the pixels, from 0 to 100 %. It is stretched with the video over the length of the loop: sped up, it rises; slowed down, it falls, like a tape. It comes in raw, without death, equalizer or tape; only the guard against saturation applies. You hear it while listening, and in the .wav and the exported videos. Changing it does not restart the computing. Greyed out without a video, or when the video has no sound.</dd>
+    <dt>frame</dt><dd>Output section. What the exported video shows, [ ● ] as well as [ REEL ]. <b>zone</b>: the selected zone alone, filling the video (in 9:16, the first tap crops the selection to the vertical format). <b>whole</b>: the whole photo or the whole video, sharp, with the processed zone set in its place, like a picture in the picture; in 9:16, the original picture is cropped vertically around the zone, without touching the selection (if the zone is too wide for a vertical frame, black bars fill in). This choice does not change the sound.</dd>
+<dt>caption</dt><dd>The text that goes with the <b>[ REEL ]</b> video on Instagram: a few words, the account mention and five hashtags (Instagram accepts no more per post). Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ share ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. You can rewrite it: it is kept on this device. If you change a setting or the selection before sharing, the button goes back to <b>[ REEL ]</b> so you can make the video again. <b>[ original ]</b> restores the starting text. Left empty, nothing is copied.</dd>
     <dt>language</dt><dd>Shows the page in French (français) or in English. By default it follows the language of the device.</dd>
   </dl>
   <h2>good to know</h2>
   <ul>
     <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
-    <li>The video is built by the page itself, like the .wav: each frame is drawn at its exact moment and at the very size of the video, with the sound already computed. [ ● ] runs at 60 frames per second; [ 9:16 ] at 30, the rate of Reels, because its frames are larger and several turns are computed: on a phone, allow a few times the length of the loop. The [ ● ] file lasts exactly one loop, and its end joins its start with no fade and no silence (the [ 9:16 ] one lasts a whole number of loops, whose sound rises over one second at the start and dies away very quickly at the end, because a Reel is restarted by the player): laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
+    <li>The video is built by the page itself, like the .wav: each frame is drawn at its exact moment and at the very size of the video, with the sound already computed. [ ● ] runs at 60 frames per second; [ REEL ] at 30, the rate of Reels, because its frames are larger and several turns are computed: on a phone, allow a few times the length of the loop. The [ ● ] file lasts exactly one loop, and its end joins its start with no fade and no silence (the [ REEL ] one lasts a whole number of loops, whose sound rises over one second at the start and dies away very quickly at the end, because a Reel is restarted by the player): laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
     <li>The top bar shows the loop length and the size of the selection in pixels. When computing the sound takes more than half a second, a progress bar replaces it for that time.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
     <li>Beyond the edges, the image is mirrored, so the window is never half empty.</li>
     <li>The video is not filmed: it is computed, often faster than the loop lasts. A bar under the image shows the progress; the sound stays silent meanwhile, keep the page visible. The file is a .mp4, or a .mov with uncompressed sound when the browser cannot compress sound (iPhone before iOS 26). Only when the browser cannot compress the picture either is the loop recorded in real time, less smoothly; the page then says so, and why.</li>
-    <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, grid, function, sound, rhythm, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
+    <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, grid, function, sound, rhythm, EQLZR, time, anim, output, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
@@ -286,9 +294,9 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <ol>
     <li>Charge une image ou une vidéo courte avec [ charger ], filme avec [ caméra ], ou choisis un des trois exemples (manekineko, sunset, damier).</li>
     <li>Glisse sur l'image pour sélectionner la zone à jouer. Glisse à l'intérieur du cadre pour le déplacer, tire un coin pour le redimensionner.</li>
-    <li>Les quatre signes dans le coin bas gauche de l'image : [ ▶ ] lance l'écoute (il devient [ ▮▮ ] pour mettre en pause ; la barre d'espace fait de même), [ .wav ] exporte, [ ● ] filme, [ 9:16 ] filme au format vertical.</li>
+    <li>Les quatre signes dans le coin bas gauche de l'image : [ ▶ ] lance l'écoute (il devient [ ▮▮ ] pour mettre en pause ; la barre d'espace fait de même), [ .wav ] exporte, [ ● ] filme, [ REEL ] filme au format vertical.</li>
     <li>Change les réglages. Le son est recalculé à chaque changement, et une barre montre l'avancement. Quand le calcul est long, un aperçu est joué d'abord, puis remplacé par le son complet.</li>
-    <li>[ .wav ] exporte la boucle en fichier wav 16 bits stéréo. [ ● ] filme un tour de boucle, l'image qui ondule avec le son ; il passe au rouge pendant l'enregistrement, et un nouvel appui annule. [ 9:16 ] fait une vidéo verticale de 1080 × 1920, l'écran entier d'un Reel ou d'une story Instagram, en deux appuis. Le premier recadre la sélection en 9:16 (le plus grand cadre qui tient dedans, centré) et recalcule le son ; tu peux alors déplacer la sélection. Le second, une fois la sélection au bon format, fait la vidéo, qui remplit tout le cadre, sans bandes. Elle dure plusieurs tours de boucle, pour approcher 30 secondes. Au premier, elle s'ouvre sur ta photo d'origine, nette, et la tête de lecture la transforme sur son passage, le long du parcours, pendant qu'au centre un haut-parleur montre le volume, d'une croix à trois ondes, et reste affiché le premier tiers de la vidéo pour rappeler de mettre le son ; la vignette de la grille montre donc le sujet. Viennent ensuite la vidéo entière, comme dans la page, répétée autant de fois qu'il faut : une boucle de 8 s donne 32 s, une boucle de 2 s en donne 30. Seuls les premiers tours sont calculés, les suivants sont des copies.</li>
+    <li>[ .wav ] exporte la boucle en fichier wav 16 bits stéréo. [ ● ] filme un tour de boucle, l'image qui ondule avec le son ; il passe au rouge pendant l'enregistrement, et un nouvel appui annule. [ REEL ] fait une vidéo verticale de 1080 × 1920, l'écran entier d'un Reel ou d'une story Instagram, en deux appuis. Le premier recadre la sélection en 9:16 (le plus grand cadre qui tient dedans, centré) et recalcule le son ; tu peux alors déplacer la sélection. Le second, une fois la sélection au bon format, fait la vidéo, qui remplit tout le cadre, sans bandes. Elle dure plusieurs tours de boucle, pour approcher 30 secondes. Au premier, elle s'ouvre sur ta photo d'origine, nette, et la tête de lecture la transforme sur son passage, le long du parcours, pendant qu'au centre un haut-parleur montre le volume, d'une croix à trois ondes, et reste affiché le premier tiers de la vidéo pour rappeler de mettre le son ; la vignette de la grille montre donc le sujet. Viennent ensuite la vidéo entière, comme dans la page, répétée autant de fois qu'il faut : une boucle de 8 s donne 32 s, une boucle de 2 s en donne 30. Seuls les premiers tours sont calculés, les suivants sont des copies.</li>
   </ol>
   <h2>ce que fait l'image</h2>
   <dl>
@@ -338,20 +346,22 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>ascii</dt><dd>Redessine l'image animée en caractères de couleur sur fond noir : chaque case reçoit, parmi les 95 caractères du clavier, celui dont la forme lui ressemble le plus (plein pour un aplat clair, / ou \ pour un bord en biais, _ ou " pour un bord en bas ou en haut), ce qui dessine les contours, et il prend la couleur de l'image à cet endroit. À 0 l'image reste normale ; ensuite le curseur règle la taille des caractères, de très fins (l'image reste lisible) à très gros (il ne reste que quelques signes). Purement visuel, et présent dans la vidéo exportée. Avec <b>vhs</b>, la cassette abîme l'image déjà en caractères.</dd>
     <dt>vhs</dt><dd>L'image d'une cassette vidéo usée, de 0 à 100 %. Les couleurs bavent : le rouge glisse d'un côté, le bleu de l'autre, et l'écart vibre un peu ; elles bavent de plus en plus jusqu'aux deux tiers de la course. Un grain fin grouille sur toute l'image : chaque point devient un peu plus clair ou un peu plus sombre, sans aller jusqu'au blanc ni au noir. S'y ajoutent un bruit de couleur, en bavures horizontales rouges, bleues, vertes ou magenta, et de rares tirets blancs très brefs. Ce bruit monte jusqu'au tiers de la course puis n'augmente plus ; son grain a la finesse d'un téléviseur à tube, une ligne de balayage sur 576. Le dernier tiers ajoute l'effet drapeau, comme avec une bande fatiguée : le haut de l'image se courbe sur le côté et se balance doucement, quelques lignes se déchirent, et des stries et des bandes de neige traversent la zone déformée ; tout en haut de la course, des stries gagnent aussi le milieu et le bas de l'image. Purement visuel : le son ne change pas (pour lui, voir <b>cassette</b>). Il part aussi dans la vidéo exportée.</dd>
     <dt>sauver, ouvrir, défauts</dt><dd><b>sauver [ réglages ]</b> enregistre seulement les valeurs des réglages (parcours compris) dans un fichier .json, à réutiliser sur n'importe quelle image. <b>sauver [ projet ]</b> enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection. <b>[ ouvrir ]</b> relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. <b>[ défauts ]</b> revient aux valeurs de départ.</dd>
-    <dt>cadre</dt><dd>Ce que montre la vidéo exportée, [ ● ] comme [ 9:16 ]. <b>zone</b> : la zone sélectionnée seule, qui remplit la vidéo (en 9:16, le premier appui recadre la sélection au format vertical). <b>entière</b> : toute la photo ou toute la vidéo, nette, avec la zone traitée posée à sa place, comme une image dans l'image ; en 9:16, l'image d'origine est recadrée en vertical autour de la zone, sans toucher à la sélection (si la zone est trop large pour un cadre vertical, des bandes noires complètent). Ce choix ne change pas le son.</dd>
-<dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ 9:16 ]</b> sur Instagram : quelques mots, la mention du compte et cinq hashtags (Instagram n'en accepte pas plus par publication). Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ partager ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Tu peux la réécrire : elle est gardée sur cet appareil. Si tu changes un réglage ou la sélection avant de partager, le bouton redevient <b>[ 9:16 ]</b> pour refaire la vidéo. <b>[ d'origine ]</b> remet le texte de départ. Vide, rien n'est copié.</dd>
+    <dt>formats</dt><dd>La colonne à droite de l'image (dans la marge floue quand il y a la place) : <b>libre</b>, <b>1:1</b>, <b>4:5</b>, <b>9:16</b>, les formats natifs d'Instagram (carré, portrait, vertical). Le format choisi est en blanc. Il ramène la sélection à ce format, centrée sur elle-même, et elle le garde quand tu la tires ou la déplaces ; <b>libre</b> la laisse prendre n'importe quelle forme. Il vaut aussi pour la prochaine image ou vidéo chargée. [ REEL ] passe la colonne sur 9:16 quand il recadre la sélection.</dd>
+<dt>son vidéo</dt><dd>Section output. Le son d'origine de la vidéo chargée, ajouté au son des pixels, de 0 à 100 %. Il est étiré avec la vidéo sur la durée de la boucle : accéléré, il monte ; ralenti, il descend, comme une bande. Il arrive brut, sans death, sans égaliseur ni cassette ; seul le garde-fou qui évite la saturation s'applique. Il s'entend à l'écoute et dans le .wav et les vidéos exportées. Le régler ne relance pas le calcul. Grisé sans vidéo, ou si la vidéo n'a pas de son.</dd>
+    <dt>cadre</dt><dd>Section output. Ce que montre la vidéo exportée, [ ● ] comme [ REEL ]. <b>zone</b> : la zone sélectionnée seule, qui remplit la vidéo (en 9:16, le premier appui recadre la sélection au format vertical). <b>entière</b> : toute la photo ou toute la vidéo, nette, avec la zone traitée posée à sa place, comme une image dans l'image ; en 9:16, l'image d'origine est recadrée en vertical autour de la zone, sans toucher à la sélection (si la zone est trop large pour un cadre vertical, des bandes noires complètent). Ce choix ne change pas le son.</dd>
+<dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ REEL ]</b> sur Instagram : quelques mots, la mention du compte et cinq hashtags (Instagram n'en accepte pas plus par publication). Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ partager ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Tu peux la réécrire : elle est gardée sur cet appareil. Si tu changes un réglage ou la sélection avant de partager, le bouton redevient <b>[ REEL ]</b> pour refaire la vidéo. <b>[ d'origine ]</b> remet le texte de départ. Vide, rien n'est copié.</dd>
     <dt>langue</dt><dd>Affiche la page en français ou en anglais (english). Par défaut, elle suit la langue de l'appareil.</dd>
   </dl>
   <h2>bon à savoir</h2>
   <ul>
     <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
-    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : chaque image est dessinée à son instant exact et à la taille même de la vidéo, avec le son déjà calculé. [ ● ] tourne à 60 images par seconde ; [ 9:16 ] à 30, la cadence des Reels, car ses images sont plus grandes et plusieurs tours sont calculés : sur téléphone, compte quelques fois la durée de la boucle. Le fichier de [ ● ] dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence (celui de [ 9:16 ] dure un nombre entier de tours, dont le son monte en une seconde au début et s'éteint très vite à la fin, car un Reel est relancé par le lecteur) : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
+    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : chaque image est dessinée à son instant exact et à la taille même de la vidéo, avec le son déjà calculé. [ ● ] tourne à 60 images par seconde ; [ REEL ] à 30, la cadence des Reels, car ses images sont plus grandes et plusieurs tours sont calculés : sur téléphone, compte quelques fois la durée de la boucle. Le fichier de [ ● ] dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence (celui de [ REEL ] dure un nombre entier de tours, dont le son monte en une seconde au début et s'éteint très vite à la fin, car un Reel est relancé par le lecteur) : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels. Quand le calcul du son dure plus d'une demi-seconde, une barre de progression le remplace le temps du calcul.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
     <li>Au-delà des bords, l'image est prolongée en miroir : la fenêtre n'est jamais à moitié vide.</li>
     <li>La vidéo n'est pas filmée : elle est calculée, souvent plus vite que la durée de la boucle. Une barre sous l'image montre l'avancement ; le son reste muet pendant ce temps, garde la page affichée. Le fichier est un .mp4, ou un .mov au son non compressé quand le navigateur ne sait pas compresser le son (iPhone avant iOS 26). C'est seulement si le navigateur ne sait pas non plus compresser l'image que la boucle est filmée en temps réel, moins fluide ; la page le dit alors, et dit pourquoi.</li>
-    <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, grille, fonction, son, rythme, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
+    <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, grille, fonction, son, rythme, EQLZR, temps, animation, output, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
@@ -367,8 +377,9 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
         <button id="play" aria-pressed="false" aria-label="lecture" title="lecture / pause"><span class="i-play" aria-hidden="true">&#x25B6;&#xFE0E;</span><span class="i-pause" aria-hidden="true">&#x25AE;&#x25AE;</span></button>
         <button id="export" aria-label="exporter en wav" title="wav"><span aria-hidden="true">.wav</span></button>
         <button id="video" aria-pressed="false" aria-label="enregistrer la vidéo" title="vidéo"><span aria-hidden="true">&#x25CF;</span></button>
-        <button id="tall" aria-pressed="false" aria-label="enregistrer la vidéo au format vertical 9:16" title="vidéo verticale"><span aria-hidden="true">9:16</span></button>
+        <button id="tall" aria-pressed="false" aria-label="enregistrer la vidéo au format vertical 9:16 (Reel)" title="vidéo verticale"><span aria-hidden="true">REEL</span></button>
       </div>
+      <div class="ratios" id="ratios" role="group" aria-label="format de la sélection"></div>
     </div>
     <div id="line" role="status"></div>
     <p id="msg" role="status"></p>
@@ -468,6 +479,11 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div data-s="vhs"></div>
     </section>
     <section>
+      <h2>output</h2>
+      <div data-s="orig"></div>
+      <div class="row wide"><span>cadre</span><div class="seg" data-seg="xframe"></div></div>
+    </section>
+    <section>
       <h2>fichier</h2>
       <div class="row wide"><span>sauver</span><div class="seg">
         <button id="save" class="cmd">réglages</button>
@@ -477,7 +493,6 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
         <label class="filebtn cmd">ouvrir<input type="file" id="open" accept=".json,application/json"></label>
         <button id="reset" class="cmd">défauts</button>
       </div></div>
-      <div class="row wide"><span>cadre</span><div class="seg" data-seg="xframe"></div></div>
       <div class="row wide"><span>légende</span><div class="seg"><button id="capreset" class="cmd">d'origine</button></div></div>
       <textarea id="caption" rows="7" spellcheck="false" autocapitalize="off" aria-label="légende copiée avec la vidéo verticale"></textarea>
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
@@ -1349,7 +1364,7 @@ const FIXED = { shape: 2.5, dyn: 0.6 };
 const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
   sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, punch: 85, pix: 100, lines: 0, ascii: 0, vhs: 0, seed: 1, death: 0, tape: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
-  eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0, xframe: "zone" };
+  eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0, orig: 0, xframe: "zone", ratio: "libre" };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
 /* Lissajous : nombre d'allers-retours en largeur et en hauteur pendant un tour, du plus simple au plus serré. */
@@ -1380,6 +1395,7 @@ const SLIDERS = {
   melody:  { label: "melody", min: 0, max: 100, step: 1, unit: "%", rh: true },
   death:   { label: "death", min: 0, max: 12, step: 1, unit: "/12", dth: true },
   tape:    { label: "cassette", min: 0, max: 100, step: 1, unit: "%", tp: true },
+  orig:    { label: "son vidéo", min: 0, max: 100, step: 1, unit: "%", org: true },
   bpm:     { label: "tempo", min: 40, max: 240, step: 1, unit: "bpm" },
   freeDur: { label: "durée", min: 0.5, max: 60, step: 0.5, unit: "s" },
   wobble:  { label: "wobble", min: 0, max: 100, step: 1, unit: "%", live: true },
@@ -1459,7 +1475,7 @@ function buildControls() {
       if (from !== "range") ri.value = toPos(v);
       if (from !== "num") ni.value = d.zero && !P[id] ? "" : show(v);
       if (d.note) un.textContent = noteName(v) || "Hz";   /* une valeur tapée à la main hors des notes reste en hertz */
-      paint(); if (!quiet) { if (d.dth) deathChanged(); else if (d.tp) tapeChanged(); else if (d.fx) eqChanged(); else if (d.rh) rhythmChanged(); else changed(d.live); }
+      paint(); if (!quiet) { if (d.dth) deathChanged(); else if (d.tp) tapeChanged(); else if (d.org) origChanged(); else if (d.fx) eqChanged(); else if (d.rh) rhythmChanged(); else changed(d.live); }
     };
     SETTERS[id] = v => set(Number(v), "any", true);
     ri.addEventListener("input", () => set(fromPos(ri.value), "range"));
@@ -1537,6 +1553,7 @@ SETTERS.rseed = v => { P.rseed = (Number(v) >>> 0) || 1; };
 const VID_MAX = 60, VID_SIDE = 720, VID_FPS = 24, VID_FRAMES = 240, VID_PX = 32e6;   /* VID_PX : points gardés en tout, toutes images comprises (mémoire du téléphone) */
 let vid = null, vidRef = null, vidJob = 0, vidN = 0;   /* vid : { id, frames, F, dur, key, a, grids, shown } ; vidRef : grille avant retouches de l'image précédente (mouvement) */
 function dropVideo() {
+  setTimeout(origUI, 0);
   if (vid) { for (const b of vid.frames) try { b.close && b.close(); } catch (e) {} vid = null; }
   vidRef = null; $("row_motion").hidden = !cam;
 }
@@ -1636,9 +1653,10 @@ async function loadVideo(file, name) {
   if (my !== vidJob) return;
   if (cam) stopCam(true);
   dropVideo();
-  vid = { id: ++vidN, frames, F, dur, key: "", a: null, grids: null, shown: 0 };
+  vid = { id: ++vidN, frames, F, dur, key: "", a: null, grids: null, shown: 0, audio: null };
+  const me = vid; decodeVideoAudio(file, dur).then(a => { if (vid === me) { me.audio = a; origUI(); if (a && playing && !rec && R && !cam) startSource((((playTime() % R.dur) + R.dur) % R.dur)); } });
   src.width = w; src.height = h; src.getContext("2d").drawImage(frames[0], 0, 0); fitFrame();
-  imgName = name; sel = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 }; $("row_motion").hidden = false;
+  imgName = name; sel = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 }; shapeSel(ratioVal()); $("row_motion").hidden = false;
   say(full > VID_MAX + 0.05 ? "Vidéo longue : seules ses 60 premières secondes sont gardées." : "");
   changed(false);
 }
@@ -1698,6 +1716,7 @@ function setImage(image, name, keepSel) {
   dropVideo();
   src.getContext("2d").drawImage(image, 0, 0, src.width, src.height); fitFrame();
   imgName = name; sel = keepSel || { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+  if (!keepSel) shapeSel(ratioVal());   /* un format choisi s'applique à la nouvelle image */
   changed(false);
 }
 function loadURL(url, name, keepSel) {
@@ -1938,9 +1957,11 @@ const EN = {
   "lecture / pause": "play / pause",
   "vidéo": "video",
   "cadre": "frame",
+  "son vidéo": "video sound",
   "entière": "whole",
   "vidéo verticale": "vertical video",
-  "enregistrer la vidéo au format vertical 9:16": "record the video in vertical 9:16 format",
+  "enregistrer la vidéo au format vertical 9:16 (Reel)": "record the video in vertical 9:16 format (Reel)",
+  "format de la sélection": "selection format",
   "Image et sélection. Glisser pour sélectionner la zone à jouer.": "Image and selection. Drag to select the area to play.",
   "Cette image n'a pas pu être lue. Essaie un JPEG ou un PNG.": "This image could not be read. Try a JPEG or a PNG.",
   "Vidéo longue : seules ses 60 premières secondes sont gardées.": "Long video: only its first 60 seconds are kept.",
@@ -1994,7 +2015,7 @@ function tr(t) {
 function setText(el, fr) { el._fr = fr; const n = [...el.childNodes].find(x => x.nodeType === 3); if (n) n.nodeValue = tr(fr); else el.prepend(tr(fr)); }
 function applyLang() {
   document.documentElement.lang = LANG;
-  document.querySelectorAll(".row > label, .row.wide > span:first-child, .seg button, .filebtn, button.cmd:not(#help), #tabs button, section h2, .ver.copy, #pathname, .stepname").forEach(el => {
+  document.querySelectorAll(".row > label, .row.wide > span:first-child, .seg button, .ratios button, .filebtn, button.cmd:not(#help), #tabs button, section h2, .ver.copy, #pathname, .stepname").forEach(el => {
     const n = [...el.childNodes].find(x => x.nodeType === 3); if (!n) return;
     if (el._fr === undefined) el._fr = n.nodeValue;
     n.nodeValue = tr(el._fr);
@@ -2066,17 +2087,17 @@ function say(t) { t = t || ""; if (t === say.fr && $("msg").textContent) return;
    attend sur le bouton [ partager ] ; l'appui copie la légende et ouvre la feuille de partage du téléphone, où l'on
    choisit Instagram avant de coller la légende. Il faut ce second appui : le navigateur n'accepte de partager et de
    copier que dans la foulée d'un geste, pas au bout d'un calcul. Sans feuille de partage (ordinateur), la vidéo est
-   téléchargée et la légende copiée dès l'appui sur [ 9:16 ]. */
+   téléchargée et la légende copiée dès l'appui sur [ REEL ]. */
 /* Cinq hashtags au plus : c'est la limite d'Instagram par publication depuis décembre 2025. */
 const CAP_DEF = "what should I feed it next?\n\npixels to soundscape patterns \\m/\nmade with @image2saw — free, in your browser (link in bio)\n\n#image2saw #experimentalmusic #soundart #noisemusic #generativeart";
 var fitHint = "";   /* consigne affichée après un recadrage, tant que la vidéo n'est pas lancée */
 var shareReady = null, capCopied = false;   /* shareReady : { file, sig, src } quand une vidéo verticale attend d'être partagée */
 /* L'état dont dépend la vidéo : tous les réglages (son, rythme, égaliseur, animation) et la sélection. Dès qu'il
-   bouge, la vidéo prête ne correspond plus à la page : le bouton redevient [ 9:16 ] pour la refaire. */
+   bouge, la vidéo prête ne correspond plus à la page : le bouton redevient [ REEL ] pour la refaire. */
 function shareSig() { return JSON.stringify([P, sel]); }
 function capText() { const el = $("caption"); return el ? el.value.trim() : ""; }
 function copyCaption() { const t = capText(); if (!t || !navigator.clipboard || !navigator.clipboard.writeText) return false; try { navigator.clipboard.writeText(t).catch(() => {}); return true; } catch (e) { return false; } }
-function shareUI() { const b = $("tall"); if (!b) return; b.firstElementChild.textContent = shareReady ? tr("partager") : "9:16"; b.classList.toggle("ready", !!shareReady); }
+function shareUI() { const b = $("tall"); if (!b) return; b.firstElementChild.textContent = shareReady ? tr("partager") : "REEL"; b.classList.toggle("ready", !!shareReady); }
 function shareDrop() { if (!shareReady) return; shareReady = null; shareUI(); if (/^(Prête|Partage annulé)/.test(say.fr || "")) say(""); }
 function shareCheck() { if (shareReady && (shareReady.src !== src || shareReady.sig !== shareSig())) shareDrop(); }
 function shareNow() {
@@ -2311,6 +2332,7 @@ function startSource(offset, opt) {
   };
   let s;
   if (key) { s = mk({ L: R.mainL, R: R.mainR, sr: R.sr }, fx.input, R.mg || 1); mk({ L: R.bass, R: R.bass, sr: R.sr }, stemB, 1); } else s = mk(R, fx.input, 1);
+  const o = origLoop(R); if (o) mk(o, origGain, 1);   /* le son d'origine de la vidéo, étiré sur la boucle, brut */
   stopSource(0.04);
   cur = { s, list, key }; startAt = now - offset; clkInit = false;
 }
@@ -2494,6 +2516,45 @@ function softCeil(ctx, to) {
   pre.gain.value = 0.25; sh.curve = c; pre.connect(sh); sh.connect(post); post.connect(to);   /* la courbe couvre de −4 à 4 */
   return pre;
 }
+/* ── Son d'origine d'une vidéo (réglage « son vidéo ») ──
+   Lu une fois au chargement (vid.audio, au plus VID_MAX secondes), puis étiré sur la durée de la boucle comme la
+   vidéo : accéléré, il monte ; ralenti, il descend, comme une bande. Il rejoint le mélange tout au bout, brut : ni
+   death, ni égaliseur, ni cassette ; seul le garde-fou contre la saturation s'applique, comme à tout ce qu'on entend.
+   Le curseur son d'origine règle son volume sans relancer le calcul. */
+let origGain = null;
+function origActive(res) { return !!(vid && vid.audio && res && res.an === vid.a); }
+function origLoop(res) {
+  if (!origActive(res)) return null;
+  const N = Math.max(2, Math.round(res.dur * SR)), A = vid.audio;
+  if (A.loop && A.loop.N === N) return A.loop;
+  const L = new Float32Array(N), Rr = new Float32Array(N), M = A.L.length, k = M / N;
+  for (let i = 0; i < N; i++) { const x = i * k, j = Math.floor(x), f = x - j, j1 = Math.min(M - 1, j + 1); L[i] = A.L[j] + (A.L[j1] - A.L[j]) * f; Rr[i] = A.R[j] + (A.R[j1] - A.R[j]) * f; }
+  /* Raccord de boucle : 5 ms de fondu de part et d'autre, pour que le saut de la fin au début ne claque pas. */
+  const nf = Math.min(N >> 3, Math.round(0.005 * SR));
+  for (let i = 0; i < nf; i++) { const g = (i + 0.5) / nf; L[i] *= g; Rr[i] *= g; L[N - 1 - i] *= g; Rr[N - 1 - i] *= g; }
+  return A.loop = { N, L, R: Rr, sr: SR };
+}
+function origChanged() {
+  shareCheck(); origUI();
+  if (origGain && actx) origGain.gain.setTargetAtTime(P.orig / 100, actx.currentTime, 0.02);
+}
+function origUI() { const r = $("row_orig"); if (r) r.classList.toggle("off", !(vid && vid.audio)); }
+/* Le garde-fou de l'écoute, appliqué à l'export quand le son d'origine s'ajoute : même courbe. */
+function ceilCurve(x) { const a = Math.abs(x); return a <= 0.9 ? x : Math.sign(x) * (0.9 + 0.09 * Math.tanh((a - 0.9) / 0.09)); }
+async function decodeVideoAudio(file, dur) {
+  try {
+    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC) return null;
+    const ab = await file.arrayBuffer(), ctx = new OC(2, 1, SR);
+    const buf = await new Promise((ok, no) => { const r = ctx.decodeAudioData(ab, ok, no); if (r && r.then) r.then(ok, no); });
+    const n = Math.min(buf.length, Math.round(dur * SR)); if (n < SR * 0.05) return null;
+    const L = buf.getChannelData(0).slice(0, n), Rr = (buf.numberOfChannels > 1 ? buf.getChannelData(1) : buf.getChannelData(0)).slice(0, n);
+    let pk = 0; for (let i = 0; i < n; i += 7) pk = Math.max(pk, Math.abs(L[i]), Math.abs(Rr[i]));
+    if (pk < 1e-4) return null;   /* piste muette */
+    /* Sur la durée de la vidéo : si le son est un peu plus court, il est complété de silence. */
+    const N = Math.round(dur * SR); if (n >= N) return { L, R: Rr };
+    const L2 = new Float32Array(N), R2 = new Float32Array(N); L2.set(L); R2.set(Rr); return { L: L2, R: R2 };
+  } catch (e) { return null; }
+}
 /* Cassette : un étage de plus tout au bout de la sortie, après la mise à niveau. Il n'est branché qu'à la première
    fois où le réglage quitte zéro ; ensuite il reste en place et suit le curseur. */
 let tapeNode = null, tapeBusy = false, ceilIn = null;
@@ -2510,14 +2571,16 @@ async function tapeChanged() {
   } catch (e) {}
   tapeBusy = false;
 }
-const outNode = () => tapeNode || trimNode;   /* ce qu'on entend, juste avant le garde-fou : ce que la vidéo en temps réel enregistre */
+const outNode = () => ceilIn;   /* ce qu'on entend, juste avant le garde-fou (son d'origine compris) : ce que la vidéo en temps réel enregistre */
 function wakeAudio() {
   iosPlayback();
   try {
     if (!actx) {
       actx = new (window.AudioContext || window.webkitAudioContext)(); master = actx.createGain(); master.gain.value = 0.9; master.connect(actx.destination);
       /* Sortie : source → death → 7 filtres de l'égaliseur → gain de mise à niveau → écoute (et enregistrement vidéo). */
-      trimNode = actx.createGain(); trimNode.gain.value = trim; ceilIn = softCeil(actx, master); trimNode.connect(ceilIn);
+      /* ceilIn : le mélange juste avant le garde-fou ; le son d'origine d'une vidéo y arrive brut, sans aucun effet. */
+      trimNode = actx.createGain(); trimNode.gain.value = trim; ceilIn = actx.createGain(); ceilIn.connect(softCeil(actx, master)); trimNode.connect(ceilIn);
+      origGain = actx.createGain(); origGain.gain.value = P.orig / 100; origGain.connect(ceilIn);
       eqNodes = buildEq(actx); eqNodes[eqNodes.length - 1].connect(trimNode);
       stemM = actx.createGain(); stemB = actx.createGain(); stemM.connect(eqNodes[0]); stemB.connect(eqNodes[0]);
       fx = buildFx(actx); fx.set(P.death); fx.output.connect(stemM);
@@ -2577,6 +2640,13 @@ async function finalAudio() {
     for (let j = 0; j < L.length; j++) { L[j] *= g; Rr[j] *= g; }
   }
   if (P.tape > 0) { const t = tapeApply(L, Rr, SR, P.tape / 100, R.dur); L = t.L; Rr = t.R; }   /* la cassette en dernier, comme à l'écoute */
+  const o = P.orig > 0 ? origLoop(R) : null;
+  if (o) {
+    /* Le son d'origine, brut, puis le garde-fou de l'écoute (copies : la boucle écoutée n'est pas touchée). */
+    const g = P.orig / 100, n = L.length, L2 = new Float32Array(n), R2 = new Float32Array(n), k = o.N / n;
+    for (let j = 0; j < n; j++) { const q = Math.min(o.N - 1, Math.round(j * k)); L2[j] = ceilCurve(L[j] + g * o.L[q]); R2[j] = ceilCurve(Rr[j] + g * o.R[q]); }
+    L = L2; Rr = R2;
+  }
   return { L, R: Rr };
 }
 async function exportWav() {
@@ -2620,7 +2690,7 @@ function fullLayout(tall) {
 let filmWhy = "";
 filmConfig(1080, 1080).then(c => { if (!c) filmWhy = "pas de compresseur d'image"; }).catch(() => {});
 /* tall : faux = la sélection à ses proportions (720 px de grand côté) ; vrai = vertical 1080 × 1920, l'écran entier d'un
-   Reel ou d'une story. Le bouton [ 9:16 ] a d'abord recadré la sélection à ce format : elle remplit tout le cadre. */
+   Reel ou d'une story. Le bouton [ REEL ] a d'abord recadré la sélection à ce format : elle remplit tout le cadre. */
 function exportVideo(tall) {
   fitHint = ""; tall = tall === true;
   if (rec) { togglePlay(); return; }
@@ -2972,7 +3042,7 @@ function applyParams(data) {
   if (!("punch" in p)) SETTERS.punch(+p.wobble > 0 ? Math.round(50 + 50 * Math.sqrt(WOB * Math.min(100, +p.wobble) / 100)) : 0);   /* avant, la force des frappes suivait wobble */
   if (!("vivid" in p)) SETTERS.vivid(0); if (!("spread" in p)) SETTERS.spread(0); if (!("pal" in p)) SETTERS.pal("0");
   if (!("hue" in p)) SETTERS.hue(0); if (!("neg" in p)) SETTERS.neg(0); else if (typeof p.neg === "string") p.neg = p.neg === "1" ? 100 : 0;   /* négatif a d'abord été un simple oui/non */
-  if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0); if (!("xframe" in p)) SETTERS.xframe("zone");
+  if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0); if (!("xframe" in p)) SETTERS.xframe("zone"); if (!("ratio" in p)) SETTERS.ratio("libre"); if (!("orig" in p)) SETTERS.orig(0);
   for (const k in SETTERS) if (k in p && (typeof p[k] === "number" || typeof p[k] === "string")) SETTERS[k](p[k]);
   const s = data.selection;
   if (s && [s.x, s.y, s.w, s.h].every(v => typeof v === "number" && v >= 0 && v <= 1) && s.w >= 0.04 && s.h >= 0.04) sel = { x: Math.min(s.x, 1 - s.w), y: Math.min(s.y, 1 - s.h), w: s.w, h: s.h };
@@ -3398,6 +3468,10 @@ function paint() {
   /* Les commandes suivent le coin bas gauche de l'image, où qu'elle soit dans le cadre. */
   const tl = Math.round(g.ox) + "px", tb = Math.round(g.H - g.oy - g.ih) + "px", tp = $("transport");
   if (tp.style.left !== tl) tp.style.left = tl; if (tp.style.bottom !== tb) tp.style.bottom = tb;
+  /* La colonne des formats : dans la marge floue à droite de l'image s'il y a la place, sinon sur le bord droit de l'image. */
+  const rt = $("ratios"), rtw = rt.offsetWidth || 60, room = g.W - (g.ox + g.iw);
+  const rl = Math.round(room >= rtw + 4 ? g.ox + g.iw + 4 : g.ox + g.iw - rtw - 2) + "px", rtp = Math.round(g.oy + 4) + "px";
+  if (rt.style.left !== rl) rt.style.left = rl; if (rt.style.top !== rtp) rt.style.top = rtp;
   /* Pas de cadre : l'image posée sur sa version floue, assombrie hors de la sélection. */
   ctx.imageSmoothingEnabled = true; ctx.drawImage(src, g.ox, g.oy, g.iw, g.ih); ctx.fillStyle = "rgba(0,0,0,.5)"; ctx.fillRect(g.ox, g.oy, g.iw, g.ih);
   const rx = g.ox + sel.x * g.iw, ry = g.oy + sel.y * g.ih, rw = sel.w * g.iw, rh = sel.h * g.ih, cw = rw / gw, ch = rh / gh;
@@ -3807,8 +3881,18 @@ cv.addEventListener("pointermove", e => {
     const w = Math.abs(p.x - drag.ax), h = Math.abs(p.y - drag.ay);
     if (drag.fresh && (w < 0.03 || h < 0.03)) return;
     drag.fresh = false;
-    sel = { x: Math.min(p.x, drag.ax), y: Math.min(p.y, drag.ay), w: Math.max(0.04, w), h: Math.max(0.04, h) };
-    sel.x = Math.min(sel.x, 1 - sel.w); sel.y = Math.min(sel.y, 1 - sel.h);
+    const r = ratioVal();
+    if (r) {
+      /* Format imposé : la largeur suit le doigt, la hauteur suit le format, sans sortir de l'image. */
+      const k = src.width / (r * src.height), sx = p.x >= drag.ax ? 1 : -1, sy = p.y >= drag.ay ? 1 : -1;
+      let ww = Math.max(w, h / k, 0.04), hh = ww * k;
+      const roomW = sx > 0 ? 1 - drag.ax : drag.ax, roomH = sy > 0 ? 1 - drag.ay : drag.ay;
+      if (ww > roomW) { ww = roomW; hh = ww * k; } if (hh > roomH) { hh = roomH; ww = hh / k; }
+      sel = { x: sx > 0 ? drag.ax : drag.ax - ww, y: sy > 0 ? drag.ay : drag.ay - hh, w: Math.max(0.01, ww), h: Math.max(0.01, hh) };
+    } else {
+      sel = { x: Math.min(p.x, drag.ax), y: Math.min(p.y, drag.ay), w: Math.max(0.04, w), h: Math.max(0.04, h) };
+      sel.x = Math.min(sel.x, 1 - sel.w); sel.y = Math.min(sel.y, 1 - sel.h);
+    }
   }
   refreshPixels();
 });
@@ -3833,20 +3917,45 @@ $("video").addEventListener("click", () => exportVideo(false));
 /* Vertical 9:16 : deux appuis. Le premier recadre la sélection en 9:16 (le plus grand cadre qui tient dedans, centré)
    et recalcule le son ; on peut alors la déplacer. Le second, une fois la sélection au format, lance la vidéo, qui
    remplit tout le cadre. Sur téléphone, le bouton devient ensuite [ partager ]. */
-function fitSel(ratio) {
+/* Ramène la sélection au format ratio (largeur / hauteur, en points de l'image), centrée sur elle-même, sans
+   l'agrandir. msg : le message à afficher (aucun si vide). Faux si elle y était déjà. */
+function fitSel(ratio, msg) {
+  if (!shapeSel(ratio)) return false;
+  if (msg !== "") say(fitHint = msg || "Recadré en 9:16 : rappuie pour la vidéo.");
+  refreshPixels(); markBusy(); clearTimeout(timer); timer = setTimeout(rerender, 60);
+  return true;
+}
+function shapeSel(ratio) {
+  if (!ratio || !src.width) return false;
   const aw = sel.w * src.width, ah = sel.h * src.height;
   if (Math.abs(aw - ah * ratio) <= 1) return false;
   const nw = Math.min(aw, ah * ratio), nh = nw / ratio, w = nw / src.width, h = nh / src.height;
   sel = { x: sel.x + (sel.w - w) / 2, y: sel.y + (sel.h - h) / 2, w, h };
-  say(fitHint = "Recadré en 9:16 : rappuie pour la vidéo.");
-  refreshPixels(); markBusy(); clearTimeout(timer); timer = setTimeout(rerender, 60);
   return true;
 }
+/* ── Formats de la sélection (colonne à droite de l'image) ──
+   libre, ou un format natif d'Instagram : carré 1:1, portrait 4:5, vertical 9:16. Un format choisi ramène la
+   sélection à ce format, et elle le garde quand on la tire ou la déplace. */
+const RATIOS = [["libre", "libre", 0], ["1:1", "1:1", 1], ["4:5", "4:5", 4 / 5], ["9:16", "9:16", 9 / 16]];
+const ratioVal = () => (RATIOS.find(r => r[0] === P.ratio) || RATIOS[0])[2];
+function paintRatios() { $("ratios").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === P.ratio))); }
+function setRatio(v, quiet) {
+  if (!RATIOS.some(r => r[0] === v)) return;
+  P.ratio = v; paintRatios();
+  if (!quiet && !cam) fitSel(ratioVal(), "");
+  else if (!quiet && cam) { shapeSel(ratioVal()); refreshPixels(); camCfg(); }
+}
+SETTERS.ratio = v => setRatio(String(v), true);
+for (const [v, label] of RATIOS) {
+  const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.textContent = label;
+  b.addEventListener("click", () => setRatio(v)); $("ratios").append(b);
+}
+paintRatios();
 $("tall").addEventListener("click", () => {
   shareCheck();
   if (shareReady && !rec) { shareNow(); return; }
   if (rec || cam) { exportVideo(true); return; }
-  if (P.xframe !== "full" && fitSel(9 / 16)) return;   /* image entière : rien à recadrer, l'image d'origine est recadrée autour de la zone */
+  if (P.xframe !== "full" && fitSel(9 / 16)) { P.ratio = "9:16"; paintRatios(); return; }   /* image entière : rien à recadrer, l'image d'origine est recadrée autour de la zone */
   capCopied = copyCaption();   /* ordinateur : la légende part dans le presse-papiers dès cet appui */
   exportVideo(true);
 });
@@ -3863,7 +3972,7 @@ $("pathnext").addEventListener("click", () => stepPath(1));
 $("rnew").addEventListener("click", () => { P.rseed = P.rseed % 9999 + 1; rhythmChanged(); });   /* un autre motif tiré de la même image */
 $("reroll").addEventListener("click", () => { P.seed = P.seed % 9999 + 1; changed(false); });   /* un autre tirage du chaos */
 setPath(P.path, true); paintDeath();
-$("row_fps").hidden = true; $("row_zoom").hidden = true; $("row_motion").hidden = true;
+$("row_fps").hidden = true; $("row_zoom").hidden = true; $("row_motion").hidden = true; origUI();
 if (camSupported()) $("cam").hidden = false;
 $("cam").addEventListener("click", () => { if (cam) stopCam(); else startCam("environment"); });
 $("flip").addEventListener("click", () => { if (cam) startCam(cam.facing === "user" ? "environment" : "user"); });

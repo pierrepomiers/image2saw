@@ -230,7 +230,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>settings</h2>
   <dl>
     <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, the export signs are greyed out: they need a frozen loop. Every other setting works the same. The <b>rhythm</b> section plays too: its pattern is drawn from the picture seen when it starts, holds for one whole lap (the chosen number of bars), then is drawn again from what the camera shows at that moment, so the rhythm follows what you film without ever changing in the middle of a bar. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
-    <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 24 frames per second of it (240 at most), over its first 60 seconds at most, scaled down to 720 points at most on the long side. To do so, the page plays it once, silent, showing it in the picture frame; if the phone asks (Low Power Mode, for example), tap the screen to start that reading. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment, blending smoothly from one kept frame into the next, so the motion stays fluid even when the video is slowed down; after the last frame, it blends into the first, so the loop joins up. <b>motion</b> works with a video too. For now, the rhythm is drawn from the first frame of the video, and the video's own sound is not used yet. Computing takes longer than with a still image.</dd>
+    <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 24 frames per second of it (240 at most), over its first 60 seconds at most, scaled down to 720 points at most on the long side. To do so, the page plays it once, silent, showing it in the picture frame; if the phone asks (Low Power Mode, for example), tap the screen to start that reading. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment, blending smoothly from one kept frame into the next, so the motion stays fluid even when the video is slowed down; after the last frame, it blends into the first, so the loop joins up. <b>motion</b> works with a video too. The rhythm changes by phrases of 4 bars, as in a song, never at every bar: each phrase is drawn from the most representative frame of its part of the video. A loop of fewer than 8 bars has a single phrase, drawn from the most representative frame of the whole video. The video's own sound is set with <b>video sound</b> (output section). Computing takes longer than with a still image.</dd>
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
@@ -309,7 +309,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>réglages</h2>
   <dl>
     <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, les signes d'export sont grisés : ils demandent une boucle figée. Tous les autres réglages agissent de la même façon. La section <b>rythme</b> joue aussi : son motif est tiré de l'image vue au moment où il démarre, tient un tour entier (le nombre de mesures choisi), puis est retiré de ce que la caméra montre à cet instant. Le rythme suit donc ce qu'on filme, sans jamais changer au milieu d'une mesure. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
-    <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 24 images par seconde (240 au plus), sur ses 60 premières secondes au plus, réduites à 720 points au plus sur le grand côté. Pour cela, la page la lit une fois, sans le son, en la montrant dans le cadre de l'image ; si le téléphone le demande (mode économie d'énergie, par exemple), touche l'écran pour lancer cette lecture. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment, en fondant doucement chaque image gardée dans la suivante : le mouvement reste fluide même quand la vidéo est ralentie. Après la dernière image, elle fond vers la première, pour que la boucle se raccorde. <b>mouvement</b> marche aussi avec une vidéo. Pour l'instant, le rythme est tiré de la première image de la vidéo, et le son d'origine n'est pas encore repris. Le calcul est plus long qu'avec une image fixe.</dd>
+    <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 24 images par seconde (240 au plus), sur ses 60 premières secondes au plus, réduites à 720 points au plus sur le grand côté. Pour cela, la page la lit une fois, sans le son, en la montrant dans le cadre de l'image ; si le téléphone le demande (mode économie d'énergie, par exemple), touche l'écran pour lancer cette lecture. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment, en fondant doucement chaque image gardée dans la suivante : le mouvement reste fluide même quand la vidéo est ralentie. Après la dernière image, elle fond vers la première, pour que la boucle se raccorde. <b>mouvement</b> marche aussi avec une vidéo. Le rythme change par phrases de 4 mesures, comme dans un morceau, jamais à chaque mesure : chaque phrase est tirée de l'image la plus représentative de son passage dans la vidéo. Une boucle de moins de 8 mesures n'a qu'une phrase, tirée de l'image la plus représentative de toute la vidéo. Le son d'origine se règle avec <b>son vidéo</b> (section output). Le calcul est plus long qu'avec une image fixe.</dd>
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
@@ -2199,15 +2199,47 @@ function rhythmSteps() {
   const [a, b] = P.sig.split("/").map(Number), bars = Number(P.bars);
   return { n: Math.round(a * 16 / b), reps: bars };
 }
+/* Les images d'où le rythme est tiré : une par phrase de 4 mesures (une seule si la boucle en a moins de 8). Pour
+   chaque phrase, l'image de son passage dans la vidéo la plus proche de la moyenne de ce passage (luminosité,
+   contraste, couleur), plutôt que la première : une image noire ou floue au début ne décide plus de tout. */
+function rhythmPhrases(a, reps) {
+  if (!a.frames) return [a];
+  const F = a.frames.length, NP = reps >= 8 && reps % 4 === 0 ? reps / 4 : 1, out = [];
+  const feat = f => { let l = 0, c = 0, s = 0; for (let i = 0; i < f.n; i++) { l += f.lum[i]; c += f.con[i]; s += f.sat[i]; } return [l / f.n, c / f.n, s / f.n]; };
+  const fs = a.frames.map(feat);
+  for (let q = 0; q < NP; q++) {
+    const j0 = Math.floor(q * F / NP), j1 = Math.max(j0 + 1, Math.floor((q + 1) * F / NP)), m = [0, 0, 0];
+    for (let j = j0; j < j1; j++) for (let d = 0; d < 3; d++) m[d] += fs[j][d] / (j1 - j0);
+    let best = j0, bd = 1e9; for (let j = j0; j < j1; j++) { const e = (fs[j][0] - m[0]) ** 2 + (fs[j][1] - m[1]) ** 2 + (fs[j][2] - m[2]) ** 2; if (e < bd) { bd = e; best = j; } }
+    out.push(a.frames[best]);
+  }
+  return out;
+}
 function mixRhythm(res) {
   if (!res.dryL) { res.dryL = res.L; res.dryR = res.R; res.dryEnv = res.env; }
   res.L = res.dryL; res.R = res.dryR; res.env = res.dryEnv; res.steps = null; res.mg = 1; res.bass = null; res.mainL = res.dryL; res.mainR = res.dryR;
   const lvl = P.rhythm / 100, mel = Math.min(1, P.melody / 100), a = res.an || an; if ((!(lvl > 0) && !(mel > 0)) || !a || !(res.peak > 0)) return;
-  const { n, reps } = rhythmSteps(), pat = rhythmPattern(a, P.rseed, n, P.fill / 100, pathPoints(a.gw, a.gh)), sr = res.sr || SR, Ls = res.dryL.length;
+  const { n, reps } = rhythmSteps(), sr = res.sr || SR, Ls = res.dryL.length;
+  /* Vidéo : le rythme change par phrases de 4 mesures, comme dans un morceau (jamais à chaque mesure), chaque phrase
+     tirée de l'image la plus représentative de son passage dans la vidéo. Boucle de moins de 8 mesures : une seule
+     phrase. Image fixe : une seule phrase, l'image elle-même. Pas de roulement au changement : la boucle doit
+     tourner sans annoncer de fin. */
+  const phr = rhythmPhrases(a, reps), NP = phr.length, repsP = reps / NP, bnd = [];
+  for (let q = 0; q <= NP; q++) bnd.push(Math.round(q * Ls / NP));
+  const pts = pathPoints(a.gw, a.gh), pats = phr.map(ap => rhythmPattern(ap, P.rseed, n, P.fill / 100, pts)), pat = pats[0];
+  /* Chaque phrase calculée comme une petite boucle, puis mises bout à bout ; 5 ms de fondu aux jointures entre phrases. */
+  const glue = (f, fade) => {
+    const out = new Float32Array(Ls); let comp = 0;
+    for (let q = 0; q < NP; q++) {
+      const seg = f(q, bnd[q + 1] - bnd[q]); out.set(seg, bnd[q]); comp += seg.comp || 1;
+      if (fade && NP > 1) { const nf = Math.min(seg.length >> 3, Math.round(0.005 * sr)); for (let j = 0; j < nf; j++) { const g = (j + 0.5) / nf; out[bnd[q] + j] *= g; out[bnd[q + 1] - 1 - j] *= g; } }
+    }
+    out.comp = comp / NP; return out;
+  };
   /* Le son des pixels, découpé ou non par melody, et le volume qu'il garde le long de la boucle (pour l'image). */
   let mainL = res.dryL, mainR = res.dryR, envM = res.dryEnv;
   if (mel > 0) {
-    const G = melodyGate(Ls, sr, n, reps, rhythmPattern(a, P.rseed + 3, n, 0.45, pathPoints(a.gw, a.gh)), lvl > 0 ? pat : null), K0 = res.K, hop0 = Ls / K0;
+    const G = glue((q, len) => melodyGate(len, sr, n, repsP, rhythmPattern(phr[q], P.rseed + 3, n, 0.45, pts), lvl > 0 ? pats[q] : null), false), K0 = res.K, hop0 = Ls / K0;
     mainL = new Float32Array(Ls); mainR = new Float32Array(Ls); envM = new Float32Array(K0);
     let pk0 = 0, pk1 = 0;
     for (let j = 0; j < Ls; j++) { const g = 1 - mel + mel * G[j], l = res.dryL[j], r = res.dryR[j]; mainL[j] = l * g; mainR[j] = r * g; pk0 = Math.max(pk0, Math.abs(l), Math.abs(r)); pk1 = Math.max(pk1, Math.abs(l * g), Math.abs(r * g)); }
@@ -2220,11 +2252,12 @@ function mixRhythm(res) {
   /* Deux couches, comme en dub. Le sub (30 à 60 Hz) tient de longues notes sur les temps et reçoit tout doom. La basse,
      une octave au-dessus (60 à 120 Hz et ses notes), joue la ligne mobile, avec ses rafales, et ne reçoit qu'un peu de
      doom, pour ne pas sonner trop propre à côté. Mélange fixe. */
-  const pts = pathPoints(a.gw, a.gh), sub = subPattern(a, P.rseed, n, P.fill / 100, pts), shown = new Float32Array(n), sidx = Int32Array.from(pat.idx);
-  for (let k = 0; k < n; k++) { shown[k] = Math.max(pat.vel[k], sub.vel[k]); if (sub.vel[k] > pat.vel[k]) sidx[k] = sub.idx[k]; }
-  res.steps = { n, reps, vel: shown, idx: sidx, gw: a.gw, gh: a.gh, doom: P.doom / 666 };   /* pour l'image : les frappes qui s'allument et gonflent */
+  const subs = phr.map(ap => subPattern(ap, P.rseed, n, P.fill / 100, pts));
+  /* Pour l'image : les frappes qui s'allument et gonflent, phrase par phrase. */
+  const stepsOf = q => { const pt = pats[q], sb = subs[q], shown = new Float32Array(n), sidx = Int32Array.from(pt.idx); for (let k = 0; k < n; k++) { shown[k] = Math.max(pt.vel[k], sb.vel[k]); if (sb.vel[k] > pt.vel[k]) sidx[k] = sb.idx[k]; } return { n, reps, vel: shown, idx: sidx, gw: a.gw, gh: a.gh, doom: P.doom / 666 }; };
+  res.steps = stepsOf(0); if (NP > 1) res.steps.phr = phr.map((x, q) => stepsOf(q));
   let root = Math.max(1, P.fmin); while (root < 30) root *= 2; while (root >= 60) root /= 2;   /* fondamentale du sub, ramenée entre 30 et 60 Hz. Elle suit le curseur grave, même réglé plus haut qu'aigu : la basse change alors de tonalité */
-  const dm = P.doom / 666, bSub = bassRender(Ls, sr, sub, reps, root, dm, P.rseed, P.hicut, { oct: 1, sustain: true }), bTop = bassRender(Ls, sr, pat, reps, 2 * root, 0.4 * dm, P.rseed + 7, P.hicut, { oct: 2 });
+  const dm = P.doom / 666, bSub = glue((q, len) => bassRender(len, sr, subs[q], repsP, root, dm, P.rseed, P.hicut, { oct: 1, sustain: true }), true), bTop = glue((q, len) => bassRender(len, sr, pats[q], repsP, 2 * root, 0.4 * dm, P.rseed + 7, P.hicut, { oct: 2 }), true);
   const b = bSub; for (let j = 0; j < Ls; j++) b[j] = 0.95 * bSub[j] + 0.6 * bTop[j];
   b.comp = 0.5 * ((bSub.comp || 1) + (bTop.comp || 1));
   const comp = Math.sqrt(b.comp || 1), amp = 0.75 * lvl * comp, L = new Float32Array(Ls), R2 = new Float32Array(Ls);
@@ -3406,7 +3439,9 @@ function camRhythm() {
 /* Le motif qui joue et l'endroit où il en est : celui de la boucle, ou celui du tour en cours avec la caméra. */
 function stepsNow(fk) {
   if (cam) { const h = camRh; if (!h || !h.steps || !actx) return null; const st = h.steps, u = Math.min(0.999999, Math.max(0, (actx.currentTime - h.t0) / h.dur)); return { st, pos: u * st.n * st.reps % st.n, stepSec: h.dur / (st.n * st.reps) }; }
-  const st = R && R.steps; return st ? { st, pos: fk / R.K * st.n * st.reps % st.n, stepSec: R.dur / (st.n * st.reps) } : null;
+  const s0 = R && R.steps; if (!s0) return null;
+  const st = s0.phr ? s0.phr[Math.min(s0.phr.length - 1, Math.floor(fk / R.K * s0.phr.length))] : s0;   /* vidéo : la phrase du moment */
+  return { st, pos: fk / R.K * st.n * st.reps % st.n, stepSec: R.dur / (st.n * st.reps) };
 }
 /* Niveau en direct : on écoute ce qui sort réellement (après death et l'égaliseur) et on le mesure comme une
    boucle figée (même filtre, même cible, même plafond de crête). Le passage direct ↔ figé garde ainsi le même volume. */

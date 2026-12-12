@@ -1445,6 +1445,19 @@ function fmt(v, step) { return step >= 1 ? String(Math.round(v)) : step >= 0.1 ?
 
 /* ── Construction des réglages ── */
 const SETTERS = {};
+/* Double-toucher : Safari sur iPhone n'envoie pas toujours « dblclick » (il réserve le double-toucher au zoom). On
+   repère donc nous-mêmes deux touchers rapprochés (moins de 350 ms, au même endroit), et « dblclick » reste pour la souris. */
+function onDoubleTap(el, fn) {
+  let t0 = 0, x0 = 0, y0 = 0;
+  el.style.touchAction = "manipulation";
+  el.addEventListener("pointerup", e => {
+    if (e.pointerType === "mouse") return;
+    const now = performance.now();
+    if (now - t0 < 350 && Math.abs(e.clientX - x0) < 30 && Math.abs(e.clientY - y0) < 30) { t0 = 0; e.preventDefault(); fn(); }
+    else { t0 = now; x0 = e.clientX; y0 = e.clientY; }
+  });
+  el.addEventListener("dblclick", e => { e.preventDefault(); fn(); });
+}
 function buildControls() {
   document.querySelectorAll("[data-s]").forEach(host => {
     const id = host.dataset.s, d = SLIDERS[id];
@@ -1481,7 +1494,7 @@ function buildControls() {
     SETTERS[id] = v => set(Number(v), "any", true);
     ri.addEventListener("input", () => set(fromPos(ri.value), "range"));
     ni.addEventListener("change", () => set(parseFloat(String(ni.value).replace(",", ".")), "any"));
-    lab.addEventListener("dblclick", () => set(DEFAULTS[id], "any"));
+    onDoubleTap(lab, () => set(DEFAULTS[id], "any"));
     ri.value = toPos(P[id]); ni.value = d.zero && !P[id] ? "" : show(P[id]); if (d.note) un.textContent = noteName(P[id]) || "Hz"; paint();
   });
   document.querySelectorAll("[data-seg]").forEach(host => {
@@ -4132,7 +4145,7 @@ buildControls();
   const set = (v, quiet) => { P.orig = Math.min(100, Math.max(0, Math.round(v))) || 0; ri.value = 100 - P.orig; paintR(); if (!quiet) origChanged(); };
   SETTERS.orig = v => set(Number(v), true);
   ri.addEventListener("input", () => set(100 - Number(ri.value)));
-  $("row_orig").querySelector("label").addEventListener("dblclick", () => set(0));
+  onDoubleTap($("row_orig").querySelector("label"), () => set(0));
   set(P.orig, true);
 }
 $("play").addEventListener("click", togglePlay);

@@ -69,7 +69,7 @@ canvas{display:block;width:100%;height:min(calc(100vw - 32px),44vh);touch-action
 .frame{position:relative;justify-self:center;width:100%}
 /* Un liseré clair très fin et une ombre portée légère détachent l'image nette du fond flou qui l'entoure. */
 #cv{outline:1px solid rgba(255,255,255,.3);outline-offset:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 16px rgba(0,0,0,.4)}
-.transport{position:absolute;left:0;bottom:0;display:flex}
+.transport{position:absolute;left:0;bottom:0;display:flex;transform:translateX(-50%)}
 .transport button{font:inherit;min-width:44px;height:38px;padding:0 2px;border:0;background:none;color:#fff;text-shadow:var(--halo);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .transport button::before{content:"[ ";color:#cfcfcf} .transport button::after{content:" ]";color:#cfcfcf}
 .transport button:focus-visible{outline:1px solid #fff;outline-offset:-3px}
@@ -1654,7 +1654,8 @@ async function loadVideo(file, name) {
   if (cam) stopCam(true);
   dropVideo();
   vid = { id: ++vidN, frames, F, dur, key: "", a: null, grids: null, shown: 0, audio: null };
-  const me = vid; decodeVideoAudio(file, dur).then(a => { if (vid === me) { me.audio = a; origUI(); if (a && playing && !rec && R && !cam) startSource((((playTime() % R.dur) + R.dur) % R.dur)); } });
+  const me = vid; decodeVideoAudio(file, dur).then(r => { if (vid === me) { const a = r.audio || null; me.audio = a; me.audioWhy = r.why || ""; origUI();
+    if (!a && r.why && !/sans son|muette/.test(r.why) && !busy) say("Le son de cette vidéo n'a pas pu être lu (" + r.why + ")."); if (a && playing && !rec && R && !cam) startSource((((playTime() % R.dur) + R.dur) % R.dur)); } });
   src.width = w; src.height = h; src.getContext("2d").drawImage(frames[0], 0, 0); fitFrame();
   imgName = name; sel = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 }; shapeSel(ratioVal()); $("row_motion").hidden = false;
   say(full > VID_MAX + 0.05 ? "Vidéo longue : seules ses 60 premières secondes sont gardées." : "");
@@ -1958,6 +1959,7 @@ const EN = {
   "vidéo": "video",
   "cadre": "frame",
   "son vidéo": "video sound",
+  "son vidéo indisponible": "video sound unavailable",
   "entière": "whole",
   "vidéo verticale": "vertical video",
   "enregistrer la vidéo au format vertical 9:16 (Reel)": "record the video in vertical 9:16 format (Reel)",
@@ -1999,7 +2001,7 @@ const EN_PAT = [
   [/^La vidéo n'a pas pu être calculée ici \((.*)\)\. Appuie de nouveau sur le bouton : elle sera filmée en temps réel\.$/, "The video could not be computed here ($1). Press the button again: it will be recorded in real time."],
   [/ · légende copiée$/, " · caption copied"],
   [/^vidéo (?=[▓░])/, "video "], [/ · garde la page$/, " · keep the page"],
-  [/^Lecture de la vidéo : (\d+) %$/, "Reading the video: $1 %"], [/^Cette vidéo n'a pas pu être lue \((.+)\)\. Essaie un MP4 ou un MOV\.$/, "This video could not be read ($1). Try an MP4 or a MOV."], [/^vidéo · /, "video · "],
+  [/^Lecture de la vidéo : (\d+) %$/, "Reading the video: $1 %"], [/^Le son de cette vidéo n'a pas pu être lu \((.+)\)\.$/, "The sound of this video could not be read ($1)."], [/^Cette vidéo n'a pas pu être lue \((.+)\)\. Essaie un MP4 ou un MOV\.$/, "This video could not be read ($1). Try an MP4 or a MOV."], [/^vidéo · /, "video · "],
   [/^caméra arrière · /, "back camera · "], [/^caméra avant · /, "front camera · "], [/^calcul /, "computing "], [/ · aperçu$/, " · preview"], [/ img\/s/, " fps"]
 ];
 let LANG = "fr";
@@ -2538,22 +2540,78 @@ function origChanged() {
   shareCheck(); origUI();
   if (origGain && actx) origGain.gain.setTargetAtTime(P.orig / 100, actx.currentTime, 0.02);
 }
-function origUI() { const r = $("row_orig"); if (r) r.classList.toggle("off", !(vid && vid.audio)); }
+function origUI() {
+  const r = $("row_orig"); if (!r) return;
+  r.classList.toggle("off", !(vid && vid.audio));
+  /* Pourquoi le réglage est grisé, en bulle sur la ligne. */
+  r.title = vid && !vid.audio && vid.audioWhy ? tr("son vidéo indisponible") + " : " + vid.audioWhy : "";
+}
 /* Le garde-fou de l'écoute, appliqué à l'export quand le son d'origine s'ajoute : même courbe. */
 function ceilCurve(x) { const a = Math.abs(x); return a <= 0.9 ? x : Math.sign(x) * (0.9 + 0.09 * Math.tanh((a - 0.9) / 0.09)); }
+/* Lit le son d'une vidéo. D'abord tel quel (Chrome lit le son d'un MP4 ou d'un MOV) ; sinon (Safari ne sait pas
+   lire le son d'un .mov d'iPhone de cette façon), on sort nous-mêmes la piste AAC du fichier (aacFromMp4) et on la
+   relit en flux ADTS, que Safari décode. Renvoie { audio } ou { why } : pourquoi il n'y a pas de son. */
 async function decodeVideoAudio(file, dur) {
-  try {
-    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OC) return null;
-    const ab = await file.arrayBuffer(), ctx = new OC(2, 1, SR);
-    const buf = await new Promise((ok, no) => { const r = ctx.decodeAudioData(ab, ok, no); if (r && r.then) r.then(ok, no); });
-    const n = Math.min(buf.length, Math.round(dur * SR)); if (n < SR * 0.05) return null;
-    const L = buf.getChannelData(0).slice(0, n), Rr = (buf.numberOfChannels > 1 ? buf.getChannelData(1) : buf.getChannelData(0)).slice(0, n);
-    let pk = 0; for (let i = 0; i < n; i += 7) pk = Math.max(pk, Math.abs(L[i]), Math.abs(Rr[i]));
-    if (pk < 1e-4) return null;   /* piste muette */
-    /* Sur la durée de la vidéo : si le son est un peu plus court, il est complété de silence. */
-    const N = Math.round(dur * SR); if (n >= N) return { L, R: Rr };
-    const L2 = new Float32Array(N), R2 = new Float32Array(N); L2.set(L); R2.set(Rr); return { L: L2, R: R2 };
-  } catch (e) { return null; }
+  let ab; try { ab = await file.arrayBuffer(); } catch (e) { return { why: "fichier" }; }
+  const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const dec = bytes => new Promise((ok, no) => {
+    try { const ctx = OC ? new OC(2, 1, SR) : null; if (!ctx) { no(new Error("pas de décodeur")); return; } const r = ctx.decodeAudioData(bytes, ok, no); if (r && r.then) r.then(ok, no); } catch (e) { no(e); }
+  });
+  let buf = null, why = "";
+  if (!decodeVideoAudio.skipDirect) try { buf = await dec(ab.slice(0)); } catch (e) { why = "lecture directe"; }
+  if (!buf) {
+    const aac = aacFromMp4(new Uint8Array(ab));
+    if (aac.why) return { why: aac.why };
+    try { buf = await dec(aac.adts.buffer); } catch (e) { return { why: "son AAC illisible" }; }
+  }
+  const n = Math.min(buf.length, Math.round(dur * SR)); if (n < SR * 0.05) return { why: "son trop court" };
+  const L = buf.getChannelData(0).slice(0, n), Rr = (buf.numberOfChannels > 1 ? buf.getChannelData(1) : buf.getChannelData(0)).slice(0, n);
+  let pk = 0; for (let i = 0; i < n; i += 7) pk = Math.max(pk, Math.abs(L[i]), Math.abs(Rr[i]));
+  if (pk < 1e-4) return { why: "piste muette" };
+  /* Sur la durée de la vidéo : si le son est un peu plus court, il est complété de silence. */
+  const N = Math.round(dur * SR); if (n >= N) return { audio: { L, R: Rr } };
+  const L2 = new Float32Array(N), R2 = new Float32Array(N); L2.set(L); R2.set(Rr); return { audio: { L: L2, R: R2 } };
+}
+/* Sort la première piste son AAC d'un fichier MP4 ou MOV et la réécrit en flux ADTS (chaque trame précédée de son
+   petit en-tête de 7 octets). Lit les boîtes moov > trak > mdia > minf > stbl : stsd (réglages du son, esds),
+   stsz (taille de chaque trame), stsc et stco / co64 (où sont rangées les trames dans le fichier). */
+function aacFromMp4(b) {
+  const u32 = o => ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0, typ = o => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]);
+  const kids = (s, e) => { const out = []; let o = s; while (o + 8 <= e) { let sz = u32(o), h = 8; const ty = typ(o + 4); if (sz === 1) { sz = u32(o + 8) * 4294967296 + u32(o + 12); h = 16; } else if (sz === 0) sz = e - o; if (sz < h || o + sz > e) break; out.push({ ty, s: o + h, e: o + sz }); o += sz; } return out; };
+  const find = (list, ty) => list.find(x => x.ty === ty);
+  const moov = find(kids(0, b.length), "moov"); if (!moov) return { why: "fichier sans sommaire" };
+  for (const trak of kids(moov.s, moov.e).filter(x => x.ty === "trak")) {
+    const mdia = find(kids(trak.s, trak.e), "mdia"); if (!mdia) continue;
+    const md = kids(mdia.s, mdia.e), hdlr = find(md, "hdlr"); if (!hdlr || typ(hdlr.s + 8) !== "soun") continue;
+    const minf = find(md, "minf"), stbl = minf && find(kids(minf.s, minf.e), "stbl"); if (!stbl) continue;
+    const st = kids(stbl.s, stbl.e), stsd = find(st, "stsd"), stsz = find(st, "stsz"), stsc = find(st, "stsc"), stco = find(st, "stco") || find(st, "co64");
+    if (!stsd || !stsz || !stsc || !stco) continue;
+    if (typ(stsd.s + 12) !== "mp4a") return { why: "son " + typ(stsd.s + 12).trim() + " non pris en charge" };
+    /* esds, parfois rangé plus loin (boîte « wave » des .mov) : on le cherche dans la description. */
+    let es = -1; for (let o = stsd.s; o + 4 < stsd.e; o++) if (b[o] === 0x65 && typ(o) === "esds") { es = o + 8; break; }
+    if (es < 0) return { why: "son sans réglages" };
+    let asc = -1; for (let o = es; o < stsd.e - 2; o++) if (b[o] === 0x05) { let q = o + 1, n = 0, c; do { c = b[q++]; n = (n << 7) | (c & 127); } while (c & 128 && q < o + 5); if (n >= 2 && n < 64) { asc = q; break; } }
+    if (asc < 0) return { why: "son sans réglages" };
+    const ot = b[asc] >> 3, sri = ((b[asc] & 7) << 1) | (b[asc + 1] >> 7), ch = (b[asc + 1] >> 3) & 15;
+    if (sri > 12 || ch < 1 || ch > 7) return { why: "son AAC inhabituel" };
+    const fixed = u32(stsz.s + 4), cnt = u32(stsz.s + 8), size = i => fixed || u32(stsz.s + 12 + 4 * i);
+    const nco = u32(stco.s + 4), co64 = stco.ty === "co64", off = i => co64 ? u32(stco.s + 8 + 8 * i) * 4294967296 + u32(stco.s + 12 + 8 * i) : u32(stco.s + 8 + 4 * i);
+    const nsc = u32(stsc.s + 4), sc = j => [u32(stsc.s + 8 + 12 * j), u32(stsc.s + 12 + 12 * j)];
+    let total = 0; for (let i = 0; i < cnt; i++) total += size(i) + 7;
+    const out = new Uint8Array(total); let w = 0, si = 0;
+    for (let c = 0; c < nco && si < cnt; c++) {
+      let per = 0; for (let j = 0; j < nsc; j++) { const [first, spc] = sc(j); if (first - 1 <= c) per = spc; else break; }
+      let o = off(c);
+      for (let k = 0; k < per && si < cnt; k++, si++) {
+        const sz = size(si), len = sz + 7; if (o + sz > b.length) return { why: "fichier incomplet" };
+        out[w] = 0xFF; out[w + 1] = 0xF1; out[w + 2] = ((Math.max(1, ot) - 1) << 6) | (sri << 2) | (ch >> 2); out[w + 3] = ((ch & 3) << 6) | (len >> 11);
+        out[w + 4] = (len >> 3) & 255; out[w + 5] = ((len & 7) << 5) | 31; out[w + 6] = 0xFC;
+        out.set(b.subarray(o, o + sz), w + 7); w += len; o += sz;
+      }
+    }
+    return { adts: out.subarray(0, w).slice() };
+  }
+  return { why: "vidéo sans son" };
 }
 /* Cassette : un étage de plus tout au bout de la sortie, après la mise à niveau. Il n'est branché qu'à la première
    fois où le réglage quitte zéro ; ensuite il reste en place et suit le curseur. */
@@ -3466,11 +3524,13 @@ function paint() {
   if (bgN++ % 3 === 0) $("bg").getContext("2d").drawImage(src, 0, 0, 48, 48);
   const g = geom(); ctx.clearRect(0, 0, g.W, g.H);
   /* Les commandes suivent le coin bas gauche de l'image, où qu'elle soit dans le cadre. */
-  const tl = Math.round(g.ox) + "px", tb = Math.round(g.H - g.oy - g.ih) + "px", tp = $("transport");
+  const tl = Math.round(g.ox + g.iw / 2) + "px", tb = Math.round(g.H - g.oy - g.ih) + "px", tp = $("transport");   /* centrées sous l'image : elles débordent autant des deux côtés */
   if (tp.style.left !== tl) tp.style.left = tl; if (tp.style.bottom !== tb) tp.style.bottom = tb;
-  /* La colonne des formats : dans la marge floue à droite de l'image s'il y a la place, sinon sur le bord droit de l'image. */
-  const rt = $("ratios"), rtw = rt.offsetWidth || 60, room = g.W - (g.ox + g.iw);
-  const rl = Math.round(room >= rtw + 4 ? g.ox + g.iw + 4 : g.ox + g.iw - rtw - 2) + "px", rtp = Math.round(g.oy + 4) + "px";
+  /* La colonne des formats : juste à droite de l'image, dans la partie floue (hors du cadre au besoin) s'il y a la
+     place jusqu'au bord de l'écran ; sinon sur le bord droit de l'image. */
+  const rt = $("ratios"), rtw = rt.offsetWidth || 60, fb = $("frame").getBoundingClientRect(), sb = document.querySelector(".stage").getBoundingClientRect();
+  const room = (fb.width - (g.ox + g.iw)) + (sb.right - fb.right);
+  const rl = Math.round(room >= rtw + 8 ? g.ox + g.iw + 6 : g.ox + g.iw - rtw - 2) + "px", rtp = Math.round(g.oy + 4) + "px";
   if (rt.style.left !== rl) rt.style.left = rl; if (rt.style.top !== rtp) rt.style.top = rtp;
   /* Pas de cadre : l'image posée sur sa version floue, assombrie hors de la sélection. */
   ctx.imageSmoothingEnabled = true; ctx.drawImage(src, g.ox, g.oy, g.iw, g.ih); ctx.fillStyle = "rgba(0,0,0,.5)"; ctx.fillRect(g.ox, g.oy, g.iw, g.ih);

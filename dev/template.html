@@ -3203,6 +3203,7 @@ async function filmOffline(me, base) {
    suite ne diffèrent presque plus, à l'image ou au son, ou au plus tard après « tours max ». Le résultat est une seule
    vidéo qui enchaîne tous les tours, de l'original à la fin ; la page revient ensuite à la source de départ. */
 const DEG_IMG = 0.012, DEG_SND = 0.08;
+const DEG_PX = 12e6;   /* points gardés pour les images d'un tour (VID_PX : 32e6 pour une vidéo chargée) : il en vit deux jeux à la fois, avec la source de départ */
 /* Le son vu comme on l'entend : l'énergie de 24 bandes larges (de 60 Hz à 16 kHz, en échelle de hauteur), en
    racine, sur chaque huitième de la boucle. Deux tours qui sonnent pareil ont la même carte, même si leurs ondes ne
    coïncident pas à l'échantillon près ni leurs notes à la milliseconde. */
@@ -3239,20 +3240,28 @@ async function degenerate() {
   orig.img = document.createElement("canvas"); orig.img.width = src.width; orig.img.height = src.height; orig.img.getContext("2d").drawImage(src, 0, 0);
   let out = "";
   try { out = await degenRun(me); } catch (e) { out = "erreur : " + String(e && e.message || e).slice(0, 80); }
-  /* Retour à la source de départ. */
+  /* Retour à la source de départ. D'abord la mémoire des tours est rendue : Safari plafonne la place totale des
+     images d'une page, et sans cela la source de départ pourrait ne plus pouvoir être redessinée. Chaque étape est
+     protégée : une erreur n'empêche pas les suivantes, pour que la page reste réglable. */
+  const step = f => { try { f(); } catch (e) { if (!out || out === true) out = "retour : " + String(e && e.message || e).slice(0, 60); } };
+  step(() => { if (vid && vid.degen) degenFree(vid.frames); });
   vid = orig.vid; if (vid) vid.shown = -1;
-  src.width = orig.w; src.height = orig.h; src.getContext("2d").drawImage(orig.img, 0, 0);
   sel = orig.sel; crop = orig.crop; imgName = orig.name;
-  if (shareReady && shareReady.sig === null) { shareReady.sig = shareSig(); shareReady.src = src; }   /* la vidéo prête attend sur [ ENR ] tant qu'on ne touche à rien */ $("row_motion").hidden = !vid && !cam; fitFrame(); origChanged();
-  if (rec === me) rec = null; setPlayUI(); setDegenUI(); filmProg = -1; paintLine();
-  changed(false);
-  const last = me.msg || (me.cancelled ? "Dégénération annulée." : "");   /* dit une fois le calcul de la source de départ fini, qui efface la ligne */
+  step(() => { src.width = orig.w; src.height = orig.h; src.getContext("2d").drawImage(orig.img, 0, 0); });
+  orig.img.width = orig.img.height = 0;
+  if (shareReady && shareReady.sig === null) { shareReady.sig = shareSig(); shareReady.src = src; }   /* la vidéo prête attend sur [ ENR ] tant qu'on ne touche à rien */
+  if (rec === me) rec = null; xlay = null;
+  step(() => { $("row_motion").hidden = !vid && !cam; fitFrame(); });
+  step(origChanged); step(() => { setPlayUI(); setDegenUI(); filmProg = -1; paintLine(); });
+  step(() => changed(false));
+  /* Le message est dit une fois le calcul de la source de départ fini, qui efface la ligne. */
+  const last = out && out !== true ? "La dégénération n'a pas abouti (" + out + ")." : me.msg || (me.cancelled ? "Dégénération annulée." : "");
   if (last) { const fin = () => { if (busy) { setTimeout(fin, 300); return; } say(last); }; fin(); }
-  if (out === true) return;
-  if (out) say("La dégénération n'a pas abouti (" + out + ").");
 }
 /* Pendant la dégénération, la source est celle du tour en cours : on ne la remplace pas. */
 function degenBusy() { if (!(rec && rec.degen)) return false; say("Dégénération en cours : [ stop ] d'abord."); return true; }
+/* Rend tout de suite la mémoire d'images de canvas : à zéro point, Safari libère leur place sans attendre. */
+function degenFree(list) { if (list) for (const c of list) if (c && c.width) c.width = c.height = 0; }
 function setDegenUI() { const b = $("degen"); if (b) { setText(b, rec && rec.degen ? "stop" : "lancer"); b.setAttribute("aria-pressed", String(!!(rec && rec.degen))); } }
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));
 /* Attend que le son de la source en cours soit calculé en entier. */
@@ -3286,11 +3295,11 @@ async function degenRun(me) {
       else { xcan.width = ev(sw >= sh ? 720 : 720 * sw / sh); xcan.height = ev(sh > sw ? 720 : 720 * sh / sw); }
       const n0 = au.L.length, nfT = Math.max(2, Math.round(n0 / SR * fps)), K = Math.min(nfT, VID_FRAMES), tick = TS / fps, total = Math.round(n0 * TS / SR);
       /* Les images du tour, gardées à taille réduite pour devenir la source du tour suivant. */
-      const nL = Math.max(W, H), nS = Math.min(W, H), side = Math.min(VID_SIDE, Math.sqrt(VID_PX / K * nL / nS)), k = Math.min(1, side / nL);
+      const nL = Math.max(W, H), nS = Math.min(W, H), side = Math.min(VID_SIDE, Math.sqrt(DEG_PX / K * nL / nS)), k = Math.min(1, side / nL);
       const fw = Math.max(1, Math.round(W * k)), fh = Math.max(1, Math.round(H * k)), next = [], thumbs = [];
       const tcan = document.createElement("canvas"); tcan.width = 24; tcan.height = 24; const tc = tcan.getContext("2d", { willReadFrequently: true });
       for (let i = 0; i < nfT; i++) {
-        if (err) throw err; if (me.cancelled) { try { venc.close(); } catch (e) {} return true; }
+        if (err) throw err; if (me.cancelled) { degenFree(next); try { venc.close(); } catch (e) {} return true; }
         filmFrame(i / nfT, false, 0);
         cc.drawImage(outCan(), 0, 0, W, H);
         const f = new VideoFrame(ccan, { timestamp: Math.round(fi * 1e6 / fps), duration: Math.round(1e6 / fps) });
@@ -3312,17 +3321,18 @@ async function degenRun(me) {
       prev = { thumbs, spec: au.spec || degenSpec(au) };
       /* Deux écarts de suite sous le seuil : un seul peut être un hasard du parcours. */
       calmI = p > 0 && dImg < DEG_IMG ? calmI + 1 : 0; calmS = p > 0 && dSnd < DEG_SND ? calmS + 1 : 0;
-      if (calmI >= 2 || calmS >= 2) { stopWhy = calmI >= 2 ? "l'image ne change plus" : "le son ne change plus"; break; }
-      if (p + 1 >= maxP) { stopWhy = "tours max atteint"; break; }
+      if (calmI >= 2 || calmS >= 2) { stopWhy = calmI >= 2 ? "l'image ne change plus" : "le son ne change plus"; degenFree(next); break; }
+      if (p + 1 >= maxP) { stopWhy = "tours max atteint"; degenFree(next); break; }
       /* Le résultat devient la source du tour suivant : une vidéo, à la même durée, avec ce son comme son crop. */
-      const nv = { id: ++vidN, frames: next, F: next.length, dur: n0 / SR, key: "", a: null, grids: null, shown: 0, audio: { L: au.L, R: au.R }, audioWhy: "" };
+      if (vid && vid.degen) degenFree(vid.frames);   /* le tour d'avant ne sert plus */
+      const nv = { degen: true, id: ++vidN, frames: next, F: next.length, dur: n0 / SR, key: "", a: null, grids: null, shown: 0, audio: { L: au.L, R: au.R }, audioWhy: "" };
       if (cropMode) sel = { x: (sel.x - crop.x) / crop.w, y: (sel.y - crop.y) / crop.h, w: sel.w / crop.w, h: sel.h / crop.h };
       else sel = { x: 0, y: 0, w: 1, h: 1 };
       crop = { x: 0, y: 0, w: 1, h: 1 };
       vid = nv; src.width = fw; src.height = fh; src.getContext("2d").drawImage(next[0], 0, 0); fitFrame(); $("row_motion").hidden = false;
       origChanged(); changed(false);
     }
-    await venc.flush(); venc.close(); if (err) throw err;
+    await venc.flush(); venc.close(); ccan.width = ccan.height = 0; if (err) throw err;
   } catch (e) { try { venc.close(); } catch (e2) {} return "image : " + String(e && e.message || e).slice(0, 80); }
   if (me.cancelled) return true;
   if (!avcC) return "image sans en-tête"; if (vs.length !== fi) return "images manquantes (" + vs.length + " / " + fi + ")";

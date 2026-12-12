@@ -126,6 +126,9 @@ section h2 i{font-style:normal;letter-spacing:0;order:3}
 .row > label,.row > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.off{opacity:.3;pointer-events:none}
 #row_orig.off{pointer-events:auto} #row_orig.off input{pointer-events:none}   /* grisé, mais un toucher dit pourquoi */
+/* mixer : un curseur entre « crop » (le son d'origine de la vidéo seul) et « zone » (le son des pixels seul). */
+.row.mix .mixer{grid-column:2 / 4;display:flex;align-items:center;gap:10px;min-width:0}
+.row.mix .mixer i{font-style:normal;color:#bdbdbd;flex:none}
 /* En direct : ce qui n'a pas de sens sans boucle figée est grisé (la basse du rythme, les exports). */
 body.live #export,body.live #video,body.live #tall{opacity:.35}
 .num{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;color:var(--dim)}
@@ -230,7 +233,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>settings</h2>
   <dl>
     <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, the export signs are greyed out: they need a frozen loop. Every other setting works the same. The <b>rhythm</b> section plays too: its pattern is drawn from the picture seen when it starts, holds for one whole lap (the chosen number of bars), then is drawn again from what the camera shows at that moment, so the rhythm follows what you film without ever changing in the middle of a bar. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
-    <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 24 frames per second of it (240 at most), over its first 60 seconds at most, scaled down to 720 points at most on the long side. To do so, the page plays it once, silent, showing it in the picture frame; if the phone asks (Low Power Mode, for example), tap the screen to start that reading. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment, blending smoothly from one kept frame into the next, so the motion stays fluid even when the video is slowed down; after the last frame, it blends into the first, so the loop joins up. <b>motion</b> works with a video too. The rhythm changes by phrases of 4 bars, as in a song, never at every bar: each phrase is drawn from the most representative frame of its part of the video. A loop of fewer than 8 bars has a single phrase, drawn from the most representative frame of the whole video. The video's own sound is set with <b>video sound</b> (output section). Computing takes longer than with a still image.</dd>
+    <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 24 frames per second of it (240 at most), over its first 60 seconds at most, scaled down to 720 points at most on the long side. To do so, the page plays it once, silent, showing it in the picture frame; if the phone asks (Low Power Mode, for example), tap the screen to start that reading. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment, blending smoothly from one kept frame into the next, so the motion stays fluid even when the video is slowed down; after the last frame, it blends into the first, so the loop joins up. <b>motion</b> works with a video too. The rhythm changes by phrases of 4 bars, as in a song, never at every bar: each phrase is drawn from the most representative frame of its part of the video. A loop of fewer than 8 bars has a single phrase, drawn from the most representative frame of the whole video. The video's own sound is set with <b>mixer</b> (output section). Computing takes longer than with a still image.</dd>
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
@@ -270,7 +273,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>vhs</dt><dd>The picture of a worn video tape, from 0 to 100 %. The colours bleed: red slides to one side, blue to the other, and the gap quivers a little; they bleed more and more up to two thirds of the range. A fine grain crawls over the whole picture: every point turns a little lighter or a little darker, never as far as white or black. Colour noise is added, in horizontal smears of red, blue, green or magenta, with rare and very brief white dashes. This noise rises up to one third of the range and then stops growing; its grain is as fine as a tube television, one scan line out of 576. The last third adds flagging, as with a tired tape: the top of the picture bends sideways and sways gently, a few lines tear away, and streaks and bands of snow cross the warped area; at the very top of the range, streaks reach the middle and the bottom of the picture too. Purely visual: the sound does not change (for that, see <b>cassette</b>). It also goes into the exported video.</dd>
     <dt>save, open, defaults</dt><dd><b>save [ settings ]</b> stores only the values of the settings (path included) in a .json file, to reuse on any image. <b>save [ project ]</b> stores everything needed to get exactly the same sound and image back: the settings, the image itself (embedded in the file, 1024 points at most on the long side) and the position of the selection frame. <b>[ open ]</b> reads either one: a settings file keeps the current image, a project also restores its image and frame. <b>[ defaults ]</b> returns to the starting values.</dd>
     <dt>formats</dt><dd>The column just to the right of the picture, in the blurred part. At the top, what your finger sets: <b>crop</b>, the overall crop (the screen then shows the whole picture, the outside darkened, so you can widen it), or <b>zone</b>, the processed zone that makes the sound (the screen then shows the crop alone, enlarged; the zone stays inside it). Below, the format of what you set: <b>free</b>, <b>1:1</b>, <b>4:5</b>, <b>9:16</b>, Instagram's native formats; the chosen one is white. The crop and the zone each have their own; a format brings the frame to it and keeps it when you drag or move it. They also hold for the next picture or video you load. Moving the crop does not restart the computing, unless it pushes the zone. Exported videos follow the mode: in <b>crop</b>, [ ● ] and [ REEL ] show the whole crop, sharp, with the processed zone set in its place, like a picture in the picture, and the first tap on [ REEL ] sets the crop to 9:16; in <b>zone</b>, they show the processed zone alone, and the first tap on [ REEL ] sets the zone to 9:16.</dd>
-<dt>video sound</dt><dd>Output section. Crossfades from the sound of the pixels alone (0 %) to the loaded video's own sound alone (100 %); at 50 %, both together. The video's sound is brought to the same perceived level as the sound of the pixels. It is stretched with the video over the length of the loop: sped up, it rises; slowed down, it falls, like a tape. It comes in raw, without death, equalizer or tape; only the guard against saturation applies. You hear it while listening, and in the .wav and the exported videos. Changing it does not restart the computing. Greyed out without a video, or when its sound could not be read: tap the line to see why.</dd>
+<dt>mixer</dt><dd>Output section. A slider between two sounds: on the left, <b>crop</b>, the video's own sound alone; on the right, <b>zone</b>, the sound of the zone's pixels alone; in between, a crossfade. The video's sound is brought to the same perceived level as the sound of the pixels. It is stretched with the video over the length of the loop: sped up, it rises; slowed down, it falls, like a tape. It comes in raw, without death, equalizer or tape; only the guard against saturation applies. You hear it while listening, and in the .wav and the exported videos. Changing it does not restart the computing. Greyed out without a video, or when its sound could not be read: tap the line to see why.</dd>
 <dt>caption</dt><dd>The text that goes with the <b>[ REEL ]</b> video on Instagram: a few words, the account mention and five hashtags (Instagram accepts no more per post). Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ SHARE ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. You can rewrite it: it is kept on this device. If you change a setting or the selection before sharing, the button goes back to <b>[ REEL ]</b> so you can make the video again. <b>[ original ]</b> restores the starting text. Left empty, nothing is copied.</dd>
     <dt>language</dt><dd>Shows the page in French (français) or in English. By default it follows the language of the device.</dd>
   </dl>
@@ -309,7 +312,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>réglages</h2>
   <dl>
     <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, les signes d'export sont grisés : ils demandent une boucle figée. Tous les autres réglages agissent de la même façon. La section <b>rythme</b> joue aussi : son motif est tiré de l'image vue au moment où il démarre, tient un tour entier (le nombre de mesures choisi), puis est retiré de ce que la caméra montre à cet instant. Le rythme suit donc ce qu'on filme, sans jamais changer au milieu d'une mesure. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
-    <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 24 images par seconde (240 au plus), sur ses 60 premières secondes au plus, réduites à 720 points au plus sur le grand côté. Pour cela, la page la lit une fois, sans le son, en la montrant dans le cadre de l'image ; si le téléphone le demande (mode économie d'énergie, par exemple), touche l'écran pour lancer cette lecture. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment, en fondant doucement chaque image gardée dans la suivante : le mouvement reste fluide même quand la vidéo est ralentie. Après la dernière image, elle fond vers la première, pour que la boucle se raccorde. <b>mouvement</b> marche aussi avec une vidéo. Le rythme change par phrases de 4 mesures, comme dans un morceau, jamais à chaque mesure : chaque phrase est tirée de l'image la plus représentative de son passage dans la vidéo. Une boucle de moins de 8 mesures n'a qu'une phrase, tirée de l'image la plus représentative de toute la vidéo. Le son d'origine se règle avec <b>son vidéo</b> (section output). Le calcul est plus long qu'avec une image fixe.</dd>
+    <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 24 images par seconde (240 au plus), sur ses 60 premières secondes au plus, réduites à 720 points au plus sur le grand côté. Pour cela, la page la lit une fois, sans le son, en la montrant dans le cadre de l'image ; si le téléphone le demande (mode économie d'énergie, par exemple), touche l'écran pour lancer cette lecture. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment, en fondant doucement chaque image gardée dans la suivante : le mouvement reste fluide même quand la vidéo est ralentie. Après la dernière image, elle fond vers la première, pour que la boucle se raccorde. <b>mouvement</b> marche aussi avec une vidéo. Le rythme change par phrases de 4 mesures, comme dans un morceau, jamais à chaque mesure : chaque phrase est tirée de l'image la plus représentative de son passage dans la vidéo. Une boucle de moins de 8 mesures n'a qu'une phrase, tirée de l'image la plus représentative de toute la vidéo. Le son d'origine se règle avec <b>mixer</b> (section output). Le calcul est plus long qu'avec une image fixe.</dd>
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
@@ -349,7 +352,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>vhs</dt><dd>L'image d'une cassette vidéo usée, de 0 à 100 %. Les couleurs bavent : le rouge glisse d'un côté, le bleu de l'autre, et l'écart vibre un peu ; elles bavent de plus en plus jusqu'aux deux tiers de la course. Un grain fin grouille sur toute l'image : chaque point devient un peu plus clair ou un peu plus sombre, sans aller jusqu'au blanc ni au noir. S'y ajoutent un bruit de couleur, en bavures horizontales rouges, bleues, vertes ou magenta, et de rares tirets blancs très brefs. Ce bruit monte jusqu'au tiers de la course puis n'augmente plus ; son grain a la finesse d'un téléviseur à tube, une ligne de balayage sur 576. Le dernier tiers ajoute l'effet drapeau, comme avec une bande fatiguée : le haut de l'image se courbe sur le côté et se balance doucement, quelques lignes se déchirent, et des stries et des bandes de neige traversent la zone déformée ; tout en haut de la course, des stries gagnent aussi le milieu et le bas de l'image. Purement visuel : le son ne change pas (pour lui, voir <b>cassette</b>). Il part aussi dans la vidéo exportée.</dd>
     <dt>sauver, ouvrir, défauts</dt><dd><b>sauver [ réglages ]</b> enregistre seulement les valeurs des réglages (parcours compris) dans un fichier .json, à réutiliser sur n'importe quelle image. <b>sauver [ projet ]</b> enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection. <b>[ ouvrir ]</b> relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. <b>[ défauts ]</b> revient aux valeurs de départ.</dd>
     <dt>formats</dt><dd>La colonne juste à droite de l'image, dans la partie floue. En haut, ce qu'on règle au doigt : <b>crop</b>, le recadrage général (l'écran montre alors toute l'image, le hors-recadrage assombri, pour pouvoir l'élargir), ou <b>zone</b>, la zone traitée qui fait le son (l'écran montre alors le recadrage seul, agrandi ; la zone reste dedans). Dessous, le format de ce qu'on règle : <b>libre</b>, <b>1:1</b>, <b>4:5</b>, <b>9:16</b>, les formats natifs d'Instagram ; le choisi est en blanc. Le recadrage et la zone ont chacun le leur ; un format ramène le cadre à ce format et il le garde quand tu le tires ou le déplaces. Ils valent aussi pour la prochaine image ou vidéo chargée. Bouger le recadrage ne relance pas le calcul, sauf s'il pousse la zone. Les vidéos exportées suivent le mode : en <b>crop</b>, [ ● ] et [ REEL ] montrent tout le recadrage, net, avec la zone traitée posée à sa place, comme une image dans l'image, et le premier appui sur [ REEL ] met le recadrage en 9:16 ; en <b>zone</b>, ils montrent la zone traitée seule, et le premier appui sur [ REEL ] met la zone en 9:16.</dd>
-<dt>son vidéo</dt><dd>Section output. Fait passer, en fondu enchaîné, du son des pixels seul (0 %) au son d'origine de la vidéo chargée seul (100 %) ; à 50 %, les deux ensemble. Le son d'origine est mis au même niveau perçu que le son des pixels. Il est étiré avec la vidéo sur la durée de la boucle : accéléré, il monte ; ralenti, il descend, comme une bande. Il arrive brut, sans death, sans égaliseur ni cassette ; seul le garde-fou qui évite la saturation s'applique. Il s'entend à l'écoute et dans le .wav et les vidéos exportées. Le régler ne relance pas le calcul. Grisé sans vidéo, ou si son son n'a pas pu être lu : touche la ligne pour savoir pourquoi.</dd>
+<dt>mixer</dt><dd>Section output. Un curseur entre deux sons : à gauche, <b>crop</b>, le son d'origine de la vidéo seul ; à droite, <b>zone</b>, le son des pixels de la zone seul ; entre les deux, un fondu enchaîné. Le son d'origine est mis au même niveau perçu que le son des pixels. Il est étiré avec la vidéo sur la durée de la boucle : accéléré, il monte ; ralenti, il descend, comme une bande. Il arrive brut, sans death, sans égaliseur ni cassette ; seul le garde-fou qui évite la saturation s'applique. Il s'entend à l'écoute et dans le .wav et les vidéos exportées. Le régler ne relance pas le calcul. Grisé sans vidéo, ou si son son n'a pas pu être lu : touche la ligne pour savoir pourquoi.</dd>
 <dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ REEL ]</b> sur Instagram : quelques mots, la mention du compte et cinq hashtags (Instagram n'en accepte pas plus par publication). Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ SHARE ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Tu peux la réécrire : elle est gardée sur cet appareil. Si tu changes un réglage ou la sélection avant de partager, le bouton redevient <b>[ REEL ]</b> pour refaire la vidéo. <b>[ d'origine ]</b> remet le texte de départ. Vide, rien n'est copié.</dd>
     <dt>langue</dt><dd>Affiche la page en français ou en anglais (english). Par défaut, elle suit la langue de l'appareil.</dd>
   </dl>
@@ -481,7 +484,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     </section>
     <section>
       <h2>output</h2>
-      <div data-s="orig"></div>
+      <div class="row mix" id="row_orig"><label for="s_orig">mixer</label><div class="mixer"><i>crop</i><input type="range" id="s_orig" min="0" max="100" step="1" aria-label="mixer : son crop ou son zone"><i>zone</i></div></div>
     </section>
     <section>
       <h2>fichier</h2>
@@ -1395,7 +1398,6 @@ const SLIDERS = {
   melody:  { label: "melody", min: 0, max: 100, step: 1, unit: "%", rh: true },
   death:   { label: "death", min: 0, max: 12, step: 1, unit: "/12", dth: true },
   tape:    { label: "cassette", min: 0, max: 100, step: 1, unit: "%", tp: true },
-  orig:    { label: "son vidéo", min: 0, max: 100, step: 1, unit: "%", org: true },
   bpm:     { label: "tempo", min: 40, max: 240, step: 1, unit: "bpm" },
   freeDur: { label: "durée", min: 0.5, max: 60, step: 0.5, unit: "s" },
   wobble:  { label: "wobble", min: 0, max: 100, step: 1, unit: "%", live: true },
@@ -1958,9 +1960,9 @@ const EN = {
   "enregistrer la vidéo": "record the video",
   "lecture / pause": "play / pause",
   "vidéo": "video",
-  "son vidéo": "video sound",
-  "son vidéo indisponible": "video sound unavailable",
-  "son vidéo : charge d'abord une vidéo.": "video sound: load a video first.",
+  "son de la vidéo indisponible": "video sound unavailable",
+  "mixer : charge d'abord une vidéo.": "mixer: load a video first.",
+  "mixer : son crop ou son zone": "mixer: crop sound or zone sound",
   "recadrage": "crop",
   "vidéo verticale": "vertical video",
   "enregistrer la vidéo au format vertical 9:16 (Reel)": "record the video in vertical 9:16 format (Reel)",
@@ -2559,7 +2561,7 @@ function softCeil(ctx, to) {
   pre.gain.value = 0.25; sh.curve = c; pre.connect(sh); sh.connect(post); post.connect(to);   /* la courbe couvre de −4 à 4 */
   return pre;
 }
-/* ── Son d'origine d'une vidéo (réglage « son vidéo ») ──
+/* ── Son d'origine d'une vidéo (réglage « mixer », section output) ──
    Lu une fois au chargement (vid.audio, au plus VID_MAX secondes), puis étiré sur la durée de la boucle comme la
    vidéo : accéléré, il monte ; ralenti, il descend, comme une bande. Il rejoint le mélange tout au bout, brut : ni
    death, ni égaliseur, ni cassette ; seul le garde-fou contre la saturation s'applique, comme à tout ce qu'on entend.
@@ -2579,7 +2581,8 @@ function origLoop(res) {
   const lg = levelGain(L, Rr, SR).g; for (let i = 0; i < N; i++) { L[i] *= lg; Rr[i] *= lg; }
   return A.loop = { N, L, R: Rr, sr: SR };
 }
-/* « son vidéo » fait un fondu enchaîné à puissance constante : 0 % = le son des pixels seul, 100 % = le son
+/* « mixer » fait un fondu enchaîné à puissance constante. P.orig : 0 = le son des pixels seul (curseur à droite,
+   « zone »), 100 = le son
    d'origine seul. Sans son d'origine disponible, le son des pixels reste entier. */
 function origMix(res) {
   const x = origActive(res || R) ? Math.min(1, Math.max(0, P.orig / 100)) : 0;
@@ -2591,10 +2594,10 @@ function origChanged() {
 }
 function origUI() {
   const r = $("row_orig"); if (!r) return;
-  if (!r.dataset.tap) { r.dataset.tap = "1"; r.addEventListener("click", () => { if (r.classList.contains("off")) say(!vid ? "son vidéo : charge d'abord une vidéo." : "Le son de cette vidéo n'a pas pu être lu (" + (vid.audioWhy || "en cours de lecture") + ")."); }); }
+  if (!r.dataset.tap) { r.dataset.tap = "1"; r.addEventListener("click", () => { if (r.classList.contains("off")) say(!vid ? "mixer : charge d'abord une vidéo." : "Le son de cette vidéo n'a pas pu être lu (" + (vid.audioWhy || "en cours de lecture") + ")."); }); }
   r.classList.toggle("off", !(vid && vid.audio));
   /* Pourquoi le réglage est grisé, en bulle sur la ligne. */
-  r.title = vid && !vid.audio && vid.audioWhy ? tr("son vidéo indisponible") + " : " + vid.audioWhy : "";
+  r.title = vid && !vid.audio && vid.audioWhy ? tr("son de la vidéo indisponible") + " : " + vid.audioWhy : "";
 }
 /* Le garde-fou de l'écoute, appliqué à l'export quand le son d'origine s'ajoute : même courbe. */
 function ceilCurve(x) { const a = Math.abs(x); return a <= 0.9 ? x : Math.sign(x) * (0.9 + 0.09 * Math.tanh((a - 0.9) / 0.09)); }
@@ -2717,7 +2720,7 @@ function pcmFromTrack(b, e0, fmt, stsz, stsc, stco, u32, typ) {
 }
 /* Cassette : un étage de plus tout au bout de la sortie, après la mise à niveau. Il n'est branché qu'à la première
    fois où le réglage quitte zéro ; ensuite il reste en place et suit le curseur. */
-let tapeNode = null, tapeBusy = false, ceilIn = null, mixIn = null;   /* ceilIn : entrée du son des pixels (son volume suit « son vidéo ») ; mixIn : le mélange juste avant le garde-fou */
+let tapeNode = null, tapeBusy = false, ceilIn = null, mixIn = null;   /* ceilIn : entrée du son des pixels (son volume suit « mixer ») ; mixIn : le mélange juste avant le garde-fou */
 async function tapeChanged() {
   shareCheck();
   if (!actx || !ceilIn) return;
@@ -2739,7 +2742,7 @@ function wakeAudio() {
       actx = new (window.AudioContext || window.webkitAudioContext)(); master = actx.createGain(); master.gain.value = 0.9; master.connect(actx.destination);
       /* Sortie : source → death → 7 filtres de l'égaliseur → gain de mise à niveau → écoute (et enregistrement vidéo). */
       /* mixIn : le mélange juste avant le garde-fou. Le son des pixels y arrive par ceilIn, le son d'origine d'une vidéo
-         par origGain, brut, sans aucun effet ; « son vidéo » fait passer de l'un à l'autre. */
+         par origGain, brut, sans aucun effet ; « mixer » fait passer de l'un à l'autre. */
       trimNode = actx.createGain(); trimNode.gain.value = trim; mixIn = actx.createGain(); mixIn.connect(softCeil(actx, master));
       ceilIn = actx.createGain(); ceilIn.connect(mixIn); trimNode.connect(ceilIn);
       origGain = actx.createGain(); origGain.connect(mixIn); origChanged();
@@ -4122,6 +4125,16 @@ document.querySelectorAll("#home a").forEach(a => a.addEventListener("click", ()
 hit("/accueil", "page"); gcCounter();
 $("enter").focus();
 buildControls();
+/* mixer : curseur à gauche = « crop », le son d'origine de la vidéo seul ; à droite = « zone », le son des pixels
+   seul. P.orig garde la part du son d'origine (0 à 100) : le curseur en est l'inverse. Double-toucher le nom : tout zone. */
+{
+  const ri = $("s_orig"), paintR = () => ri.style.setProperty("--f", ri.value + "%");
+  const set = (v, quiet) => { P.orig = Math.min(100, Math.max(0, Math.round(v))) || 0; ri.value = 100 - P.orig; paintR(); if (!quiet) origChanged(); };
+  SETTERS.orig = v => set(Number(v), true);
+  ri.addEventListener("input", () => set(100 - Number(ri.value)));
+  $("row_orig").querySelector("label").addEventListener("dblclick", () => set(0));
+  set(P.orig, true);
+}
 $("play").addEventListener("click", togglePlay);
 document.querySelectorAll("#langseg button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 $("export").addEventListener("click", exportWav);

@@ -8,7 +8,7 @@ Version B, en essai. Transforme une image, ou une vidéo courte, en boucle sonor
 
 *English speakers: the page and its built-in help `[ ? ]` are available in English. It follows your device language; you can switch under settings → language.*
 
-La version exacte est affichée en bas de la page (`A · numéro de commit`, ou `B · …` pour la page d'essai). L'aide intégrée s'ouvre avec `[ ? ]`, en français ou en anglais.
+La version exacte est affichée en bas de la page (`A · numéro de commit`, ou `B · …` pour la page d'essai) ; sur l'accueil de la version B, elle est suivie de la date et de l'heure de publication (heure de Paris), pour voir tout de suite si la page affichée est la dernière. L'aide intégrée s'ouvre avec `[ ? ]`, en français ou en anglais.
 
 ## Principe
 

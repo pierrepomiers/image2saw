@@ -197,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · 35e89b8</p>
+<p class="ver">B · f3a3ee8</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -221,7 +221,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>settings</h2>
   <dl>
     <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, the export signs are greyed out: they need a frozen loop. Every other setting works the same. The <b>rhythm</b> section plays too: its pattern is drawn from the picture seen when it starts, holds for one whole lap (the chosen number of bars), then is drawn again from what the camera shows at that moment, so the rhythm follows what you film without ever changing in the middle of a bar. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
-    <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 24 frames per second of it (240 at most), over its first 60 seconds at most, scaled down as for the camera. To do so, the page plays it once, silent, showing it in the middle of the screen; if the phone asks (Low Power Mode, for example), tap the screen to start that reading. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment, blending smoothly from one kept frame into the next, so the motion stays fluid even when the video is slowed down; after the last frame, it blends into the first, so the loop joins up. <b>motion</b> works with a video too. For now, the rhythm is drawn from the first frame of the video, and the video's own sound is not used yet. Computing takes longer than with a still image.</dd>
+    <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 24 frames per second of it (240 at most), over its first 60 seconds at most, scaled down as for the camera. To do so, the page plays it once, silent, showing it in the picture frame; if the phone asks (Low Power Mode, for example), tap the screen to start that reading. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment, blending smoothly from one kept frame into the next, so the motion stays fluid even when the video is slowed down; after the last frame, it blends into the first, so the loop joins up. <b>motion</b> works with a video too. For now, the rhythm is drawn from the first frame of the video, and the video's own sound is not used yet. Computing takes longer than with a still image.</dd>
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
@@ -276,7 +276,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · 35e89b8</p>
+  <p class="ver">version B · f3a3ee8</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -298,7 +298,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>réglages</h2>
   <dl>
     <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, les signes d'export sont grisés : ils demandent une boucle figée. Tous les autres réglages agissent de la même façon. La section <b>rythme</b> joue aussi : son motif est tiré de l'image vue au moment où il démarre, tient un tour entier (le nombre de mesures choisi), puis est retiré de ce que la caméra montre à cet instant. Le rythme suit donc ce qu'on filme, sans jamais changer au milieu d'une mesure. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
-    <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 24 images par seconde (240 au plus), sur ses 60 premières secondes au plus, réduites comme pour la caméra. Pour cela, la page la lit une fois, sans le son, en la montrant au milieu de l'écran ; si le téléphone le demande (mode économie d'énergie, par exemple), touche l'écran pour lancer cette lecture. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment, en fondant doucement chaque image gardée dans la suivante : le mouvement reste fluide même quand la vidéo est ralentie. Après la dernière image, elle fond vers la première, pour que la boucle se raccorde. <b>mouvement</b> marche aussi avec une vidéo. Pour l'instant, le rythme est tiré de la première image de la vidéo, et le son d'origine n'est pas encore repris. Le calcul est plus long qu'avec une image fixe.</dd>
+    <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 24 images par seconde (240 au plus), sur ses 60 premières secondes au plus, réduites comme pour la caméra. Pour cela, la page la lit une fois, sans le son, en la montrant dans le cadre de l'image ; si le téléphone le demande (mode économie d'énergie, par exemple), touche l'écran pour lancer cette lecture. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment, en fondant doucement chaque image gardée dans la suivante : le mouvement reste fluide même quand la vidéo est ralentie. Après la dernière image, elle fond vers la première, pour que la boucle se raccorde. <b>mouvement</b> marche aussi avec une vidéo. Pour l'instant, le rythme est tiré de la première image de la vidéo, et le son d'origine n'est pas encore repris. Le calcul est plus long qu'avec une image fixe.</dd>
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
@@ -353,7 +353,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · 35e89b8</p>
+  <p class="ver">version B · f3a3ee8</p>
   </div>
 </article>
 <main>
@@ -1548,14 +1548,15 @@ function videoEl() {
     vidEl = document.createElement("video");
     vidEl.muted = true; vidEl.defaultMuted = true; vidEl.playsInline = true; vidEl.preload = "auto";
     vidEl.setAttribute("playsinline", ""); vidEl.setAttribute("muted", "");
-    vidEl.style.cssText = "position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:min(60vw,320px);height:auto;max-height:50vh;z-index:40;pointer-events:none;background:#000;box-shadow:0 0 0 1px #fff3";
+    /* Posée dans le cadre de l'image, à sa taille exacte : elle ne peut pas déborder. */
+    vidEl.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;z-index:3;pointer-events:none;background:#000;margin:0;padding:0;border:0";
   }
   return vidEl;
 }
 function primeVideo() { const v = videoEl(); try { v.load(); const r = v.play(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 async function loadVideo(file, name) {
   const my = ++vidJob, url = URL.createObjectURL(file), v = videoEl(), ab = new AbortController(), on = { signal: ab.signal };
-  v.pause(); v.playbackRate = 1; document.body.append(v); v.src = url;
+  v.pause(); v.playbackRate = 1; $("frame").append(v); v.src = url;
   let tapWait = false;
   const tap = () => { const r = v.play(); if (r && r.catch) r.catch(() => {}); };
   const play = () => { const r = v.play(); if (r && r.catch) r.catch(() => { if (my === vidJob && !tapWait) { tapWait = true; say("Touche l'écran pour lire la vidéo."); } }); };
@@ -2051,7 +2052,7 @@ function gcCounter() {
       show(n);
     });
 }
-function say(t) { say.fr = t || ""; $("msg").textContent = tr(say.fr); }
+function say(t) { t = t || ""; if (t === say.fr && $("msg").textContent) return; say.fr = t; $("msg").textContent = tr(t); }
 /* Ligne d'état sous l'image : les chiffres de la boucle au repos, une barre bien visible pendant le calcul. */
 /* ── Partage de la vidéo verticale ──
    Une page web ne peut pas ouvrir un post Instagram prérempli. On s'en approche : la vidéo, une fois calculée,

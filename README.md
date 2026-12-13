@@ -2,13 +2,13 @@
 
 **Creative pixels to soundscape generator.**
 
-Version B, en essai. Transforme une image, ou une vidéo courte, en boucle sonore. Chaque pixel de la zone sélectionnée est une voix ; une fenêtre (une gaussienne) parcourt l'image et fait chanter les pixels qu'elle recouvre.
+Version B. Transforme une image, ou une vidéo courte, en boucle sonore. Chaque pixel de la zone sélectionnée est une voix ; une fenêtre (une gaussienne) parcourt l'image et fait chanter les pixels qu'elle recouvre.
 
-**Essayer en ligne :** version A https://pierrepomiers.github.io/image2saw/ · version B en essai https://pierrepomiers.github.io/image2saw/b/
+**Essayer en ligne :** https://pierrepomiers.github.io/image2saw/ (version B) · la version A, figée, reste sur https://pierrepomiers.github.io/image2saw/a/ · l'ancienne adresse d'essai …/b/ renvoie vers la page principale.
 
 *English speakers: the page and its built-in help `[ ? ]` are available in English. It follows your device language; you can switch under settings → language.*
 
-La version exacte est affichée en bas de la page (`A · numéro de commit`, ou `B · …` pour la page d'essai) ; sur l'accueil de la version B, elle est suivie de la date et de l'heure de publication (heure de Paris), pour voir tout de suite si la page affichée est la dernière. L'aide intégrée s'ouvre avec `[ ? ]`, en français ou en anglais.
+La version exacte est affichée sur l'accueil et en bas de l'aide (`B · numéro de commit` ; `A · …` sur la page de la version A) ; sur l'accueil de la version B, elle est suivie de la date et de l'heure de publication (heure de Paris), pour voir tout de suite si la page affichée est la dernière. L'aide intégrée s'ouvre avec `[ ? ]`, en français ou en anglais.
 
 ## Principe
 
@@ -145,7 +145,7 @@ La page compte son utilisation de façon anonyme, avec [GoatCounter](https://www
 
 ## État du projet
 
-Prototype. La version A est figée le 11 décembre 2026 : l'étiquette git `version-A` la garde telle quelle. La version B (les vidéos courtes en entrée, la double sélection crop / zone, la section output : mixer, ping-pong, sing-song, dégénération) se prépare dans la branche `b` ; sa page d'essai est publiée à part, dans le dossier `b/` de la branche `main`, par `dev/release-b.sh`, sans toucher à la page de la version A. Ses exports sont comptés à part (`b-…`). Restent à explorer : l'enchaînement des samples avec fondus, et un plugin audio.
+Prototype. La version A est figée le 11 décembre 2026 : l'étiquette git `version-A` la garde telle quelle. La version B (les vidéos courtes en entrée, la double sélection crop / zone, la section output : mixer, ping-pong, sing-song, dégénération) est la version principale depuis le 13 décembre 2026 : publiée à la racine, elle compte sans préfixe. Pendant son essai (dossier `b/`, branche `b`), elle comptait en `b-…` ; la A, gardée sur `/a/`, compte en `a-…` ; le compteur de l'accueil additionne tous les exports. Restent à explorer : l'enchaînement des samples avec fondus, et un plugin audio.
 
 Cette version A repart de zéro : le code n'a plus rien de commun avec les versions Python précédentes (v2.x), qui généraient un WAV en ligne de commande à partir d'oscillateurs séquencés.
 

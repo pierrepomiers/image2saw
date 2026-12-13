@@ -2113,8 +2113,10 @@ function setLang(l) { LANG = l; try { localStorage.setItem("image2saw.lang", l);
    son ni un réglage. Pas de cookie. Rien ne part depuis une copie locale, une page encadrée (l'artefact Claude), un
    robot, ni depuis un appareil ouvert une fois avec #moi (pour revenir en arrière : #compte-moi).
    kind : "page" = une visite ; "once" = un geste compté une fois par visite ; sinon, compté à chaque fois. */
-const GC = "image2saw", GC_PFX = "b";   /* GC_PFX : la version B compte à part (« /b/… », « b-… ») tant qu'elle est en essai */   /* code du compte GoatCounter (ce qui précède .goatcounter.com) ; vide : rien n'est compté ni affiché */
-const GC_MADE = ["export-wav", "export-video", "export-video-9x16"];   /* ce qu'additionne le compteur de l'accueil */
+const GC = "image2saw", GC_PFX = "";   /* GC_PFX : un préfixe pour compter une version à part (« /x/… », « x-… ») ; vide pour la version principale. La B a compté en « b- » pendant son essai, la A sur /a/ compte en « a- ». */   /* code du compte GoatCounter (ce qui précède .goatcounter.com) ; vide : rien n'est compté ni affiché */
+/* Ce qu'additionne le compteur de l'accueil : tous les exports, de la page principale, de l'essai de la B (« b- ») et
+   de la A gardée sur /a/ (« a- »). */
+const GC_MADE = ["", "b-", "a-"].flatMap(x => ["export-wav", "export-video", "export-video-9x16", "export-degen"].map(e => x + e)).filter(p => p !== "a-export-degen");
 let gcSelf = false;
 const gcMute = (() => {
   try {

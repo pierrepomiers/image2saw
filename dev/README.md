@@ -11,3 +11,5 @@
 Versions : la version B est la version principale (branche `main`, page à la racine), publiée par `release.sh`. La version A est figée sous l'étiquette git `version-A` (`git checkout version-A` pour la retrouver) ; sa page reste en ligne dans `a/index.html` (adresse …/image2saw/a/), fabriquée une fois depuis cette étiquette avec un seul changement : elle compte en « a- » (`a/` n'est pas refabriqué par `release.sh`). `b/index.html` ne fait que renvoyer vers la page principale (ancienne adresse de la page d'essai de la B). La branche `b` a servi à préparer la B ; elle est fusionnée dans `main`.
 
 Règle : à chaque changement de la page, mettre à jour l'aide dans les deux langues et le `README.md`.
+
+`og.jpg` (racine) : la vignette de l'aperçu des liens partagés (Open Graph), faite par Pierre avec image2saw à partir du logo ; la page y renvoie par son adresse complète.

@@ -210,7 +210,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · 0bd0f72 · 2026-12-13 09:20</p>
+<p class="ver">B · 6162e58 · 2026-12-13 09:44</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -278,7 +278,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>ping-pong</dt><dd>Output section, for a video that does not come back to its start (filmed with a phone, say). <b>source</b>: before the computation, the video plays forward then backward; everything follows (the preview, the sound of the pixels, the exports, degenerate) and the loop lasts twice the time set (twice the bars). <b>export</b>: the loop is computed as usual, and the exports (wav, [ ● ], REEL) add the same loop backward right after it, the head moving back too; playback does the same. With degenerate, the whole chain plays backward to its first image: the video loops on itself. In degenerate, each loop reads the previous one forward and the head always goes the same way: the effects build up from loop to loop. <b>both</b>: source and export together — each loop goes and comes back, then the export (or the whole chain) plays backward too: perfectly fluid, four times the time set. <b>no</b>: as before.</dd>
     <dt>sing-song</dt><dd>The ping-pong of the sound: does it go back too? <b>yes</b>: in source, the original sound of the video (crop sound) plays forward then backward; in export, the loop sound plays backward on the way back. <b>no</b>: the sound keeps its direction: in source, the crop sound stays stretched in one go over the whole loop; in export, the loop sound plays forward again.</dd>
     <dt>degenerate</dt><dd>Output section. [ start ] plays a full loop, then feeds its result back as the source of the next loop, again and again: the picture and the sound wear away together. What goes back depends on the mode, like the export: in <b>crop</b>, the whole crop with the zone inset (the zone eats into the picture, in place); in <b>zone</b>, the zone alone, which becomes the whole picture. The sound of each loop becomes the <b>crop</b> sound of the next: <b>mixer</b> decides how much of it remains. The page stops by itself when three loops in a row barely differ, in picture or in sound, or at the latest after <b>max passes</b> (2 to 30, 8 by default). You get one video that chains every loop, from the original to the last: [ ENR ] on a phone, a download elsewhere. Then the page returns to your starting source. <b>reveal</b> chooses how each new loop appears in that video, over the previous one: <b>cut</b>, all at once; <b>head</b>, the cells already played by the head switch to the new loop; <b>soft head</b> (default), the head leaves brush strokes that reveal it bit by bit; <b>fade</b>, the whole picture glides from the old to the new. The sound follows: with fade it glides too; with head, the head plays the cell it has just revealed, so already the new loop. Only the video changes: the loops themselves are computed the same way. [ stop ] cancels. It takes time: about one loop's length or more per pass; keep the page visible.</dd>
-    <dt>caption</dt><dd>The text that goes with the <b>[ REEL ]</b> video on Instagram: a few words, the account mention and five hashtags (Instagram accepts no more per post). Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ SHARE ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. You can rewrite it: it is kept on this device. If you change a setting or the selection before sharing, the button goes back to <b>[ REEL ]</b> so you can make the video again. <b>[ original ]</b> restores the starting text. Left empty, nothing is copied.</dd>
+    <dt>caption</dt><dd>The text that goes with the <b>[ REEL ]</b> video on Instagram: a few words, the account mention and five hashtags (Instagram accepts no more per post). Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ SHARE ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. There are two captions: one for an image, one for a video (loaded, or the camera). [ SHARE ] copies the one that matches the current source, and the field shows it when the source changes; <b>[ image ]</b> and <b>[ video ]</b> let you read and rewrite either one. You can rewrite them: they are kept on this device. If you change a setting or the selection before sharing, the button goes back to <b>[ REEL ]</b> so you can make the video again. <b>[ original ]</b> restores the starting text of the caption shown. Left empty, nothing is copied.</dd>
     <dt>language</dt><dd>Shows the page in French (français) or in English. By default it follows the language of the device.</dd>
   </dl>
   <h2>good to know</h2>
@@ -294,7 +294,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · 0bd0f72</p>
+  <p class="ver">version B · 6162e58</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -360,7 +360,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>ping-pong</dt><dd>Section output, pour une vidéo qui ne revient pas à son début (filmée au téléphone, par exemple). <b>source</b> : avant le calcul, la vidéo va à l'endroit puis à l'envers ; tout suit (l'aperçu, le son des pixels, les exports, dégénérer) et la boucle dure deux fois le temps réglé (deux fois les mesures). <b>export</b> : la boucle est calculée comme d'habitude, et les exports (wav, [ ● ], REEL) y collent la même boucle à l'envers, la tête reculant aussi ; l'écoute fait de même. Avec dégénérer, toute la chaîne revient à l'envers jusqu'à sa première image : la vidéo boucle sur elle-même. Dans dégénérer, chaque tour relit le précédent à l'endroit et la tête va toujours dans le même sens : les effets s'empilent d'un tour à l'autre. <b>les deux</b> : source et export ensemble — chaque boucle va et revient, puis l'export (ou toute la chaîne) revient aussi : fluide de bout en bout, quatre fois le temps réglé. <b>non</b> : comme avant.</dd>
     <dt>sing-song</dt><dd>Le ping-pong du son : revient-il aussi ? <b>oui</b> : en source, le son d'origine de la vidéo (son crop) va à l'endroit puis à l'envers ; en export, le son de la boucle est rejoué à l'envers au retour. <b>non</b> : le son garde son sens : en source, le son crop reste étiré d'un trait sur toute la boucle ; en export, le son de la boucle est rejoué à l'endroit.</dd>
     <dt>dégénérer</dt><dd>Section output. [ lancer ] joue une boucle entière, puis en fait la source de la boucle suivante, encore et encore : l'image et le son s'usent ensemble. Ce qui repasse suit le mode, comme l'export : en <b>crop</b>, tout le recadrage avec la zone incrustée (la zone ronge l'image, à sa place) ; en <b>zone</b>, la zone seule, qui devient l'image entière. Le son de chaque boucle devient le son <b>crop</b> de la suivante : <b>mixer</b> décide combien il en reste. La page s'arrête seule quand trois boucles de suite ne diffèrent presque plus, à l'image ou au son, ou au plus tard après <b>tours max</b> (2 à 30, 8 par défaut). Tu obtiens une seule vidéo qui enchaîne toutes les boucles, de l'original à la dernière : [ ENR ] sur téléphone, un téléchargement ailleurs. Ensuite la page revient à ta source de départ. <b>révéler</b> choisit comment chaque nouvelle boucle apparaît dans cette vidéo, par-dessus la précédente : <b>net</b>, d'un coup ; <b>tête</b>, les cases déjà jouées par la tête passent à la nouvelle boucle ; <b>tête douce</b> (par défaut), la tête laisse des touches de pinceau qui la dévoilent peu à peu ; <b>fondu</b>, toute l'image glisse de l'ancienne à la nouvelle. Le son suit : en fondu, il glisse aussi ; avec la tête, elle joue la case qu'elle vient de révéler, donc déjà la nouvelle boucle. Seule la vidéo change : les boucles elles-mêmes sont calculées pareil. [ stop ] annule. C'est long : environ la durée d'une boucle ou plus par tour ; garde la page affichée.</dd>
-    <dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ REEL ]</b> sur Instagram : quelques mots, la mention du compte et cinq hashtags (Instagram n'en accepte pas plus par publication). Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ SHARE ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Tu peux la réécrire : elle est gardée sur cet appareil. Si tu changes un réglage ou la sélection avant de partager, le bouton redevient <b>[ REEL ]</b> pour refaire la vidéo. <b>[ d'origine ]</b> remet le texte de départ. Vide, rien n'est copié.</dd>
+    <dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ REEL ]</b> sur Instagram : quelques mots, la mention du compte et cinq hashtags (Instagram n'en accepte pas plus par publication). Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ SHARE ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Il y a deux légendes : une pour une image, une pour une vidéo (chargée, ou la caméra). [ SHARE ] copie celle qui correspond à la source en cours, et le champ l'affiche quand la source change ; <b>[ image ]</b> et <b>[ vidéo ]</b> permettent de lire et de réécrire l'une ou l'autre. Tu peux les réécrire : elles sont gardées sur cet appareil. Si tu changes un réglage ou la sélection avant de partager, le bouton redevient <b>[ REEL ]</b> pour refaire la vidéo. <b>[ d'origine ]</b> remet le texte de départ de la légende affichée. Vide, rien n'est copié.</dd>
     <dt>langue</dt><dd>Affiche la page en français ou en anglais (english). Par défaut, elle suit la langue de l'appareil.</dd>
   </dl>
   <h2>bon à savoir</h2>
@@ -376,7 +376,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · 0bd0f72</p>
+  <p class="ver">version B · 6162e58</p>
   </div>
 </article>
 <main>
@@ -510,7 +510,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
         <label class="filebtn cmd">ouvrir<input type="file" id="open" accept=".json,application/json"></label>
         <button id="reset" class="cmd">défauts</button>
       </div></div>
-      <div class="row wide"><span>légende</span><div class="seg"><button id="capreset" class="cmd">d'origine</button></div></div>
+      <div class="row wide"><span>légende</span><div class="seg"><button data-cap="image" aria-pressed="true">image</button><button data-cap="video" aria-pressed="false">vidéo</button><button id="capreset" class="cmd">d'origine</button></div></div>
       <textarea id="caption" rows="7" spellcheck="false" autocapitalize="off" aria-label="légende copiée avec la vidéo verticale"></textarea>
       <div class="row wide"><span>langue</span><div class="seg" id="langseg"><button type="button" data-lang="fr" aria-pressed="false">français</button><button type="button" data-lang="en" aria-pressed="false">english</button></div></div>
     </section>
@@ -1565,7 +1565,7 @@ function buildControls() {
 const DEFAULTS = Object.assign({}, P);
 
 function changed(liveOnly) {
-  shareCheck();
+  shareCheck(); capSync();
   const free = P.sig === "libre";
   $("row_bpm").classList.toggle("off", free); $("row_bars").classList.toggle("off", free); $("row_freeDur").classList.toggle("off", !free); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (cam) camTimer();
@@ -2174,13 +2174,27 @@ function say(t) { t = t || ""; if (t === say.fr && $("msg").textContent) return;
    copier que dans la foulée d'un geste, pas au bout d'un calcul. Sans feuille de partage (ordinateur), la vidéo est
    téléchargée et la légende copiée dès l'appui sur [ REEL ]. */
 /* Cinq hashtags au plus : c'est la limite d'Instagram par publication depuis décembre 2025. */
-const CAP_DEF = "what should I feed it next?\n\npixels to soundscape patterns \\m/\nmade with @image2saw — free, in your browser (link in bio)\n\n#image2saw #experimentalmusic #soundart #noisemusic #generativeart";
+/* Deux légendes : une quand la source est une image, une quand c'est une vidéo (chargée ou caméra). Chacune se
+   réécrit et se garde sur l'appareil ; [ SHARE ] copie celle de la source en cours. */
+const CAPS = {
+  image: { key: "image2saw.caption", def: "what should I feed it next?\n\npixels to soundscape patterns \\m/\nmade with @image2saw — free, in your browser (link in bio)\n\n#image2saw #experimentalmusic #soundart #noisemusic #generativeart" },
+  video: { key: "image2saw.caption.video", def: "what should I feed it next?\n\nvideo frames into soundscape loops \\m/\nmade with @image2saw — free, in your browser (link in bio)\n\n#image2saw #experimentalmusic #soundart #videoart #generativeart" }
+};
+const capKind = () => vid || cam ? "video" : "image";
+function capGet(k) { let v = null; try { v = localStorage.getItem(CAPS[k].key); } catch (e) {} return v === null ? CAPS[k].def : v; }
+let capShown = "image", capLast = "image";   /* capShown : la légende affichée dans le champ ; capLast : le type de source vu la dernière fois */
+function capShow(k) {
+  capShown = k; const el = $("caption"); if (el) el.value = capGet(k);
+  document.querySelectorAll("[data-cap]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cap === k)));
+}
+/* Quand la source change de type, le champ montre la légende qui servira. */
+function capSync() { const k = capKind(); if (k !== capLast) { capLast = k; capShow(k); } }
 var fitHint = "";   /* consigne affichée après un recadrage, tant que la vidéo n'est pas lancée */
 var shareReady = null, capCopied = false;   /* shareReady : { file, sig, src, tall } quand une vidéo attend d'être partagée ou enregistrée (tall : celle de [ REEL ]) */
 /* L'état dont dépend la vidéo : tous les réglages (son, rythme, égaliseur, animation) et la sélection. Dès qu'il
    bouge, la vidéo prête ne correspond plus à la page : le bouton redevient [ REEL ] pour la refaire. */
 function shareSig() { return JSON.stringify([P, sel, crop, editMode]); }
-function capText() { const el = $("caption"); return el ? el.value.trim() : ""; }
+function capText() { return capGet(capKind()).trim(); }
 function copyCaption() { const t = capText(); if (!t || !navigator.clipboard || !navigator.clipboard.writeText) return false; try { navigator.clipboard.writeText(t).catch(() => {}); return true; } catch (e) { return false; } }
 function shareUI() {
   const b = $("tall"), v = $("video"); if (!b || !v) return;
@@ -4536,11 +4550,12 @@ $("tall").addEventListener("click", () => {
   capCopied = copyCaption();   /* ordinateur : la légende part dans le presse-papiers dès cet appui */
   exportVideo(true);
 });
-{ /* La légende : celle d'origine, ou celle que l'artiste a réécrite, gardée sur cet appareil. */
-  const el = $("caption"); let v = null; try { v = localStorage.getItem("image2saw.caption"); } catch (e) {}
-  el.value = v === null ? CAP_DEF : v;
-  el.addEventListener("input", () => { try { localStorage.setItem("image2saw.caption", el.value); } catch (e) {} });
-  $("capreset").addEventListener("click", () => { el.value = CAP_DEF; try { localStorage.removeItem("image2saw.caption"); } catch (e) {} });
+{ /* Les légendes : celles d'origine, ou celles que l'artiste a réécrites, gardées sur cet appareil. [ image ] et
+     [ vidéo ] choisissent celle qu'on lit et modifie ; [ d'origine ] remet celle affichée. */
+  const el = $("caption"); capLast = capKind(); capShow(capLast);
+  el.addEventListener("input", () => { try { localStorage.setItem(CAPS[capShown].key, el.value); } catch (e) {} });
+  document.querySelectorAll("[data-cap]").forEach(b => b.addEventListener("click", () => capShow(b.dataset.cap)));
+  $("capreset").addEventListener("click", () => { el.value = CAPS[capShown].def; try { localStorage.removeItem(CAPS[capShown].key); } catch (e) {} });
 }
 $("save").addEventListener("click", () => saveParams(false));
 $("saveproj").addEventListener("click", () => saveParams(true));

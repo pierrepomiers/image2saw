@@ -69,15 +69,23 @@ canvas{display:block;width:100%;height:min(calc(100vw - 32px),44vh);touch-action
 .frame{position:relative;justify-self:center;width:100%}
 /* Un liseré clair très fin et une ombre portée légère détachent l'image nette du fond flou qui l'entoure. */
 #cv{outline:1px solid rgba(255,255,255,.3);outline-offset:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 2px 16px rgba(0,0,0,.4)}
-.transport{position:absolute;left:0;bottom:0;display:flex}
+.transport{position:absolute;left:0;bottom:0;display:flex;transform:translateX(-50%)}
 .transport button{font:inherit;min-width:44px;height:38px;padding:0 2px;border:0;background:none;color:#fff;text-shadow:var(--halo);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .transport button::before{content:"[ ";color:#cfcfcf} .transport button::after{content:" ]";color:#cfcfcf}
 .transport button:focus-visible{outline:1px solid #fff;outline-offset:-3px}
+/* Colonne des formats de la sélection, à droite de l'image : grisés, le choisi en blanc ; halo sombre comme tout texte posé sur l'image. */
+.ratios{position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:flex-start;z-index:2}
+.ratios button{font:inherit;min-width:44px;height:32px;padding:0 4px;border:0;background:none;color:#8a8a8a;text-shadow:var(--halo);cursor:pointer;white-space:nowrap;text-align:left;-webkit-tap-highlight-color:transparent}
+.ratios button[aria-pressed=true]{color:#fff}
+.ratios button,.ratios button:hover{text-decoration:none}
+.ratios button.mode{text-transform:uppercase;letter-spacing:.05em}
+.ratios button.mode + button:not(.mode){margin-top:10px}
+.ratios button:focus-visible{outline:1px solid #fff;outline-offset:-3px}
 #play .i-pause,#play[aria-pressed=true] .i-play{display:none}
 #play .i-play{font-size:1.25em;line-height:1;font-variant-emoji:text}
 #play[aria-pressed=true] .i-pause{display:inline}
 #video[aria-pressed=true] span,#tall[aria-pressed=true] span{color:#ff2a1f}
-#tall.ready span{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#tall.ready span,#video.ready span{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:no-preference){#video[aria-pressed=true] span,#tall[aria-pressed=true] span{animation:recblink 1s steps(2,start) infinite}}
 @keyframes recblink{to{opacity:.35}}
 button,.filebtn{font:inherit;color:var(--ink);background:none;border:0;border-radius:0;padding:8px 0;min-height:36px;cursor:pointer;white-space:nowrap}
@@ -117,6 +125,10 @@ section h2 i{font-style:normal;letter-spacing:0;order:3}
 .row.wide > .seg{flex:1 1 0;min-width:0}
 .row > label,.row > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.off{opacity:.3;pointer-events:none}
+#row_orig.off{pointer-events:auto} #row_orig.off input{pointer-events:none}   /* grisé, mais un toucher dit pourquoi */
+/* mixer : un curseur entre « crop » (le son d'origine de la vidéo seul) et « zone » (le son des pixels seul). */
+.row.mix .mixer{grid-column:2 / 4;display:flex;align-items:center;gap:10px;min-width:0}
+.row.mix .mixer i{font-style:normal;color:#bdbdbd;flex:none;min-width:7.2ch;font-variant-numeric:tabular-nums} .row.mix .mixer i#mx_z{text-align:right}
 /* En direct : ce qui n'a pas de sens sans boucle figée est grisé (la basse du rythme, les exports). */
 body.live #export,body.live #video,body.live #tall{opacity:.35}
 .num{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;color:var(--dim)}
@@ -197,7 +209,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">A · __REV__</p>
+<p class="ver">B · __REV__ · __DATE__</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -206,11 +218,11 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <p>It turns an image into a seamless sound loop. Every pixel of the selected area is a voice. A soft window travels across the area and makes the pixels under it sing.</p>
   <h2>how to</h2>
   <ol>
-    <li>Load an image with [ load ], film with [ camera ], or pick one of the three examples (manekineko, sunset, damier).</li>
+    <li>Load an image or a short video with [ load ], film with [ camera ], or pick one of the three examples (manekineko, sunset, damier).</li>
     <li>Drag on the image to select the area to play. Drag inside the frame to move it, drag a corner to resize it.</li>
-    <li>The four signs in the bottom left corner of the image: [ ▶ ] plays (it becomes [ ▮▮ ] to pause; the space bar does the same), [ .wav ] exports, [ ● ] films, [ 9:16 ] films in vertical format.</li>
+    <li>The four signs in the bottom left corner of the image: [ ▶ ] plays (it becomes [ ▮▮ ] to pause; the space bar does the same), [ .wav ] exports, [ ● ] films, [ REEL ] films in vertical format.</li>
     <li>Change the settings. The sound is recomputed after each change, and a bar shows progress. When a loop takes long to compute, a rough preview plays first and the full-quality loop replaces it.</li>
-    <li>[ .wav ] exports the loop as a 16-bit stereo wav file. [ ● ] records one loop of the moving image with its sound; it turns red while recording, and pressing it again cancels. [ 9:16 ] makes a vertical 1080 × 1920 video, the full screen of an Instagram Reel or story, in two presses. The first crops the selection to 9:16 (the largest frame that fits inside it, centred) and recomputes the sound; you can then move the selection. The second, once the selection has the right shape, makes the video, which fills the whole frame with no bars. It lasts several turns of the loop, to come close to 30 seconds. In the first, it opens on your original photo, sharp, and the playhead transforms it as it passes, along the path, while in the centre a loudspeaker shows the volume, from a cross to three waves, and stays for the first third of the video as a reminder to turn the sound on; the grid thumbnail therefore shows the subject. Then comes the whole video, as on the page, repeated as many times as needed: an 8 s loop gives 32 s, a 2 s loop gives 30. Only the first turns are computed; the following ones are copies.</li>
+    <li>[ .wav ] exports the loop as a 16-bit stereo wav file. [ ● ] records one loop of the moving image with its sound; it turns red while recording, and pressing it again cancels. On a phone, once the video is ready, it becomes [ ENR ]: tap it, then choose « Save Video » to put it in your photos. [ REEL ] makes a vertical 1080 × 1920 video, the full screen of an Instagram Reel or story, in two presses. The first crops the selection to 9:16 (the largest frame that fits inside it, centred) and recomputes the sound; you can then move the selection. The second, once the selection has the right shape, makes the video, which fills the whole frame with no bars. It lasts several turns of the loop, to come close to 30 seconds. In the first, it opens on your original photo, sharp, and the playhead transforms it as it passes, along the path, while in the centre a loudspeaker shows the volume, from a cross to three waves, and stays for the first third of the video as a reminder to turn the sound on; the grid thumbnail therefore shows the subject. Then comes the whole video, as on the page, repeated as many times as needed: an 8 s loop gives 32 s, a 2 s loop gives 30. Only the first turns are computed; the following ones are copies.</li>
   </ol>
   <h2>what the image does</h2>
   <dl>
@@ -221,6 +233,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>settings</h2>
   <dl>
     <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ] switches between the back and front cameras. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, the export signs are greyed out: they need a frozen loop. Every other setting works the same. The <b>rhythm</b> section plays too: its pattern is drawn from the picture seen when it starts, holds for one whole lap (the chosen number of bars), then is drawn again from what the camera shows at that moment, so the rhythm follows what you film without ever changing in the middle of a bar. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
+    <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 24 frames per second of it (240 at most), over its first 60 seconds at most, scaled down to 720 points at most on the long side. To do so, the page plays it once, silent, showing it in the picture frame; if the phone asks (Low Power Mode, for example), tap the screen to start that reading. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment, blending smoothly from one kept frame into the next, so the motion stays fluid even when the video is slowed down; after the last frame, it blends into the first, so the loop joins up. <b>motion</b> works with a video too. The rhythm changes by phrases of 4 bars, as in a song, never at every bar: each phrase is drawn from the most representative frame of its part of the video. A loop of fewer than 8 bars has a single phrase, drawn from the most representative frame of the whole video. The video's own sound is set with <b>mixer</b> (output section). Computing takes longer than with a still image.</dd>
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
@@ -229,7 +242,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>hue</dt><dd>Turns all the colours together around the colour wheel, from 0 to 360°. The notes slide with them, but not as one block: what goes past violet comes back in the low register. The same photo gives several pieces.</dd>
     <dt>negative</dt><dd>The B-side of the image, by solarisation. As the setting rises, the lightest tones turn into their negative first, then more and more of the image; at 100 %, the full negative: light becomes dark, so what was loud falls almost silent and the reverse, and each hue switches to its opposite. In between, the image is half positive, half negative, with unexpected colours and notes where the two meet.</dd>
     <dt>edges</dt><dd>The derivative of the grid: flat areas turn black, so silent, and only the places where the image changes light up. At 100 %, only the edges sound, as isolated notes in silence; in between, a blend with the grid. Their colour tells which colours change there.</dd>
-    <dt>motion</dt><dd>With the camera only: the difference with the previous picture. What stays still turns black, so silent; what moves lights up and sounds. At 100 %, a still scene is silent and a gesture triggers the sound.</dd>
+    <dt>motion</dt><dd>With the camera or a video only: the difference with the previous picture. What stays still turns black, so silent; what moves lights up and sounds. At 100 %, a still scene is silent and a gesture triggers the sound.</dd>
     <dt>colours</dt><dd>Keeps only 3, 5, 8 or 12 colours in the grid: the pixels are grouped by likeness and each takes the average colour of its group. As many colours, as many notes: the cloud of pitches becomes a chord or a scale, more melodic. <b>all</b> leaves the grid as it is.</dd>
     <dt>path</dt><dd>Path of the window. On a phone, its line is drawn over the image only in the source, grid and function sections; it fades out in the following ones, to show the picture as it will be in the video. Step through the eight paths with &lt; and &gt;. h-snake and v-snake snake through every pixel once, by rows or by columns. /-snake and \-snake snake along the diagonals, at 45° and −45°, from one corner to the opposite one, then come back the same way. pong goes there and back. spiral winds to the centre and back out. lissajous draws a smooth woven curve, with no corner at all, that closes on itself: <b>ratio</b> sets how many times it crosses the width and the height in one lap (5:4, 3:2…), from the simplest to the tightest, and <b>phase</b> reshapes it. It does not pass once through every pixel as the snakes do: it weaves the picture, tighter near the edges than in the middle. chaos wanders at random from one pixel to a neighbour, still crossing every pixel once before it loops; [ another ] draws another random path.</dd>
     <dt>width</dt><dd>Width of the window, as a share of the area. Around 50 %, nearly every pixel sings at once.</dd>
@@ -259,34 +272,39 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>ascii</dt><dd>Redraws the moving picture in coloured characters on a black background: each cell gets, among the 95 keyboard characters, the one whose shape is closest to it (a full one for a bright flat area, / or \ for a slanted edge, _ or " for an edge at the bottom or the top), which draws the outlines, and it takes the colour of the picture there. At 0 the picture stays as it is; above that the slider sets the size of the characters, from very fine (the picture stays readable) to very large (only a few signs remain). Purely visual, and present in the exported video. With <b>vhs</b>, the tape wears the picture already made of characters.</dd>
     <dt>vhs</dt><dd>The picture of a worn video tape, from 0 to 100 %. The colours bleed: red slides to one side, blue to the other, and the gap quivers a little; they bleed more and more up to two thirds of the range. A fine grain crawls over the whole picture: every point turns a little lighter or a little darker, never as far as white or black. Colour noise is added, in horizontal smears of red, blue, green or magenta, with rare and very brief white dashes. This noise rises up to one third of the range and then stops growing; its grain is as fine as a tube television, one scan line out of 576. The last third adds flagging, as with a tired tape: the top of the picture bends sideways and sways gently, a few lines tear away, and streaks and bands of snow cross the warped area; at the very top of the range, streaks reach the middle and the bottom of the picture too. Purely visual: the sound does not change (for that, see <b>cassette</b>). It also goes into the exported video.</dd>
     <dt>save, open, defaults</dt><dd><b>save [ settings ]</b> stores only the values of the settings (path included) in a .json file, to reuse on any image. <b>save [ project ]</b> stores everything needed to get exactly the same sound and image back: the settings, the image itself (embedded in the file, 1024 points at most on the long side) and the position of the selection frame. <b>[ open ]</b> reads either one: a settings file keeps the current image, a project also restores its image and frame. <b>[ defaults ]</b> returns to the starting values.</dd>
-    <dt>caption</dt><dd>The text that goes with the <b>[ 9:16 ]</b> video on Instagram: a few words, the account mention and five hashtags (Instagram accepts no more per post). Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ share ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. You can rewrite it: it is kept on this device. If you change a setting or the selection before sharing, the button goes back to <b>[ 9:16 ]</b> so you can make the video again. <b>[ original ]</b> restores the starting text. Left empty, nothing is copied.</dd>
+    <dt>formats</dt><dd>The column just to the right of the picture, in the blurred part. At the top, what your finger sets: <b>crop</b>, the overall crop (the screen then shows the whole picture, the outside darkened, so you can widen it), or <b>zone</b>, the processed zone that makes the sound (the screen then shows the crop alone, enlarged; the zone stays inside it). Below, the format of what you set: <b>free</b>, <b>1:1</b>, <b>4:5</b>, <b>9:16</b>, Instagram's native formats; the chosen one is white. The crop and the zone each have their own; a format brings the frame to it and keeps it when you drag or move it. They also hold for the next picture or video you load. Moving the crop does not restart the computing, unless it pushes the zone. Exported videos follow the mode: in <b>crop</b>, [ ● ] and [ REEL ] show the whole crop, sharp, with the processed zone set in its place, like a picture in the picture, and the first tap on [ REEL ] sets the crop to 9:16; in <b>zone</b>, they show the processed zone alone, and the first tap on [ REEL ] sets the zone to 9:16.</dd>
+    <dt>mixer</dt><dd>Output section. A slider between two sounds: on the left, <b>crop</b>, the video's own sound alone; on the right, <b>zone</b>, the sound of the zone's pixels alone; in between, a crossfade. The video's sound is brought to the same perceived level as the sound of the pixels. It is stretched with the video over the length of the loop: sped up, it rises; slowed down, it falls, like a tape. It comes in raw, without death, equalizer or tape; only the guard against saturation applies. You hear it while listening, and in the .wav and the exported videos. Changing it does not restart the computing. Greyed out without a video, or when its sound could not be read: tap the line to see why. The percentages beside <b>crop</b> and <b>zone</b> show the share of each. Double-tap the name: all zone.</dd>
+    <dt>ping-pong</dt><dd>Output section, for a video that does not come back to its start (filmed with a phone, say). <b>source</b>: before the computation, the video plays forward then backward; everything follows (the preview, the sound of the pixels, the exports, degenerate) and the loop lasts twice the time set (twice the bars). <b>export</b>: the loop is computed as usual, and the exports (wav, [ ● ], REEL) add the same loop backward right after it, the head moving back too; playback does the same. With degenerate, the whole chain plays backward to its first image: the video loops on itself. In degenerate, each loop reads the previous one forward and the head always goes the same way: the effects build up from loop to loop. <b>both</b>: source and export together — each loop goes and comes back, then the export (or the whole chain) plays backward too: perfectly fluid, four times the time set. <b>no</b>: as before.</dd>
+    <dt>sing-song</dt><dd>The ping-pong of the sound: does it go back too? <b>yes</b>: in source, the original sound of the video (crop sound) plays forward then backward; in export, the loop sound plays backward on the way back. <b>no</b>: the sound keeps its direction: in source, the crop sound stays stretched in one go over the whole loop; in export, the loop sound plays forward again.</dd>
+    <dt>degenerate</dt><dd>Output section. [ start ] plays a full loop, then feeds its result back as the source of the next loop, again and again: the picture and the sound wear away together. What goes back depends on the mode, like the export: in <b>crop</b>, the whole crop with the zone inset (the zone eats into the picture, in place); in <b>zone</b>, the zone alone, which becomes the whole picture. The sound of each loop becomes the <b>crop</b> sound of the next: <b>mixer</b> decides how much of it remains. The page stops by itself when three loops in a row barely differ, in picture or in sound, or at the latest after <b>max passes</b> (2 to 30, 8 by default). You get one video that chains every loop, from the original to the last: [ ENR ] on a phone, a download elsewhere. Then the page returns to your starting source. <b>reveal</b> chooses how each new loop appears in that video, over the previous one: <b>cut</b>, all at once; <b>head</b>, the cells already played by the head switch to the new loop; <b>soft head</b> (default), the head leaves brush strokes that reveal it bit by bit; <b>fade</b>, the whole picture glides from the old to the new. The sound follows: with fade it glides too; with head, the head plays the cell it has just revealed, so already the new loop. Only the video changes: the loops themselves are computed the same way. [ stop ] cancels. It takes time: about one loop's length or more per pass; keep the page visible.</dd>
+    <dt>caption</dt><dd>The text that goes with the <b>[ REEL ]</b> video on Instagram: a few words, the account mention and five hashtags (Instagram accepts no more per post). Instagram shows every shared video as a Reel, in a vertical frame, which this format fills. On a phone, once the video is ready, the button becomes <b>[ SHARE ]</b> (the browser only allows sharing right after a press, not at the end of a computation): pressing it copies the caption and opens the phone's share sheet; choose Instagram, then paste the caption. On a computer, the video is downloaded and the caption copied. You can rewrite it: it is kept on this device. If you change a setting or the selection before sharing, the button goes back to <b>[ REEL ]</b> so you can make the video again. <b>[ original ]</b> restores the starting text. Left empty, nothing is copied.</dd>
     <dt>language</dt><dd>Shows the page in French (français) or in English. By default it follows the language of the device.</dd>
   </dl>
   <h2>good to know</h2>
   <ul>
     <li>The page opens on a welcome screen with the links of the project: [ enjoy \m/ ] lets you in.</li>
-    <li>The video is built by the page itself, like the .wav: each frame is drawn at its exact moment and at the very size of the video, with the sound already computed. [ ● ] runs at 60 frames per second; [ 9:16 ] at 30, the rate of Reels, because its frames are larger and several turns are computed: on a phone, allow a few times the length of the loop. The [ ● ] file lasts exactly one loop, and its end joins its start with no fade and no silence (the [ 9:16 ] one lasts a whole number of loops, whose sound rises over one second at the start and dies away very quickly at the end, because a Reel is restarted by the player): laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
+    <li>The video is built by the page itself, like the .wav: each frame is drawn at its exact moment and at the very size of the video, with the sound already computed. [ ● ] runs at 60 frames per second; [ REEL ] at 30, the rate of Reels, because its frames are larger and several turns are computed: on a phone, allow a few times the length of the loop. The [ ● ] file lasts exactly one loop, and its end joins its start with no fade and no silence (the [ REEL ] one lasts a whole number of loops, whose sound rises over one second at the start and dies away very quickly at the end, because a Reel is restarted by the player): laid end to end in a video editor, the turns follow one another with nothing perceptible. If you hear a click at the start or at the join, it comes from the player (phone gallery, VLC…), which stops and restarts the sound on each turn; it is not in the file.</li>
     <li>Loops are seamless: the end joins the start with no click.</li>
     <li>The top bar shows the loop length and the size of the selection in pixels. When computing the sound takes more than half a second, a progress bar replaces it for that time.</li>
     <li>Type a value next to a slider to set it exactly. Double-click a name to reset it.</li>
     <li>Beyond the edges, the image is mirrored, so the window is never half empty.</li>
     <li>The video is not filmed: it is computed, often faster than the loop lasts. A bar under the image shows the progress; the sound stays silent meanwhile, keep the page visible. The file is a .mp4, or a .mov with uncompressed sound when the browser cannot compress sound (iPhone before iOS 26). Only when the browser cannot compress the picture either is the loop recorded in real time, less smoothly; the page then says so, and why.</li>
-    <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, grid, function, sound, rhythm, EQLZR, time, anim, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
+    <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, grid, function, sound, rhythm, EQLZR, time, anim, output, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version A · __REV__</p>
+  <p class="ver">version B · __REV__</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
   <p>La page transforme une image en boucle sonore parfaite. Chaque pixel de la zone choisie est une voix. Une fenêtre douce parcourt la zone et fait chanter les pixels qu'elle recouvre.</p>
   <h2>mode d'emploi</h2>
   <ol>
-    <li>Charge une image avec [ charger ], filme avec [ caméra ], ou choisis un des trois exemples (manekineko, sunset, damier).</li>
+    <li>Charge une image ou une vidéo courte avec [ charger ], filme avec [ caméra ], ou choisis un des trois exemples (manekineko, sunset, damier).</li>
     <li>Glisse sur l'image pour sélectionner la zone à jouer. Glisse à l'intérieur du cadre pour le déplacer, tire un coin pour le redimensionner.</li>
-    <li>Les quatre signes dans le coin bas gauche de l'image : [ ▶ ] lance l'écoute (il devient [ ▮▮ ] pour mettre en pause ; la barre d'espace fait de même), [ .wav ] exporte, [ ● ] filme, [ 9:16 ] filme au format vertical.</li>
+    <li>Les quatre signes dans le coin bas gauche de l'image : [ ▶ ] lance l'écoute (il devient [ ▮▮ ] pour mettre en pause ; la barre d'espace fait de même), [ .wav ] exporte, [ ● ] filme, [ REEL ] filme au format vertical.</li>
     <li>Change les réglages. Le son est recalculé à chaque changement, et une barre montre l'avancement. Quand le calcul est long, un aperçu est joué d'abord, puis remplacé par le son complet.</li>
-    <li>[ .wav ] exporte la boucle en fichier wav 16 bits stéréo. [ ● ] filme un tour de boucle, l'image qui ondule avec le son ; il passe au rouge pendant l'enregistrement, et un nouvel appui annule. [ 9:16 ] fait une vidéo verticale de 1080 × 1920, l'écran entier d'un Reel ou d'une story Instagram, en deux appuis. Le premier recadre la sélection en 9:16 (le plus grand cadre qui tient dedans, centré) et recalcule le son ; tu peux alors déplacer la sélection. Le second, une fois la sélection au bon format, fait la vidéo, qui remplit tout le cadre, sans bandes. Elle dure plusieurs tours de boucle, pour approcher 30 secondes. Au premier, elle s'ouvre sur ta photo d'origine, nette, et la tête de lecture la transforme sur son passage, le long du parcours, pendant qu'au centre un haut-parleur montre le volume, d'une croix à trois ondes, et reste affiché le premier tiers de la vidéo pour rappeler de mettre le son ; la vignette de la grille montre donc le sujet. Viennent ensuite la vidéo entière, comme dans la page, répétée autant de fois qu'il faut : une boucle de 8 s donne 32 s, une boucle de 2 s en donne 30. Seuls les premiers tours sont calculés, les suivants sont des copies.</li>
+    <li>[ .wav ] exporte la boucle en fichier wav 16 bits stéréo. [ ● ] filme un tour de boucle, l'image qui ondule avec le son ; il passe au rouge pendant l'enregistrement, et un nouvel appui annule. Sur téléphone, une fois la vidéo prête, il devient [ ENR ] : touche-le, puis choisis « Enregistrer la vidéo » pour la ranger dans tes photos. [ REEL ] fait une vidéo verticale de 1080 × 1920, l'écran entier d'un Reel ou d'une story Instagram, en deux appuis. Le premier recadre la sélection en 9:16 (le plus grand cadre qui tient dedans, centré) et recalcule le son ; tu peux alors déplacer la sélection. Le second, une fois la sélection au bon format, fait la vidéo, qui remplit tout le cadre, sans bandes. Elle dure plusieurs tours de boucle, pour approcher 30 secondes. Au premier, elle s'ouvre sur ta photo d'origine, nette, et la tête de lecture la transforme sur son passage, le long du parcours, pendant qu'au centre un haut-parleur montre le volume, d'une croix à trois ondes, et reste affiché le premier tiers de la vidéo pour rappeler de mettre le son ; la vignette de la grille montre donc le sujet. Viennent ensuite la vidéo entière, comme dans la page, répétée autant de fois qu'il faut : une boucle de 8 s donne 32 s, une boucle de 2 s en donne 30. Seuls les premiers tours sont calculés, les suivants sont des copies.</li>
   </ol>
   <h2>ce que fait l'image</h2>
   <dl>
@@ -297,6 +315,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   <h2>réglages</h2>
   <dl>
     <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ] passe de la caméra arrière à la caméra avant. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, les signes d'export sont grisés : ils demandent une boucle figée. Tous les autres réglages agissent de la même façon. La section <b>rythme</b> joue aussi : son motif est tiré de l'image vue au moment où il démarre, tient un tour entier (le nombre de mesures choisi), puis est retiré de ce que la caméra montre à cet instant. Le rythme suit donc ce qu'on filme, sans jamais changer au milieu d'une mesure. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
+    <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 24 images par seconde (240 au plus), sur ses 60 premières secondes au plus, réduites à 720 points au plus sur le grand côté. Pour cela, la page la lit une fois, sans le son, en la montrant dans le cadre de l'image ; si le téléphone le demande (mode économie d'énergie, par exemple), touche l'écran pour lancer cette lecture. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment, en fondant doucement chaque image gardée dans la suivante : le mouvement reste fluide même quand la vidéo est ralentie. Après la dernière image, elle fond vers la première, pour que la boucle se raccorde. <b>mouvement</b> marche aussi avec une vidéo. Le rythme change par phrases de 4 mesures, comme dans un morceau, jamais à chaque mesure : chaque phrase est tirée de l'image la plus représentative de son passage dans la vidéo. Une boucle de moins de 8 mesures n'a qu'une phrase, tirée de l'image la plus représentative de toute la vidéo. Le son d'origine se règle avec <b>mixer</b> (section output). Le calcul est plus long qu'avec une image fixe.</dd>
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
@@ -305,7 +324,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>teinte</dt><dd>Fait tourner toutes les couleurs ensemble sur le cercle des teintes, de 0 à 360°. Les notes glissent avec elles, mais pas d'un bloc : ce qui dépasse le violet repasse par le grave. Une même photo donne plusieurs morceaux.</dd>
     <dt>négatif</dt><dd>La face B de l'image, par solarisation. En montant, les tons les plus clairs passent d'abord en négatif, puis une part de plus en plus grande de l'image ; à 100 %, le négatif complet : le clair devient sombre, donc ce qui chantait fort se tait presque et inversement, et chaque teinte passe à son opposée. Entre les deux, l'image est à moitié positive, à moitié négative, avec des couleurs et des notes inattendues là où les deux se rejoignent.</dd>
     <dt>contours</dt><dd>La dérivée de la grille : les aplats deviennent noirs, donc muets, et seuls les endroits où l'image change s'allument. À 100 %, il ne reste que les contours, des notes isolées dans du silence ; entre les deux, un mélange avec la grille. Leur couleur dit quelles couleurs changent à cet endroit.</dd>
-    <dt>mouvement</dt><dd>Avec la caméra seulement : la différence avec l'image précédente. Ce qui ne bouge pas devient noir, donc muet ; ce qui bouge s'allume et sonne. À 100 %, une scène immobile est silencieuse et un geste déclenche le son.</dd>
+    <dt>mouvement</dt><dd>Avec la caméra ou une vidéo seulement : la différence avec l'image précédente. Ce qui ne bouge pas devient noir, donc muet ; ce qui bouge s'allume et sonne. À 100 %, une scène immobile est silencieuse et un geste déclenche le son.</dd>
     <dt>couleurs</dt><dd>Ne garde que 3, 5, 8 ou 12 couleurs dans la grille : les pixels sont regroupés par ressemblance et chacun prend la couleur moyenne de son groupe. Autant de couleurs, autant de notes : le nuage de hauteurs devient un accord ou une gamme, plus mélodique. <b>toutes</b> laisse la grille telle quelle.</dd>
     <dt>parcours</dt><dd>Trajet de la fenêtre. Sur téléphone, son tracé ne s'affiche sur l'image que dans les sections source, grille et fonction ; il s'efface dans les suivantes, pour laisser voir l'image telle qu'elle sera dans la vidéo. On passe d'un parcours à l'autre avec &lt; et &gt;. h-snake et v-snake serpentent une fois par chaque pixel, par lignes ou par colonnes. /-snake et \-snake serpentent le long des diagonales, à 45° et à −45°, d'un coin au coin opposé, puis reviennent par le même chemin. aller-retour va au bout et revient. spirale s'enroule jusqu'au centre et en ressort. lissajous trace une courbe lisse en entrelacs, sans aucun angle, qui se referme d'elle-même : <b>rapport</b> règle combien de fois elle traverse la largeur et la hauteur en un tour (5:4, 3:2…), du plus simple au plus serré, et <b>phase</b> la déforme. Elle ne passe pas une fois par chaque pixel comme les serpentins : elle tisse l'image, plus serrée près des bords qu'au centre. chaos erre au hasard d'un pixel à son voisin, en passant quand même une fois par chaque pixel avant de boucler ; [ autre ] tire un autre trajet au hasard.</dd>
     <dt>largeur</dt><dd>Largeur de la fenêtre, en part de la zone. Vers 50 %, presque tous les pixels chantent en même temps.</dd>
@@ -335,23 +354,28 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>ascii</dt><dd>Redessine l'image animée en caractères de couleur sur fond noir : chaque case reçoit, parmi les 95 caractères du clavier, celui dont la forme lui ressemble le plus (plein pour un aplat clair, / ou \ pour un bord en biais, _ ou " pour un bord en bas ou en haut), ce qui dessine les contours, et il prend la couleur de l'image à cet endroit. À 0 l'image reste normale ; ensuite le curseur règle la taille des caractères, de très fins (l'image reste lisible) à très gros (il ne reste que quelques signes). Purement visuel, et présent dans la vidéo exportée. Avec <b>vhs</b>, la cassette abîme l'image déjà en caractères.</dd>
     <dt>vhs</dt><dd>L'image d'une cassette vidéo usée, de 0 à 100 %. Les couleurs bavent : le rouge glisse d'un côté, le bleu de l'autre, et l'écart vibre un peu ; elles bavent de plus en plus jusqu'aux deux tiers de la course. Un grain fin grouille sur toute l'image : chaque point devient un peu plus clair ou un peu plus sombre, sans aller jusqu'au blanc ni au noir. S'y ajoutent un bruit de couleur, en bavures horizontales rouges, bleues, vertes ou magenta, et de rares tirets blancs très brefs. Ce bruit monte jusqu'au tiers de la course puis n'augmente plus ; son grain a la finesse d'un téléviseur à tube, une ligne de balayage sur 576. Le dernier tiers ajoute l'effet drapeau, comme avec une bande fatiguée : le haut de l'image se courbe sur le côté et se balance doucement, quelques lignes se déchirent, et des stries et des bandes de neige traversent la zone déformée ; tout en haut de la course, des stries gagnent aussi le milieu et le bas de l'image. Purement visuel : le son ne change pas (pour lui, voir <b>cassette</b>). Il part aussi dans la vidéo exportée.</dd>
     <dt>sauver, ouvrir, défauts</dt><dd><b>sauver [ réglages ]</b> enregistre seulement les valeurs des réglages (parcours compris) dans un fichier .json, à réutiliser sur n'importe quelle image. <b>sauver [ projet ]</b> enregistre tout ce qu'il faut pour retrouver exactement le même son et la même image : les réglages, l'image elle-même (glissée dans le fichier, 1024 points au plus sur le grand côté) et la position du cadre de sélection. <b>[ ouvrir ]</b> relit l'un ou l'autre : un fichier de réglages garde l'image en cours, un projet remet aussi son image et son cadre. <b>[ défauts ]</b> revient aux valeurs de départ.</dd>
-    <dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ 9:16 ]</b> sur Instagram : quelques mots, la mention du compte et cinq hashtags (Instagram n'en accepte pas plus par publication). Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ partager ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Tu peux la réécrire : elle est gardée sur cet appareil. Si tu changes un réglage ou la sélection avant de partager, le bouton redevient <b>[ 9:16 ]</b> pour refaire la vidéo. <b>[ d'origine ]</b> remet le texte de départ. Vide, rien n'est copié.</dd>
+    <dt>formats</dt><dd>La colonne juste à droite de l'image, dans la partie floue. En haut, ce qu'on règle au doigt : <b>crop</b>, le recadrage général (l'écran montre alors toute l'image, le hors-recadrage assombri, pour pouvoir l'élargir), ou <b>zone</b>, la zone traitée qui fait le son (l'écran montre alors le recadrage seul, agrandi ; la zone reste dedans). Dessous, le format de ce qu'on règle : <b>libre</b>, <b>1:1</b>, <b>4:5</b>, <b>9:16</b>, les formats natifs d'Instagram ; le choisi est en blanc. Le recadrage et la zone ont chacun le leur ; un format ramène le cadre à ce format et il le garde quand tu le tires ou le déplaces. Ils valent aussi pour la prochaine image ou vidéo chargée. Bouger le recadrage ne relance pas le calcul, sauf s'il pousse la zone. Les vidéos exportées suivent le mode : en <b>crop</b>, [ ● ] et [ REEL ] montrent tout le recadrage, net, avec la zone traitée posée à sa place, comme une image dans l'image, et le premier appui sur [ REEL ] met le recadrage en 9:16 ; en <b>zone</b>, ils montrent la zone traitée seule, et le premier appui sur [ REEL ] met la zone en 9:16.</dd>
+    <dt>mixer</dt><dd>Section output. Un curseur entre deux sons : à gauche, <b>crop</b>, le son d'origine de la vidéo seul ; à droite, <b>zone</b>, le son des pixels de la zone seul ; entre les deux, un fondu enchaîné. Le son d'origine est mis au même niveau perçu que le son des pixels. Il est étiré avec la vidéo sur la durée de la boucle : accéléré, il monte ; ralenti, il descend, comme une bande. Il arrive brut, sans death, sans égaliseur ni cassette ; seul le garde-fou qui évite la saturation s'applique. Il s'entend à l'écoute et dans le .wav et les vidéos exportées. Le régler ne relance pas le calcul. Grisé sans vidéo, ou si son son n'a pas pu être lu : touche la ligne pour savoir pourquoi. Les pourcentages à côté de <b>crop</b> et <b>zone</b> montrent la part de chacun. Double-toucher le nom : tout zone.</dd>
+    <dt>ping-pong</dt><dd>Section output, pour une vidéo qui ne revient pas à son début (filmée au téléphone, par exemple). <b>source</b> : avant le calcul, la vidéo va à l'endroit puis à l'envers ; tout suit (l'aperçu, le son des pixels, les exports, dégénérer) et la boucle dure deux fois le temps réglé (deux fois les mesures). <b>export</b> : la boucle est calculée comme d'habitude, et les exports (wav, [ ● ], REEL) y collent la même boucle à l'envers, la tête reculant aussi ; l'écoute fait de même. Avec dégénérer, toute la chaîne revient à l'envers jusqu'à sa première image : la vidéo boucle sur elle-même. Dans dégénérer, chaque tour relit le précédent à l'endroit et la tête va toujours dans le même sens : les effets s'empilent d'un tour à l'autre. <b>les deux</b> : source et export ensemble — chaque boucle va et revient, puis l'export (ou toute la chaîne) revient aussi : fluide de bout en bout, quatre fois le temps réglé. <b>non</b> : comme avant.</dd>
+    <dt>sing-song</dt><dd>Le ping-pong du son : revient-il aussi ? <b>oui</b> : en source, le son d'origine de la vidéo (son crop) va à l'endroit puis à l'envers ; en export, le son de la boucle est rejoué à l'envers au retour. <b>non</b> : le son garde son sens : en source, le son crop reste étiré d'un trait sur toute la boucle ; en export, le son de la boucle est rejoué à l'endroit.</dd>
+    <dt>dégénérer</dt><dd>Section output. [ lancer ] joue une boucle entière, puis en fait la source de la boucle suivante, encore et encore : l'image et le son s'usent ensemble. Ce qui repasse suit le mode, comme l'export : en <b>crop</b>, tout le recadrage avec la zone incrustée (la zone ronge l'image, à sa place) ; en <b>zone</b>, la zone seule, qui devient l'image entière. Le son de chaque boucle devient le son <b>crop</b> de la suivante : <b>mixer</b> décide combien il en reste. La page s'arrête seule quand trois boucles de suite ne diffèrent presque plus, à l'image ou au son, ou au plus tard après <b>tours max</b> (2 à 30, 8 par défaut). Tu obtiens une seule vidéo qui enchaîne toutes les boucles, de l'original à la dernière : [ ENR ] sur téléphone, un téléchargement ailleurs. Ensuite la page revient à ta source de départ. <b>révéler</b> choisit comment chaque nouvelle boucle apparaît dans cette vidéo, par-dessus la précédente : <b>net</b>, d'un coup ; <b>tête</b>, les cases déjà jouées par la tête passent à la nouvelle boucle ; <b>tête douce</b> (par défaut), la tête laisse des touches de pinceau qui la dévoilent peu à peu ; <b>fondu</b>, toute l'image glisse de l'ancienne à la nouvelle. Le son suit : en fondu, il glisse aussi ; avec la tête, elle joue la case qu'elle vient de révéler, donc déjà la nouvelle boucle. Seule la vidéo change : les boucles elles-mêmes sont calculées pareil. [ stop ] annule. C'est long : environ la durée d'une boucle ou plus par tour ; garde la page affichée.</dd>
+    <dt>légende</dt><dd>Le texte qui accompagne la vidéo <b>[ REEL ]</b> sur Instagram : quelques mots, la mention du compte et cinq hashtags (Instagram n'en accepte pas plus par publication). Instagram présente toute vidéo partagée comme un Reel, dans un cadre vertical, que ce format remplit. Sur téléphone, quand la vidéo est prête, le bouton devient <b>[ SHARE ]</b> (le navigateur n'autorise le partage que juste après un appui, pas à la fin d'un calcul) : l'appui copie la légende et ouvre le partage du téléphone ; choisis Instagram, puis colle la légende. Sur ordinateur, la vidéo est téléchargée et la légende copiée. Tu peux la réécrire : elle est gardée sur cet appareil. Si tu changes un réglage ou la sélection avant de partager, le bouton redevient <b>[ REEL ]</b> pour refaire la vidéo. <b>[ d'origine ]</b> remet le texte de départ. Vide, rien n'est copié.</dd>
     <dt>langue</dt><dd>Affiche la page en français ou en anglais (english). Par défaut, elle suit la langue de l'appareil.</dd>
   </dl>
   <h2>bon à savoir</h2>
   <ul>
     <li>La page s'ouvre sur un écran d'accueil, avec les liens du projet : [ enjoy \m/ ] fait entrer.</li>
-    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : chaque image est dessinée à son instant exact et à la taille même de la vidéo, avec le son déjà calculé. [ ● ] tourne à 60 images par seconde ; [ 9:16 ] à 30, la cadence des Reels, car ses images sont plus grandes et plusieurs tours sont calculés : sur téléphone, compte quelques fois la durée de la boucle. Le fichier de [ ● ] dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence (celui de [ 9:16 ] dure un nombre entier de tours, dont le son monte en une seconde au début et s'éteint très vite à la fin, car un Reel est relancé par le lecteur) : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
+    <li>La vidéo est fabriquée par la page elle-même, comme le .wav : chaque image est dessinée à son instant exact et à la taille même de la vidéo, avec le son déjà calculé. [ ● ] tourne à 60 images par seconde ; [ REEL ] à 30, la cadence des Reels, car ses images sont plus grandes et plusieurs tours sont calculés : sur téléphone, compte quelques fois la durée de la boucle. Le fichier de [ ● ] dure exactement un tour de boucle, et sa fin se raccorde à son début sans fondu ni silence (celui de [ REEL ] dure un nombre entier de tours, dont le son monte en une seconde au début et s'éteint très vite à la fin, car un Reel est relancé par le lecteur) : mis bout à bout dans un logiciel de montage vidéo, les tours s'enchaînent sans rien de perceptible. Si tu entends un clic au départ ou au raccord, il vient du lecteur (visionneuse du téléphone, VLC…), qui arrête et relance le son à chaque tour ; il n'est pas dans le fichier.</li>
     <li>Les boucles sont parfaites : la fin rejoint le début sans clic.</li>
     <li>Le bandeau du haut indique la durée de la boucle et la taille de la sélection en pixels. Quand le calcul du son dure plus d'une demi-seconde, une barre de progression le remplace le temps du calcul.</li>
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Double-clique sur un nom pour le remettre à sa valeur de départ.</li>
     <li>Au-delà des bords, l'image est prolongée en miroir : la fenêtre n'est jamais à moitié vide.</li>
     <li>La vidéo n'est pas filmée : elle est calculée, souvent plus vite que la durée de la boucle. Une barre sous l'image montre l'avancement ; le son reste muet pendant ce temps, garde la page affichée. Le fichier est un .mp4, ou un .mov au son non compressé quand le navigateur ne sait pas compresser le son (iPhone avant iOS 26). C'est seulement si le navigateur ne sait pas non plus compresser l'image que la boucle est filmée en temps réel, moins fluide ; la page le dit alors, et dit pourquoi.</li>
-    <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, grille, fonction, son, rythme, EQLZR, temps, animation, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
+    <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, grille, fonction, son, rythme, EQLZR, temps, animation, output, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version A · __REV__</p>
+  <p class="ver">version B · __REV__</p>
   </div>
 </article>
 <main>
@@ -363,8 +387,9 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
         <button id="play" aria-pressed="false" aria-label="lecture" title="lecture / pause"><span class="i-play" aria-hidden="true">&#x25B6;&#xFE0E;</span><span class="i-pause" aria-hidden="true">&#x25AE;&#x25AE;</span></button>
         <button id="export" aria-label="exporter en wav" title="wav"><span aria-hidden="true">.wav</span></button>
         <button id="video" aria-pressed="false" aria-label="enregistrer la vidéo" title="vidéo"><span aria-hidden="true">&#x25CF;</span></button>
-        <button id="tall" aria-pressed="false" aria-label="enregistrer la vidéo au format vertical 9:16" title="vidéo verticale"><span aria-hidden="true">9:16</span></button>
+        <button id="tall" aria-pressed="false" aria-label="enregistrer la vidéo au format vertical 9:16 (Reel)" title="vidéo verticale"><span aria-hidden="true">REEL</span></button>
       </div>
+      <div class="ratios" id="ratios" role="group" aria-label="format de la sélection"></div>
     </div>
     <div id="line" role="status"></div>
     <p id="msg" role="status"></p>
@@ -376,7 +401,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <section>
       <h2>source</h2>
       <div class="row wide"><span>image</span><div class="seg lead">
-        <label class="filebtn cmd">charger<input type="file" id="file" accept="image/*"></label>
+        <label class="filebtn cmd">charger<input type="file" id="file" accept="image/*,video/*"></label>
         <button id="cam" class="cmd" hidden>caméra</button><button id="flip" class="cmd" hidden>retourner</button>
       </div></div>
       <div class="row wide"><span>exemples</span><div class="seg">
@@ -462,6 +487,17 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div data-s="lines"></div>
       <div data-s="ascii"></div>
       <div data-s="vhs"></div>
+    </section>
+    <section>
+      <h2>output</h2>
+      <div class="row mix" id="row_orig"><label for="s_orig">mixer</label><div class="mixer"><i id="mx_c">crop</i><input type="range" id="s_orig" min="0" max="100" step="1" aria-label="mixer : son crop ou son zone"><i id="mx_z">zone</i></div></div>
+      <div class="row wide"><span>ping-pong</span><div class="seg" data-seg="ppimg"></div></div>
+      <div class="row wide"><span>sing-song</span><div class="seg" data-seg="ppson"></div></div>
+      <div class="row wide"><span>dégénérer</span><div class="seg">
+        <button id="degen" class="cmd">lancer</button>
+      </div></div>
+      <div data-s="tours"></div>
+      <div class="row wide"><span>révéler</span><div class="seg" data-seg="reveal"></div></div>
     </section>
     <section>
       <h2>fichier</h2>
@@ -621,8 +657,8 @@ function chaosPath(gw, gh, seed) {
    sur 25 ms dans les deux sens ; ou null si l'image n'offre aucune différence de hauteur à exploiter. */
 function silenceGate(an, pts, K, silence, hopSec, flip) {
   if (!(silence > 0)) return null;
-  const M = 2048, flat = samplePath(pts, M), h = new Float32Array(M), { gw, gh } = an;
-  for (let m = 0; m < M; m++) h[m] = pixelPitch(an, Math.min(gh - 1, Math.max(0, Math.floor(flat.hy[m]))) * gw + Math.min(gw - 1, Math.max(0, Math.floor(flat.hx[m]))));
+  const M = 2048, flat = samplePath(pts, M), h = new Float32Array(M), { gw, gh } = an, FR = an.frames;
+  for (let m = 0; m < M; m++) h[m] = pixelPitch(FR ? FR[Math.min(FR.length - 1, (m * FR.length / M) | 0)] : an, Math.min(gh - 1, Math.max(0, Math.floor(flat.hy[m]))) * gw + Math.min(gw - 1, Math.max(0, Math.floor(flat.hx[m]))));
   if (flip) for (let m = 0; m < M; m++) h[m] = 1 - h[m];   /* notes inversées : le silence suit toujours les plus graves */
   const w = Math.max(1, Math.round(M / Math.max(2, pts.length) * 0.75)), sm = new Float32Array(M); let lo = Infinity, hi = -Infinity;
   for (let m = 0; m < M; m++) { let a = 0; for (let d = -w; d <= w; d++) a += h[(m + d + M * 8) % M]; sm[m] = a / (2 * w + 1); if (sm[m] < lo) lo = sm[m]; if (sm[m] > hi) hi = sm[m]; }
@@ -773,11 +809,15 @@ function prep(an, p) {
   const gate = silenceGate(an, pts, K, p.silence || 0, hopSec, p.fmin > p.fmax);
   const { hx, hy } = samplePath(pts, K);
 
+  /* Vidéo : an.frames garde la grille de chaque image, étalée sur toute la boucle (la vidéo est étirée à la durée
+     de la boucle). fi donne, pour chaque instant, l'image affichée. */
+  const FR = an.frames, fi = FR ? new Int32Array(K) : null;
+  if (FR) for (let k = 0; k < K; k++) fi[k] = Math.min(FR.length - 1, Math.floor(k * FR.length / K));
   /* Largeur de la gaussienne le long du trajet : zone unie → large, zone contrastée → étroite. */
   const sg = new Float32Array(K), inv = new Float32Array(K), gn = new Float32Array(K);
   for (let k = 0; k < K; k++) {
     const ix = Math.min(gw - 1, Math.max(0, Math.floor(hx[k]))), iy = Math.min(gh - 1, Math.max(0, Math.floor(hy[k])));
-    const u = 1 - an.con[iy * gw + ix];
+    const u = 1 - (FR ? FR[fi[k]] : an).con[iy * gw + ix];
     sg[k] = p.sigma * Math.pow(4, p.autoSigma * (2 * u - 1));
   }
   const al = 1 - Math.exp(-hopSec / 0.06); let s = sg[K - 1];
@@ -795,7 +835,7 @@ function prep(an, p) {
   for (let y = 0; y < gh; y++) { const a = new Float32Array(K), cy = y + 0.5; for (let k = 0; k < K; k++) a[k] = mirrorW(hy[k], cy, gh, inv[k]); WY.push(a); }
   /* Silence : la fenêtre se tait par endroits, les résonances continuent. */
   if (gate) for (let k = 0; k < K; k++) gn[k] *= gate[k];
-  return { sr, Ls, D, K, hopSec, hx, hy, sg, inv, gn, bound, lo, hi, shp, WX, WY, lut, wv: WAVE_IDS[p.wave] || 0 };
+  return { sr, Ls, D, K, hopSec, hx, hy, sg, inv, gn, bound, lo, hi, shp, WX, WY, lut, fi, wv: WAVE_IDS[p.wave] || 0 };
 }
 
 /* Note d'un pixel, en hertz : la teinte en couleur, la luminosité en noir et blanc, placée entre lo et hi puis accordée. */
@@ -809,6 +849,7 @@ function noteOf(an, i, p, lo, hi) {
 function* voices(an, p, c, L, R, freq, start, step) {
   const { n, gw, gh } = an, { K, hx, hy, gn, bound, Ls, D, hopSec, lo, hi, shp, wv, WX, WY, lut } = c;
   const env = new Float32Array(K), st = new Float64Array(2);
+  if (an.frames) { yield* videoVoices(an, p, c, L, R, freq, start, step); return; }
   for (let i = start; i < n; i += step) {
     const col = i % gw, row = (i / gw) | 0, wx = WX[col], wy = WY[row];
     const v = 1 - p.dyn * (1 - an.lum[i] * an.lum[i]), f = noteOf(an, i, p, lo, hi);
@@ -850,6 +891,64 @@ function* voices(an, p, c, L, R, freq, start, step) {
         if (!run) { st[0] = Math.sin(6.283185307179586 * ph); st[1] = Math.cos(6.283185307179586 * ph); run = true; }
         sineSeg(L, R, n0, n1, st, cw, sw, e0, (e1 - e0) / (n1 - n0), gl, gr);
       }
+    }
+    yield i / n;
+  }
+}
+
+/* Vidéo : la même chorale, mais chaque pixel change avec l'image. Sa note, son volume et sa résonance suivent la
+   couleur du pixel image après image (fi), adoucis sur ~30 ms pour qu'un changement d'image ne claque pas : la note
+   glisse, le volume fond. La phase avance échantillon par échantillon ; pour que la boucle se referme sans clic, toutes
+   les fréquences de la voix sont ajustées d'un même facteur (quelques millièmes) afin qu'elle fasse un nombre entier
+   de cycles sur la boucle, comme une image fixe. */
+function* videoVoices(an, p, c, L, R, freq, start, step) {
+  const FR = an.frames, F = FR.length, { n, gw } = an, { K, gn, bound, Ls, hopSec, lo, hi, shp, wv, WX, WY, lut, fi, sr } = c;
+  const env = new Float32Array(K), lf = new Float64Array(K), vk = new Float32Array(K), rr = new Float32Array(K);
+  const ff = new Float64Array(F), vv = new Float32Array(F), tt = new Float32Array(F), st = new Float64Array(2), sp = WAVE_SPAN[wv];
+  const smooth = (arr, tc) => { const a = 1 - Math.exp(-hopSec / tc); let v = arr[K - 1]; for (let pass = 0; pass < 2; pass++) for (let k = 0; k < K; k++) { v += a * (arr[k] - v); if (pass) arr[k] = v; } };
+  for (let i = start; i < n; i += step) {
+    const col = i % gw, row = (i / gw) | 0, wx = WX[col], wy = WY[row];
+    let vmax = 0;
+    for (let j = 0; j < F; j++) {
+      const a = FR[j], l = a.lum[i];
+      ff[j] = Math.max(0.05, noteOf(a, i, p, lo, hi)); vv[j] = 1 - p.dyn * (1 - l * l); if (vv[j] > vmax) vmax = vv[j];
+      tt[j] = p.ring * Math.pow(4, p.autoRing * (2 * a.sat[i] - 1));
+    }
+    if (vmax < 0.004) { freq[i] = ff[0]; yield i / n; continue; }
+    /* Enveloppe : passage(s) de la gaussienne sur ce pixel, puis résonance (celle de l'image du moment). */
+    let mx = 0;
+    for (let k = 0; k < K; k++) {
+      const w = wx[k] * wy[k]; let e = 0;
+      if (w >= 1) e = gn[k] * (shp === 1 ? w : 1);
+      else if (w >= EPS) { const t = w * 1024, i0 = t | 0; e = gn[k] * (lut[i0] + (lut[i0 + 1] - lut[i0]) * (t - i0)); }
+      env[k] = e; if (e > mx) mx = e;
+      const tau = tt[fi[k]]; rr[k] = tau > 0.002 ? Math.exp(-hopSec / tau) : 0;
+      lf[k] = Math.log(ff[fi[k]]); vk[k] = vv[fi[k]];
+    }
+    if (mx * vmax < EPS) { freq[i] = ff[0]; yield i / n; continue; }
+    { let e = 0; for (let pass = 0; pass < 2; pass++) for (let k = 0; k < K; k++) { e *= rr[k]; if (env[k] > e) e = env[k]; else env[k] = e; } }
+    smooth(lf, 0.03); smooth(vk, 0.03);
+    /* Nombre entier de cycles sur la boucle (pair pour la cloche, dessinée sur deux cycles). */
+    let C = 0; for (let k = 0; k < K; k++) { lf[k] = Math.exp(lf[k]); C += lf[k] * (bound[k + 1] - bound[k]) / sr; }
+    const target = sp === 2 ? Math.max(2, 2 * Math.round(C / 2)) : Math.max(1, Math.round(C)), sc = target / C;
+    let fsum = 0; for (let k = 0; k < K; k++) { lf[k] *= sc; fsum += lf[k]; }
+    freq[i] = fsum / K;
+    for (let k = 0; k < K; k++) env[k] *= vk[k];
+    /* Place dans la scène stéréo */
+    const xn = gw > 1 ? col / (gw - 1) : 0.5, th = (Math.PI / 2) * (0.5 + (xn - 0.5) * p.stereo);
+    const gl = Math.cos(th), gr = Math.sin(th);
+    let ph = (Math.abs(Math.sin(i * 12.9898 + 4.1) * 43758.5453) % 1) * sp;   /* phase propre à chaque voix */
+    for (let k = 0; k < K; k++) {
+      const n0 = bound[k], n1 = bound[k + 1], f = lf[k], dph = f / sr, e0 = env[k], e1 = env[k + 1 === K ? 0 : k + 1];
+      if (e0 >= EPS || e1 >= EPS) {
+        const de = (e1 - e0) / (n1 - n0);
+        if (wv !== 3) voice(L, R, n0, n1, ph, dph, e0, de, gl, gr, wv, waveTab(wv, f));
+        else {
+          const wr = 6.283185307179586 * dph; st[0] = Math.sin(6.283185307179586 * ph); st[1] = Math.cos(6.283185307179586 * ph);
+          sineSeg(L, R, n0, n1, st, Math.cos(wr), Math.sin(wr), e0, de, gl, gr);
+        }
+      }
+      ph += dph * (n1 - n0); ph -= sp * Math.floor(ph / sp);
     }
     yield i / n;
   }
@@ -1281,12 +1380,13 @@ const FIXED = { shape: 2.5, dyn: 0.6 };
 const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
   sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, punch: 85, pix: 100, lines: 0, ascii: 0, vhs: 0, seed: 1, death: 0, tape: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
-  eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0 };
+  eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0, orig: 0, tours: 8, reveal: "douce", ppimg: "non", ppson: "oui", ratio: "libre", cratio: "libre" };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
 /* Lissajous : nombre d'allers-retours en largeur et en hauteur pendant un tour, du plus simple au plus serré. */
 const LISS = [[1, 1], [2, 1], [1, 2], [3, 1], [1, 3], [3, 2], [2, 3], [4, 3], [3, 4], [5, 3], [3, 5], [5, 4], [4, 5], [7, 5], [5, 7], [7, 6], [6, 7], [9, 8], [8, 9]];
 const SLIDERS = {
+  tours:   { label: "tours max", min: 2, max: 30, step: 1, unit: "", live: true },
   fps:     { label: "images/s", min: 1, max: 30, step: 1, unit: "", live: true },
   zoom:    { label: "zoom", min: 1, max: 8, step: 0.1, unit: "×", live: true },
   grid:    { label: "résolution", min: 1, max: 64, step: 1, unit: "px" },
@@ -1332,6 +1432,9 @@ const SLIDERS = {
 const SEGS = {
   path:  [["cycleH", "h-snake"], ["cycleV", "v-snake"], ["diagUp", "/-snake"], ["diagDown", "\\-snake"], ["pong", "aller-retour"], ["spirale", "spirale"], ["liss", "lissajous"], ["chaos", "chaos"]],
   wave:  [["sine", "sinus"], ["triangle", "triangle"], ["saw", "scie"], ["square", "carré"], ["rect", "redressé"], ["vox", "voix"], ["bell", "cloche"]],
+  ppimg: [["non", "non"], ["source", "source"], ["export", "export"], ["both", "les deux"]],
+  ppson: [["non", "non"], ["oui", "oui"]],
+  reveal: [["net", "net"], ["tête", "tête"], ["douce", "tête douce"], ["fondu", "fondu"]],
   pal:   [["0", "toutes"], ["3", "3"], ["5", "5"], ["8", "8"], ["12", "12"]],
   scale: [["lin", "linéaire"], ["log", "log"]],
   tune:  [["libre", "libre"], ["chromatique", "chromatique"], ["penta", "pentatonique"], ["phrygien", "phrygien"], ["harmonique", "mineur harm."], ["tons", "par tons"], ["hirajoshi", "hirajōshi"]],
@@ -1350,15 +1453,54 @@ let R = null, job = 0, timer = 0, busy = false, prog = 0, statTxt = "", statShor
 let actx = null, master = null, cur = null, startAt = 0, playing = false, dl = null;
 const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ── Ping-pong (section output) ──
+   Une vidéo filmée au téléphone ne revient pas à son début : la boucle saute. Deux façons de la faire revenir :
+   « source » : avant le calcul, la vidéo va à l'endroit puis à l'envers ; tout suit (l'aperçu, le son des pixels, les
+   exports, la dégénération) et la boucle dure deux fois le temps réglé (deux fois les mesures). « export » : la boucle
+   est calculée comme d'habitude, et les exports et l'écoute y collent la même boucle à l'envers, la tête reculant
+   aussi ; en dégénération, c'est toute la chaîne qui revient (voir degenRun). « les deux » : l'un puis l'autre (×4).
+   Dans la dégénération, chaque tour relit toujours le précédent à l'endroit et la tête va toujours dans le même sens,
+   pour que les effets s'empilent. « sing-song » (le ping-pong du son) décide si le son fait de même (à l'envers au
+   retour) ou garde son sens : en source, c'est le son d'origine de la vidéo (son crop) qui va et revient, ou reste
+   étiré d'un trait ; en export, le son de la boucle est rejoué à l'envers, ou rejoué à l'endroit. */
+const ppSrc = () => !!(vid && (P.ppimg === "source" || P.ppimg === "both"));   /* la boucle dure deux fois plus */
+const ppPal = () => ppSrc() && !vid.degen;               /* la vidéo est rejouée à l'envers ; pas celle d'un tour de dégénération, qui boucle déjà */
+const ppExp = () => P.ppimg === "export" || P.ppimg === "both";   /* « les deux » : chaque boucle va et revient, puis l'export (ou la chaîne) revient aussi */
+const ppU = u => ppExp() ? (u < 0.5 ? 2 * u : 2 - 2 * u) : u;   /* instant de la boucle calculée, pour l'instant u de l'export aller-retour */
+function ppAudio(au) {
+  if (!ppExp()) return au;
+  const n = au.L.length, L = new Float32Array(2 * n), Rr = new Float32Array(2 * n), back = P.ppson === "oui";
+  L.set(au.L); Rr.set(au.R);
+  for (let j = 0; j < n; j++) { const s = back ? n - 1 - j : j; L[n + j] = au.L[s]; Rr[n + j] = au.R[s]; }
+  return { L, R: Rr, sr: au.sr };
+}
+/* L'écoute suit aussi le ping-pong export : la boucle puis son retour, deux fois plus longue (playD). playPos : la
+   position dans cette écoute ; playU : l'instant de la boucle calculée qu'on y voit. */
+const playD = () => R.dur * (ppExp() ? 2 : 1);
+const playPos = () => { const D = playD(); return ((playTime() % D) + D) % D; };
+function loopBars() { return Number(P.bars) * (ppSrc() ? 2 : 1); }
 function getDur() {
-  if (P.sig === "libre") return P.freeDur;
+  if (P.sig === "libre") return P.freeDur * (ppSrc() ? 2 : 1);
   const [a, b] = P.sig.split("/").map(Number);
-  return Math.min(90, Number(P.bars) * a * (4 / b) * 60 / P.bpm);
+  return Math.min(90, loopBars() * a * (4 / b) * 60 / P.bpm);
 }
 function fmt(v, step) { return step >= 1 ? String(Math.round(v)) : step >= 0.1 ? (Math.round(v * 10) / 10).toString() : (Math.round(v * 100) / 100).toString(); }
 
 /* ── Construction des réglages ── */
 const SETTERS = {};
+/* Double-toucher : Safari sur iPhone n'envoie pas toujours « dblclick » (il réserve le double-toucher au zoom). On
+   repère donc nous-mêmes deux touchers rapprochés (moins de 350 ms, au même endroit), et « dblclick » reste pour la souris. */
+function onDoubleTap(el, fn) {
+  let t0 = 0, x0 = 0, y0 = 0;
+  el.style.touchAction = "manipulation";
+  el.addEventListener("pointerup", e => {
+    if (e.pointerType === "mouse") return;
+    const now = performance.now();
+    if (now - t0 < 350 && Math.abs(e.clientX - x0) < 30 && Math.abs(e.clientY - y0) < 30) { t0 = 0; e.preventDefault(); fn(); }
+    else { t0 = now; x0 = e.clientX; y0 = e.clientY; }
+  });
+  el.addEventListener("dblclick", e => { e.preventDefault(); fn(); });
+}
 function buildControls() {
   document.querySelectorAll("[data-s]").forEach(host => {
     const id = host.dataset.s, d = SLIDERS[id];
@@ -1390,12 +1532,12 @@ function buildControls() {
       if (from !== "range") ri.value = toPos(v);
       if (from !== "num") ni.value = d.zero && !P[id] ? "" : show(v);
       if (d.note) un.textContent = noteName(v) || "Hz";   /* une valeur tapée à la main hors des notes reste en hertz */
-      paint(); if (!quiet) { if (d.dth) deathChanged(); else if (d.tp) tapeChanged(); else if (d.fx) eqChanged(); else if (d.rh) rhythmChanged(); else changed(d.live); }
+      paint(); if (!quiet) { if (d.dth) deathChanged(); else if (d.tp) tapeChanged(); else if (d.org) origChanged(); else if (d.fx) eqChanged(); else if (d.rh) rhythmChanged(); else changed(d.live); }
     };
     SETTERS[id] = v => set(Number(v), "any", true);
     ri.addEventListener("input", () => set(fromPos(ri.value), "range"));
     ni.addEventListener("change", () => set(parseFloat(String(ni.value).replace(",", ".")), "any"));
-    lab.addEventListener("dblclick", () => set(DEFAULTS[id], "any"));
+    onDoubleTap(lab, () => set(DEFAULTS[id], "any"));
     ri.value = toPos(P[id]); ni.value = d.zero && !P[id] ? "" : show(P[id]); if (d.note) un.textContent = noteName(P[id]) || "Hz"; paint();
   });
   document.querySelectorAll("[data-seg]").forEach(host => {
@@ -1414,7 +1556,7 @@ function buildControls() {
     for (const [val, text] of SEGS[id]) {
       const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.dataset.v = val;
       b.setAttribute("aria-pressed", String(P[id] === val));
-      b.addEventListener("click", () => { P[id] = val; host.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); changed(false); });
+      b.addEventListener("click", () => { P[id] = val; host.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); changed(id === "reveal"); });   /* le cadre de la vidéo ne change pas le son ; révéler ne sert qu'à la dégénération */
       host.append(b);
     }
   });
@@ -1460,12 +1602,183 @@ SETTERS.seed = v => { P.seed = (Number(v) >>> 0) || 1; };
 SETTERS.rseed = v => { P.rseed = (Number(v) >>> 0) || 1; };
 
 /* ── Image et pixels ── */
+/* ── Vidéo ──
+   Une vidéo courte est une image qui change : on en garde VID_FPS images par seconde (au plus VID_FRAMES, sur ses
+   VID_MAX premières secondes), réduites à VID_SIDE points sur le grand côté (moins pour une vidéo longue : VID_PX points en tout). Toute la vidéo est étirée
+   sur la durée de la boucle : accélérée si la boucle est plus courte, ralentie si elle est plus longue. Chaque image a
+   sa grille (vidGrids), et le moteur fait suivre à chaque voix la couleur de son pixel au fil des images. */
+const VID_MAX = 60, VID_SIDE = 720, VID_FPS = 24, VID_FRAMES = 240, VID_PX = 32e6;   /* VID_PX : points gardés en tout, toutes images comprises (mémoire du téléphone) */
+let vid = null, vidRef = null, vidJob = 0, vidN = 0;   /* vid : { id, frames, F, dur, key, a, grids, shown } ; vidRef : grille avant retouches de l'image précédente (mouvement) */
+function dropVideo() {
+  setTimeout(origUI, 0);
+  if (vid) { for (const b of vid.frames) try { b.close && b.close(); } catch (e) {} vid = null; }
+  vidRef = null; $("row_motion").hidden = !cam;
+}
+/* Lecture d'une vidéo en images. On ne saute pas d'instant en instant (sur iPhone, une vidéo arrêtée répond mal aux
+   sauts) : on la joue une fois, muette, visible au milieu de l'écran le temps de la lecture (un iPhone ne décode pas
+   les images d'une vidéo cachée), et on garde chaque image présentée qui passe l'instant voulu.
+   Lancer une vidéo demande sur iPhone un geste de l'utilisateur. Le toucher sur [ charger ] sert de geste : il
+   « déverrouille » l'élément vidéo de la page, réutilisé ensuite. Si le téléphone refuse quand même (appli qui
+   l'interdit, mode économie d'énergie…), la page demande de toucher l'écran. */
+let vidEl = null;
+function videoEl() {
+  if (!vidEl) {
+    vidEl = document.createElement("video");
+    vidEl.muted = true; vidEl.defaultMuted = true; vidEl.playsInline = true; vidEl.preload = "auto";
+    vidEl.setAttribute("playsinline", ""); vidEl.setAttribute("muted", "");
+    /* Posée dans le cadre de l'image, à sa taille exacte : elle ne peut pas déborder. */
+    vidEl.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;z-index:3;pointer-events:none;background:#000;margin:0;padding:0;border:0";
+  }
+  return vidEl;
+}
+function primeVideo() { const v = videoEl(); try { v.load(); const r = v.play(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+async function loadVideo(file, name) {
+  const my = ++vidJob, url = URL.createObjectURL(file), v = videoEl(), ab = new AbortController(), on = { signal: ab.signal };
+  v.pause(); v.playbackRate = 1; $("frame").append(v); v.src = url;
+  let tapWait = false;
+  const tap = () => { const r = v.play(); if (r && r.catch) r.catch(() => {}); };
+  const play = () => { const r = v.play(); if (r && r.catch) r.catch(() => { if (my === vidJob && !tapWait) { tapWait = true; say("Touche l'écran pour lire la vidéo."); } }); };
+  addEventListener("pointerdown", tap, Object.assign({ capture: true }, on)); addEventListener("touchend", tap, Object.assign({ capture: true }, on));
+  v.addEventListener("playing", () => { tapWait = false; }, on);
+  const end = () => {
+    ab.abort();
+    if (my === vidJob || v.src === url) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
+    URL.revokeObjectURL(url);
+  };
+  const fail = why => { if (my === vidJob) say("Cette vidéo n'a pas pu être lue (" + why + "). Essaie un MP4 ou un MOV."); end(); };
+  say("Lecture de la vidéo : 0 %");
+  play();
+  /* 1. Ouverture : la vidéo doit montrer sa taille et sa durée (60 s pour toucher l'écran si on le demande). */
+  const open = await new Promise(ok => {
+    const go = () => { if (v.readyState >= 1 && v.videoWidth && v.duration > 0) ok("ok"); };
+    for (const ev of ["loadedmetadata", "loadeddata", "canplay", "playing"]) v.addEventListener(ev, go, on);
+    v.addEventListener("error", () => ok("format"), on);
+    const wait = setInterval(() => { if (my !== vidJob) { clearInterval(wait); ok("stop"); } }, 300);
+    setTimeout(() => ok(tapWait ? "pas lancée" : "ouverture"), 60000); go();
+  });
+  if (open !== "ok") { if (open === "stop") end(); else fail(open); return; }
+  const full = v.duration, dur = Math.min(VID_MAX, full);
+  const F = Math.max(2, Math.min(VID_FRAMES, Math.round(dur * VID_FPS))), vL = Math.max(v.videoWidth, v.videoHeight), vS = Math.min(v.videoWidth, v.videoHeight);
+  const side = Math.min(VID_SIDE, Math.sqrt(VID_PX / F * vL / vS)), s = Math.min(1, side / vL);   /* 720 points sur le grand côté, moins pour une vidéo longue */
+  const w = Math.max(1, Math.round(v.videoWidth * s)), h = Math.max(1, Math.round(v.videoHeight * s));
+  /* 2. Lecture du début : l'image j est la première image présentée après le milieu de son intervalle. Quand le
+     navigateur sait dire quelle image il vient de présenter (requestVideoFrameCallback), on ne prend que celles-là,
+     avec leur instant exact : jamais deux fois la même. */
+  const frames = [], rvfc = !!v.requestVideoFrameCallback;
+  const grab = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(v, 0, 0, w, h); frames.push(c); };
+  v.pause(); try { v.currentTime = 0; } catch (e) {}
+  /* Vitesse de lecture : au plus ~30 images à prendre par seconde, pour que le téléphone suive sans en sauter. */
+  v.playbackRate = Math.max(1, Math.min(4, Math.floor(30 / (F / dur)))); play();
+  const got = await new Promise(ok => {
+    let last = -1, lastMove = performance.now(), done = false;
+    const finish = r => { if (!done) { done = true; ok(r); } };
+    const step = meta => {
+      if (done) return;
+      if (my !== vidJob) return finish("stop");
+      const tNow = v.ended ? Infinity : meta ? meta.mediaTime : v.currentTime;
+      if (tNow !== last) { last = tNow; lastMove = performance.now(); }
+      if ((meta || !rvfc) && v.readyState >= 2) {
+        const n0 = frames.length;
+        while (frames.length < F && tNow >= (frames.length + 0.5) * dur / F) grab();
+        /* Plus d'une image d'un coup : le téléphone n'a pas présenté celles d'entre deux. On ralentit la lecture pour la suite. */
+        if (frames.length - n0 > 1 && v.playbackRate > 0.25) v.playbackRate = Math.max(0.25, v.playbackRate * 0.7);
+      }
+      say(tapWait && v.paused ? "Touche l'écran pour lire la vidéo." : "Lecture de la vidéo : " + Math.round(100 * frames.length / F) + " %");
+      if (frames.length >= F) return finish("ok");
+      if (v.ended || v.currentTime >= dur - 1e-3 && !meta) {
+        if (v.readyState >= 2 && frames.length < F) grab();   /* la dernière image présentée */
+        while (frames.length && frames.length < F) frames.push(frames[frames.length - 1]);
+        return finish(frames.length ? "ok" : "images");
+      }
+      if (performance.now() - lastMove > (tapWait ? 60000 : 8000)) return finish(tapWait ? "pas lancée" : "lecture");
+      if (v.paused && !tapWait) play();
+      next();
+    };
+    /* Rappels : l'image suivante présentée par la vidéo (avec son instant), plus un filet de sécurité toutes les 250 ms ;
+       sans requestVideoFrameCallback, le prochain affichage. Jamais plus d'un rappel de chaque sorte en attente. */
+    let rOut = false, tOut = false, aOut = false;
+    const next = () => {
+      if (rvfc && !v.paused) {
+        if (!rOut) { rOut = true; v.requestVideoFrameCallback((now, meta) => { rOut = false; step(meta); }); }
+        if (!tOut) { tOut = true; setTimeout(() => { tOut = false; step(null); }, 250); }
+      } else if (!aOut) { aOut = true; requestAnimationFrame(() => { aOut = false; step(null); }); }
+    };
+    v.addEventListener("ended", () => step(null), on); step(null);
+  });
+  if (got !== "ok") { if (got === "stop") end(); else fail(got); return; }
+  end();
+  if (my !== vidJob) return;
+  if (cam) stopCam(true);
+  dropVideo();
+  vid = { id: ++vidN, frames, F, dur, key: "", a: null, grids: null, shown: 0, audio: null };
+  const me = vid; decodeVideoAudio(file, dur).then(r => { if (vid === me) { const a = r.audio || null; me.audio = a; me.audioWhy = r.why || ""; origChanged();
+    if (!a && r.why && !/sans son|muette/.test(r.why)) { const show = () => { if (vid !== me) return; if (busy) { setTimeout(show, 500); return; } say("Le son de cette vidéo n'a pas pu être lu (" + r.why + ")."); }; show(); } if (a && playing && !rec && R && !cam) startSource((((playTime() % R.dur) + R.dur) % R.dur)); } });
+  src.width = w; src.height = h; src.getContext("2d").drawImage(frames[0], 0, 0); fitFrame();
+  imgName = name; resetFrames(); $("row_motion").hidden = false;
+  say(full > VID_MAX + 0.05 ? "Vidéo longue : seules ses 60 premières secondes sont gardées." : "");
+  changed(false);
+}
+/* Ce dont dépendent les grilles des images de la vidéo. */
+const vidKey = () => [vid.id, ppPal(), P.grid, P.vivid, P.spread, P.hue, P.neg, P.edges, P.motion, P.pal, P.path, sel.x, sel.y, sel.w, sel.h].join("|");
+/* La grille de chaque image de la vidéo, analysée pour le moteur : an.frames. Recalculée seulement si un réglage de
+   la grille ou la sélection a changé. La couleur (image en couleur ou en noir et blanc) est décidée pour toute la
+   vidéo, pour que la façon de lire les notes ne change pas d'une image à l'autre. */
+function vidGrids() {
+  const key = vidKey(); if (vid.key === key && vid.a) return vid.a;
+  const sc = src.getContext("2d"), keep = Math.max(0, vid.shown), list = [], grids = [];
+  vid.mix = null;
+  vidRef = null;
+  /* L'ordre des images : à l'endroit, et en ping-pong source, puis à l'envers sans redoubler les deux bouts. */
+  const seq = []; for (let j = 0; j < vid.F; j++) seq.push(j);
+  if (ppPal()) for (let j = vid.F - 2; j >= 1; j--) seq.push(j);
+  if (P.motion > 0) { sc.drawImage(vid.frames[seq[seq.length - 1]], 0, 0, src.width, src.height); vidRef = gridNow().raw; }   /* la boucle : l'image d'avant la première est la dernière */
+  let colour = 0;
+  for (const j of seq) {
+    sc.drawImage(vid.frames[j], 0, 0, src.width, src.height);
+    const g = gridNow(), a = analyse(g.data, gw, gh); vidRef = g.raw;
+    colour += a.colour ? 1 : 0; list.push(a);
+    grids.push({ data: g.data, img: new ImageData(Uint8ClampedArray.from(g.data), gw, gh) });
+  }
+  const col = 2 * colour >= seq.length; for (const a of list) a.colour = col;
+  vid.a = Object.assign({}, list[0], { frames: list, rgba: grids[0].data }); vid.grids = grids; vid.seq = seq; vid.key = key;
+  vid.shown = -1; showFrame(keep);
+  return vid.a;
+}
+/* Affiche la vidéo à la position x, comptée en images (x = 2,25 : un quart du chemin entre l'image 2 et l'image 3) :
+   la photo (src), sa grille (off) et les couleurs que l'ondulation déforme. Entre deux images gardées, la page fond
+   l'une dans l'autre, ce qui rend le mouvement fluide même quand la vidéo est ralentie ; après la dernière, elle fond
+   vers la première, pour que la boucle se raccorde. */
+function showFrame(x) {
+  if (!vid || !vid.grids || vid.key !== vidKey()) return;
+  const F = vid.grids.length, xi = ((x % F) + F) % F, j = Math.floor(xi), q = Math.round((xi - j) * 32) / 32, k = j + q;
+  if (k === vid.shown) return;
+  const j0 = q === 1 ? (j + 1) % F : j, j1 = (j0 + 1) % F, a = q === 1 ? 0 : q;
+  const g0 = vid.grids[j0], g1 = vid.grids[j1]; if (!g0 || g0.img.width !== gw || g0.img.height !== gh) return;
+  vid.shown = k;
+  const sc = src.getContext("2d"); sc.globalAlpha = 1; sc.drawImage(vid.frames[vid.seq[j0]], 0, 0, src.width, src.height);
+  if (a > 0) { sc.globalAlpha = a; sc.drawImage(vid.frames[vid.seq[j1]], 0, 0, src.width, src.height); sc.globalAlpha = 1; }
+  let data = g0.data, img = g0.img;
+  if (a > 0) {
+    if (!vid.mix || vid.mix.width !== gw || vid.mix.height !== gh) vid.mix = new ImageData(gw, gh);
+    const m = vid.mix.data, d0 = g0.data, d1 = g1.data;
+    for (let i = 0; i < m.length; i++) m[i] = d0[i] + (d1[i] - d0[i]) * a;
+    img = vid.mix; data = m;
+  }
+  off.width = gw; off.height = gh; off.getContext("2d").putImageData(img, 0, 0);
+  if (an) an.rgba = data; hiAn = null;
+}
+/* Position de la vidéo, en images, à l'instant u de la boucle (0 à 1) : l'image j est au milieu de son intervalle. */
+const vidPos = u => u * (vid.grids ? vid.grids.length : vid.F) - 0.5;   /* en ping-pong source, l'aller puis le retour */
+
 function setImage(image, name, keepSel) {
   const s = Math.min(1, 1024 / Math.max(image.naturalWidth, image.naturalHeight));
   src.width = Math.max(1, Math.round(image.naturalWidth * s)); src.height = Math.max(1, Math.round(image.naturalHeight * s));
   if (cam) stopCam(true);   /* choisir une image quitte la caméra, sans passer par [ figer ] */
+  dropVideo();
   src.getContext("2d").drawImage(image, 0, 0, src.width, src.height); fitFrame();
-  imgName = name; sel = keepSel || { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+  imgName = name;
+  if (keepSel) { sel = keepSel; crop = setImage.crop || crop; setImage.crop = null; clampSel(); fitFrame(); }
+  else resetFrames();   /* un format choisi s'applique à la nouvelle image */
   changed(false);
 }
 function loadURL(url, name, keepSel) {
@@ -1554,8 +1867,9 @@ function fewColours(px, n, k) {
 }
 const vcan = document.createElement("canvas");   /* la sélection relue plus finement, pour la vivacité */
 let camA = null, camB = null;   /* la grille de l'image précédente de la caméra, et celle de l'image en cours, pour « mouvement » */
-function refreshPixels(tick) {
-  if (!src.width) return;
+/* La grille de l'image affichée dans src : sa taille (gw, gh), ses couleurs après les retouches (data), et ses
+   couleurs avant retouches (raw, la référence de « mouvement » pour l'image suivante). La dessine aussi dans off. */
+function gridNow(tick) {
   const aw = sel.w * src.width, ah = sel.h * src.height;
   /* Le petit côté est arrondi au nombre pair le plus proche quand c'est possible : le serpentin peut alors se refermer en passant une seule fois par pixel. */
   const side = v => v < 1.5 ? 1 : Math.max(2, 2 * Math.round(v / 2));
@@ -1595,11 +1909,11 @@ function refreshPixels(tick) {
   }
   /* Les retouches de la grille elle-même, dans cet ordre : mouvement (caméra), contours, étendue, teinte, négatif,
      couleurs. Ce qu'on voit reste ce qu'on entend. */
-  const moving = cam && P.motion > 0;
+  const moving = (cam || vid) && P.motion > 0, ref = vid ? vidRef : camA, raw = data;
   if (cam && tick) { camA = camB; camB = moving ? data.slice() : null; }
   if (moving || P.edges > 0 || P.spread > 0 || P.hue % 360 !== 0 || P.neg > 0 || +P.pal > 0) {
     const img = o.createImageData(gw, gh), px = img.data, n = gw * gh; px.set(data);
-    if (moving && camA && camA.length === px.length) motionOnly(px, camA, n, Math.min(1, P.motion / 100));
+    if (moving && ref && ref.length === px.length) motionOnly(px, ref, n, Math.min(1, P.motion / 100));
     if (P.edges > 0) edgesOnly(px, gw, gh, Math.min(1, P.edges / 100));
     if (P.spread > 0) spreadColours(px, n, Math.min(1, P.spread / 100));
     if (P.hue % 360 !== 0) turnHue(px, n, (P.hue % 360) / 360);
@@ -1609,17 +1923,37 @@ function refreshPixels(tick) {
     if (+P.pal > 0) fewColours(px, n, +P.pal);
     o.putImageData(img, 0, 0); data = px;
   }
+  return { data, raw };
+}
+function refreshPixels(tick) {
+  if (!src.width) return;
+  const data = gridNow(tick).data;
   an = analyse(data, gw, gh); an.rgba = data;
   cols = new Array(gw * gh); for (let i = 0; i < gw * gh; i++) cols[i] = "rgb(" + data[4 * i] + "," + data[4 * i + 1] + "," + data[4 * i + 2] + ")";
   pathPts = pathPoints(gw, gh);
   let len = 0; for (let i = 1; i < pathPts.length; i++) len += Math.hypot(pathPts[i][0] - pathPts[i - 1][0], pathPts[i][1] - pathPts[i - 1][1]);
   statShort = (cam ? P.fps + " img/s" : getDur().toFixed(2) + " s") + " · " + gw + "×" + gh + " px";
-  statTxt = (cam ? "caméra " + (cam.facing === "user" ? "avant" : "arrière") + " · " + P.fps + " img/s · " : "") + getDur().toFixed(2) + " s · " + gw + "×" + gh + " px · " + Math.round(1000 * getDur() / Math.max(1, len)) + " ms/px";
+  statTxt = (cam ? "caméra " + (cam.facing === "user" ? "avant" : "arrière") + " · " + P.fps + " img/s · " : vid ? "vidéo · " : "") + getDur().toFixed(2) + " s · " + gw + "×" + gh + " px · " + Math.round(1000 * getDur() / Math.max(1, len)) + " ms/px";
   paintLine();
 }
 
 /* ── Langue : le français est la source, EN et EN_PAT donnent l'anglais ── */
 const EN = {
+  "dégénérer": "degenerate",
+  "Dégénération annulée.": "Degeneration cancelled.",
+  "Dégénération en cours : [ stop ] d'abord.": "Degeneration running: [ stop ] first.",
+  "lancer": "start",
+  "tours max": "max passes",
+  "révéler": "reveal",
+  "les deux": "both",
+  "non": "no",
+  "oui": "yes",
+  "net": "cut",
+  "tête": "head",
+  "tête douce": "soft head",
+  "fondu": "fade",
+  "En direct, il n'y a pas de boucle à faire dégénérer : fige d'abord l'image avec [ figer ].": "Live, there is no loop to degenerate: freeze the picture first with [ freeze ].",
+  "Ce navigateur ne sait pas fabriquer la vidéo de la dégénération.": "This browser cannot make the degeneration video.",
   "charger": "load",
   "caméra": "camera",
   "retourner": "flip",
@@ -1681,10 +2015,11 @@ const EN = {
   "toutes": "all",
   "grille": "grid",
   "d'origine": "original",
-  "partager": "share",
   "légende copiée avec la vidéo verticale": "caption copied with the vertical video",
   "Recadré en 9:16 : rappuie pour la vidéo.": "Cropped to 9:16: press again for the video.",
-  "Prête : [ partager ] puis colle la légende.": "Ready: [ share ] then paste the caption.",
+  "Recadrage mis en 9:16 : rappuie pour la vidéo.": "Crop set to 9:16: press again for the video.",
+  "Prête : [ SHARE ] puis colle la légende.": "Ready: [ SHARE ] then paste the caption.",
+  "Prête : [ ENR ] puis « Enregistrer la vidéo ».": "Ready: [ ENR ] then « Save Video ».",
   "Légende copiée : colle-la dans ton post.": "Caption copied: paste it into your post.",
   "Partage annulé : la vidéo reste prête.": "Sharing cancelled: video still ready.",
   "Claude refuse d'enregistrer cette vidéo (.mov).\nOuvre la page hors de Claude pour l'exporter.": "Claude will not save this video (.mov).\nOpen the page outside Claude to export it.",
@@ -1699,10 +2034,17 @@ const EN = {
   "enregistrer la vidéo": "record the video",
   "lecture / pause": "play / pause",
   "vidéo": "video",
+  "son de la vidéo indisponible": "video sound unavailable",
+  "mixer : charge d'abord une vidéo.": "mixer: load a video first.",
+  "mixer : son crop ou son zone": "mixer: crop sound or zone sound",
+  "recadrage": "crop",
   "vidéo verticale": "vertical video",
-  "enregistrer la vidéo au format vertical 9:16": "record the video in vertical 9:16 format",
+  "enregistrer la vidéo au format vertical 9:16 (Reel)": "record the video in vertical 9:16 format (Reel)",
+  "format de la sélection": "selection format",
   "Image et sélection. Glisser pour sélectionner la zone à jouer.": "Image and selection. Drag to select the area to play.",
   "Cette image n'a pas pu être lue. Essaie un JPEG ou un PNG.": "This image could not be read. Try a JPEG or a PNG.",
+  "Vidéo longue : seules ses 60 premières secondes sont gardées.": "Long video: only its first 60 seconds are kept.",
+  "Touche l'écran pour lire la vidéo.": "Tap the screen to read the video.",
   "Cette sélection ne produit aucun son : augmente la largeur.": "This selection makes no sound: increase the width.",
   "Le calcul n'a pas abouti. Change un réglage pour le relancer.": "The computation failed. Change a setting to start it again.",
   "Le son n'a pas pu démarrer dans ce navigateur.": "Sound could not start in this browser.",
@@ -1735,7 +2077,11 @@ const EN_PAT = [
   [/^Enregistrement en temps réel \((.*)\) : (.+) s\. Garde la page affichée\.$/, "Recording in real time ($1): $2 s. Keep the page visible."],
   [/^La vidéo n'a pas pu être calculée ici \((.*)\)\. Appuie de nouveau sur le bouton : elle sera filmée en temps réel\.$/, "The video could not be computed here ($1). Press the button again: it will be recorded in real time."],
   [/ · légende copiée$/, " · caption copied"],
-  [/^vidéo (?=[▓░])/, "video "], [/ · garde la page$/, " · keep the page"],
+  [/^Prête : \[ ENR \] puis « Enregistrer la vidéo »\. Dégénération : /, "Ready: [ ENR ] then « Save Video ». Degeneration: "], [/ · dégénération : /, " · degeneration: "],
+  [/(\d+) tours \(/, "$1 passes ("], [/l'image ne change plus\)/, "the image no longer changes)"], [/le son ne change plus\)/, "the sound no longer changes)"], [/tours max atteint\)/, "max passes reached)"],
+  [/^La dégénération n'a pas abouti \((.+)\)\.$/, "The degeneration did not finish ($1)."],
+  [/^vidéo (?=[▓░])/, "video "], [/^tour (\d+)\/(\d+) (?=[▓░])/, "pass $1/$2 "], [/^retour (?=[▓░])/, "back "], [/ · garde la page$/, " · keep the page"],
+  [/^Lecture de la vidéo : (\d+) %$/, "Reading the video: $1 %"], [/^Le son de cette vidéo n'a pas pu être lu \((.+)\)\.$/, "The sound of this video could not be read ($1)."], [/^Cette vidéo n'a pas pu être lue \((.+)\)\. Essaie un MP4 ou un MOV\.$/, "This video could not be read ($1). Try an MP4 or a MOV."], [/^vidéo · /, "video · "],
   [/^caméra arrière · /, "back camera · "], [/^caméra avant · /, "front camera · "], [/^calcul /, "computing "], [/ · aperçu$/, " · preview"], [/ img\/s/, " fps"]
 ];
 let LANG = "fr";
@@ -1751,7 +2097,7 @@ function tr(t) {
 function setText(el, fr) { el._fr = fr; const n = [...el.childNodes].find(x => x.nodeType === 3); if (n) n.nodeValue = tr(fr); else el.prepend(tr(fr)); }
 function applyLang() {
   document.documentElement.lang = LANG;
-  document.querySelectorAll(".row > label, .row.wide > span:first-child, .seg button, .filebtn, button.cmd:not(#help), #tabs button, section h2, .ver.copy, #pathname, .stepname").forEach(el => {
+  document.querySelectorAll(".row > label, .row.wide > span:first-child, .seg button, .ratios button, .filebtn, button.cmd:not(#help), #tabs button, section h2, .ver.copy, #pathname, .stepname").forEach(el => {
     const n = [...el.childNodes].find(x => x.nodeType === 3); if (!n) return;
     if (el._fr === undefined) el._fr = n.nodeValue;
     n.nodeValue = tr(el._fr);
@@ -1767,8 +2113,10 @@ function setLang(l) { LANG = l; try { localStorage.setItem("image2saw.lang", l);
    son ni un réglage. Pas de cookie. Rien ne part depuis une copie locale, une page encadrée (l'artefact Claude), un
    robot, ni depuis un appareil ouvert une fois avec #moi (pour revenir en arrière : #compte-moi).
    kind : "page" = une visite ; "once" = un geste compté une fois par visite ; sinon, compté à chaque fois. */
-const GC = "image2saw";   /* code du compte GoatCounter (ce qui précède .goatcounter.com) ; vide : rien n'est compté ni affiché */
-const GC_MADE = ["export-wav", "export-video", "export-video-9x16"];   /* ce qu'additionne le compteur de l'accueil */
+const GC = "image2saw", GC_PFX = "";   /* GC_PFX : un préfixe pour compter une version à part (« /x/… », « x-… ») ; vide pour la version principale. La B a compté en « b- » pendant son essai, la A sur /a/ compte en « a- ». */   /* code du compte GoatCounter (ce qui précède .goatcounter.com) ; vide : rien n'est compté ni affiché */
+/* Ce qu'additionne le compteur de l'accueil : tous les exports, de la page principale, de l'essai de la B (« b- ») et
+   de la A gardée sur /a/ (« a- »). */
+const GC_MADE = ["", "b-", "a-"].flatMap(x => ["export-wav", "export-video", "export-video-9x16", "export-degen"].map(e => x + e)).filter(p => p !== "a-export-degen");
 let gcSelf = false;
 const gcMute = (() => {
   try {
@@ -1788,6 +2136,7 @@ function hit(path, kind) {
   try {
     const q = new URLSearchParams(location.search); let r = (q.get("ref") || q.get("utm_source") || document.referrer || "").split("?")[0];
     if (/^ig(_|$)|instagram/i.test(r)) r = "instagram";   /* Instagram étiquette lui-même ses liens « ig… » : une seule ligne dans les statistiques */
+    if (GC_PFX) path = path[0] === "/" ? "/" + GC_PFX + path : GC_PFX + "-" + path;
     const d = { p: path, t: path.replace(/^\//, ""), r, s: screen.width };
     if (kind !== "page") { d.e = "true"; if (kind !== "once") d.ns = "true"; }
     d.rnd = Math.random().toString(36).slice(2, 7);
@@ -1815,29 +2164,36 @@ function gcCounter() {
       show(n);
     });
 }
-function say(t) { say.fr = t || ""; $("msg").textContent = tr(say.fr); }
+function say(t) { t = t || ""; if (t === say.fr && $("msg").textContent) return; say.fr = t; $("msg").textContent = tr(t); }
 /* Ligne d'état sous l'image : les chiffres de la boucle au repos, une barre bien visible pendant le calcul. */
 /* ── Partage de la vidéo verticale ──
    Une page web ne peut pas ouvrir un post Instagram prérempli. On s'en approche : la vidéo, une fois calculée,
-   attend sur le bouton [ partager ] ; l'appui copie la légende et ouvre la feuille de partage du téléphone, où l'on
+   attend sur le bouton [ SHARE ] ; l'appui copie la légende et ouvre la feuille de partage du téléphone, où l'on
    choisit Instagram avant de coller la légende. Il faut ce second appui : le navigateur n'accepte de partager et de
    copier que dans la foulée d'un geste, pas au bout d'un calcul. Sans feuille de partage (ordinateur), la vidéo est
-   téléchargée et la légende copiée dès l'appui sur [ 9:16 ]. */
+   téléchargée et la légende copiée dès l'appui sur [ REEL ]. */
 /* Cinq hashtags au plus : c'est la limite d'Instagram par publication depuis décembre 2025. */
 const CAP_DEF = "what should I feed it next?\n\npixels to soundscape patterns \\m/\nmade with @image2saw — free, in your browser (link in bio)\n\n#image2saw #experimentalmusic #soundart #noisemusic #generativeart";
 var fitHint = "";   /* consigne affichée après un recadrage, tant que la vidéo n'est pas lancée */
-var shareReady = null, capCopied = false;   /* shareReady : { file, sig, src } quand une vidéo verticale attend d'être partagée */
+var shareReady = null, capCopied = false;   /* shareReady : { file, sig, src, tall } quand une vidéo attend d'être partagée ou enregistrée (tall : celle de [ REEL ]) */
 /* L'état dont dépend la vidéo : tous les réglages (son, rythme, égaliseur, animation) et la sélection. Dès qu'il
-   bouge, la vidéo prête ne correspond plus à la page : le bouton redevient [ 9:16 ] pour la refaire. */
-function shareSig() { return JSON.stringify([P, sel]); }
+   bouge, la vidéo prête ne correspond plus à la page : le bouton redevient [ REEL ] pour la refaire. */
+function shareSig() { return JSON.stringify([P, sel, crop, editMode]); }
 function capText() { const el = $("caption"); return el ? el.value.trim() : ""; }
 function copyCaption() { const t = capText(); if (!t || !navigator.clipboard || !navigator.clipboard.writeText) return false; try { navigator.clipboard.writeText(t).catch(() => {}); return true; } catch (e) { return false; } }
-function shareUI() { const b = $("tall"); if (!b) return; b.firstElementChild.textContent = shareReady ? tr("partager") : "9:16"; b.classList.toggle("ready", !!shareReady); }
+function shareUI() {
+  const b = $("tall"), v = $("video"); if (!b || !v) return;
+  const rt = !!(shareReady && shareReady.tall), rv = !!(shareReady && !shareReady.tall);
+  /* Vidéo prête sur téléphone : [ REEL ] devient [ SHARE ] (partager, légende copiée), [ ● ] devient [ ENR ] (la feuille
+     de partage, où « Enregistrer la vidéo » la range dans Photos). Mots courts, les mêmes dans les deux langues. */
+  b.firstElementChild.textContent = rt ? "SHARE" : "REEL"; b.classList.toggle("ready", rt);
+  v.firstElementChild.textContent = rv ? "ENR" : "\u25CF"; v.classList.toggle("ready", rv);
+}
 function shareDrop() { if (!shareReady) return; shareReady = null; shareUI(); if (/^(Prête|Partage annulé)/.test(say.fr || "")) say(""); }
 function shareCheck() { if (shareReady && (shareReady.src !== src || shareReady.sig !== shareSig())) shareDrop(); }
 function shareNow() {
-  const s = shareReady, ok = copyCaption(); shareReady = null; shareUI();
-  navigator.share({ files: [s.file] }).then(() => { hit("partage"); say(ok ? "Légende copiée : colle-la dans ton post." : ""); })
+  const s = shareReady, ok = s.tall && copyCaption(); shareReady = null; shareUI();
+  navigator.share({ files: [s.file] }).then(() => { hit(s.tall ? "partage" : "partage-video"); say(ok ? "Légende copiée : colle-la dans ton post." : ""); })
     .catch(e => { if (e && e.name === "AbortError") { shareReady = s; shareUI(); say("Partage annulé : la vidéo reste prête."); } else deliver(s.file.name, s.file, null); });
 }
 let filmProg = -1;   /* avancement du calcul de la vidéo, de 0 à 1 ; -1 hors export */
@@ -1846,7 +2202,7 @@ let runAt = 0;        /* heure de départ du calcul du son en cours ; 0 quand ri
    Un calcul de moins d'une demi-seconde ne l'affiche pas : elle ne ferait que clignoter. La vidéo, elle, a sa propre
    barre, en grand sous l'image, là où l'on regarde pendant l'export. */
 function paintLine() {
-  if (filmProg >= 0) { const k = Math.round(filmProg * 12); say("vidéo " + "▓".repeat(k) + "░".repeat(12 - k) + " " + String(Math.round(filmProg * 100)).padStart(3) + " % · garde la page"); }
+  if (filmProg >= 0) { const k = Math.round(filmProg * 12); say((rec && rec.degen ? (rec.pass === "↺" ? "retour " : "tour " + rec.pass + "/" + rec.max + " ") : "vidéo ") + "▓".repeat(k) + "░".repeat(12 - k) + " " + String(Math.round(filmProg * 100)).padStart(3) + " % · garde la page"); }
   const slow = busy && runAt > 0 && performance.now() - runAt >= 500, pc = String(Math.round(prog * 100)), bar = n => { const k = Math.round(prog * n); return "▓".repeat(k) + "░".repeat(n - k); };
   const heard = R && R.preview && R.gw === gw && R.gh === gh;
   const el = $("line"); el.textContent = tr(slow ? "calcul " + bar(20) + " " + pc.padStart(3) + " %" + (heard ? " · aperçu" : "") : statTxt); el.classList.toggle("busy", slow);
@@ -1866,7 +2222,8 @@ function runWorkers(a, p, onProg) {
   const c = prep(a, p), cores = Math.max(1, Math.min(8, navigator.hardwareConcurrency || 4));
   const N = Math.max(1, Math.min(cores, Math.ceil(a.n * c.Ls / 2e7), Math.floor(16e7 / (8 * c.Ls)) || 1));
   const L = new Float32Array(c.Ls), Rr = new Float32Array(c.Ls), freq = new Float32Array(a.n), fr = new Float32Array(N);
-  const slim = { n: a.n, gw: a.gw, gh: a.gh, hue: a.hue, sat: a.sat, lum: a.lum, chr: a.chr, con: a.con, colour: a.colour };
+  const thin = x => ({ n: x.n, gw: x.gw, gh: x.gh, hue: x.hue, sat: x.sat, lum: x.lum, chr: x.chr, con: x.con, colour: x.colour });
+  const slim = thin(a); if (a.frames) slim.frames = a.frames.map(thin);
   return new Promise((ok, fail) => {
     if (!workerURL) workerURL = URL.createObjectURL(new Blob([$("engine").textContent + "\nworkerMain();"], { type: "text/javascript" }));
     let done = 0;
@@ -1920,18 +2277,50 @@ function previewParams(p, est) {
    ne recalcule donc pas les pixels : c'est immédiat. */
 function rhythmSteps() {
   if (P.sig === "libre") return { n: 16, reps: Math.max(1, Math.round(getDur() / 2)) };
-  const [a, b] = P.sig.split("/").map(Number), bars = Number(P.bars);
+  const [a, b] = P.sig.split("/").map(Number), bars = loopBars();
   return { n: Math.round(a * 16 / b), reps: bars };
+}
+/* Les images d'où le rythme est tiré : une par phrase de 4 mesures (une seule si la boucle en a moins de 8). Pour
+   chaque phrase, l'image de son passage dans la vidéo la plus proche de la moyenne de ce passage (luminosité,
+   contraste, couleur), plutôt que la première : une image noire ou floue au début ne décide plus de tout. */
+function rhythmPhrases(a, reps) {
+  if (!a.frames) return [a];
+  const F = a.frames.length, NP = reps >= 8 && reps % 4 === 0 ? reps / 4 : 1, out = [];
+  const feat = f => { let l = 0, c = 0, s = 0; for (let i = 0; i < f.n; i++) { l += f.lum[i]; c += f.con[i]; s += f.sat[i]; } return [l / f.n, c / f.n, s / f.n]; };
+  const fs = a.frames.map(feat);
+  for (let q = 0; q < NP; q++) {
+    const j0 = Math.floor(q * F / NP), j1 = Math.max(j0 + 1, Math.floor((q + 1) * F / NP)), m = [0, 0, 0];
+    for (let j = j0; j < j1; j++) for (let d = 0; d < 3; d++) m[d] += fs[j][d] / (j1 - j0);
+    let best = j0, bd = 1e9; for (let j = j0; j < j1; j++) { const e = (fs[j][0] - m[0]) ** 2 + (fs[j][1] - m[1]) ** 2 + (fs[j][2] - m[2]) ** 2; if (e < bd) { bd = e; best = j; } }
+    out.push(a.frames[best]);
+  }
+  return out;
 }
 function mixRhythm(res) {
   if (!res.dryL) { res.dryL = res.L; res.dryR = res.R; res.dryEnv = res.env; }
   res.L = res.dryL; res.R = res.dryR; res.env = res.dryEnv; res.steps = null; res.mg = 1; res.bass = null; res.mainL = res.dryL; res.mainR = res.dryR;
   const lvl = P.rhythm / 100, mel = Math.min(1, P.melody / 100), a = res.an || an; if ((!(lvl > 0) && !(mel > 0)) || !a || !(res.peak > 0)) return;
-  const { n, reps } = rhythmSteps(), pat = rhythmPattern(a, P.rseed, n, P.fill / 100, pathPoints(a.gw, a.gh)), sr = res.sr || SR, Ls = res.dryL.length;
+  const { n, reps } = rhythmSteps(), sr = res.sr || SR, Ls = res.dryL.length;
+  /* Vidéo : le rythme change par phrases de 4 mesures, comme dans un morceau (jamais à chaque mesure), chaque phrase
+     tirée de l'image la plus représentative de son passage dans la vidéo. Boucle de moins de 8 mesures : une seule
+     phrase. Image fixe : une seule phrase, l'image elle-même. Pas de roulement au changement : la boucle doit
+     tourner sans annoncer de fin. */
+  const phr = rhythmPhrases(a, reps), NP = phr.length, repsP = reps / NP, bnd = [];
+  for (let q = 0; q <= NP; q++) bnd.push(Math.round(q * Ls / NP));
+  const pts = pathPoints(a.gw, a.gh), pats = phr.map(ap => rhythmPattern(ap, P.rseed, n, P.fill / 100, pts)), pat = pats[0];
+  /* Chaque phrase calculée comme une petite boucle, puis mises bout à bout ; 5 ms de fondu aux jointures entre phrases. */
+  const glue = (f, fade) => {
+    const out = new Float32Array(Ls); let comp = 0;
+    for (let q = 0; q < NP; q++) {
+      const seg = f(q, bnd[q + 1] - bnd[q]); out.set(seg, bnd[q]); comp += seg.comp || 1;
+      if (fade && NP > 1) { const nf = Math.min(seg.length >> 3, Math.round(0.005 * sr)); for (let j = 0; j < nf; j++) { const g = (j + 0.5) / nf; out[bnd[q] + j] *= g; out[bnd[q + 1] - 1 - j] *= g; } }
+    }
+    out.comp = comp / NP; return out;
+  };
   /* Le son des pixels, découpé ou non par melody, et le volume qu'il garde le long de la boucle (pour l'image). */
   let mainL = res.dryL, mainR = res.dryR, envM = res.dryEnv;
   if (mel > 0) {
-    const G = melodyGate(Ls, sr, n, reps, rhythmPattern(a, P.rseed + 3, n, 0.45, pathPoints(a.gw, a.gh)), lvl > 0 ? pat : null), K0 = res.K, hop0 = Ls / K0;
+    const G = glue((q, len) => melodyGate(len, sr, n, repsP, rhythmPattern(phr[q], P.rseed + 3, n, 0.45, pts), lvl > 0 ? pats[q] : null), false), K0 = res.K, hop0 = Ls / K0;
     mainL = new Float32Array(Ls); mainR = new Float32Array(Ls); envM = new Float32Array(K0);
     let pk0 = 0, pk1 = 0;
     for (let j = 0; j < Ls; j++) { const g = 1 - mel + mel * G[j], l = res.dryL[j], r = res.dryR[j]; mainL[j] = l * g; mainR[j] = r * g; pk0 = Math.max(pk0, Math.abs(l), Math.abs(r)); pk1 = Math.max(pk1, Math.abs(l * g), Math.abs(r * g)); }
@@ -1944,11 +2333,12 @@ function mixRhythm(res) {
   /* Deux couches, comme en dub. Le sub (30 à 60 Hz) tient de longues notes sur les temps et reçoit tout doom. La basse,
      une octave au-dessus (60 à 120 Hz et ses notes), joue la ligne mobile, avec ses rafales, et ne reçoit qu'un peu de
      doom, pour ne pas sonner trop propre à côté. Mélange fixe. */
-  const pts = pathPoints(a.gw, a.gh), sub = subPattern(a, P.rseed, n, P.fill / 100, pts), shown = new Float32Array(n), sidx = Int32Array.from(pat.idx);
-  for (let k = 0; k < n; k++) { shown[k] = Math.max(pat.vel[k], sub.vel[k]); if (sub.vel[k] > pat.vel[k]) sidx[k] = sub.idx[k]; }
-  res.steps = { n, reps, vel: shown, idx: sidx, gw: a.gw, gh: a.gh, doom: P.doom / 666 };   /* pour l'image : les frappes qui s'allument et gonflent */
+  const subs = phr.map(ap => subPattern(ap, P.rseed, n, P.fill / 100, pts));
+  /* Pour l'image : les frappes qui s'allument et gonflent, phrase par phrase. */
+  const stepsOf = q => { const pt = pats[q], sb = subs[q], shown = new Float32Array(n), sidx = Int32Array.from(pt.idx); for (let k = 0; k < n; k++) { shown[k] = Math.max(pt.vel[k], sb.vel[k]); if (sb.vel[k] > pt.vel[k]) sidx[k] = sb.idx[k]; } return { n, reps, vel: shown, idx: sidx, gw: a.gw, gh: a.gh, doom: P.doom / 666 }; };
+  res.steps = stepsOf(0); if (NP > 1) res.steps.phr = phr.map((x, q) => stepsOf(q));
   let root = Math.max(1, P.fmin); while (root < 30) root *= 2; while (root >= 60) root /= 2;   /* fondamentale du sub, ramenée entre 30 et 60 Hz. Elle suit le curseur grave, même réglé plus haut qu'aigu : la basse change alors de tonalité */
-  const dm = P.doom / 666, bSub = bassRender(Ls, sr, sub, reps, root, dm, P.rseed, P.hicut, { oct: 1, sustain: true }), bTop = bassRender(Ls, sr, pat, reps, 2 * root, 0.4 * dm, P.rseed + 7, P.hicut, { oct: 2 });
+  const dm = P.doom / 666, bSub = glue((q, len) => bassRender(len, sr, subs[q], repsP, root, dm, P.rseed, P.hicut, { oct: 1, sustain: true }), true), bTop = glue((q, len) => bassRender(len, sr, pats[q], repsP, 2 * root, 0.4 * dm, P.rseed + 7, P.hicut, { oct: 2 }), true);
   const b = bSub; for (let j = 0; j < Ls; j++) b[j] = 0.95 * bSub[j] + 0.6 * bTop[j];
   b.comp = 0.5 * ((bSub.comp || 1) + (bTop.comp || 1));
   const comp = Math.sqrt(b.comp || 1), amp = 0.75 * lvl * comp, L = new Float32Array(Ls), R2 = new Float32Array(Ls);
@@ -1981,22 +2371,22 @@ function rhythmChanged() {
   if (cam || !R) return;
   clearTimeout(rhTimer); rhTimer = setTimeout(() => {
     if (cam || !R) return;
-    const u = playing && actx ? (((playTime() % R.dur) + R.dur) % R.dur) / R.dur : 0;
+    const pos = playing && actx ? playPos() : 0;
     mixRhythm(R); setTrim();
-    if (playing && !rec) startSource(u * R.dur);
+    if (playing && !rec) startSource(pos);
   }, 90);
 }
 function applyResult(res) {
-  const u = playing && R && actx ? (((playTime() % R.dur) + R.dur) % R.dur) / R.dur : 0;
+  const u = playing && R && actx ? playPos() / playD() : 0;
   res.an = res.an || an; mixRhythm(res); shareCheck();
   R = res; R.name = imgName; setTrim();
   if (!res.preview) say(res.peak > 0 ? fitHint : "Cette sélection ne produit aucun son : augmente la largeur.");
-  if (playing && !rec) startSource(u * R.dur);
+  if (playing && !rec) startSource(u * playD());
 }
 async function rerender() {
   if (!an || cam) return;
   killWorkers();
-  const my = ++job, a = an;
+  const my = ++job, a = vid ? vidGrids() : an;
   const tag = r => { if (r) r.an = a; return r; };
   const p = { dur: getDur(), path: P.path, pts: P.path === "chaos" || P.path === "liss" ? pathPoints(a.gw, a.gh) : null, sigma: P.sigma / 100 * Math.max(a.gw, a.gh), autoSigma: P.infl / 100, silence: P.silence / 100, shape: FIXED.shape, ring: P.ring, autoRing: P.infl / 100,
     wave: P.wave, fmin: P.fmin, fmax: P.fmax, scale: P.scale, tune: P.tune, dyn: FIXED.dyn, stereo: P.stereo / 100 };
@@ -2056,7 +2446,7 @@ function fxGain(res, e) {
 function startSource(offset, opt) {
   const now = actx.currentTime, once = !!(opt && opt.once), list = [], key = routeKey(R);
   const mk = (part, to, k) => {
-    const buf = makeBuffer(actx, part), s = actx.createBufferSource(), g = actx.createGain(), lv = actx.createGain();
+    const buf = makeBuffer(actx, ppAudio(part)), s = actx.createBufferSource(), g = actx.createGain(), lv = actx.createGain();
     s.buffer = buf; s.loop = !once; s.connect(g); g.connect(lv); lv.gain.value = k; lv.connect(to);
     /* Lecture à l'écran : entrée en douceur. Enregistrement d'une boucle : presque pas de fondu, sinon le début serait
        atténué et la vidéo, rejouée en boucle, ferait un creux à chaque tour. */
@@ -2066,6 +2456,7 @@ function startSource(offset, opt) {
   };
   let s;
   if (key) { s = mk({ L: R.mainL, R: R.mainR, sr: R.sr }, fx.input, R.mg || 1); mk({ L: R.bass, R: R.bass, sr: R.sr }, stemB, 1); } else s = mk(R, fx.input, 1);
+  const o = origLoop(R); if (o) mk(o, origGain, 1);   /* le son d'origine de la vidéo, étiré sur la boucle, brut */
   stopSource(0.04);
   cur = { s, list, key }; startAt = now - offset; clkInit = false;
 }
@@ -2078,7 +2469,7 @@ function stopSource(fade) {
 function reroute() {
  
   if (cam || rec || !playing || !cur || !R || cur.key === routeKey(R)) return;
-  startSource((((playTime() % R.dur) + R.dur) % R.dur));
+  startSource(playPos());
 }
 /* ── Sortie : death (distorsion), puis égaliseur, puis mise à niveau ── */
 let eqNodes = [], fx = null, trimNode = null, trim = 1, eqTimer = 0, fxJob = 0;
@@ -2249,9 +2640,167 @@ function softCeil(ctx, to) {
   pre.gain.value = 0.25; sh.curve = c; pre.connect(sh); sh.connect(post); post.connect(to);   /* la courbe couvre de −4 à 4 */
   return pre;
 }
+/* ── Son d'origine d'une vidéo (réglage « mixer », section output) ──
+   Lu une fois au chargement (vid.audio, au plus VID_MAX secondes), puis étiré sur la durée de la boucle comme la
+   vidéo : accéléré, il monte ; ralenti, il descend, comme une bande. Il rejoint le mélange tout au bout, brut : ni
+   death, ni égaliseur, ni cassette ; seul le garde-fou contre la saturation s'applique, comme à tout ce qu'on entend.
+   Le curseur son d'origine règle son volume sans relancer le calcul. */
+let origGain = null;
+function origActive(res) { return !!(vid && vid.audio && res && res.an === vid.a); }
+function origLoop(res) {
+  if (!origActive(res)) return null;
+  const N = Math.max(2, Math.round(res.dur * SR)), A = vid.audio, pp = ppPal() && P.ppson === "oui";
+  if (A.loop && A.loop.N === N && A.loop.pp === pp) return A.loop;
+  /* En ping-pong source avec le son : la première moitié à l'endroit, la seconde à l'envers ; sinon d'un trait. */
+  const L = new Float32Array(N), Rr = new Float32Array(N), M = A.L.length, k = M / N, h = N / 2;
+  for (let i = 0; i < N; i++) { const x = pp ? Math.min(M - 1, (i < h ? i : N - i) * (M - 1) / h) : i * k, j = Math.floor(x), f = x - j, j1 = Math.min(M - 1, j + 1); L[i] = A.L[j] + (A.L[j1] - A.L[j]) * f; Rr[i] = A.R[j] + (A.R[j1] - A.R[j]) * f; }
+  /* Raccord de boucle : 5 ms de fondu de part et d'autre, pour que le saut de la fin au début ne claque pas. */
+  const nf = Math.min(N >> 3, Math.round(0.005 * SR));
+  for (let i = 0; i < nf; i++) { const g = (i + 0.5) / nf; L[i] *= g; Rr[i] *= g; L[N - 1 - i] *= g; Rr[N - 1 - i] *= g; }
+  /* Mis au même niveau perçu que le son des pixels, pour qu'à 100 % il remplace celui-ci sans creux de volume. */
+  const lg = levelGain(L, Rr, SR).g; for (let i = 0; i < N; i++) { L[i] *= lg; Rr[i] *= lg; }
+  return A.loop = { N, L, R: Rr, sr: SR, pp };
+}
+/* « mixer » fait un fondu enchaîné à puissance constante. P.orig : 0 = le son des pixels seul (curseur à droite,
+   « zone »), 100 = le son
+   d'origine seul. Sans son d'origine disponible, le son des pixels reste entier. */
+function origMix(res) {
+  const x = origActive(res || R) ? Math.min(1, Math.max(0, P.orig / 100)) : 0;
+  return { pix: Math.cos(x * Math.PI / 2), org: Math.sin(x * Math.PI / 2), x };
+}
+function origChanged() {
+  shareCheck(); origUI();
+  if (origGain && ceilIn && actx) { const m = origMix(); origGain.gain.setTargetAtTime(m.org, actx.currentTime, 0.02); ceilIn.gain.setTargetAtTime(m.pix, actx.currentTime, 0.02); }
+}
+function origUI() {
+  const r = $("row_orig"); if (!r) return;
+  if (!r.dataset.tap) { r.dataset.tap = "1"; r.addEventListener("click", () => { if (r.classList.contains("off")) say(!vid ? "mixer : charge d'abord une vidéo." : "Le son de cette vidéo n'a pas pu être lu (" + (vid.audioWhy || "en cours de lecture") + ")."); }); }
+  r.classList.toggle("off", !(vid && vid.audio));
+  /* Pourquoi le réglage est grisé, en bulle sur la ligne. */
+  r.title = vid && !vid.audio && vid.audioWhy ? tr("son de la vidéo indisponible") + " : " + vid.audioWhy : "";
+}
+/* Le garde-fou de l'écoute, appliqué à l'export quand le son d'origine s'ajoute : même courbe. */
+function ceilCurve(x) { const a = Math.abs(x); return a <= 0.9 ? x : Math.sign(x) * (0.9 + 0.09 * Math.tanh((a - 0.9) / 0.09)); }
+/* Lit le son d'une vidéo. D'abord tel quel (Chrome lit le son d'un MP4 ou d'un MOV) ; sinon (Safari ne sait pas
+   lire le son d'un .mov d'iPhone de cette façon), on sort nous-mêmes la piste AAC du fichier (aacFromMp4) et on la
+   relit en flux ADTS, que Safari décode. Renvoie { audio } ou { why } : pourquoi il n'y a pas de son. */
+async function decodeVideoAudio(file, dur) {
+  let ab; try { ab = await file.arrayBuffer(); } catch (e) { return { why: "fichier" }; }
+  const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const dec = bytes => new Promise((ok, no) => {
+    try { const ctx = OC ? new OC(2, 1, SR) : null; if (!ctx) { no(new Error("pas de décodeur")); return; } const r = ctx.decodeAudioData(bytes, ok, no); if (r && r.then) r.then(ok, no); } catch (e) { no(e); }
+  });
+  /* D'abord la piste AAC sortie à la main (le cas des vidéos d'iPhone), puis la lecture directe du fichier, limitée
+     dans le temps : Safari peut ne jamais répondre sur un fichier vidéo. */
+  const late = (pr, ms) => Promise.race([pr, new Promise((ok, no) => setTimeout(() => no(new Error("délai")), ms))]);
+  let buf = null, why = "";
+  const aac = decodeVideoAudio.skipAac ? { why: "essai" } : aacFromMp4(new Uint8Array(ab));
+  if (aac.pcm) {
+    /* Son non compressé, déjà lu : ramené à la fréquence de la page. */
+    const p = aac.pcm, n = Math.max(1, Math.round(p.L.length * SR / p.sr)), k = p.L.length / n, L = new Float32Array(n), Rr = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = i * k, j = Math.floor(x), f = x - j, j1 = Math.min(p.L.length - 1, j + 1); L[i] = p.L[j] + (p.L[j1] - p.L[j]) * f; Rr[i] = p.R[j] + (p.R[j1] - p.R[j]) * f; }
+    buf = { length: n, numberOfChannels: 2, getChannelData: c => c ? Rr : L };
+  } else if (aac.adts) try { buf = await late(dec(aac.adts.buffer), 15000); } catch (e) { why = "son AAC illisible (" + String(e && e.message || e).slice(0, 40) + ")"; }
+  else why = aac.why;
+  if (!buf && !decodeVideoAudio.skipDirect) try { buf = await late(dec(ab), 15000); } catch (e) { why = why || "lecture impossible"; }
+  if (!buf) return { why };
+  const n = Math.min(buf.length, Math.round(dur * SR)); if (n < SR * 0.05) return { why: "son trop court" };
+  const L = buf.getChannelData(0).slice(0, n), Rr = (buf.numberOfChannels > 1 ? buf.getChannelData(1) : buf.getChannelData(0)).slice(0, n);
+  let pk = 0; for (let i = 0; i < n; i += 7) pk = Math.max(pk, Math.abs(L[i]), Math.abs(Rr[i]));
+  if (pk < 1e-4) return { why: "piste muette" };
+  /* Sur la durée de la vidéo : si le son est un peu plus court, il est complété de silence. */
+  const N = Math.round(dur * SR); if (n >= N) return { audio: { L, R: Rr } };
+  const L2 = new Float32Array(N), R2 = new Float32Array(N); L2.set(L); R2.set(Rr); return { audio: { L: L2, R: R2 } };
+}
+/* Sort la première piste son AAC d'un fichier MP4 ou MOV et la réécrit en flux ADTS (chaque trame précédée de son
+   petit en-tête de 7 octets). Lit les boîtes moov > trak > mdia > minf > stbl : stsd (réglages du son, esds),
+   stsz (taille de chaque trame), stsc et stco / co64 (où sont rangées les trames dans le fichier). */
+function aacFromMp4(b) {
+  const u32 = o => ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0, typ = o => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]);
+  const kids = (s, e) => { const out = []; let o = s; while (o + 8 <= e) { let sz = u32(o), h = 8; const ty = typ(o + 4); if (sz === 1) { sz = u32(o + 8) * 4294967296 + u32(o + 12); h = 16; } else if (sz === 0) sz = e - o; if (sz < h || o + sz > e) break; out.push({ ty, s: o + h, e: o + sz }); o += sz; } return out; };
+  const find = (list, ty) => list.find(x => x.ty === ty);
+  const moov = find(kids(0, b.length), "moov"); if (!moov) return { why: "fichier sans sommaire" };
+  let other = "";
+  for (const trak of kids(moov.s, moov.e).filter(x => x.ty === "trak")) {
+    const mdia = find(kids(trak.s, trak.e), "mdia"); if (!mdia) continue;
+    const md = kids(mdia.s, mdia.e), hdlr = find(md, "hdlr"); if (!hdlr || typ(hdlr.s + 8) !== "soun") continue;
+    const minf = find(md, "minf"), stbl = minf && find(kids(minf.s, minf.e), "stbl"); if (!stbl) continue;
+    const st = kids(stbl.s, stbl.e), stsd = find(st, "stsd"), stsz = find(st, "stsz"), stsc = find(st, "stsc"), stco = find(st, "stco") || find(st, "co64");
+    if (!stsd || !stsz || !stsc || !stco) continue;
+    const fmt = typ(stsd.s + 12);
+    if (PCM_FMTS.includes(fmt)) { const r = pcmFromTrack(b, stsd.s + 8, fmt, stsz, stsc, stco, u32, typ); if (r.pcm) return r; other = r.why; continue; }
+    if (fmt !== "mp4a") { other = fmt.trim(); continue; }   /* son spatial (apac) ou autre : on cherche une autre piste son */
+    /* esds, parfois rangé plus loin (boîte « wave » des .mov) : on le cherche dans la description. */
+    let es = -1; for (let o = stsd.s; o + 4 < stsd.e; o++) if (b[o] === 0x65 && typ(o) === "esds") { es = o + 8; break; }
+    if (es < 0) return { why: "son sans réglages" };
+    let asc = -1; for (let o = es; o < stsd.e - 2; o++) if (b[o] === 0x05) { let q = o + 1, n = 0, c; do { c = b[q++]; n = (n << 7) | (c & 127); } while (c & 128 && q < o + 5); if (n >= 2 && n < 64) { asc = q; break; } }
+    if (asc < 0) return { why: "son sans réglages" };
+    const ot = b[asc] >> 3, sri = ((b[asc] & 7) << 1) | (b[asc + 1] >> 7), ch = (b[asc + 1] >> 3) & 15;
+    if (sri > 12 || ch < 1 || ch > 7) return { why: "son AAC inhabituel" };
+    const fixed = u32(stsz.s + 4), cnt = u32(stsz.s + 8), size = i => fixed || u32(stsz.s + 12 + 4 * i);
+    const nco = u32(stco.s + 4), co64 = stco.ty === "co64", off = i => co64 ? u32(stco.s + 8 + 8 * i) * 4294967296 + u32(stco.s + 12 + 8 * i) : u32(stco.s + 8 + 4 * i);
+    const nsc = u32(stsc.s + 4), sc = j => [u32(stsc.s + 8 + 12 * j), u32(stsc.s + 12 + 12 * j)];
+    let total = 0; for (let i = 0; i < cnt; i++) total += size(i) + 7;
+    const out = new Uint8Array(total); let w = 0, si = 0;
+    for (let c = 0; c < nco && si < cnt; c++) {
+      let per = 0; for (let j = 0; j < nsc; j++) { const [first, spc] = sc(j); if (first - 1 <= c) per = spc; else break; }
+      let o = off(c);
+      for (let k = 0; k < per && si < cnt; k++, si++) {
+        const sz = size(si), len = sz + 7; if (o + sz > b.length) return { why: "fichier incomplet" };
+        out[w] = 0xFF; out[w + 1] = 0xF1; out[w + 2] = ((Math.max(1, ot) - 1) << 6) | (sri << 2) | (ch >> 2); out[w + 3] = ((ch & 3) << 6) | (len >> 11);
+        out[w + 4] = (len >> 3) & 255; out[w + 5] = ((len & 7) << 5) | 31; out[w + 6] = 0xFC;
+        out.set(b.subarray(o, o + sz), w + 7); w += len; o += sz;
+      }
+    }
+    return { adts: out.subarray(0, w).slice() };
+  }
+  return { why: other ? "son " + other + " non pris en charge" : "vidéo sans son" };
+}
+/* Son non compressé d'un .mov (enregistrements d'écran, certaines applis) : on lit les échantillons nous-mêmes.
+   e0 : début de la description du son dans stsd. Formats QuickTime : sowt (16 bits, petit-boutiste), twos (16 ou
+   8 bits, gros-boutiste), raw (8 bits non signés), in24, in32, fl32, fl64, et lpcm (décrit par ses drapeaux). */
+const PCM_FMTS = ["sowt", "twos", "raw ", "in24", "in32", "fl32", "fl64", "lpcm"];
+function pcmFromTrack(b, e0, fmt, stsz, stsc, stco, u32, typ) {
+  const u16 = o => (b[o] << 8) | b[o + 1], ver = u16(e0 + 16), dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  let ch, bits, sr, flt = false, big = true, sgn = true;
+  if (ver === 2) {
+    sr = dv.getFloat64(e0 + 40); ch = u32(e0 + 48); bits = u32(e0 + 56); const fl = u32(e0 + 60);
+    if (fmt === "lpcm") { flt = !!(fl & 1); big = !!(fl & 2); sgn = !!(fl & 4); }
+  } else { ch = u16(e0 + 24); bits = u16(e0 + 26); sr = u32(e0 + 32) / 65536; }
+  if (fmt === "sowt") { big = false; bits = 16; } else if (fmt === "twos") { bits = bits === 8 ? 8 : 16; }
+  else if (fmt === "raw ") { bits = 8; sgn = false; } else if (fmt === "in24") bits = 24; else if (fmt === "in32") bits = 32;
+  else if (fmt === "fl32") { bits = 32; flt = true; } else if (fmt === "fl64") { bits = 64; flt = true; }
+  /* Un .mov peut dire que ses entiers sont petit-boutistes (boîte « enda » dans la description). */
+  if (fmt !== "sowt" && fmt !== "lpcm") for (let o = e0; o + 10 < stsz.s && o < e0 + 200; o++) if (b[o] === 0x65 && typ(o) === "enda") { big = u16(o + 4) === 0; break; }
+  if (!(ch >= 1 && ch <= 8) || ![8, 16, 24, 32, 64].includes(bits) || !(sr >= 4000 && sr <= 192000)) return { why: "son " + fmt.trim() + " inhabituel" };
+  const fb = ch * bits / 8, fixed = u32(stsz.s + 4), cnt = u32(stsz.s + 8);
+  const nco = u32(stco.s + 4), co64 = stco.ty === "co64", off = i => co64 ? u32(stco.s + 8 + 8 * i) * 4294967296 + u32(stco.s + 12 + 8 * i) : u32(stco.s + 8 + 4 * i);
+  const nsc = u32(stsc.s + 4), sc = j => [u32(stsc.s + 8 + 12 * j), u32(stsc.s + 12 + 12 * j)];
+  /* Dans ces pistes, un « échantillon » est en général une trame (tous les canaux d'un instant). */
+  const per1 = fixed > 1 && fixed !== fb ? fixed / fb : 1;
+  const chunks = []; let frames = 0, si = 0;
+  for (let c = 0; c < nco && si < cnt; c++) {
+    let per = 0; for (let j = 0; j < nsc; j++) { const [first, spc] = sc(j); if (first - 1 <= c) per = spc; else break; }
+    per = Math.min(per, cnt - si); const nf = Math.round(per * per1); chunks.push([off(c), nf]); frames += nf; si += per;
+  }
+  const L = new Float32Array(frames), R = new Float32Array(frames), bpc = bits / 8;
+  const rd = o => {
+    if (flt) return bits === 32 ? dv.getFloat32(o, !big) : dv.getFloat64(o, !big);
+    if (bits === 8) return sgn ? ((b[o] << 24) >> 24) / 128 : (b[o] - 128) / 128;
+    if (bits === 16) return dv.getInt16(o, !big) / 32768;
+    if (bits === 24) { const v = big ? (b[o] << 16) | (b[o + 1] << 8) | b[o + 2] : (b[o + 2] << 16) | (b[o + 1] << 8) | b[o]; return ((v << 8) >> 8) / 8388608; }
+    return dv.getInt32(o, !big) / 2147483648;
+  };
+  let w = 0;
+  for (const [o0, nf] of chunks) {
+    if (o0 + nf * fb > b.length) return { why: "fichier incomplet" };
+    for (let f = 0; f < nf; f++, w++) { const o = o0 + f * fb; L[w] = rd(o); R[w] = ch > 1 ? rd(o + bpc) : L[w]; }
+  }
+  return { pcm: { L, R, sr } };
+}
 /* Cassette : un étage de plus tout au bout de la sortie, après la mise à niveau. Il n'est branché qu'à la première
    fois où le réglage quitte zéro ; ensuite il reste en place et suit le curseur. */
-let tapeNode = null, tapeBusy = false, ceilIn = null;
+let tapeNode = null, tapeBusy = false, ceilIn = null, mixIn = null;   /* ceilIn : entrée du son des pixels (son volume suit « mixer ») ; mixIn : le mélange juste avant le garde-fou */
 async function tapeChanged() {
   shareCheck();
   if (!actx || !ceilIn) return;
@@ -2265,14 +2814,18 @@ async function tapeChanged() {
   } catch (e) {}
   tapeBusy = false;
 }
-const outNode = () => tapeNode || trimNode;   /* ce qu'on entend, juste avant le garde-fou : ce que la vidéo en temps réel enregistre */
+const outNode = () => mixIn;   /* ce qu'on entend, juste avant le garde-fou (son d'origine compris) : ce que la vidéo en temps réel enregistre */
 function wakeAudio() {
   iosPlayback();
   try {
     if (!actx) {
       actx = new (window.AudioContext || window.webkitAudioContext)(); master = actx.createGain(); master.gain.value = 0.9; master.connect(actx.destination);
       /* Sortie : source → death → 7 filtres de l'égaliseur → gain de mise à niveau → écoute (et enregistrement vidéo). */
-      trimNode = actx.createGain(); trimNode.gain.value = trim; ceilIn = softCeil(actx, master); trimNode.connect(ceilIn);
+      /* mixIn : le mélange juste avant le garde-fou. Le son des pixels y arrive par ceilIn, le son d'origine d'une vidéo
+         par origGain, brut, sans aucun effet ; « mixer » fait passer de l'un à l'autre. */
+      trimNode = actx.createGain(); trimNode.gain.value = trim; mixIn = actx.createGain(); mixIn.connect(softCeil(actx, master));
+      ceilIn = actx.createGain(); ceilIn.connect(mixIn); trimNode.connect(ceilIn);
+      origGain = actx.createGain(); origGain.connect(mixIn); origChanged();
       eqNodes = buildEq(actx); eqNodes[eqNodes.length - 1].connect(trimNode);
       stemM = actx.createGain(); stemB = actx.createGain(); stemM.connect(eqNodes[0]); stemB.connect(eqNodes[0]);
       fx = buildFx(actx); fx.set(P.death); fx.output.connect(stemM);
@@ -2332,13 +2885,21 @@ async function finalAudio() {
     for (let j = 0; j < L.length; j++) { L[j] *= g; Rr[j] *= g; }
   }
   if (P.tape > 0) { const t = tapeApply(L, Rr, SR, P.tape / 100, R.dur); L = t.L; Rr = t.R; }   /* la cassette en dernier, comme à l'écoute */
+  const mx = origMix(R), o = mx.x > 0 ? origLoop(R) : null;
+  if (o) {
+    /* Fondu vers le son d'origine, brut, puis le garde-fou de l'écoute (copies : la boucle écoutée n'est pas touchée). */
+    const n = L.length, L2 = new Float32Array(n), R2 = new Float32Array(n), k = o.N / n;
+    for (let j = 0; j < n; j++) { const q = Math.min(o.N - 1, Math.round(j * k)); L2[j] = ceilCurve(mx.pix * L[j] + mx.org * o.L[q]); R2[j] = ceilCurve(mx.pix * Rr[j] + mx.org * o.R[q]); }
+    L = L2; Rr = R2;
+  }
   return { L, R: Rr };
 }
 async function exportWav() {
   if (cam) { say("En direct, il n'y a pas de boucle à exporter : fige d'abord l'image avec [ figer ]."); return; }
   if (!R || R.preview || busy) { say("Le calcul complet n'est pas terminé : attends la fin de la barre."); return; }
-  const base = baseName(), au = await finalAudio();
+  const base = baseName(); let au = await finalAudio();
   if (!au) { say("Ce navigateur ne sait pas appliquer death à l'export. Remets death à 0 pour exporter."); return; }
+  au = ppAudio(au);
   if (await deliver(base + ".wav", new Blob([wavBytes(au.L, au.R)], { type: "audio/wav" }), dl ? base + ".zip" : null)) hit("export-wav");
 }
 
@@ -2350,20 +2911,46 @@ async function exportWav() {
 const xcan = document.createElement("canvas"), xctx = xcan.getContext("2d");
 xcan.style.cssText = "position:fixed;left:-9999px;top:0;width:8px;height:8px"; document.body.append(xcan);
 let rec = null;
+/* Mode crop : la vidéo exportée montre tout le recadrage de la photo ou de la vidéo source, net, et
+   la zone traitée posée à sa place, comme une image dans l'image. xcan reste l'image de la zone ; fcan, l'image entière, est celle qu'on filme.
+   En 9:16, l'image d'origine est recadrée en vertical autour de la zone (et si la zone est trop large pour tenir dans
+   un cadre vertical pris dans l'image, le cadre déborde de l'image : bandes noires). */
+const fcan = document.createElement("canvas"), fctx = fcan.getContext("2d");
+fcan.style.cssText = xcan.style.cssText; document.body.append(fcan);
+let xlay = null;   /* null : mode zone (la zone seule) ; sinon { FW, FH, cx, cy, cw, ch (recadrage dans src), rx, ry, rw, rh (la zone dans la vidéo) } */
+const outCan = () => xlay ? fcan : xcan;
+function fullLayout(tall) {
+  /* Tout se compte dans le recadrage : SW, SH sa taille, zx, zy la zone par rapport à lui ; on rajoute X0, Y0 à la fin. */
+  const X0 = crop.x * src.width, Y0 = crop.y * src.height, SW = crop.w * src.width, SH = crop.h * src.height;
+  const zx = sel.x * src.width - X0, zy = sel.y * src.height - Y0, zw = sel.w * src.width, zh = sel.h * src.height, ev = v => Math.max(2, 2 * Math.round(v / 2));
+  let cx = 0, cy = 0, cw = SW, ch = SH, FW, FH;
+  if (tall) {
+    FW = 1080; FH = 1920;
+    ch = SH; cw = ch * 9 / 16; if (cw > SW) { cw = SW; ch = cw * 16 / 9; }
+    const k = Math.max(1, zw / cw, zh / ch); cw *= k; ch *= k;
+    const place = (z, zs, c, S) => c >= S ? (S - c) / 2 : Math.min(Math.max(z + zs / 2 - c / 2, 0), S - c);
+    cx = place(zx, zw, cw, SW); cy = place(zy, zh, ch, SH);
+  } else { const L = 1080; FW = ev(SW >= SH ? L : L * SW / SH); FH = ev(SH > SW ? L : L * SH / SW); }
+  const s = FW / cw;
+  return { FW, FH, cx: cx + X0, cy: cy + Y0, cw, ch, rx: (zx - cx) * s, ry: (zy - cy) * s, rw: zw * s, rh: zh * s };
+}
 /* Pourquoi la vidéo ne peut pas être calculée ici (vide tant que tout va bien) : vérifié dès l'ouverture de la page. */
 let filmWhy = "";
 filmConfig(1080, 1080).then(c => { if (!c) filmWhy = "pas de compresseur d'image"; }).catch(() => {});
 /* tall : faux = la sélection à ses proportions (720 px de grand côté) ; vrai = vertical 1080 × 1920, l'écran entier d'un
-   Reel ou d'une story. Le bouton [ 9:16 ] a d'abord recadré la sélection à ce format : elle remplit tout le cadre. */
+   Reel ou d'une story. Le bouton [ REEL ] a d'abord recadré la sélection à ce format : elle remplit tout le cadre. */
 function exportVideo(tall) {
   fitHint = ""; tall = tall === true;
   if (rec) { togglePlay(); return; }
+  shareDrop();   /* une nouvelle vidéo remplace celle qui attendait */
   if (cam) { say("En direct, il n'y a pas de boucle à filmer : fige d'abord l'image avec [ figer ]."); return; }
   if (!R || R.preview || busy || R.gw !== gw || R.gh !== gh) { say("Le calcul complet n'est pas terminé : attends la fin de la barre."); return; }
   if (!wakeAudio()) return;
   if (playing) { playing = false; stopSource(0.03); }
   const aw = sel.w * src.width, ah = sel.h * src.height, ev = v => Math.max(2, 2 * Math.round(v / 2));
-  if (tall) { xcan.width = 1080; xcan.height = 1920; }
+  xlay = editMode === "crop" ? fullLayout(tall) : null;   /* mode crop : tout le recadrage, la zone incrustée ; mode zone : la zone seule */
+  if (xlay) { xcan.width = ev(xlay.rw); xcan.height = ev(xlay.rh); fcan.width = xlay.FW; fcan.height = xlay.FH; }
+  else if (tall) { xcan.width = 1080; xcan.height = 1920; }
   else { xcan.width = ev(aw >= ah ? 720 : 720 * aw / ah); xcan.height = ev(ah > aw ? 720 : 720 * ah / aw); }
   const base = baseName() + (tall ? "_9x16" : "");
   /* Si l'on sait déjà que ce navigateur ne peut pas fabriquer la vidéo, on la filme tout de suite : l'enregistreur doit
@@ -2454,6 +3041,16 @@ let mcan = null, tcan = null, maskK = 0;
 const REEL_SEC = 30;   /* durée visée d'une vidéo verticale, en secondes : assez pour regarder, pas assez pour lasser */
 const SPK_PART = 1 / 3;   /* part de cette vidéo, depuis le début, où le haut-parleur reste affiché */
 function filmFrame(u, intro, spk) {
+  if (!xlay) { filmSel(u, intro, spk); return; }
+  filmSel(u, intro, 0);
+  const L = xlay; fctx.globalAlpha = 1; fctx.fillStyle = "#000"; fctx.fillRect(0, 0, L.FW, L.FH);
+  fctx.imageSmoothingEnabled = true; fctx.imageSmoothingQuality = "high";
+  fctx.drawImage(src, L.cx, L.cy, L.cw, L.ch, 0, 0, L.FW, L.FH);
+  fctx.drawImage(xcan, L.rx, L.ry, L.rw, L.rh);
+  if (spk > 0) filmSpeaker(fctx, Math.min(R.K - 1, Math.floor(u * R.K)), spk);
+}
+function filmSel(u, intro, spk) {
+  if (vid && R.an === vid.a) showFrame(vidPos(u));   /* vidéo : l'image du moment */
   const W = xcan.width, H = xcan.height, amp = WOB * Math.min(1, P.wobble / 100), pun = Math.min(1, P.punch / 100), wavy = amp > 0 || (pun > 0 && !!R.steps), bl = Math.min(1, Math.max(0, P.pix / 100));
   const sx = sel.x * src.width, sy = sel.y * src.height, sw = Math.max(1, sel.w * src.width), sh = Math.max(1, sel.h * src.height);
   RS = R;
@@ -2496,7 +3093,7 @@ function filmFrame(u, intro, spk) {
 /* Le haut-parleur que tout le monde connaît, pile au centre de l'image : il rappelle de mettre le son. alpha : son
    opacité (il s'efface en fondu à la fin de son temps d'affichage). */
 function filmSpeaker(c, k0, alpha) {
-  const W = xcan.width, H = xcan.height;
+  const W = c.canvas.width, H = c.canvas.height;
   /* Une croix quand le son se tait, puis une, deux ou trois ondes selon le volume du moment. Blanc, sans fond. */
   if (!R.envMax) { let mx = -1e9, mn = 1e9; for (let q = 0; q < R.env.length; q++) { if (R.env[q] > mx) mx = R.env[q]; if (R.env[q] < mn) mn = R.env[q]; } R.envMax = mx; R.envMin = mn; }
   const lvl = Math.min(1, Math.max(0, (R.env[k0] - R.envMin) / Math.max(1e-9, R.envMax - R.envMin))), n = lvl < 0.08 ? 0 : lvl < 0.4 ? 1 : lvl < 0.72 ? 2 : 3;
@@ -2578,10 +3175,11 @@ async function filmAac(au, ac) {
    Le son part en AAC dans un .mp4 quand le navigateur sait le compresser ; sinon il est rangé tel quel, sans
    compression, dans un .mov (iPhone avant iOS 26). */
 async function filmOffline(me, base) {
-  const R0 = R, W = xcan.width, H = xcan.height, cfg = await filmConfig(W, H, me.tall ? 30 : 60); if (!cfg) return "pas de compresseur d'image";
+  const R0 = R, W = outCan().width, H = outCan().height, cfg = await filmConfig(W, H, me.tall ? 30 : 60); if (!cfg) return "pas de compresseur d'image";
   const gone = () => rec !== me || me.cancelled || R !== R0, sleep = ms => new Promise(r => setTimeout(r, ms));
   filmProg = 0; paintLine();
-  const au = await finalAudio(); if (!au) return "death impossible hors écoute"; if (gone()) { me.cancelled = true; return true; }
+  let au = await finalAudio(); if (!au) return "death impossible hors écoute"; if (gone()) { me.cancelled = true; return true; }
+  au = ppAudio(au);   /* ping-pong export : la boucle puis son retour */
   /* Vertical : un premier tour où la tête transforme la photo sur son passage, puis la vidéo entière, répétée autant
      de fois qu'il faut pour approcher REEL_SEC secondes : sur une boucle courte, un seul tour ne laisse pas le temps
      de regarder l'image transformée avant que le Reel ne reboucle. Seuls les premiers tours sont dessinés et compressés ; les
@@ -2611,8 +3209,9 @@ async function filmOffline(me, base) {
     for (let i = 0; i < nf; i++) {
       if (err) throw err; if (gone()) { try { venc.close(); } catch (e) {} me.cancelled = true; return true; }
       const turn = Math.floor(i / nfT), k = i - turn * nfT;
-      filmFrame(k * tick / total, me.tall && turn === 0 ? (i === 0 ? "new" : true) : false, Math.min(1, Math.max(0, (spkEnd - i * tick / TS) / 0.5)));
-      const f = new VideoFrame(xcan, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
+      const uk = k * tick / total, back = ppExp() && uk >= 0.5;   /* au retour, plus de premier tour : il s'est achevé à l'aller */
+      filmFrame(ppU(uk), me.tall && turn === 0 && !back ? (i === 0 ? "new" : true) : false, Math.min(1, Math.max(0, (spkEnd - i * tick / TS) / 0.5)));
+      const f = new VideoFrame(outCan(), { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
       venc.encode(f, { keyFrame: k % fps === 0 }); f.close();
       while (venc.encodeQueueSize > 2 && !err) await sleep(2);
       if (i % 4 === 0) { filmProg = 0.97 * (i + 1) / nf; paintLine(); await sleep(0); }   /* les 3 % restants : le son et l'écriture du fichier */
@@ -2633,19 +3232,255 @@ async function filmOffline(me, base) {
   rec = null; setPlayUI(); filmProg = -1; paintLine();
   const name = base + (a.pcm ? ".mov" : ".mp4"), type = a.pcm ? "video/quicktime" : "video/mp4";
   if (me.tall && !dl && navigator.share && navigator.canShare) {
-    /* Téléphone : la vidéo verticale attend sur le bouton [ partager ]. */
+    /* Téléphone : la vidéo verticale attend sur le bouton [ SHARE ]. */
     let file = null; try { file = new File([bytes], name, { type }); if (!navigator.canShare({ files: [file] })) file = null; } catch (e) { file = null; }
-    if (file) { shareReady = { file, sig: shareSig(), src }; shareUI(); say("Prête : [ partager ] puis colle la légende."); hit("export-video-9x16"); return true; }
+    if (file) { shareReady = { file, sig: shareSig(), src, tall: true }; shareUI(); say("Prête : [ SHARE ] puis colle la légende."); hit("export-video-9x16"); return true; }
+  }
+  if (!me.tall && !dl && navigator.share && navigator.canShare && matchMedia("(pointer: coarse)").matches) {
+    /* Téléphone : la vidéo [ ● ] attend un second appui, sur [ ENR ], qui ouvre la feuille de partage (il faut un nouvel
+       appui : le navigateur n'ouvre cette feuille que dans la foulée d'un geste). « Enregistrer la vidéo » la range
+       dans la photothèque. */
+    let file = null; try { file = new File([bytes], name, { type }); if (!navigator.canShare({ files: [file] })) file = null; } catch (e) { file = null; }
+    if (file) { shareReady = { file, sig: shareSig(), src, tall: false }; shareUI(); say("Prête : [ ENR ] puis « Enregistrer la vidéo »."); hit("export-video"); return true; }
   }
   if (await deliver(name, new Blob([bytes], { type }), null)) hit(me.tall ? "export-video-9x16" : "export-video");
   if (me.tall && capCopied && /^Export terminé/.test(say.fr)) say(say.fr + " · légende copiée");
+  return true;
+}
+/* ── Dégénération ──
+   Le résultat d'un tour complet (l'image animée et son son) devient la source du tour suivant, encore et encore,
+   comme dans « I Am Sitting in a Room » d'Alvin Lucier : l'image et le son se dégradent ensemble. Ce qui repasse
+   suit le mode, comme l'export : en crop, tout le recadrage avec la zone incrustée (la zone ronge peu à peu l'image,
+   et elle reste à la même place) ; en zone, la zone seule, qui devient l'image entière. Le son du tour devient le
+   « son crop » du suivant : mixer décide combien il en reste à chaque tour. La page s'arrête quand trois tours de
+   suite ne diffèrent presque plus, à l'image ou au son, ou au plus tard après « tours max ». Le résultat est une seule
+   vidéo qui enchaîne tous les tours, de l'original à la fin (en ping-pong export, puis toute la chaîne à rebours,
+   jusqu'à la première image) ; la page revient ensuite à la source de départ. */
+const DEG_IMG = 0.012, DEG_SND = 0.08;   /* écarts sous lesquels deux tours sont jugés identiques : image (part de l'écart des pixels de la zone), son (part de l'énergie par bande) */
+const DEG_PX = 12e6;   /* points gardés pour les images d'un tour (VID_PX : 32e6 pour une vidéo chargée) : il en vit deux jeux à la fois, avec la source de départ */
+/* Le son vu comme on l'entend : l'énergie de 24 bandes larges (de 60 Hz à 16 kHz, en échelle de hauteur), en
+   racine, sur chaque huitième de la boucle. Deux tours qui sonnent pareil ont la même carte, même si leurs ondes ne
+   coïncident pas à l'échantillon près ni leurs notes à la milliseconde. */
+function degenSpec(au) {
+  const N = 2048, hop = Math.round(0.04 * SR), B = 24, S = 8, seg = Math.max(1, (au.L.length - N) / S), out = new Float64Array(B * S), re = new Float32Array(N), im = new Float32Array(N), w = new Float32Array(N);
+  for (let j = 0; j < N; j++) w[j] = 0.5 - 0.5 * Math.cos(2 * Math.PI * j / N);
+  const edge = []; for (let b = 0; b <= B; b++) edge.push(Math.min(N / 2, Math.max(1, Math.round(60 * Math.pow(16000 / 60, b / B) * N / SR))));
+  for (let s = 0; s + N <= au.L.length; s += hop) {
+    for (let j = 0; j < N; j++) { re[j] = w[j] * (au.L[s + j] + au.R[s + j]) / 2; im[j] = 0; }
+    fft(re, im);
+    const g = Math.min(S - 1, Math.floor(s / seg));
+    for (let b = 0; b < B; b++) { let e = 0; for (let k = edge[b]; k < Math.max(edge[b] + 1, edge[b + 1]); k++) e += re[k] * re[k] + im[k] * im[k]; out[g * B + b] += e; }
+  }
+  return Array.from(out, Math.sqrt);
+}
+function fft(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) { let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+  for (let len = 2; len <= n; len <<= 1) {
+    const a = -2 * Math.PI / len, wr = Math.cos(a), wi = Math.sin(a);
+    for (let i = 0; i < n; i += len) { let cr = 1, ci = 0; for (let k = 0; k < len / 2; k++) { const p = i + k, q = p + len / 2, tr = re[q] * cr - im[q] * ci, ti = re[q] * ci + im[q] * cr; re[q] = re[p] - tr; im[q] = im[p] - ti; re[p] += tr; im[p] += ti; const nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr; } }
+  }
+}   /* écarts sous lesquels deux tours sont jugés identiques : image (part de l'écart des pixels), son (part de l'énergie) */
+async function degenerate() {
+  if (rec) { rec.cancelled = true; return; }
+  if (cam) { say("En direct, il n'y a pas de boucle à faire dégénérer : fige d'abord l'image avec [ figer ]."); return; }
+  if (!R || R.preview || busy) { say("Le calcul complet n'est pas terminé : attends la fin de la barre."); return; }
+  if (!window.VideoEncoder || !window.VideoFrame) { say("Ce navigateur ne sait pas fabriquer la vidéo de la dégénération."); return; }
+  if (!wakeAudio()) return;
+  if (playing) { playing = false; stopSource(0.03); }
+  shareDrop(); ++vidJob;   /* une vidéo encore en lecture ne remplacera pas la source pendant les tours */
+  const me = rec = { offline: true, cancelled: false, tall: false, degen: true, pass: 1, max: Math.round(P.tours), msg: "" }; setPlayUI(); setDegenUI();
+  const orig = { vid, sel: { ...sel }, crop: { ...crop }, name: imgName, w: src.width, h: src.height, img: null };
+  orig.img = document.createElement("canvas"); orig.img.width = src.width; orig.img.height = src.height; orig.img.getContext("2d").drawImage(src, 0, 0);
+  let out = "";
+  try { out = await degenRun(me); } catch (e) { out = "erreur : " + String(e && e.message || e).slice(0, 80); }
+  /* Retour à la source de départ. D'abord la mémoire des tours est rendue : Safari plafonne la place totale des
+     images d'une page, et sans cela la source de départ pourrait ne plus pouvoir être redessinée. Chaque étape est
+     protégée : une erreur n'empêche pas les suivantes, pour que la page reste réglable. */
+  const step = f => { try { f(); } catch (e) { if (!out || out === true) out = "retour : " + String(e && e.message || e).slice(0, 60); } };
+  step(() => { if (vid && vid.degen) degenFree(vid.frames); });
+  vid = orig.vid; if (vid) vid.shown = -1;
+  sel = orig.sel; crop = orig.crop; imgName = orig.name;
+  step(() => { src.width = orig.w; src.height = orig.h; src.getContext("2d").drawImage(orig.img, 0, 0); });
+  orig.img.width = orig.img.height = 0;
+  if (shareReady && shareReady.sig === null) { shareReady.sig = shareSig(); shareReady.src = src; }   /* la vidéo prête attend sur [ ENR ] tant qu'on ne touche à rien */
+  if (rec === me) rec = null; xlay = null;
+  step(() => { $("row_motion").hidden = !vid && !cam; fitFrame(); });
+  step(origChanged); step(() => { setPlayUI(); setDegenUI(); filmProg = -1; paintLine(); });
+  step(() => changed(false));
+  /* Le message est dit une fois le calcul de la source de départ fini, qui efface la ligne. */
+  const last = out && out !== true ? "La dégénération n'a pas abouti (" + out + ")." : me.msg || (me.cancelled ? "Dégénération annulée." : "");
+  if (last) { const fin = () => { if (busy) { setTimeout(fin, 300); return; } say(last); }; fin(); }
+}
+/* Pendant la dégénération, la source est celle du tour en cours : on ne la remplace pas. */
+function degenBusy() { if (!(rec && rec.degen)) return false; say("Dégénération en cours : [ stop ] d'abord."); return true; }
+/* Révéler (réglage du même nom) : pendant un tour, dans la vidéo de la chaîne seulement, le nouveau résultat apparaît
+   par-dessus l'ancien. « tête » : les cases déjà jouées par la tête passent au nouveau tour, d'un coup ; « tête
+   douce » : la tête laisse des touches de pinceau qui le dévoilent peu à peu, comme le premier tour de [ REEL ] ;
+   « fondu » : toute l'image glisse de l'ancien au nouveau. Le masque couvre la zone ; en mode crop, le reste du
+   recadrage passe en fondu. Sur les derniers 10 % du tour, ce qui reste se fond, pour que le tour suivant reparte
+   d'une image entièrement nouvelle. */
+let revK = 0, revZ = null;
+function degenRevealStart(mode, W, H, bcan, ncan, mk, hm) {
+  for (const c of [bcan, ncan, mk]) { c.width = W; c.height = H; }
+  revK = 0;
+  const k = xlay ? W / xlay.FW : 1;
+  revZ = xlay ? [xlay.rx * k, xlay.ry * k, xlay.rw * k, xlay.rh * k] : [0, 0, W, H];
+  if (mode === "tête") { hm.width = R.gw; hm.height = R.gh; }
+  else { hm.width = Math.max(4, Math.round(revZ[2] / 4)); hm.height = Math.max(4, Math.round(revZ[3] / 4)); }
+  hm.getContext("2d").clearRect(0, 0, hm.width, hm.height);
+}
+function degenReveal(mode, i, nfT, oldF, ccan, bcan, ncan, mk, hm) {
+  const W = bcan.width, H = bcan.height, u = nfT > 1 ? i / (nfT - 1) : 1, b = bcan.getContext("2d");
+  b.globalAlpha = 1; b.globalCompositeOperation = "source-over"; b.imageSmoothingEnabled = true;
+  b.drawImage(oldF, 0, 0, W, H);
+  if (mode === "fondu") { b.globalAlpha = u * u * (3 - 2 * u); b.drawImage(ccan, 0, 0); b.globalAlpha = 1; return; }
+  /* Les pas joués jusqu'à cette image. */
+  const h = hm.getContext("2d"), K = R.K, k0 = Math.min(K - 1, Math.floor(i / nfT * K));
+  h.fillStyle = "#fff";
+  for (; revK <= k0; revK++) {
+    if (mode === "tête") { h.fillRect(Math.min(R.gw - 1, Math.max(0, Math.floor(R.hx[revK]))), Math.min(R.gh - 1, Math.max(0, Math.floor(R.hy[revK]))), 1, 1); continue; }
+    const x = R.hx[revK] / R.gw * hm.width, y = R.hy[revK] / R.gh * hm.height, r = Math.max(0.95, 1.5 * R.sg[revK]) * hm.width / R.gw, g = h.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(0.55, "rgba(255,255,255,.3)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    h.fillStyle = g; h.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  const e = Math.min(1, Math.max(0, (u - 0.9) / 0.1)), end = e * e * (3 - 2 * e);
+  const m = mk.getContext("2d"); m.globalAlpha = 1; m.globalCompositeOperation = "source-over"; m.clearRect(0, 0, W, H);
+  if (xlay) { m.fillStyle = "rgba(255,255,255," + (u * u * (3 - 2 * u)).toFixed(3) + ")"; m.fillRect(0, 0, W, H); m.clearRect(revZ[0], revZ[1], revZ[2], revZ[3]); }
+  m.imageSmoothingEnabled = mode !== "tête"; m.drawImage(hm, revZ[0], revZ[1], revZ[2], revZ[3]);
+  if (end > 0) { m.globalAlpha = end; m.fillStyle = "#fff"; m.fillRect(0, 0, W, H); m.globalAlpha = 1; }
+  const n = ncan.getContext("2d"); n.globalCompositeOperation = "source-over"; n.clearRect(0, 0, W, H); n.drawImage(ccan, 0, 0);
+  n.globalCompositeOperation = "destination-in"; n.drawImage(mk, 0, 0); n.globalCompositeOperation = "source-over";
+  b.drawImage(ncan, 0, 0);
+}
+/* Rend tout de suite la mémoire d'images de canvas : à zéro point, Safari libère leur place sans attendre. */
+function degenFree(list) { if (list) for (const c of list) if (c && c.width) c.width = c.height = 0; }
+function setDegenUI() { const b = $("degen"); if (b) { setText(b, rec && rec.degen ? "stop" : "lancer"); b.setAttribute("aria-pressed", String(!!(rec && rec.degen))); } }
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+/* Attend que le son de la source en cours soit calculé en entier. */
+async function degenReady(me) {
+  for (;;) {
+    if (me.cancelled) return false;
+    if (R && !R.preview && !busy && R.gw === gw && R.gh === gh && (!vid || R.an === vid.a)) return true;
+    await sleepMs(120);
+  }
+}
+async function degenRun(me) {
+  const maxP = Math.max(1, Math.round(P.tours)), fps = 30, TS = 90000, cropMode = editMode === "crop", ppE = ppExp();
+  /* Taille de la vidéo de la chaîne, fixée au premier tour : celle de l'export. */
+  const lay0 = cropMode ? fullLayout(false) : null, ev = v => Math.max(2, 2 * Math.round(v / 2));
+  const aw = sel.w * src.width, ah = sel.h * src.height;
+  const W = lay0 ? lay0.FW : ev(aw >= ah ? 720 : 720 * aw / ah), H = lay0 ? lay0.FH : ev(ah > aw ? 720 : 720 * ah / aw);
+  const cfg = await filmConfig(W, H, 30); if (!cfg) return "pas de compresseur d'image";
+  const ccan = document.createElement("canvas"); ccan.width = W; ccan.height = H; const cc = ccan.getContext("2d");
+  /* Révéler : bcan reçoit l'image montrée (l'ancien tour, le nouveau par-dessus à travers le masque mk). */
+  const bcan = document.createElement("canvas"), ncan = document.createElement("canvas"), mk = document.createElement("canvas"), hm = document.createElement("canvas");
+  let err = null, avcC = null; const vs = [];
+  const venc = new VideoEncoder({ error: e => { err = e; }, output: (c, m) => { const d = new Uint8Array(c.byteLength); c.copyTo(d); vs.push({ data: d, key: c.type === "key", t: c.timestamp }); const ds = m && m.decoderConfig && m.decoderConfig.description; if (ds && !avcC) avcC = new Uint8Array(ds instanceof ArrayBuffer ? ds : ds.buffer.slice(ds.byteOffset, ds.byteOffset + ds.byteLength)); } });
+  venc.configure(cfg.vc);
+  const auL = [], auR = [], passes = []; let fi = 0, prev = null, stopWhy = "", calmI = 0, calmS = 0, pureL = null, pureR = null; const keep = [];
+  try {
+    for (let p = 0; p < maxP; p++) {
+      if (!(await degenReady(me))) { try { venc.close(); } catch (e) {} return true; }
+      const au = await finalAudio(); if (!au) return "death impossible hors écoute";
+      /* Mise en page de l'export, refaite à chaque tour (la source change de taille). */
+      const sw = sel.w * src.width, sh = sel.h * src.height;
+      xlay = cropMode ? fullLayout(false) : null;
+      if (xlay) { xcan.width = ev(xlay.rw); xcan.height = ev(xlay.rh); fcan.width = xlay.FW; fcan.height = xlay.FH; }
+      else { xcan.width = ev(sw >= sh ? 720 : 720 * sw / sh); xcan.height = ev(sh > sw ? 720 : 720 * sh / sw); }
+      const n0 = au.L.length, nfT = Math.max(2, Math.round(n0 / SR * fps)), K = Math.min(nfT, VID_FRAMES), tick = TS / fps, total = Math.round(n0 * TS / SR);
+      /* Les images du tour, gardées à taille réduite pour devenir la source du tour suivant. */
+      const nL = Math.max(W, H), nS = Math.min(W, H), side = Math.min(VID_SIDE, Math.sqrt(DEG_PX / K * nL / nS)), k = Math.min(1, side / nL);
+      const fw = Math.max(1, Math.round(W * k)), fh = Math.max(1, Math.round(H * k)), next = [], thumbs = [];
+      const tcan = document.createElement("canvas"); tcan.width = 24; tcan.height = 24; const tc = tcan.getContext("2d", { willReadFrequently: true });
+      const rv = p > 0 && vid && vid.degen && P.reveal !== "net" ? P.reveal : "", old = rv ? vid.frames : null;
+      if (rv) degenRevealStart(rv, W, H, bcan, ncan, mk, hm);
+      for (let i = 0; i < nfT; i++) {
+        if (err) throw err; if (me.cancelled) { degenFree(next); try { venc.close(); } catch (e) {} return true; }
+        filmFrame(i / nfT, false, 0);
+        cc.drawImage(outCan(), 0, 0, W, H);
+        if (rv) degenReveal(rv, i, nfT, old[Math.min(old.length - 1, Math.floor(i * old.length / nfT))], ccan, bcan, ncan, mk, hm);
+        const f = new VideoFrame(rv ? bcan : ccan, { timestamp: Math.round(fi * 1e6 / fps), duration: Math.round(1e6 / fps) });
+        venc.encode(f, { keyFrame: i % fps === 0 }); f.close(); fi++;
+        if (ppE) keep.push(new Promise(r => (rv ? bcan : ccan).toBlob(r, "image/jpeg", 0.92)));   /* pour le retour de la chaîne */
+        if (i === 0 || Math.floor(i * K / nfT) !== Math.floor((i - 1) * K / nfT)) { const c = document.createElement("canvas"); c.width = fw; c.height = fh; c.getContext("2d").drawImage(ccan, 0, 0, fw, fh); next.push(c); }   /* au plus VID_FRAMES images gardées pour la source suivante */
+        if (i % 8 === 0) { if (xlay) tc.drawImage(fcan, xlay.rx, xlay.ry, xlay.rw, xlay.rh, 0, 0, 24, 24); else tc.drawImage(ccan, 0, 0, 24, 24);   /* l'écart se mesure dans la zone : le reste du recadrage ne change pas */ const d = tc.getImageData(0, 0, 24, 24).data, g = new Uint8Array(576); for (let q = 0; q < 576; q++) g[q] = (d[4 * q] + d[4 * q + 1] + d[4 * q + 2]) / 3; thumbs.push(g); }
+        while (venc.encodeQueueSize > 2 && !err) await sleepMs(2);
+        if (i % 4 === 0) { me.pass = p + 1; me.max = maxP; filmProg = Math.min(0.97, (ppE ? 0.8 : 1) * (p + (i + 1) / nfT) / maxP); paintLine(); await sleepMs(0); }
+      }
+      passes.push({ nfT, tick, total });
+      /* Le son suit l'image : avec « fondu », il glisse lui aussi du tour d'avant au nouveau ; avec « tête », la tête
+         joue la case qu'elle vient de révéler, donc déjà le nouveau tour. Le tour suivant et la mesure de l'écart
+         partent du son pur. */
+      if (rv === "fondu" && pureL) {
+        const xL = new Float32Array(n0), xR = new Float32Array(n0);
+        for (let j = 0; j < n0; j++) { const g = j / n0 * Math.PI / 2, a = Math.cos(g), b = Math.sin(g), oL = j < pureL.length ? pureL[j] : 0, oR = j < pureR.length ? pureR[j] : 0; xL[j] = a * oL + b * au.L[j]; xR[j] = a * oR + b * au.R[j]; }
+        auL.push(xL); auR.push(xR);
+      } else { auL.push(au.L); auR.push(au.R); }
+      pureL = au.L; pureR = au.R;
+      /* Écart avec le tour précédent : à l'image (pixels moyens, en vignettes) et au son (part d'énergie qui change). */
+      let dImg = 1, dSnd = 1;
+      if (prev) {
+        let s = 0, n = 0; for (let q = 0; q < Math.min(thumbs.length, prev.thumbs.length); q++) for (let j = 0; j < 576; j++) { s += Math.abs(thumbs[q][j] - prev.thumbs[q][j]); n++; }
+        dImg = n ? s / n / 255 : 1;
+        const sa = au.spec || (au.spec = degenSpec(au)), sb = prev.spec; let e = 0, r = 0; for (let j = 0; j < Math.min(sa.length, sb.length); j++) { e += Math.abs(sa[j] - sb[j]); r += sa[j] + sb[j]; }
+        dSnd = r > 1e-9 ? 2 * e / r : 1;
+      }
+      prev = { thumbs, spec: au.spec || degenSpec(au) };
+      /* Deux écarts de suite sous le seuil : un seul peut être un hasard du parcours. */
+      calmI = p > 0 && dImg < DEG_IMG ? calmI + 1 : 0; calmS = p > 0 && dSnd < DEG_SND ? calmS + 1 : 0;
+      if (calmI >= 2 || calmS >= 2) { stopWhy = calmI >= 2 ? "l'image ne change plus" : "le son ne change plus"; degenFree(next); break; }
+      if (p + 1 >= maxP) { stopWhy = "tours max atteint"; degenFree(next); break; }
+      /* Le résultat devient la source du tour suivant : une vidéo, à la même durée, avec ce son comme son crop. */
+      if (vid && vid.degen) degenFree(vid.frames);   /* le tour d'avant ne sert plus */
+      const nv = { degen: true, id: ++vidN, frames: next, F: next.length, dur: n0 / SR, key: "", a: null, grids: null, shown: 0, audio: { L: au.L, R: au.R }, audioWhy: "" };
+      if (cropMode) sel = { x: (sel.x - crop.x) / crop.w, y: (sel.y - crop.y) / crop.h, w: sel.w / crop.w, h: sel.h / crop.h };
+      else sel = { x: 0, y: 0, w: 1, h: 1 };
+      crop = { x: 0, y: 0, w: 1, h: 1 };
+      vid = nv; src.width = fw; src.height = fh; src.getContext("2d").drawImage(next[0], 0, 0); fitFrame(); $("row_motion").hidden = false;
+      origChanged(); changed(false);
+    }
+    /* Ping-pong export : toute la chaîne revient à l'envers, du dernier tour jusqu'à la toute première image, pour que la
+       vidéo boucle sur elle-même. Les images de l'aller ont été gardées en JPEG au fil des tours. */
+    for (let j = keep.length - 1, c = 0; j >= 0; j--, c++) {
+      if (err) throw err; if (me.cancelled) { try { venc.close(); } catch (e) {} return true; }
+      const bl = await keep[j]; keep[j] = null; if (!bl) throw new Error("image du retour perdue");
+      const bm = await createImageBitmap(bl); cc.drawImage(bm, 0, 0, W, H); if (bm.close) bm.close();
+      const f = new VideoFrame(ccan, { timestamp: Math.round(fi * 1e6 / fps), duration: Math.round(1e6 / fps) });
+      venc.encode(f, { keyFrame: c % fps === 0 }); f.close(); fi++;
+      while (venc.encodeQueueSize > 2 && !err) await sleepMs(2);
+      if (c % 4 === 0) { me.pass = "↺"; filmProg = Math.min(0.97, 0.8 + 0.17 * (c + 1) / keep.length); paintLine(); await sleepMs(0); }
+    }
+    await venc.flush(); venc.close(); for (const c of [ccan, bcan, ncan, mk, hm]) c.width = c.height = 0; if (err) throw err;
+  } catch (e) { try { venc.close(); } catch (e2) {} return "image : " + String(e && e.message || e).slice(0, 80); }
+  if (me.cancelled) return true;
+  if (!avcC) return "image sans en-tête"; if (vs.length !== fi) return "images manquantes (" + vs.length + " / " + fi + ")";
+  /* Le son : les tours bout à bout. */
+  const N = auL.reduce((s, x) => s + x.length, 0), L = new Float32Array(N), Rr = new Float32Array(N);
+  for (let q = 0, o = 0; q < auL.length; q++) { L.set(auL[q], o); Rr.set(auR[q], o); o += auL[q].length; }
+  const au = ppE ? ppAudio({ L, R: Rr }) : { L, R: Rr };   /* ping-pong export : la chaîne, puis son retour (ou rejouée à l'endroit) */
+  let a = cfg.ac ? await filmAac(au, cfg.ac).catch(() => null) : null;
+  if (!a) { const N = au.L.length, L = au.L, Rr = au.R, pcm = new Int16Array(2 * N), q = x => Math.round(32767 * (x > 1 ? 1 : x < -1 ? -1 : x)); for (let j = 0; j < N; j++) { pcm[2 * j] = q(L[j]); pcm[2 * j + 1] = q(Rr[j]); } a = { sr: SR, ch: 2, len: N, pcm: new Uint8Array(pcm.buffer) }; }
+  const durs = []; for (const ps of passes) for (let k = 0; k < ps.nfT; k++) durs.push(k < ps.nfT - 1 ? ps.tick : Math.max(1, ps.total - (ps.nfT - 1) * ps.tick));
+  if (ppE) for (let k = durs.length - 1; k >= 0; k--) durs.push(durs[k]);   /* le retour : les mêmes durées, à rebours */
+  if (vs.length !== durs.length) return "images manquantes (" + vs.length + " / " + durs.length + ")";
+  const samples = vs.map((x, k) => ({ data: x.data, key: x.key, dur: durs[k] }));
+  const bytes = mp4Build({ w: W, h: H, ts: TS, avcC, samples }, a);
+  const name = baseName() + "_degen" + passes.length + (a.pcm ? ".mov" : ".mp4"), type = a.pcm ? "video/quicktime" : "video/mp4";
+  rec = null; setPlayUI(); setDegenUI(); filmProg = -1; paintLine();
+  const msg = passes.length + " tours (" + stopWhy + ")";
+  if (!dl && navigator.share && navigator.canShare && matchMedia("(pointer: coarse)").matches) {
+    let file = null; try { file = new File([bytes], name, { type }); if (!navigator.canShare({ files: [file] })) file = null; } catch (e) { file = null; }
+    if (file) { shareReady = { file, sig: null, src: null, tall: false, keep: true }; shareUI(); me.msg = "Prête : [ ENR ] puis « Enregistrer la vidéo ». Dégénération : " + msg; hit("export-degen"); return true; }
+  }
+  if (await deliver(name, new Blob([bytes], { type }), null)) { hit("export-degen"); me.msg = say.fr + " · dégénération : " + msg; }
   return true;
 }
 /* Secours : la boucle filmée en temps réel par l'enregistreur du navigateur. */
 function filmLive(tall, base) {
   /* MP4 H.264 d'abord (lisible partout), sinon WebM, et en dernier le MP4 générique du navigateur. */
   const types = ['video/mp4;codecs="avc1.42E01E,mp4a.40.2"', "video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
-  const mime = window.MediaRecorder && xcan.captureStream ? types.find(m => MediaRecorder.isTypeSupported(m)) : null;
+  const mime = window.MediaRecorder && outCan().captureStream ? types.find(m => MediaRecorder.isTypeSupported(m)) : null;
   if (!mime) { say("Ce navigateur ne sait pas enregistrer de vidéo. Essaie avec Chrome ou Safari à jour."); return; }
   if (!wakeAudio()) return;
   /* Ordre voulu, à ne pas changer sans essai sur iPhone : on crée le flux et l'enregistreur sur la toile encore vide,
@@ -2654,7 +3489,7 @@ function filmLive(tall, base) {
      sortent par paquets et la vidéo saccade. */
   let mr; const chunks = [], dest = actx.createMediaStreamDestination();
   try {
-    const stream = xcan.captureStream(30); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+    const stream = outCan().captureStream(30); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
     mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000, audioBitsPerSecond: 192000 });
   } catch (e) { say("L'enregistrement vidéo n'a pas pu démarrer dans ce navigateur."); return; }
   const isMp4 = mime.indexOf("mp4") >= 0, ext = isMp4 ? ".mp4" : ".webm";
@@ -2679,9 +3514,9 @@ function filmLive(tall, base) {
    quelle image. « projet » : tout pour retrouver exactement le même son et la même image — les réglages, l'image elle-même
    (telle que la page l'utilise, 1024 points au plus sur le grand côté, glissée dans le fichier) et le cadre de sélection. */
 function saveParams(full) {
-  const data = { app: "image2saw", version: "A", type: full ? "projet" : "reglages", reglages: P }, base = (imgName || "image2saw").replace(/[^a-zA-Z0-9_-]+/g, "_");
+  const data = { app: "image2saw", version: "B", type: full ? "projet" : "reglages", reglages: P }, base = (imgName || "image2saw").replace(/[^a-zA-Z0-9_-]+/g, "_");
   if (full) {
-    data.image = imgName; data.selection = sel;
+    data.image = imgName; data.selection = sel; data.recadrage = crop;
     try { data.pixels = src.toDataURL("image/png");   /* sans perte : le projet rouvert redonne les mêmes pixels, donc le même son */ } catch (e) { say("L'image n'a pas pu être jointe au projet."); return; }
   }
   deliver(base + (full ? "_projet.json" : "_reglages.json"), new Blob([JSON.stringify(data, null, full ? 0 : 2)], { type: "application/json" }), null).then(ok => { if (ok) hit(full ? "projet-sauver" : "reglages-sauver"); });
@@ -2694,8 +3529,11 @@ function applyParams(data) {
   if (!("punch" in p)) SETTERS.punch(+p.wobble > 0 ? Math.round(50 + 50 * Math.sqrt(WOB * Math.min(100, +p.wobble) / 100)) : 0);   /* avant, la force des frappes suivait wobble */
   if (!("vivid" in p)) SETTERS.vivid(0); if (!("spread" in p)) SETTERS.spread(0); if (!("pal" in p)) SETTERS.pal("0");
   if (!("hue" in p)) SETTERS.hue(0); if (!("neg" in p)) SETTERS.neg(0); else if (typeof p.neg === "string") p.neg = p.neg === "1" ? 100 : 0;   /* négatif a d'abord été un simple oui/non */
-  if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0);
+  if (!("edges" in p)) SETTERS.edges(0); if (!("motion" in p)) SETTERS.motion(0); if (!("ratio" in p)) SETTERS.ratio("libre"); if (!("orig" in p)) SETTERS.orig(0); if (!("cratio" in p)) SETTERS.cratio("libre");
   for (const k in SETTERS) if (k in p && (typeof p[k] === "number" || typeof p[k] === "string")) SETTERS[k](p[k]);
+  const k = data.recadrage, okBox = b => b && [b.x, b.y, b.w, b.h].every(v => typeof v === "number" && v >= 0 && v <= 1) && b.w >= 0.02 && b.h >= 0.02;
+  setImage.crop = okBox(k) ? { x: Math.min(k.x, 1 - k.w), y: Math.min(k.y, 1 - k.h), w: k.w, h: k.h } : data.pixels ? { x: 0, y: 0, w: 1, h: 1 } : null;   /* un projet sans recadrage : l'image entière */
+  if (!data.pixels) { crop = setImage.crop || crop; setImage.crop = null; }
   const s = data.selection;
   if (s && [s.x, s.y, s.w, s.h].every(v => typeof v === "number" && v >= 0 && v <= 1) && s.w >= 0.04 && s.h >= 0.04) sel = { x: Math.min(s.x, 1 - s.w), y: Math.min(s.y, 1 - s.h), w: s.w, h: s.h };
   const own = typeof data.pixels === "string" && data.pixels.startsWith("data:image/");   /* un projet : il apporte sa propre image */
@@ -2817,6 +3655,7 @@ async function startCam(facing) {
     const video = document.createElement("video"); video.muted = true; video.playsInline = true; video.setAttribute("playsinline", ""); video.srcObject = stream;
     await video.play();
     const keep = cam; if (keep) { keep.stream.getTracks().forEach(tr => tr.stop()); clearInterval(keep.timer); clearInterval(keep.lvT); }
+    if (!keep) { ++vidJob; dropVideo(); }   /* la caméra remplace la vidéo */
     const node = keep ? keep.node : new AudioWorkletNode(actx, "live-choir", { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
     if (!keep) {
       /* On quitte le mode boucle : plus de calcul en cours, plus de boucle en lecture. */
@@ -2915,7 +3754,9 @@ function camRhythm() {
 /* Le motif qui joue et l'endroit où il en est : celui de la boucle, ou celui du tour en cours avec la caméra. */
 function stepsNow(fk) {
   if (cam) { const h = camRh; if (!h || !h.steps || !actx) return null; const st = h.steps, u = Math.min(0.999999, Math.max(0, (actx.currentTime - h.t0) / h.dur)); return { st, pos: u * st.n * st.reps % st.n, stepSec: h.dur / (st.n * st.reps) }; }
-  const st = R && R.steps; return st ? { st, pos: fk / R.K * st.n * st.reps % st.n, stepSec: R.dur / (st.n * st.reps) } : null;
+  const s0 = R && R.steps; if (!s0) return null;
+  const st = s0.phr ? s0.phr[Math.min(s0.phr.length - 1, Math.floor(fk / R.K * s0.phr.length))] : s0;   /* vidéo : la phrase du moment */
+  return { st, pos: fk / R.K * st.n * st.reps % st.n, stepSec: R.dur / (st.n * st.reps) };
 }
 /* Niveau en direct : on écoute ce qui sort réellement (après death et l'égaliseur) et on le mesure comme une
    boucle figée (même filtre, même cible, même plafond de crête). Le passage direct ↔ figé garde ainsi le même volume. */
@@ -3023,16 +3864,22 @@ function playTime() {
   else if (pn - clkKick > 2) { clkKick = pn; try { const r = actx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
   return tp;
 }
+/* Ce que montre l'écran : en mode crop, toute l'image (pour pouvoir élargir le recadrage) ; en mode zone, le
+   recadrage seul, agrandi. ox, oy, iw, ih placent l'image entière (en partie hors de l'écran en mode zone) ;
+   cx, cy, cw, ch, la partie visible. */
+const FULL = { x: 0, y: 0, w: 1, h: 1 };
+let crop = { x: 0, y: 0, w: 1, h: 1 }, editMode = "zone";
+const viewRect = () => editMode === "zone" ? crop : FULL;
 function geom() {
-  const W = cv.clientWidth, H = cv.clientHeight, s = Math.min(W / src.width, H / src.height);
-  const iw = src.width * s, ih = src.height * s;
-  return { W, H, ox: (W - iw) / 2, oy: (H - ih) / 2, iw, ih };
+  const V = viewRect(), W = cv.clientWidth, H = cv.clientHeight, vw = V.w * src.width, vh = V.h * src.height, s = Math.min(W / vw, H / vh);
+  const cw = vw * s, ch = vh * s, cx = (W - cw) / 2, cy = (H - ch) / 2, iw = src.width * s, ih = src.height * s;
+  return { W, H, ox: cx - V.x * iw, oy: cy - V.y * ih, iw, ih, cx, cy, cw, ch };
 }
 /* En portrait, le cadre prend les proportions de l'image : plus de bandes noires autour. */
 function fitFrame() {
   const fr = $("frame");
   if (WIDE.matches || !src.width) { cv.style.height = fr.style.width = ""; return; }
-  const full = document.querySelector(".stage").clientWidth - 32, r = src.height / src.width, h = Math.round(Math.max(120, Math.min(document.documentElement.clientHeight * 0.46, full * r)));
+  const V = viewRect(), full = document.querySelector(".stage").clientWidth - 32, r = (V.h * src.height) / (V.w * src.width), h = Math.round(Math.max(120, Math.min(document.documentElement.clientHeight * 0.46, full * r)));
   const w = Math.round(Math.min(full, Math.max(120, h / r)));   /* image haute : le cadre se resserre autour d'elle */
   if (cv.style.height !== h + "px") cv.style.height = h + "px";
   if (fr.style.width !== w + "px") fr.style.width = w + "px";
@@ -3117,9 +3964,16 @@ function paint() {
   if (bgN++ % 3 === 0) $("bg").getContext("2d").drawImage(src, 0, 0, 48, 48);
   const g = geom(); ctx.clearRect(0, 0, g.W, g.H);
   /* Les commandes suivent le coin bas gauche de l'image, où qu'elle soit dans le cadre. */
-  const tl = Math.round(g.ox) + "px", tb = Math.round(g.H - g.oy - g.ih) + "px", tp = $("transport");
+  const tl = Math.round(g.cx + g.cw / 2) + "px", tb = Math.round(g.H - g.cy - g.ch) + "px", tp = $("transport");   /* centrées sous l'image : elles débordent autant des deux côtés */
   if (tp.style.left !== tl) tp.style.left = tl; if (tp.style.bottom !== tb) tp.style.bottom = tb;
+  /* La colonne des formats : juste à droite de l'image, dans la partie floue (hors du cadre au besoin) s'il y a la
+     place jusqu'au bord de l'écran ; sinon sur le bord droit de l'image. */
+  const rt = $("ratios"), rtw = rt.offsetWidth || 60, fb = $("frame").getBoundingClientRect(), sb = document.querySelector(".stage").getBoundingClientRect();
+  const room = (fb.width - (g.cx + g.cw)) + (sb.right - fb.right);
+  const rl = Math.round(room >= rtw + 8 ? g.cx + g.cw + 6 : g.cx + g.cw - rtw - 2) + "px", rtp = Math.round(g.cy + 4) + "px";
+  if (rt.style.left !== rl) rt.style.left = rl; if (rt.style.top !== rtp) rt.style.top = rtp;
   /* Pas de cadre : l'image posée sur sa version floue, assombrie hors de la sélection. */
+  ctx.save(); ctx.beginPath(); ctx.rect(g.cx, g.cy, g.cw, g.ch); ctx.clip();   /* rien hors de la partie visible */
   ctx.imageSmoothingEnabled = true; ctx.drawImage(src, g.ox, g.oy, g.iw, g.ih); ctx.fillStyle = "rgba(0,0,0,.5)"; ctx.fillRect(g.ox, g.oy, g.iw, g.ih);
   const rx = g.ox + sel.x * g.iw, ry = g.oy + sel.y * g.ih, rw = sel.w * g.iw, rh = sel.h * g.ih, cw = rw / gw, ch = rh / gh;
   const amp = WOB * Math.min(1, P.wobble / 100);
@@ -3132,7 +3986,8 @@ function paint() {
   } else if (live) {
     /* Tête de lecture, interpolée entre deux points du parcours pour un mouvement continu. */
     const t = playing && actx ? playTime() : 0;
-    const u = playing ? (((t % R.dur) + R.dur) % R.dur) / R.dur : 0, fk = u * R.K, k0 = Math.min(R.K - 1, Math.floor(fk)), k1 = (k0 + 1) % R.K, fr = fk - k0;
+    const D = playD(), u = playing ? ppU((((t % D) + D) % D) / D) : 0, fk = u * R.K, k0 = Math.min(R.K - 1, Math.floor(fk)), k1 = (k0 + 1) % R.K, fr = fk - k0;
+    if (vid && R.an === vid.a) showFrame(vidPos(u));   /* vidéo : l'image du moment */
     fkNow = fk; hx = R.hx[k0] + (R.hx[k1] - R.hx[k0]) * fr; hy = R.hy[k0] + (R.hy[k1] - R.hy[k0]) * fr; sg = R.sg[k0] + (R.sg[k1] - R.sg[k0]) * fr;
   }
   const pun = Math.min(1, P.punch / 100), wavy = live && moving && (amp > 0 || (pun > 0 && !!stepsNow(fkNow)));   /* l'image se déforme si elle ondule ou si un rythme la frappe */
@@ -3148,7 +4003,7 @@ function paint() {
     if (bl < 1) { c.globalAlpha = 1 - bl; c.imageSmoothingEnabled = true; c.drawImage(src, sel.x * src.width, sel.y * src.height, Math.max(1, sel.w * src.width), Math.max(1, sel.h * src.height), x, y, w, h); c.globalAlpha = 1; }
     if (P.lines > 0) gridLines(c, x, y, w, h, P.lines / 100);
   };
-  const vh = P.vhs / 100, vT = !cam && live && playing && actx ? playTime() : performance.now() / 1000, vD = cam ? (cam.cfg ? cam.cfg.dur : 8) : live ? R.dur : 8;
+  const vh = P.vhs / 100, vT = !cam && live && playing && actx ? playTime() : performance.now() / 1000, vD = cam ? (cam.cfg ? cam.cfg.dur : 8) : live ? playD() : 8;
   /* L'image passe d'abord en ASCII, puis sur la bande VHS : la cassette abîme ce qui est déjà en caractères. */
   const asc = Math.min(1, P.ascii / 100), dp = Math.min(2, window.devicePixelRatio || 1);
   if (asc > 0) {
@@ -3162,7 +4017,7 @@ function paint() {
     drawSel(xctx, 0, 0, xcan.width, xcan.height);
     if (asc > 0) { ascStage(xcan.width, xcan.height).drawImage(xcan, 0, 0); asciiDraw(xctx, ascSrc, 0, 0, xcan.width, xcan.height, asc); }
     if (vh > 0) { vhsSize(xcan.width, xcan.height).drawImage(xcan, 0, 0); vhsDraw(xctx, 0, 0, xcan.width, xcan.height, vT, vD, vh); }
-    if (rec.n++ % 12 === 0 && live && actx) say("Enregistrement en temps réel (" + filmWhy + ") : " + Math.min(R.dur, Math.max(0, playTime())).toFixed(1) + " / " + R.dur.toFixed(1) + " s. Garde la page affichée.");
+    if (rec.n++ % 12 === 0 && live && actx) say("Enregistrement en temps réel (" + filmWhy + ") : " + Math.min(playD(), Math.max(0, playTime())).toFixed(1) + " / " + playD().toFixed(1) + " s. Garde la page affichée.");
   }
   /* Le tracé du parcours n'est dessiné que dans les trois premières sections (source, grille, fonction), où l'on
      règle ce qu'il parcourt ; ensuite il s'efface, pour laisser voir l'image telle qu'elle sera dans la vidéo. Sur
@@ -3191,9 +4046,20 @@ function paint() {
     ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1; ctx.stroke();
     ctx.beginPath(); ctx.arc(rx + hx * cw, ry + hy * ch, 2, 0, 6.2832); ctx.fillStyle = "#fff"; ctx.fill();
   }
-  ctx.setLineDash([3, 3]); ctx.strokeStyle = "#e8e8e8"; ctx.lineWidth = 1; ctx.strokeRect(rx + 0.5, ry + 0.5, rw, rh); ctx.setLineDash([]);
+  const zoneOn = editMode === "zone";
+  ctx.setLineDash([3, 3]); ctx.strokeStyle = zoneOn ? "#e8e8e8" : "rgba(232,232,232,.45)"; ctx.lineWidth = 1; ctx.strokeRect(rx + 0.5, ry + 0.5, rw, rh); ctx.setLineDash([]);
   ctx.fillStyle = "#e8e8e8";
-  for (const [x, y] of [[rx, ry], [rx + rw, ry], [rx, ry + rh], [rx + rw, ry + rh]]) ctx.fillRect(x - 3, y - 3, 6, 6);
+  if (zoneOn) for (const [x, y] of [[rx, ry], [rx + rw, ry], [rx, ry + rh], [rx + rw, ry + rh]]) ctx.fillRect(x - 3, y - 3, 6, 6);
+  if (!zoneOn) {
+    /* Mode crop : le hors-recadrage assombri, le recadrage en trait plein avec ses poignées. */
+    const kx = g.ox + crop.x * g.iw, ky = g.oy + crop.y * g.ih, kw = crop.w * g.iw, kh = crop.h * g.ih;
+    ctx.fillStyle = "rgba(0,0,0,.55)";
+    ctx.fillRect(g.ox, g.oy, g.iw, ky - g.oy); ctx.fillRect(g.ox, ky + kh, g.iw, g.oy + g.ih - ky - kh);
+    ctx.fillRect(g.ox, ky, kx - g.ox, kh); ctx.fillRect(kx + kw, ky, g.ox + g.iw - kx - kw, kh);
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.strokeRect(kx + 0.75, ky + 0.75, kw - 1.5, kh - 1.5);
+    ctx.fillStyle = "#fff"; for (const [x, y] of [[kx, ky], [kx + kw, ky], [kx, ky + kh], [kx + kw, ky + kh]]) ctx.fillRect(x - 4, y - 4, 8, 8);
+  }
+  ctx.restore();
 }
 
 /* ── Bords : le contour de chaque pixel ──
@@ -3508,31 +4374,60 @@ function norm(e) {
   const b = cv.getBoundingClientRect(), g = geom();
   return { x: Math.min(1, Math.max(0, (e.clientX - b.left - g.ox) / g.iw)), y: Math.min(1, Math.max(0, (e.clientY - b.top - g.oy) / g.ih)), g };
 }
+/* Ce qu'on règle au doigt : la zone traitée (dans le recadrage) ou le recadrage (dans l'image entière). */
+const dragBox = () => editMode === "crop" ? crop : sel, dragBounds = () => editMode === "crop" ? FULL : crop;
+const dragRatio = () => editMode === "crop" ? ratioOf(P.cratio) : ratioOf(P.ratio);
+function setBox(b) { if (editMode === "crop") crop = b; else sel = b; }
 cv.addEventListener("pointerdown", e => {
   if (!src.width) return;
-  const p = norm(e), tx = 20 / p.g.iw, ty = 20 / p.g.ih;
-  const corners = [[sel.x, sel.y], [sel.x + sel.w, sel.y], [sel.x, sel.y + sel.h], [sel.x + sel.w, sel.y + sel.h]];
+  const p = norm(e), tx = 20 / p.g.iw, ty = 20 / p.g.ih, T = dragBox();
+  const corners = [[T.x, T.y], [T.x + T.w, T.y], [T.x, T.y + T.h], [T.x + T.w, T.y + T.h]];
   let hit = -1;
   corners.forEach((c, i) => { if (Math.abs(p.x - c[0]) < tx && Math.abs(p.y - c[1]) < ty) hit = i; });
   if (hit >= 0) drag = { mode: "rect", ax: corners[3 - hit][0], ay: corners[3 - hit][1] };
-  else if (p.x > sel.x && p.x < sel.x + sel.w && p.y > sel.y && p.y < sel.y + sel.h) drag = { mode: "move", dx: p.x - sel.x, dy: p.y - sel.y };
+  else if (p.x > T.x && p.x < T.x + T.w && p.y > T.y && p.y < T.y + T.h) drag = { mode: "move", dx: p.x - T.x, dy: p.y - T.y };
   else drag = { mode: "rect", ax: p.x, ay: p.y, fresh: true };
+  drag.sel0 = JSON.stringify(sel);
   cv.setPointerCapture(e.pointerId); e.preventDefault();
 });
 cv.addEventListener("pointermove", e => {
   if (!drag) return;
-  const p = norm(e);
-  if (drag.mode === "move") { sel.x = Math.min(1 - sel.w, Math.max(0, p.x - drag.dx)); sel.y = Math.min(1 - sel.h, Math.max(0, p.y - drag.dy)); }
+  const p0 = norm(e), B = dragBounds(), T = dragBox();
+  const p = { x: Math.min(B.x + B.w, Math.max(B.x, p0.x)), y: Math.min(B.y + B.h, Math.max(B.y, p0.y)) };
+  if (drag.mode === "move") setBox({ x: Math.min(B.x + B.w - T.w, Math.max(B.x, p.x - drag.dx)), y: Math.min(B.y + B.h - T.h, Math.max(B.y, p.y - drag.dy)), w: T.w, h: T.h });
   else {
-    const w = Math.abs(p.x - drag.ax), h = Math.abs(p.y - drag.ay);
-    if (drag.fresh && (w < 0.03 || h < 0.03)) return;
+    const ax = Math.min(B.x + B.w, Math.max(B.x, drag.ax)), ay = Math.min(B.y + B.h, Math.max(B.y, drag.ay));
+    const w = Math.abs(p.x - ax), h = Math.abs(p.y - ay), mn = 0.04 * Math.min(B.w, B.h);
+    if (drag.fresh && (w < 0.03 * B.w || h < 0.03 * B.h)) return;
     drag.fresh = false;
-    sel = { x: Math.min(p.x, drag.ax), y: Math.min(p.y, drag.ay), w: Math.max(0.04, w), h: Math.max(0.04, h) };
-    sel.x = Math.min(sel.x, 1 - sel.w); sel.y = Math.min(sel.y, 1 - sel.h);
+    const r = dragRatio();
+    if (r) {
+      /* Format imposé : la largeur suit le doigt, la hauteur suit le format, sans sortir des bornes. */
+      const k = src.width / (r * src.height), sx = p.x >= ax ? 1 : -1, sy = p.y >= ay ? 1 : -1;
+      let ww = Math.max(w, h / k, mn), hh = ww * k;
+      const roomW = sx > 0 ? B.x + B.w - ax : ax - B.x, roomH = sy > 0 ? B.y + B.h - ay : ay - B.y;
+      if (ww > roomW) { ww = roomW; hh = ww * k; } if (hh > roomH) { hh = roomH; ww = hh / k; }
+      setBox({ x: sx > 0 ? ax : ax - ww, y: sy > 0 ? ay : ay - hh, w: Math.max(0.005, ww), h: Math.max(0.005, hh) });
+    } else {
+      const b = { x: Math.min(p.x, ax), y: Math.min(p.y, ay), w: Math.max(mn, w), h: Math.max(mn, h) };
+      b.x = Math.min(b.x, B.x + B.w - b.w); b.y = Math.min(b.y, B.y + B.h - b.h); setBox(b);
+    }
   }
+  if (editMode === "crop") clampSel();
   refreshPixels();
 });
-const endDrag = () => { if (!drag) return; drag = null; if (cam) { camCfg(); return; } markBusy(); clearTimeout(timer); timer = setTimeout(rerender, 120); };
+/* La zone reste dans le recadrage : elle y est ramenée (et réduite au besoin, en gardant sa forme). */
+function clampSel() {
+  const C = crop; let { x, y, w, h } = sel;
+  const k = Math.min(1, C.w / w, C.h / h); if (k < 1) { const cx = x + w / 2, cy = y + h / 2; w *= k; h *= k; x = cx - w / 2; y = cy - h / 2; }
+  x = Math.min(C.x + C.w - w, Math.max(C.x, x)); y = Math.min(C.y + C.h - h, Math.max(C.y, y));
+  const changed = x !== sel.x || y !== sel.y || w !== sel.w || h !== sel.h; sel = { x, y, w, h }; return changed;
+}
+const endDrag = () => {
+  if (!drag) return; const moved = drag.sel0 !== JSON.stringify(sel); drag = null; shareCheck();
+  if (editMode === "crop" && !moved) return;   /* seul le recadrage a bougé : le son ne change pas */
+  if (cam) { camCfg(); return; } markBusy(); clearTimeout(timer); timer = setTimeout(rerender, 120);
+};
 cv.addEventListener("pointerup", endDrag); cv.addEventListener("pointercancel", endDrag);
 
 /* ── Démarrage ── */
@@ -3542,6 +4437,17 @@ document.querySelectorAll("#home a").forEach(a => a.addEventListener("click", ()
 hit("/accueil", "page"); gcCounter();
 $("enter").focus();
 buildControls();
+/* mixer : curseur à gauche = « crop », le son d'origine de la vidéo seul ; à droite = « zone », le son des pixels
+   seul. P.orig garde la part du son d'origine (0 à 100) : le curseur en est l'inverse. Double-toucher le nom : tout zone. */
+{
+  const ri = $("s_orig"), paintR = () => { ri.style.setProperty("--f", ri.value + "%"); $("mx_c").textContent = "crop " + P.orig + " %"; $("mx_z").textContent = (100 - P.orig) + " % zone"; };
+  const set = (v, quiet) => { P.orig = Math.min(100, Math.max(0, Math.round(v))) || 0; ri.value = 100 - P.orig; paintR(); if (!quiet) origChanged(); };
+  SETTERS.orig = v => set(Number(v), true);
+  ri.addEventListener("input", () => set(100 - Number(ri.value)));
+  onDoubleTap($("row_orig").querySelector("label"), () => set(0));
+  set(P.orig, true);
+}
+$("degen").addEventListener("click", degenerate);
 $("play").addEventListener("click", togglePlay);
 document.querySelectorAll("#langseg button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 $("export").addEventListener("click", exportWav);
@@ -3549,24 +4455,83 @@ $("help").addEventListener("click", () => {
   const open = $("doc").hidden; $("doc").hidden = !open; document.querySelector("main").hidden = open;
   $("help").setAttribute("aria-expanded", String(open)); $("help").textContent = open ? "×" : "?"; window.scrollTo(0, 0);
 });
-$("video").addEventListener("click", () => exportVideo(false));
+$("video").addEventListener("click", () => { shareCheck(); if (shareReady && !shareReady.tall && !rec) { shareNow(); return; } exportVideo(false); });
 /* Vertical 9:16 : deux appuis. Le premier recadre la sélection en 9:16 (le plus grand cadre qui tient dedans, centré)
    et recalcule le son ; on peut alors la déplacer. Le second, une fois la sélection au format, lance la vidéo, qui
-   remplit tout le cadre. Sur téléphone, le bouton devient ensuite [ partager ]. */
-function fitSel(ratio) {
-  const aw = sel.w * src.width, ah = sel.h * src.height;
-  if (Math.abs(aw - ah * ratio) <= 1) return false;
-  const nw = Math.min(aw, ah * ratio), nh = nw / ratio, w = nw / src.width, h = nh / src.height;
-  sel = { x: sel.x + (sel.w - w) / 2, y: sel.y + (sel.h - h) / 2, w, h };
-  say(fitHint = "Recadré en 9:16 : rappuie pour la vidéo.");
+   remplit tout le cadre. Sur téléphone, le bouton devient ensuite [ SHARE ]. */
+/* Ramène la sélection au format ratio (largeur / hauteur, en points de l'image), centrée sur elle-même, sans
+   l'agrandir. msg : le message à afficher (aucun si vide). Faux si elle y était déjà. */
+function fitSel(ratio, msg) {
+  if (!shapeSel(ratio)) return false;
+  if (msg !== "") say(fitHint = msg || "Recadré en 9:16 : rappuie pour la vidéo.");
   refreshPixels(); markBusy(); clearTimeout(timer); timer = setTimeout(rerender, 60);
   return true;
 }
+function shapeSel(ratio) { const b = shapeBox(sel, ratio); if (b === sel) return false; sel = b; return true; }
+/* ── Recadrage et formats (colonne à droite de l'image) ──
+   En haut, ce qu'on règle au doigt : « crop » (le recadrage général, vu dans l'image entière) ou « zone » (la zone
+   traitée, vue dans le recadrage agrandi). Dessous, le format de ce qu'on règle : libre, ou un format natif
+   d'Instagram — carré 1:1, portrait 4:5, vertical 9:16. Le recadrage et la zone ont chacun le leur (P.cratio,
+   P.ratio) ; un format choisi ramène le cadre à ce format et il le garde quand on le tire ou le déplace. */
+const RATIOS = [["libre", "libre", 0], ["1:1", "1:1", 1], ["4:5", "4:5", 4 / 5], ["9:16", "9:16", 9 / 16]];
+const ratioOf = v => (RATIOS.find(r => r[0] === v) || RATIOS[0])[2];
+const ratioVal = () => ratioOf(P.ratio);
+/* Ramène une boîte (en fractions de l'image) au format ratio, centrée sur elle-même, sans l'agrandir. */
+function shapeBox(b, ratio) {
+  if (!ratio || !src.width) return b;
+  const aw = b.w * src.width, ah = b.h * src.height;
+  if (Math.abs(aw - ah * ratio) <= 1) return b;
+  const nw = Math.min(aw, ah * ratio), nh = nw / ratio, w = nw / src.width, h = nh / src.height;
+  return { x: b.x + (b.w - w) / 2, y: b.y + (b.h - h) / 2, w, h };
+}
+function paintRatios() {
+  const key = editMode === "crop" ? P.cratio : P.ratio;
+  $("ratios").querySelectorAll("button[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === key)));
+  $("ratios").querySelectorAll("button[data-m]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === editMode)));
+}
+function setEditMode(m) {
+  if (m === editMode) return;
+  editMode = m; paintRatios(); fitFrame(); shareCheck();
+}
+function setRatio(v, quiet) {
+  if (!RATIOS.some(r => r[0] === v)) return;
+  if (editMode === "crop" && !quiet) {
+    P.cratio = v; paintRatios();
+    const c0 = JSON.stringify(crop); crop = shapeBox(crop, ratioOf(v));
+    const moved = clampSel(); refreshPixels(); shareCheck();
+    if (moved) { if (cam) camCfg(); else { markBusy(); clearTimeout(timer); timer = setTimeout(rerender, 60); } }
+    return c0 !== JSON.stringify(crop);
+  }
+  P.ratio = v; paintRatios();
+  if (!quiet && !cam) fitSel(ratioVal(), "");
+  else if (!quiet && cam) { shapeSel(ratioVal()); refreshPixels(); camCfg(); }
+}
+SETTERS.ratio = v => { if (RATIOS.some(r => r[0] === String(v))) { P.ratio = String(v); paintRatios(); } };
+SETTERS.cratio = v => { if (RATIOS.some(r => r[0] === String(v))) { P.cratio = String(v); paintRatios(); } };
+for (const m of ["crop", "zone"]) {
+  const b = document.createElement("button"); b.type = "button"; b.dataset.m = m; b.textContent = m; b.className = "mode";
+  b.addEventListener("click", () => setEditMode(m)); $("ratios").append(b);
+}
+for (const [v, label] of RATIOS) {
+  const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.textContent = label;
+  b.addEventListener("click", () => setRatio(v)); $("ratios").append(b);
+}
+/* Nouvelle image : le recadrage repart de l'image entière (à son format s'il en a un), la zone au milieu. */
+function resetFrames() {
+  crop = shapeBox({ x: 0, y: 0, w: 1, h: 1 }, ratioOf(P.cratio));
+  sel = shapeBox({ x: crop.x + 0.1 * crop.w, y: crop.y + 0.1 * crop.h, w: 0.8 * crop.w, h: 0.8 * crop.h }, ratioVal());
+  fitFrame();
+}
+paintRatios();
 $("tall").addEventListener("click", () => {
   shareCheck();
-  if (shareReady && !rec) { shareNow(); return; }
+  if (shareReady && shareReady.tall && !rec) { shareNow(); return; }
   if (rec || cam) { exportVideo(true); return; }
-  if (fitSel(9 / 16)) return;
+  /* Le premier appui met en 9:16 ce qu'on règle : le recadrage en mode crop, la zone en mode zone. */
+  if (editMode === "zone" && fitSel(9 / 16)) { P.ratio = "9:16"; paintRatios(); return; }
+  if (editMode === "crop" && Math.abs(crop.w * src.width - crop.h * src.height * 9 / 16) > 1) {
+    setRatio("9:16"); fitFrame(); say(fitHint = "Recadrage mis en 9:16 : rappuie pour la vidéo."); return;
+  }
   capCopied = copyCaption();   /* ordinateur : la légende part dans le presse-papiers dès cet appui */
   exportVideo(true);
 });
@@ -3583,23 +4548,31 @@ $("pathnext").addEventListener("click", () => stepPath(1));
 $("rnew").addEventListener("click", () => { P.rseed = P.rseed % 9999 + 1; rhythmChanged(); });   /* un autre motif tiré de la même image */
 $("reroll").addEventListener("click", () => { P.seed = P.seed % 9999 + 1; changed(false); });   /* un autre tirage du chaos */
 setPath(P.path, true); paintDeath();
-$("row_fps").hidden = true; $("row_zoom").hidden = true; $("row_motion").hidden = true;
+$("row_fps").hidden = true; $("row_zoom").hidden = true; $("row_motion").hidden = true; origUI();
 if (camSupported()) $("cam").hidden = false;
-$("cam").addEventListener("click", () => { if (cam) stopCam(); else startCam("environment"); });
+$("cam").addEventListener("click", () => { if (degenBusy()) return; if (cam) stopCam(); else startCam("environment"); });
 $("flip").addEventListener("click", () => { if (cam) startCam(cam.facing === "user" ? "environment" : "user"); });
 $("flat").addEventListener("click", () => { EQ_BANDS.forEach((b, i) => SETTERS["eq" + i](0)); eqChanged(); });
 $("reset").addEventListener("click", () => applyParams({ reglages: DEFAULTS }));
 $("open").addEventListener("change", e => {
-  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || degenBusy()) return;
   f.text().then(txt => { let d = null; try { d = JSON.parse(txt); } catch (err) {} if (d && d.reglages) hit(d.pixels ? "projet-ouvrir" : "reglages-ouvrir"); applyParams(d); }).catch(() => say("Ce fichier n'a pas pu être lu."));
 });
+$("file").addEventListener("click", primeVideo);   /* le geste qui ouvre le choix du fichier déverrouille la vidéo (iPhone) */
 $("file").addEventListener("change", e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
-  hit("source-image"); loadURL(URL.createObjectURL(f), f.name.replace(/\.[^.]+$/, ""));
+  openFile(f); e.target.value = "";
 });
-document.querySelectorAll("[data-demo]").forEach(b => b.addEventListener("click", () => { hit("source-exemple-" + b.dataset.demo); loadURL("data:image/jpeg;base64," + DEMOS[b.dataset.demo], b.dataset.demo); }));
+/* Une image ou une vidéo de l'appareil. */
+function openFile(f) {
+  if (degenBusy()) return;
+  const name = f.name.replace(/\.[^.]+$/, "");
+  if (/^video\//.test(f.type) || /\.(mp4|mov|m4v|webm)$/i.test(f.name)) { hit("source-video"); loadVideo(f, name); }
+  else { ++vidJob; hit("source-image"); loadURL(URL.createObjectURL(f), name); }
+}
+document.querySelectorAll("[data-demo]").forEach(b => b.addEventListener("click", () => { if (degenBusy()) return; ++vidJob; hit("source-exemple-" + b.dataset.demo); loadURL("data:image/jpeg;base64," + DEMOS[b.dataset.demo], b.dataset.demo); }));
 document.addEventListener("dragover", e => e.preventDefault());
-document.addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f && f.type.startsWith("image/")) { hit("source-image"); loadURL(URL.createObjectURL(f), f.name.replace(/\.[^.]+$/, "")); } });
+document.addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f && /^(image|video)\//.test(f.type)) openFile(f); });
 document.addEventListener("keydown", e => { if (e.code === "Space" && !/INPUT|BUTTON|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); togglePlay(); } });
 new ResizeObserver(resize).observe(cv); resize();
 if (window.claude && window.claude.use) window.claude.use("downloads").then(d => { dl = d; }).catch(() => {});

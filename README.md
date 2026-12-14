@@ -141,7 +141,7 @@ Vidéo : la page fabrique le fichier elle-même, comme pour le `.wav`. Chaque im
 
 ## Diagnostic
 
-Ouvrir la page avec `#diag` à la fin de l'adresse affiche en haut quelques lignes d'état (taille de la source, grille, vidéo, calcul en cours, sélection, dernières erreurs de la page), pour comprendre un problème vu sur un téléphone à partir d'une capture d'écran. Rien n'est envoyé.
+Au retour après une pause (page en arrière-plan), la page vérifie que sa source n'a pas été effacée par le téléphone (iOS peut vider la mémoire des dessins) : elle redessine la photo d'origine, ou demande de recharger une vidéo dont les images ont disparu, puis relance le calcul. Ouvrir la page avec `#diag` à la fin de l'adresse affiche en haut quelques lignes d'état (taille de la source, grille, vidéo, calcul en cours, sélection, dernières erreurs de la page), pour comprendre un problème vu sur un téléphone à partir d'une capture d'écran. Rien n'est envoyé.
 
 ## Mesure d'usage
 

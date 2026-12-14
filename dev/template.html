@@ -1727,7 +1727,7 @@ async function loadVideo(file, name) {
   if (my !== vidJob) return;
   if (cam) stopCam(true);
   dropVideo();
-  vid = { id: ++vidN, frames, F, dur, key: "", a: null, grids: null, shown: 0, audio: null };
+  vid = { id: ++vidN, frames, F, dur, key: "", a: null, grids: null, shown: 0, audio: null }; srcImage = null;
   const me = vid; decodeVideoAudio(file, dur).then(r => { if (vid === me) { const a = r.audio || null; me.audio = a; me.audioWhy = r.why || ""; origChanged();
     if (!a && r.why && !/sans son|muette/.test(r.why)) { const show = () => { if (vid !== me) return; if (busy) { setTimeout(show, 500); return; } say("Le son de cette vidéo n'a pas pu être lu (" + r.why + ")."); }; show(); } if (a && playing && !rec && R && !cam) startSource((((playTime() % R.dur) + R.dur) % R.dur)); } });
   src.width = w; src.height = h; src.getContext("2d").drawImage(frames[0], 0, 0); fitFrame();
@@ -1793,6 +1793,7 @@ function setImage(image, name, keepSel) {
   if (cam) stopCam(true);   /* choisir une image quitte la caméra, sans passer par [ figer ] */
   dropVideo();
   src.getContext("2d").drawImage(image, 0, 0, src.width, src.height); fitFrame();
+  srcImage = image;   /* gardée pour redessiner la source si le téléphone l'efface pendant une pause */
   imgName = name;
   if (keepSel) { sel = keepSel; crop = setImage.crop || crop; setImage.crop = null; clampSel(); fitFrame(); }
   else resetFrames();   /* un format choisi s'applique à la nouvelle image */
@@ -1964,6 +1965,7 @@ const EN = {
   "tours cachés": "hidden passes",
   "révéler": "reveal",
   "les deux": "both",
+  "Pendant la pause, le téléphone a vidé la mémoire de la vidéo : recharge-la avec [ charger ].": "During the pause, the phone emptied the video from memory: load it again with [ load ].",
   "avec une vidéo seulement": "with a video only",
   "non": "no",
   "oui": "yes",
@@ -3682,6 +3684,7 @@ function liveModule() {
 }
 const camSupported = () => !(window.claude && window.claude.use) && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.AudioWorkletNode);
 async function startCam(facing) {
+  srcImage = null;
   if (!wakeAudio()) return;
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 320 }, height: { ideal: 240 } } }); }
@@ -3802,6 +3805,32 @@ function stepsNow(fk) {
 let meter = null;
 let camMute = false;
 function camWake() { if (cam && cam.on && actx && actx.state !== "running") actx.resume().catch(() => {}); }
+/* ── Retour après une pause ──
+   Quand la page passe longtemps en arrière-plan, iOS peut vider la mémoire de ses dessins (canvas) et arrêter ses
+   calculs : la source devient vide, et les réglages semblent ne plus rien faire, jusqu'au rechargement. Au retour, on
+   regarde si la source est encore là ; sinon on la redessine à partir de la photo d'origine (srcImage), ou on demande
+   de recharger la vidéo si ses images ont disparu. Puis on relance le calcul, au cas où il aurait été arrêté. */
+let srcImage = null, hiddenAt = 0, srcLost = false;
+src.addEventListener("contextlost", () => { srcLost = true; });
+function blank(c) {
+  try {
+    const x = c.getContext("2d"); if (!x || !c.width || !c.height) return true;
+    for (const [u, v] of [[0.5, 0.5], [0.25, 0.3], [0.75, 0.7]]) if (x.getImageData(Math.floor(u * c.width), Math.floor(v * c.height), 1, 1).data[3]) return false;
+    return true;
+  } catch (e) { return true; }
+}
+function pageWake() {
+  const away = hiddenAt ? performance.now() - hiddenAt : 0; hiddenAt = 0;
+  if (rec || cam || !R) return;
+  const lost = srcLost || blank(src); srcLost = false;
+  pageWake.last = Math.round(away / 1000) + " s · " + (lost ? "source effacée" : "source intacte");
+  if (lost && vid && !vid.degen && blank(vid.frames[0])) { say("Pendant la pause, le téléphone a vidé la mémoire de la vidéo : recharge-la avec [ charger ]."); return; }
+  if (lost && !vid && srcImage) { try { src.getContext("2d").drawImage(srcImage, 0, 0, src.width, src.height); } catch (e) {} }
+  if (lost && vid) vid.shown = -1;
+  if (lost || away > 20000) changed(false);
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) hiddenAt = performance.now(); else pageWake(); });
+window.addEventListener("pageshow", e => { if (e.persisted) pageWake(); });
 addEventListener("pointerdown", camWake, true);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) camWake(); });
 function camLevel() {
@@ -4501,6 +4530,7 @@ if (location.hash === "#diag") {
       "\nrec " + (rec ? (rec.degen ? "dégén." : "export") : "non") + " · busy " + busy + " · R " + (R ? (R.preview ? "aperçu" : "complet") : "aucun") +
       " · job " + job + " · canvas " + cvOk + " · xlay " + (xlay ? "oui" : "non") + " · mode " + editMode +
       "\nsel " + [sel.x, sel.y, sel.w, sel.h].map(v => v.toFixed(2)).join(",") + " · crop " + [crop.x, crop.y, crop.w, crop.h].map(v => v.toFixed(2)).join(",") +
+      " · retour " + (pageWake.last || "—") +
       (diagErr.length ? "\nerreurs : " + diagErr.join(" | ") : "\nerreurs : aucune");
   }, 700);
 }

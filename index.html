@@ -220,7 +220,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · 86116ab · 2026-12-14 08:10</p>
+<p class="ver">B · 92a032f · 2026-12-16 07:36</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -265,6 +265,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>scale</dt><dd>Linear or logarithmic (log) spread of the pitches between those two limits.</dd>
     <dt>tuning</dt><dd>Leaves pitches free, or snaps them to a scale, chosen with &lt; and &gt;. Chromatic: the twelve notes of the piano. Pentatonic: five notes, always consonant. Phrygian: dark and tense, with a semitone just above the root, the colour of metal and flamenco. Harm. minor (harmonic minor): dramatic, slightly oriental. Whole tone: six evenly spaced notes, with no centre, floating. Hirajoshi: a five-note Japanese scale, harsher than the pentatonic. The root of the scale is the note of the <b>low</b> slider, as for the bass of the rhythm: moving low transposes the scale.</dd>
     <dt>stereo</dt><dd>Stereo width. The left of the image plays in the left speaker.</dd>
+    <dt>vibrato</dt><dd>FX section. A light wavering of the pitch of the sound of the pixels, from 0 (off) to 100 % (about ± 0.4 semitone), at about 5 per second, a little faster on the right than on the left so that the sound lives. It always makes a whole number of waves per loop: the loop still joins up. The bass of the rhythm keeps still.</dd>
+    <dt>reverb, space</dt><dd>FX section. A room around the sound of the pixels. <b>reverb</b> mixes it in, from 0 (dry sound only) to 100 % (reverb only). <b>space</b> sets its size, from a small room (short tail, muffled highs) to a cathedral. The tail of the end of the loop falls back onto its start: the loop still joins up. The level stays that of the dry sound. The bass of the rhythm stays dry; the camera (live sound) has neither vibrato nor reverb.</dd>
     <dt>death</dt><dd>Distortion of the sound of the pixels, from 0 (off) to 12. The bass of the rhythm has its own, <b>doom</b>. The deep bass stays clean; everything above it is driven through a tube-style saturation, then from 6 upwards through a stage that folds the wave over itself, then a speaker-like filter and a heavy compressor. The higher the value, the thicker and more torn the sound. It comes before the equalizer, and the overall level stays close to the level without it. The line turns red and shakes near the top.</dd>
     <dt>cassette</dt><dd>The grain of magnetic tape, laid over the whole sound, bass included. At 0 nothing changes. As it rises: the pitch drifts slowly and flutters a little, like a tape that does not run quite evenly; the peaks are gently squashed; the highs fade; a soft hiss and a grain that follows the sound appear, with brief dips in volume and, now and then, a puff of brighter noise. While listening, the drift never repeats exactly; in an export it is fitted to the length of the loop so that it joins without a jump.</dd>
     <dt>pattern</dt><dd>The whole section plays one rhythmic pattern, drawn from the whole selection. <b>[ new rhythm ]</b> shifts where it starts. Two instruments play it: <b>drums</b>, a bass and a sub added under the sound, with <b>fill</b> (how full the bar is), <b>doom</b> (its weight) and <b>hi-cut</b> (its high end); and <b>melody</b>, which brings the sound of the pixels itself into the rhythm.</dd>
@@ -300,11 +302,11 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Type a value next to a slider to set it exactly. Tap (or click) the name of a setting to put it back to its starting value.</li>
     <li>Beyond the edges, the image is mirrored, so the window is never half empty.</li>
     <li>The video is not filmed: it is computed, often faster than the loop lasts. A bar under the image shows the progress; the sound stays silent meanwhile, keep the page visible. The file is a .mp4, or a .mov with uncompressed sound when the browser cannot compress sound (iPhone before iOS 26). Only when the browser cannot compress the picture either is the loop recorded in real time, less smoothly; the page then says so, and why.</li>
-    <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, grid, function, sound, rhythm, EQLZR, time, anim, output, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
+    <li>On a phone held upright, the settings are laid out as pages side by side: swipe sideways, or tap a section name under the image (source, grid, function, sound, FX, rhythm, EQLZR, time, anim, output, file). That strip of names also scrolls sideways, and keeps the current section in the middle.</li>
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · 86116ab</p>
+  <p class="ver">version B · 92a032f</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -347,6 +349,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>échelle</dt><dd>Répartition linéaire ou logarithmique (log) des hauteurs entre ces deux limites.</dd>
     <dt>accord</dt><dd>Laisse les hauteurs libres, ou les cale sur une gamme, à choisir avec &lt; et &gt;. Chromatique : les douze notes du piano. Pentatonique : cinq notes, toujours consonantes. Phrygien : sombre et tendu, avec un demi-ton juste au-dessus de la note de base, la couleur du metal et du flamenco. Mineur harm. (mineur harmonique) : dramatique, un peu oriental. Par tons : six notes à distance égale, sans centre, flottant. Hirajōshi : gamme japonaise à cinq notes, plus âpre que la pentatonique. La note de base de la gamme est celle du curseur <b>grave</b>, comme pour la basse du rythme : déplacer grave transpose la gamme.</dd>
     <dt>stéréo</dt><dd>Largeur stéréo. La gauche de l'image joue dans le haut-parleur gauche.</dd>
+    <dt>vibrato</dt><dd>Section FX. Un léger flottement de la hauteur du son des pixels, de 0 (coupé) à 100 % (environ ± 0,4 demi-ton), à environ 5 par seconde, un peu plus vite à droite qu'à gauche pour que le son vive. Il fait toujours un nombre entier d'ondulations par boucle : la boucle se raccorde toujours. La basse du rythme ne bouge pas.</dd>
+    <dt>reverb, espace</dt><dd>Section FX. Une salle autour du son des pixels. <b>reverb</b> la mélange, de 0 (son sec seul) à 100 % (reverb seule). <b>espace</b> règle sa taille, de la petite pièce (traînée courte, aigus étouffés) à la cathédrale. La traînée de la fin de la boucle retombe sur son début : la boucle se raccorde toujours. Le niveau reste celui du son sec. La basse du rythme reste sèche ; la caméra (son en direct) n'a ni vibrato ni reverb.</dd>
     <dt>death</dt><dd>Distorsion du son des pixels, de 0 (coupée) à 12. La basse du rythme a la sienne, <b>doom</b>. Le grave profond reste propre ; tout ce qui est au-dessus passe dans une saturation de type lampe, puis à partir de 6 dans un étage qui replie l'onde sur elle-même, puis dans un filtre façon haut-parleur et un compresseur lourd. Plus la valeur est haute, plus le son est épais et déchiré. Elle agit avant l'égaliseur, et le niveau d'ensemble reste proche du niveau sans elle. La ligne passe au rouge et tremble vers le haut de la course.</dd>
     <dt>cassette</dt><dd>Le grain d'une bande magnétique, posé sur tout le son, basse comprise. À 0 rien ne change. En montant : la hauteur flotte lentement et tremble un peu, comme une bande qui ne défile pas tout à fait régulièrement ; les crêtes se tassent en douceur ; les aigus s'éteignent ; un souffle feutré et un grain qui suit le son apparaissent, avec de brefs creux de volume et, par moments, une bouffée de bruit plus aigu. À l'écoute, le flottement ne se répète jamais à l'identique ; dans un export, il est calé sur la durée de la boucle pour qu'elle se raccorde sans saut.</dd>
     <dt>motif</dt><dd>Toute la section joue un même motif rythmique, tiré de toute la sélection. <b>[ autre rythme ]</b> en décale le départ. Deux instruments le jouent : <b>drums</b>, une basse et un sub ajoutés sous le son, avec <b>fill</b> (le remplissage de la mesure), <b>doom</b> (son poids) et <b>hi-cut</b> (son aigu) ; et <b>melody</b>, qui fait entrer le son des pixels lui-même dans le rythme.</dd>
@@ -382,11 +386,11 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Tape une valeur à côté d'un curseur pour la régler exactement. Touche (ou clique) le nom d'un réglage pour le remettre à sa valeur de départ.</li>
     <li>Au-delà des bords, l'image est prolongée en miroir : la fenêtre n'est jamais à moitié vide.</li>
     <li>La vidéo n'est pas filmée : elle est calculée, souvent plus vite que la durée de la boucle. Une barre sous l'image montre l'avancement ; le son reste muet pendant ce temps, garde la page affichée. Le fichier est un .mp4, ou un .mov au son non compressé quand le navigateur ne sait pas compresser le son (iPhone avant iOS 26). C'est seulement si le navigateur ne sait pas non plus compresser l'image que la boucle est filmée en temps réel, moins fluide ; la page le dit alors, et dit pourquoi.</li>
-    <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, grille, fonction, son, rythme, EQLZR, temps, animation, output, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
+    <li>Sur un téléphone tenu debout, les réglages sont des pages côte à côte : glisse de côté, ou touche le nom d'une section sous l'image (source, grille, fonction, son, FX, rythme, EQLZR, temps, animation, output, fichier). Ce bandeau de noms défile lui aussi de côté, et garde la section en cours au milieu.</li>
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · 86116ab</p>
+  <p class="ver">version B · 92a032f</p>
   </div>
 </article>
 <main>
@@ -452,6 +456,12 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div class="row wide"><span>échelle</span><div class="seg" data-seg="scale"></div></div>
       <div class="row wide"><span>accord</span><div class="seg" data-seg="tune" data-arrows></div></div>
       <div data-s="stereo"></div>
+    </section>
+    <section>
+      <h2>FX</h2>
+      <div data-s="vib"></div>
+      <div data-s="rev"></div>
+      <div data-s="room"></div>
       <div data-s="death"></div>
       <div data-s="tape"></div>
     </section>
@@ -1391,7 +1401,7 @@ const FIXED = { shape: 2.5, dyn: 0.6 };
 
 const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
-  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, punch: 85, pix: 100, rim: 0, ascii: 0, vhs: 0, seed: 1, death: 0, tape: 0, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
+  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, punch: 85, pix: 100, rim: 0, ascii: 0, vhs: 0, seed: 1, death: 0, tape: 0, vib: 0, rev: 0, room: 50, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0, orig: 50, tours: 8, skip: 0, reveal: "fondu", ppimg: "non", ppson: "oui", ratio: "libre", cratio: "libre" };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
@@ -1425,6 +1435,9 @@ const SLIDERS = {
   melody:  { label: "melody", min: 0, max: 100, step: 1, unit: "%", rh: true },
   death:   { label: "death", min: 0, max: 12, step: 1, unit: "/12", dth: true },
   tape:    { label: "cassette", min: 0, max: 100, step: 1, unit: "%", tp: true },
+  vib:     { label: "vibrato", min: 0, max: 100, step: 1, unit: "%", rh: true },
+  rev:     { label: "reverb", min: 0, max: 100, step: 1, unit: "%", rh: true },
+  room:    { label: "espace", min: 0, max: 100, step: 1, unit: "%", rh: true },
   bpm:     { label: "tempo", min: 40, max: 240, step: 1, unit: "bpm" },
   freeDur: { label: "durée", min: 0.5, max: 60, step: 0.5, unit: "s" },
   wobble:  { label: "wobble", min: 0, max: 100, step: 1, unit: "%", live: true },
@@ -1963,6 +1976,7 @@ const EN = {
   "lancer": "start",
   "tours max": "max passes",
   "tours cachés": "hidden passes",
+  "espace": "space",
   "révéler": "reveal",
   "les deux": "both",
   "Pendant la pause, le téléphone a vidé la mémoire de la vidéo : recharge-la avec [ charger ].": "During the pause, the phone emptied the video from memory: load it again with [ load ].",
@@ -2331,8 +2345,73 @@ function rhythmPhrases(a, reps) {
   }
   return out;
 }
+/* ── FX : vibrato et reverb ──
+   Tous deux travaillent sur la boucle entière du son des pixels, avant le rythme, death, l'égaliseur et la cassette,
+   pour l'écoute comme pour les exports. Ils bouclent : le vibrato fait un nombre entier d'oscillations par tour, et
+   la traînée de la reverb retombe au début de la boucle (on la fait tourner plusieurs fois et on garde le dernier
+   tour). Le niveau d'ensemble reste celui du son sec. Ni la caméra (son en direct) ni la basse du rythme ne passent
+   dedans : un vibrato sur le sub le ferait flotter, une reverb le rendrait boueux. */
+const VIB_CENTS = 40, VIB_HZ = 5.2;   /* écart de hauteur à fond (± cents), vitesse */
+function preFx(res) {
+  const key = [P.vib, P.rev, P.room, res.rawL.length].join("|");
+  if (res.preKey === key) return res.pre;
+  let L = res.rawL, R = res.rawR;
+  if (P.vib > 0) { const v = vibratoApply(L, R, res.sr || SR, P.vib / 100); L = v.L; R = v.R; }
+  if (P.rev > 0) { const v = reverbApply(L, R, res.sr || SR, P.rev / 100, P.room / 100); L = v.L; R = v.R; }
+  if (L !== res.rawL) {   /* même énergie que le son sec : la reverb et le vibrato ne doivent pas monter le volume */
+    const e0 = rmsOf(res.rawL, res.rawR), e1 = rmsOf(L, R), k = e1 > 1e-9 ? e0 / e1 : 1;
+    for (let j = 0; j < L.length; j++) { L[j] *= k; R[j] *= k; }
+  }
+  res.preKey = key; res.pre = { L, R }; return res.pre;
+}
+/* Vibrato : la lecture avance et recule d'un poil autour de sa place (un retard qui ondule), ce qui fait monter et
+   descendre la hauteur. Gauche et droite n'ondulent pas tout à fait à la même vitesse : le son « vit » dans l'espace. */
+function vibratoApply(L, R, sr, a) {
+  const N = L.length, dur = N / sr, out = [new Float32Array(N), new Float32Array(N)];
+  const cyc = Math.max(1, Math.round(VIB_HZ * dur)), cycR = cyc + Math.max(1, Math.round(0.35 * dur));   /* nombres entiers de tours : la boucle se raccorde */
+  [[L, cyc, 0], [R, cycR, 1.3]].forEach(([x, c, ph], ch) => {
+    const f = c / dur, dev = Math.pow(2, a * VIB_CENTS / 1200) - 1, A = dev / (6.283185307179586 * f) * sr, o = out[ch], w = 6.283185307179586 * c / N;
+    for (let j = 0; j < N; j++) {
+      let pos = j - A * Math.sin(w * j + ph); pos = ((pos % N) + N) % N;
+      const k = Math.floor(pos), fr = pos - k, k1 = k + 1 < N ? k + 1 : 0;
+      o[j] = x[k] + (x[k1] - x[k]) * fr;
+    }
+  });
+  return { L: out[0], R: out[1] };
+}
+/* Reverb : une salle artificielle (8 échos amortis en parallèle, puis 4 diffuseurs, par côté), à la manière de la
+   Freeverb. « espace » va de la petite pièce (traînée courte, aigus vite étouffés) à la cathédrale. Le mélange va du
+   son sec seul à la reverb seule, à puissance constante. */
+const REV_COMB = [1116, 1188, 1277, 1356, 1422, 1491, 1557, 1617], REV_AP = [556, 441, 341, 225], REV_SPREAD = 23;
+function reverbApply(L, R, sr, mix, room) {
+  const N = L.length, k = sr / 44100, fb = 0.7 + 0.28 * room, damp = 0.5 - 0.35 * room;
+  /* Combien de tours faire avant celui qu'on garde : assez pour que la traînée de la fin ait rempli le début. */
+  const rt = 2 + 10 * room * room, passes = Math.min(6, 1 + Math.ceil(rt / Math.max(0.5, N / sr)));
+  const wet = [new Float32Array(N), new Float32Array(N)];
+  [L, R].forEach((x, ch) => {
+    const sp = ch ? REV_SPREAD : 0;
+    const cb = REV_COMB.map(d => ({ b: new Float32Array(Math.max(1, Math.round((d + sp) * k))), i: 0, s: 0 }));
+    const ab = REV_AP.map(d => ({ b: new Float32Array(Math.max(1, Math.round((d + sp) * k))), i: 0 }));
+    const o = wet[ch];
+    for (let p = 0; p < passes; p++) {
+      const keep = p === passes - 1;
+      for (let j = 0; j < N; j++) {
+        const inp = x[j] * 0.015; let y = 0;
+        for (const c of cb) { const v = c.b[c.i]; c.s = v * (1 - damp) + c.s * damp; c.b[c.i] = inp + c.s * fb; if (++c.i >= c.b.length) c.i = 0; y += v; }
+        for (const q of ab) { const v = q.b[q.i]; const z = -y + v; q.b[q.i] = y + v * 0.5; if (++q.i >= q.b.length) q.i = 0; y = z; }
+        if (keep) o[j] = y;
+      }
+    }
+  });
+  /* Reverb ramenée au niveau du son sec, puis mélange. */
+  const e0 = rmsOf(L, R), e1 = rmsOf(wet[0], wet[1]), g = e1 > 1e-9 ? e0 / e1 : 0, cd = Math.cos(mix * Math.PI / 2), cw = Math.sin(mix * Math.PI / 2) * g;
+  const oL = new Float32Array(N), oR = new Float32Array(N);
+  for (let j = 0; j < N; j++) { oL[j] = cd * L[j] + cw * wet[0][j]; oR[j] = cd * R[j] + cw * wet[1][j]; }
+  return { L: oL, R: oR };
+}
 function mixRhythm(res) {
-  if (!res.dryL) { res.dryL = res.L; res.dryR = res.R; res.dryEnv = res.env; }
+  if (!res.rawL) { res.rawL = res.L; res.rawR = res.R; res.dryEnv = res.env; }
+  { const w = preFx(res); res.dryL = w.L; res.dryR = w.R; }   /* vibrato et reverb, sur le son des pixels seul (pas la basse du rythme) */
   res.L = res.dryL; res.R = res.dryR; res.env = res.dryEnv; res.steps = null; res.mg = 1; res.bass = null; res.mainL = res.dryL; res.mainR = res.dryR;
   const lvl = P.rhythm / 100, mel = Math.min(1, P.melody / 100), a = res.an || an; if ((!(lvl > 0) && !(mel > 0)) || !a || !(res.peak > 0)) return;
   const { n, reps } = rhythmSteps(), sr = res.sr || SR, Ls = res.dryL.length;
@@ -4525,7 +4604,7 @@ if (location.hash === "#diag") {
   setInterval(() => {
     try { const c = document.createElement("canvas"); c.width = c.height = 4; const x = c.getContext("2d"); x.fillRect(0, 0, 4, 4); cvOk = x.getImageData(0, 0, 1, 1).data[3] === 255 ? "ok" : "vide"; c.width = c.height = 0; } catch (e) { cvOk = "erreur"; }
     let sc = "?"; try { sc = src.getContext("2d").getImageData(Math.floor(src.width / 2), Math.floor(src.height / 2), 1, 1).data.join(","); } catch (e) { sc = "erreur"; }
-    d.textContent = "diag · " + "86116ab" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
+    d.textContent = "diag · " + "92a032f" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
       " · vid " + (vid ? (vid.degen ? "tour" : "oui") + " " + (vid.F || 0) : "non") + " · cam " + (cam ? "oui" : "non") +
       "\nrec " + (rec ? (rec.degen ? "dégén." : "export") : "non") + " · busy " + busy + " · R " + (R ? (R.preview ? "aperçu" : "complet") : "aucun") +
       " · job " + job + " · canvas " + cvOk + " · xlay " + (xlay ? "oui" : "non") + " · mode " + editMode +

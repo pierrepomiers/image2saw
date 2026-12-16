@@ -2649,19 +2649,19 @@ async function renderFx(res, brief, stem) {
     const sr = res.sr || SR, m = Math.round(8 * sr), Ls = res.L.length;
     const cut = x => { if (!x) return null; const o = new Float32Array(4 * m); for (let q = 0; q < 4; q++) o.set(x.subarray(Math.floor(q * Ls / 4), Math.floor(q * Ls / 4) + m), q * m); return o; };
     const bass = cut(res.bass);
-    v = { L: cut(res.L), R: cut(res.R), dryL: res.bass ? cut(res.mainL) : null, dryR: res.bass ? cut(res.mainR) : null, bass, mg: res.mg, sr, dur: 32 };
+    v = { L: cut(res.L), R: cut(res.R), mainL: res.bass ? cut(res.mainL) : null, mainR: res.bass ? cut(res.mainR) : null, bass, mg: res.mg, sr, dur: 32 };
   }
   const n = Math.round(v.dur * SR), lead = Math.min(v.dur * 0.999, 1.5), pre = Math.round(lead * SR), oc = new OC(2, pre + n, SR), s = oc.createBufferSource(), f = buildFx(oc), eq = buildEq(oc);
   eq[eq.length - 1].connect(oc.destination);
   if (stem) {
     /* Un seul des deux flux, dans sa distorsion seule : sert à mesurer ce que death ou doom lui font gagner. */
-    const main = stem === "main", part = main ? { L: v.dryL, R: v.dryR, sr: v.sr } : { L: v.bass, R: v.bass, sr: v.sr }, lv = oc.createGain();
+    const main = stem === "main", part = main ? { L: v.mainL, R: v.mainR, sr: v.sr } : { L: v.bass, R: v.bass, sr: v.sr }, lv = oc.createGain();
     f.set(main ? P.death : 0); f.output.connect(oc.destination);
     s.buffer = makeBuffer(oc, part); s.loop = true; lv.gain.value = main ? v.mg || 1 : 1; s.connect(lv); lv.connect(f.input); s.start(0, v.dur - lead);
-  } else if (routeKey(v)) {
+  } else if (routeKey(v)) {   /* le son des pixels tel qu'on l'entend (mainL : découpé par melody), pas le son sec */
     const gm = oc.createGain(), gb = oc.createGain(); gm.gain.value = stemG.m; gb.gain.value = stemG.b;
     f.set(P.death); f.output.connect(gm); gm.connect(eq[0]); gb.connect(eq[0]);
-    for (const [part, to, k] of [[{ L: v.dryL, R: v.dryR, sr: v.sr }, f.input, v.mg || 1], [{ L: v.bass, R: v.bass, sr: v.sr }, gb, 1]]) {
+    for (const [part, to, k] of [[{ L: v.mainL, R: v.mainR, sr: v.sr }, f.input, v.mg || 1], [{ L: v.bass, R: v.bass, sr: v.sr }, gb, 1]]) {
       const q = to === f.input ? s : oc.createBufferSource(), lv = oc.createGain();
       q.buffer = makeBuffer(oc, part); q.loop = true; lv.gain.value = k; q.connect(lv); lv.connect(to); q.start(0, v.dur - lead);
     }
@@ -2706,7 +2706,7 @@ async function stemGains(res) {
   const g = { m: 1, b: 1 }; if (!routeKey(res)) return g;
   if (P.death > 0) {
     const e = await renderFx(res, true, "main"), v = e.ref, k = v.mg || 1, sr = v.sr || SR;
-    const l0 = levelGain(v.dryL, v.dryR, sr).loud * k, l1 = levelGain(e.L, e.R, SR).loud, r0 = rmsOf(v.dryL, v.dryR) * k, r1 = rmsOf(e.L, e.R);
+    const l0 = levelGain(v.mainL, v.mainR, sr).loud * k, l1 = levelGain(e.L, e.R, SR).loud, r0 = rmsOf(v.mainL, v.mainR) * k, r1 = rmsOf(e.L, e.R);
     if (r1 > 1e-9 && r0 > 1e-9) g.m = Math.min(1.12 * r0 / r1, l1 > 1e-9 && l0 > 1e-9 ? 1.26 * l0 / l1 : 1e9);
   }
   return g;

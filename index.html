@@ -220,7 +220,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · cb52e14 · 2026-12-17 07:12</p>
+<p class="ver">B · 9805721 · 2026-12-17 07:29</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -273,7 +273,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>drums</dt><dd>Optional bass line, off at 0, kept to the low end: everything happens below 500 Hz. It has two layers, as in dub: a sub (30 to 60 Hz) holding long notes on the beats, and above it a more mobile bass, plucked and rich in harmonics so that it stays audible on small speakers, that plays the detailed pattern with its syncopations. The sub reads the image at a larger scale (one slice per beat), the bass in sixteenth notes. The setting is a mix: the higher it goes, the louder the bass and the further back the sound of the pixels (down to half as loud at 100 %), so at high values the bass comes forward. Past the point where the total would clip, everything is turned down together. The pattern comes from the whole selection, with no chance involved: the same path as the window is followed, cut into sixteenth notes, and each step sums up a whole slice of the image. A hit falls where the image changes most from one slice to the next (light, colour, saturation). A busy image gives many hits, large flat areas give few, and a perfectly flat one a plain pulse on the beats. A vivid, bright slice hits harder. The average colour of the slice picks the note, compared with the other slices, so that even an image of a single hue gives a small melody. These correspondences (image density and rhythm density, size and duration, vivid colour and energy) come from research on the links between vision and music. The whole is tuned from <b>low</b>, loops exactly with the main sound and goes into the exports. <b>doom</b> makes it heavier. While it plays, the pixel in the middle of each struck slice lights up on the image and stays marked until the bar ends. In the moving image, and so in the exported video, a wide area around each struck pixel also swells for the length of its hit, on top of the ripple (it follows <b>wobble</b>); <b>doom</b> makes this area wider, stronger, longer and shaky. [ new rhythm ] shifts where the bar starts along the path, which gives another pattern from the same image.</dd>
     <dt>fill</dt><dd>How full the bar is, from 0 to 100 %. At 50 %, the density the image suggests, in sixteenth notes. Below, the hits thin out and settle on the beats: eighth notes, then quarter notes, then the first beat alone. Above, the upper bass fills up (the sub keeps its long notes) and, only now and then, a burst of thirty-second or sixty-fourth notes starts where the image is most broken up, on a single note, like a chain gun; the higher it goes, the more numerous, longer and faster the bursts.</dd>
     <dt>doom</dt><dd>From ø (off) to 666, turns the bass of the rhythm into a very low, very heavy roar, in the spirit of riddim dubstep basses. On each hit: a dull thud, a saturated crash that falls back into a rough layer, and the low note that cuts out for an instant, then swells back while sliding down and holds until the next hit, which gives a pumping effect. The notes are brought right down, between 31 and 62 Hz, and pulled together: the bass moves by a fourth at most. A heavy compressor lets the impact through, then squashes everything, which slowly comes back up. The travel is gradual: at the bottom of the setting, doom slips gently under the original bass, and the heavy part only comes in the last third. The higher it goes, the more violent the impact and the more crushed the low end. It acts fully on the sub, and only a little on the bass above it, which stays readable without sounding too clean. It does not change the number of hits: <b>fill</b> sets how full the bar is. It works at the source, on the bass alone; <b>death</b> stays for the sound of the pixels.</dd>
-    <dt>hi-cut</dt><dd>Cuts the high end of the bass, so mostly the crash of <b>doom</b>, without touching the main equalizer or the sound of the pixels. It sets the frequency above which the bass is filtered, from 100 Hz (very muffled, only the sub remains) to 500 Hz, where it starts: the bass never goes higher, which leaves the rest of the spectrum to the sound of the pixels. Above that frequency the sound drops fast: 24 dB per octave. The more it cuts, the more the bass is raised and the sound of the pixels pulled back, so that the rhythm keeps the same place in the mix.</dd>
+    <dt>fuzz</dt><dd>From 0 (off) to 100 %, adds a massive fuzz to the <b>doom</b> hit, like a bass through a fuzz pedal and a big tube amp. It only acts when doom is set, and only on the doom hit: neither the bass above it nor melody. The clean low end of doom stays as it is, and the fuzz is added on top: it clips the hit almost into a square, which brings out an avalanche of harmonics. It is then shaped: cut below 90 Hz so as not to blur the low end, scooped around 400 Hz to avoid a muddy sound, pushed around 1 kHz for the growl and a little around 3 kHz for the attack, then a speaker-like filter calms the top around 5 kHz while letting the sizzle through. It follows the hit, squashed as if by tubes: strong on the impact, then a long rumbling tail until the next hit. It does not go through <b>hi-cut</b>: it is the only part of the bass that rises above 500 Hz.</dd>
+    <dt>hi-cut</dt><dd>Cuts the high end of the bass, so mostly the crash of <b>doom</b>, without touching the main equalizer or the sound of the pixels. It sets the frequency above which the bass is filtered, from 100 Hz (very muffled, only the sub remains) to 500 Hz, where it starts: the bass never goes higher (except <b>fuzz</b>), which leaves the rest of the spectrum to the sound of the pixels. Above that frequency the sound drops fast: 24 dB per octave. The more it cuts, the more the bass is raised and the sound of the pixels pulled back, so that the rhythm keeps the same place in the mix.</dd>
     <dt>melody</dt><dd>Turns the sound of the pixels, normally a gliding layer, into notes. A rhythmic pattern opens and closes it: on each hit a note starts, holds, then stops before the next one. As the window keeps moving, each note takes the pitch of the pixels of the moment: a fixed rhythm, changing notes, in the register chosen in the sound section. At 0, the continuous layer; at 100 %, detached notes with silence between them; in between, the layer stays underneath. When <b>drums</b> plays, the melody stays silent on the hits of the bass and answers in the gaps.</dd>
     <dt>equalizer</dt><dd>Seven output faders, one per octave, each from −12 to +12 dB with a mark every 6 dB. The bass of the rhythm goes through it too. The first one sets everything below 30 Hz. The last one sets everything above 2 kHz. The sliders stop at B6, just below, so it mostly shapes the harmonics that make the saw and square waves bright; only a pitch typed by hand can reach higher. The overall level is kept steady and never clips: cutting the lowest bands trades inaudible rumble for more level in the rest. [ flat ] sets all bands back to 0 dB.</dd>
     <dt>time sig., bars, tempo</dt><dd><b>time sig.</b> is the time signature (3/4, 4/4…) and <b>bars</b> the number of bars. Together with the tempo they set the loop length, so that samples line up on the beat: a slower tempo makes a longer loop. Choose free to set a length in seconds with <b>length</b>, from half a second up to 60 s, the length of an Instagram story; long loops take longer to compute and to export.</dd>
@@ -306,7 +307,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · cb52e14</p>
+  <p class="ver">version B · 9805721</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -357,7 +358,8 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>drums</dt><dd>Ligne de basse optionnelle, coupée à 0, cantonnée au grave : tout se passe sous 500 Hz. Elle a deux couches, comme en dub : un sub (30 à 60 Hz) qui tient de longues notes sur les temps, et au-dessus une basse plus mobile, pincée et riche en harmoniques pour rester audible sur de petits haut-parleurs, qui joue le motif détaillé avec ses syncopes. Le sub lit l'image à plus grande échelle (une tranche par temps), la basse en doubles croches. Le réglage est un mélange : plus il monte, plus la basse est forte et plus le son des pixels recule (jusqu'à moitié moins fort à 100 %), si bien qu'aux valeurs hautes la basse passe devant. Quand le total saturerait, l'ensemble est baissé d'un bloc. Le motif vient de toute la sélection, sans hasard : on suit le même trajet que la fenêtre, découpé en doubles croches, et chaque pas résume une tranche entière de l'image. Une frappe tombe là où l'image change le plus d'une tranche à la suivante (lumière, couleur, saturation). Une image chargée donne beaucoup de frappes, de grands aplats en donnent peu, et un aplat parfait une simple pulsation sur les temps. Une tranche vive et claire frappe plus fort. La couleur moyenne de la tranche choisit la note, comparée aux autres tranches : même une image d'une seule teinte donne une petite mélodie. Ces correspondances (densité de l'image et densité du rythme, taille et durée, couleur vive et énergie) viennent de la recherche sur les liens entre vision et musique. L'ensemble est accordé d'après <b>grave</b>, boucle exactement avec le son principal et part dans les exports. <b>doom</b> l'alourdit. Pendant la lecture, le pixel au milieu de chaque tranche frappée s'allume sur l'image et reste marqué jusqu'à la fin de la mesure. Dans l'image animée, donc dans la vidéo exportée, une large zone autour de chaque pixel frappé gonfle aussi le temps de sa frappe, par-dessus l'onde (il suit <b>wobble</b>) ; <b>doom</b> élargit cette zone, l'amplifie, la fait durer et trembler. [ autre rythme ] décale le départ de la mesure le long du trajet, ce qui donne un autre motif de la même image.</dd>
     <dt>fill</dt><dd>Remplissage de la mesure, de 0 à 100 %. À 50 %, le remplissage que propose l'image, en doubles croches. En dessous, les frappes se raréfient et se rangent sur les temps : des croches, puis des noires, puis le seul premier temps. Au-dessus, la basse du dessus se remplit (le sub garde ses longues notes) et, de temps en temps seulement, une rafale de triples ou de quadruples croches part là où l'image est la plus émiettée, sur une même note, comme une mitrailleuse ; plus on monte, plus les rafales sont nombreuses, longues et rapides.</dd>
     <dt>doom</dt><dd>De ø (coupé) à 666, fait de la basse du rythme un grondement très grave et très lourd, façon basse de dubstep riddim. À chaque frappe : un choc sourd, un fracas saturé qui retombe en nappe râpeuse, et le grave qui se coupe un instant puis revient en enflant, en glissant vers le bas, et tient jusqu'à la frappe suivante, ce qui donne un effet de pompe. Les notes sont ramenées tout en bas, entre 31 et 62 Hz, et resserrées : la basse ne bouge plus que d'une quarte au plus. Un gros compresseur laisse passer l'impact puis écrase tout, qui remonte ensuite lentement. La course est progressive : en bas du réglage, doom se glisse doucement sous la basse d'origine, et le dur n'arrive que dans le dernier tiers. Plus il monte, plus l'impact est violent et le grave écrasé. Il agit pleinement sur le sub, et un peu seulement sur la basse du dessus, qui reste lisible sans sonner trop propre. Il ne change pas le nombre de frappes : c'est <b>fill</b> qui règle le remplissage de la mesure. Il agit à la source, sur la basse seule ; <b>death</b> reste pour le son des pixels.</dd>
-    <dt>hi-cut</dt><dd>Coupe l'aigu de la basse, donc surtout le fracas de <b>doom</b>, sans toucher à l'égaliseur général ni au son des pixels. Il règle la fréquence au-dessus de laquelle la basse est filtrée, de 100 Hz (très sourd, il ne reste que le sub) à 500 Hz, où il démarre : la basse ne monte jamais plus haut, ce qui laisse le reste du spectre au son des pixels. Au-dessus de cette fréquence, le son baisse vite : 24 dB par octave. Plus il coupe, plus la basse est remontée et le son des pixels reculé, pour que le rythme garde la même place dans le mélange.</dd>
+    <dt>fuzz</dt><dd>De 0 (coupée) à 100 %, ajoute une fuzz massive au coup de <b>doom</b>, façon basse dans une fuzz et un gros ampli à lampes. Elle n'agit que si doom est réglé, et seulement sur le coup de doom : ni la basse du dessus ni melody. Le grave propre de doom reste tel quel, et la fuzz s'ajoute par-dessus : elle écrête le coup presque en carré, ce qui fait naître une avalanche d'harmoniques. Elle est ensuite sculptée : coupée sous 90 Hz pour ne pas brouiller le grave, creusée vers 400 Hz pour éviter le son boueux, poussée vers 1 kHz pour le grognement et un peu vers 3 kHz pour l'attaque, puis un filtre de baffle calme le dessus vers 5 kHz en laissant passer le grésillement. Elle suit le coup, tassée comme par des lampes : forte à l'impact, puis une longue traîne qui gronde jusqu'à la frappe suivante. Elle ne passe pas par <b>hi-cut</b> : c'est la seule partie de la basse qui monte au-dessus de 500 Hz.</dd>
+    <dt>hi-cut</dt><dd>Coupe l'aigu de la basse, donc surtout le fracas de <b>doom</b>, sans toucher à l'égaliseur général ni au son des pixels. Il règle la fréquence au-dessus de laquelle la basse est filtrée, de 100 Hz (très sourd, il ne reste que le sub) à 500 Hz, où il démarre : la basse ne monte jamais plus haut (sauf <b>fuzz</b>), ce qui laisse le reste du spectre au son des pixels. Au-dessus de cette fréquence, le son baisse vite : 24 dB par octave. Plus il coupe, plus la basse est remontée et le son des pixels reculé, pour que le rythme garde la même place dans le mélange.</dd>
     <dt>melody</dt><dd>Fait du son des pixels, d'ordinaire une nappe qui glisse, une suite de notes. Un motif rythmique l'ouvre et la referme : à chaque frappe une note part, tient, puis s'arrête avant la suivante. Comme la fenêtre continue d'avancer, chaque note prend la hauteur des pixels du moment : un rythme fixe, des notes qui changent, dans le registre choisi dans la section son. À 0, la nappe continue ; à 100 %, des notes détachées avec du silence entre elles ; entre les deux, la nappe reste en dessous. Quand <b>drums</b> joue, la mélodie se tait sur les frappes de la basse et lui répond dans les creux.</dd>
     <dt>égaliseur</dt><dd>Sept faders de sortie, un par octave, chacun de −12 à +12 dB avec un repère tous les 6 dB. La basse du rythme y passe aussi. Le premier règle tout ce qui est sous 30 Hz. Le dernier règle tout ce qui est au-dessus de 2 kHz. Les curseurs de note s'arrêtent à B6, juste en dessous : il façonne donc surtout les harmoniques qui rendent brillantes les ondes scie et carré ; seule une hauteur tapée à la main peut monter plus haut. Le niveau d'ensemble est tenu stable et ne sature jamais : couper les bandes les plus graves échange un grondement inaudible contre du niveau pour le reste. [ plat ] remet toutes les bandes à 0 dB.</dd>
     <dt>mesure, mesures, tempo</dt><dd>Durée de la boucle en mesures, pour que les échantillons tombent sur le temps : un tempo plus lent donne une boucle plus longue. Choisis libre pour fixer une durée en secondes avec <b>durée</b>, d'une demi-seconde à 60 s, la durée d'une story Instagram ; une longue boucle demande plus de temps de calcul et d'export.</dd>
@@ -390,7 +392,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · cb52e14</p>
+  <p class="ver">version B · 9805721</p>
   </div>
 </article>
 <main>
@@ -471,6 +473,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div data-s="rhythm"></div>
       <div data-s="fill"></div>
       <div data-s="doom"></div>
+      <div data-s="fuzz"></div>
       <div data-s="hicut"></div>
       <div data-s="melody"></div>
     </section>
@@ -1142,6 +1145,8 @@ function bassRender(Ls, sr, pat, reps, root, doom, seed, cut, opt) {
     }
   }
   const rmsOf1 = x => { let a = 0; for (let j = 0; j < x.length; j++) a += x[j] * x[j]; return Math.sqrt(a / x.length); };
+  /* fuzz : copie du coup de doom avant hi-cut, qui servira de source à la couche de fuzz (ajoutée à la fin). */
+  const fz = Math.min(1, Math.max(0, opt && opt.fuzz || 0)), fzSrc = fz > 0 && d > 0 ? Float32Array.from(out) : null;
   /* hi-cut : un filtre à 4 pôles retire l'aigu de la basse (le fracas de doom surtout), avant l'égaliseur général.
      Il tourne en rond sur la boucle, qui reste sans couture.
      On mesure au passage ce que l'oreille perd : la présence de la basse (ce qu'il en reste au-dessus de 250 Hz, là où
@@ -1167,7 +1172,40 @@ function bassRender(Ls, sr, pat, reps, root, doom, seed, cut, opt) {
   const a1 = dry ? w2 * k : k, a2 = dry ? 1 - w2 : 0, d1 = dry ? dry.eRef || 0 : 0, d2 = dry ? dry.eCut || 0 : 0;
   const pRef = Math.hypot(a1 * eRef, a2 * d1), pCut = Math.hypot(a1 * eCut, a2 * d2);
   out.eRef = k * eRef; out.eCut = k * eCut; out.comp = pCut > 1e-9 ? Math.min(2.5, Math.max(1, Math.pow(pRef / pCut, 0.75))) : 1;
+  /* La fuzz s'ajoute par-dessus, sans toucher au doom propre ni passer par hi-cut. */
+  if (fzSrc) { const layer = doomFuzz(fzSrc, sr, fz), r0 = rmsOf1(out), r1 = rmsOf1(layer), m = r1 > 1e-9 ? 0.9 * fz * r0 / r1 : 0; for (let j = 0; j < Ls; j++) out[j] += m * layer[j]; }
   return out;
+}
+/* La couche de fuzz de doom, façon basse dans une fuzz et un gros ampli à lampes. Le grave propre (40 à 80 Hz) reste
+   au doom ; la fuzz écrête le coup presque en carré, ce qui fait naître une avalanche d'harmoniques, avec un léger
+   décalage qui ajoute les harmoniques paires. Puis elle est sculptée : coupée sous 90 Hz pour ne pas brouiller le grave,
+   creusée vers 400 Hz (le boueux), poussée vers 1 kHz (le grognement) et un peu vers 3 kHz (l'attaque), puis un filtre
+   de baffle calme le dessus vers 5 kHz en laissant passer le grésillement. Elle suit l'enveloppe du coup, tassée comme
+   par des lampes : forte à l'impact, puis une longue traîne qui gronde jusqu'à la frappe suivante. Tous les filtres
+   tournent en rond sur la boucle, qui reste sans couture. */
+function doomFuzz(src, sr, fz) {
+  const Ls = src.length, y = new Float32Array(Ls), pre = Math.min(Ls, Math.round(0.3 * sr)), TAU = 6.283185307179586;
+  let pk = 0; for (let j = 0; j < Ls; j++) pk = Math.max(pk, Math.abs(src[j])); if (!(pk > 1e-9)) return y;
+  const G = (40 + 360 * fz) / pk, bias = 0.25, tb = Math.tanh(bias);
+  for (let j = 0; j < Ls; j++) { const s = Math.tanh(G * src[j] + bias) - tb; y[j] = Math.max(-0.85, Math.min(0.85, 1.3 * s)); }
+  /* biquads (formules RBJ), en rond */
+  const biq = (type, f, q, dB) => {
+    const w = TAU * Math.min(f, 0.45 * sr) / sr, cs = Math.cos(w), al = Math.sin(w) / (2 * q), A = Math.pow(10, (dB || 0) / 40);
+    let b0, b1, b2, a0, a1, a2;
+    if (type === "hp") { b0 = (1 + cs) / 2; b1 = -(1 + cs); b2 = b0; a0 = 1 + al; a1 = -2 * cs; a2 = 1 - al; }
+    else if (type === "lp") { b0 = (1 - cs) / 2; b1 = 1 - cs; b2 = b0; a0 = 1 + al; a1 = -2 * cs; a2 = 1 - al; }
+    else { b0 = 1 + al * A; b1 = -2 * cs; b2 = 1 - al * A; a0 = 1 + al / A; a1 = -2 * cs; a2 = 1 - al / A; }
+    b0 /= a0; b1 /= a0; b2 /= a0; a1 /= a0; a2 /= a0;
+    let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (let pass = 0; pass < 2; pass++) for (let j = pass ? 0 : Ls - pre; j < Ls; j++) { const x = y[j], o = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = o; if (pass) y[j] = o; }
+  };
+  biq("hp", 90, 0.7); biq("pk", 400, 0.9, -6); biq("pk", 1000, 0.8, 5); biq("pk", 3000, 1, 2); biq("lp", 5000, 0.7); biq("lp", 7000, 0.6);
+  /* l'enveloppe du coup (attaque rapide, retombée lente), tassée : l'impact ressort, la traîne tient */
+  const kA = 1 - Math.exp(-1 / (0.002 * sr)), kR = 1 - Math.exp(-1 / (0.35 * sr)), env = new Float32Array(Ls);
+  let e = 0, em = 0;
+  for (let pass = 0; pass < 2; pass++) for (let j = pass ? 0 : Ls - pre; j < Ls; j++) { const a = Math.abs(src[j]); e += (a > e ? kA : kR) * (a - e); if (pass) { env[j] = e; if (e > em) em = e; } }
+  if (em > 1e-9) for (let j = 0; j < Ls; j++) y[j] *= Math.pow(env[j] / em, 0.4);
+  return y;
 }
 
 /* Égaliseur de sortie à 7 bandes, resserrées dans le grave : type de filtre, fréquence, finesse.
@@ -1309,7 +1347,7 @@ function melodyGate(Ls, sr, n, reps, mel, bass) {
 }
 /* Un tour de rythme pour la caméra, calculé d'un bloc : la porte de melody (ramenée autour de 0 : elle s'ajoute au gain
    de repos), la basse (sub et basse mêlés), les frappes à montrer sur l'image, et ce que hi-cut fait perdre (comp).
-   q : n, reps, pts (le trajet), seed, fill, doom, hicut, fmin, Ls, sr, drums et mel (vrai si le curseur n'est pas à 0). */
+   q : n, reps, pts (le trajet), seed, fill, doom, fuzz, hicut, fmin, Ls, sr, drums et mel (vrai si le curseur n'est pas à 0). */
 function rhythmTurn(a, q) {
   const pat = rhythmPattern(a, q.seed, q.n, q.fill, q.pts), out = { gate: null, bass: null, steps: null, comp: 1 };
   if (q.mel) {
@@ -1322,7 +1360,7 @@ function rhythmTurn(a, q) {
     for (let k = 0; k < q.n; k++) { shown[k] = Math.max(pat.vel[k], sub.vel[k]); if (sub.vel[k] > pat.vel[k]) sidx[k] = sub.idx[k]; }
     out.steps = { n: q.n, reps: q.reps, vel: shown, idx: sidx, gw: a.gw, gh: a.gh, doom: q.doom };
     let root = Math.max(1, q.fmin); while (root < 30) root *= 2; while (root >= 60) root /= 2;
-    const b = bassRender(q.Ls, q.sr, sub, q.reps, root, q.doom, q.seed, q.hicut, { oct: 1, sustain: true }), top = bassRender(q.Ls, q.sr, pat, q.reps, 2 * root, 0.4 * q.doom, q.seed + 7, q.hicut, { oct: 2 });
+    const b = bassRender(q.Ls, q.sr, sub, q.reps, root, q.doom, q.seed, q.hicut, { oct: 1, sustain: true, fuzz: q.fuzz || 0 }), top = bassRender(q.Ls, q.sr, pat, q.reps, 2 * root, 0.4 * q.doom, q.seed + 7, q.hicut, { oct: 2 });
     out.comp = Math.sqrt(0.5 * ((b.comp || 1) + (top.comp || 1)));
     const mix = new Float32Array(q.Ls); for (let j = 0; j < q.Ls; j++) mix[j] = 0.95 * b[j] + 0.6 * top[j];
     out.bass = mix;
@@ -1401,7 +1439,7 @@ const FIXED = { shape: 2.5, dyn: 0.6 };
 
 const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
-  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, punch: 85, pix: 100, rim: 0, ascii: 0, vhs: 0, seed: 1, death: 0, tape: 0, vib: 0, rev: 0, room: 50, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
+  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, punch: 85, pix: 100, rim: 0, ascii: 0, vhs: 0, seed: 1, death: 0, tape: 0, vib: 0, rev: 0, room: 50, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fuzz: 0, fill: 50, hicut: 500, melody: 0,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0, orig: 50, tours: 8, skip: 0, reveal: "fondu", ppimg: "non", ppson: "oui", ratio: "libre", cratio: "libre" };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
@@ -1430,6 +1468,7 @@ const SLIDERS = {
   stereo:  { label: "stéréo", min: 0, max: 100, step: 1, unit: "%" },
   rhythm:  { label: "drums", min: 0, max: 100, step: 1, unit: "%", rh: true },
   doom:    { label: "doom", min: 0, max: 666, step: 1, unit: "/666", rh: true, zero: "ø" },
+  fuzz:    { label: "fuzz", min: 0, max: 100, step: 1, unit: "%", rh: true },
   fill:    { label: "fill", min: 0, max: 100, step: 1, unit: "%", rh: true },
   hicut:   { label: "hi-cut", min: 100, max: 500, step: 1, unit: "Hz", log: true, rh: true },
   melody:  { label: "melody", min: 0, max: 100, step: 1, unit: "%", rh: true },
@@ -1596,7 +1635,7 @@ const DEFAULTS = Object.assign({}, P);
 function changed(liveOnly) {
   shareCheck(); capSync(); ppUI();
   const free = P.sig === "libre";
-  $("row_bpm").classList.toggle("off", free); $("row_bars").classList.toggle("off", free); $("row_freeDur").classList.toggle("off", !free); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
+  $("row_bpm").classList.toggle("off", free); $("row_bars").classList.toggle("off", free); $("row_freeDur").classList.toggle("off", !free); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_fuzz").classList.toggle("off", !(P.rhythm > 0 && P.doom > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (cam) camTimer();
   if (liveOnly) return;
   if (cam) { refreshPixels(); camCfg(); return; }   /* en direct, rien à recalculer : le moteur reçoit les nouveaux réglages */
@@ -2452,7 +2491,7 @@ function mixRhythm(res) {
   const stepsOf = q => { const pt = pats[q], sb = subs[q], shown = new Float32Array(n), sidx = Int32Array.from(pt.idx); for (let k = 0; k < n; k++) { shown[k] = Math.max(pt.vel[k], sb.vel[k]); if (sb.vel[k] > pt.vel[k]) sidx[k] = sb.idx[k]; } return { n, reps, vel: shown, idx: sidx, gw: a.gw, gh: a.gh, doom: P.doom / 666 }; };
   res.steps = stepsOf(0); if (NP > 1) res.steps.phr = phr.map((x, q) => stepsOf(q));
   let root = Math.max(1, P.fmin); while (root < 30) root *= 2; while (root >= 60) root /= 2;   /* fondamentale du sub, ramenée entre 30 et 60 Hz. Elle suit le curseur grave, même réglé plus haut qu'aigu : la basse change alors de tonalité */
-  const dm = P.doom / 666, bSub = glue((q, len) => bassRender(len, sr, subs[q], repsP, root, dm, P.rseed, P.hicut, { oct: 1, sustain: true }), true), bTop = glue((q, len) => bassRender(len, sr, pats[q], repsP, 2 * root, 0.4 * dm, P.rseed + 7, P.hicut, { oct: 2 }), true);
+  const dm = P.doom / 666, bSub = glue((q, len) => bassRender(len, sr, subs[q], repsP, root, dm, P.rseed, P.hicut, { oct: 1, sustain: true, fuzz: P.fuzz / 100 }), true), bTop = glue((q, len) => bassRender(len, sr, pats[q], repsP, 2 * root, 0.4 * dm, P.rseed + 7, P.hicut, { oct: 2 }), true);
   const b = bSub; for (let j = 0; j < Ls; j++) b[j] = 0.95 * bSub[j] + 0.6 * bTop[j];
   b.comp = 0.5 * ((bSub.comp || 1) + (bTop.comp || 1));
   const comp = Math.sqrt(b.comp || 1), amp = 0.75 * lvl * comp, L = new Float32Array(Ls), R2 = new Float32Array(Ls);
@@ -2480,7 +2519,7 @@ function mixRhythm(res) {
 let rhTimer = 0;
 function rhythmChanged() {
   paintDeath();
-  $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
+  $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_fuzz").classList.toggle("off", !(P.rhythm > 0 && P.doom > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (cam && meter) meter.pk *= 0.7;   /* en direct : la crête retenue datait de l'ancien réglage, on la laisse se remesurer */
   if (cam || !R) return;
   clearTimeout(rhTimer); rhTimer = setTimeout(() => {
@@ -3657,7 +3696,7 @@ function applyParams(data) {
   const s = data.selection;
   if (s && [s.x, s.y, s.w, s.h].every(v => typeof v === "number" && v >= 0 && v <= 1) && s.w >= 0.04 && s.h >= 0.04) sel = { x: Math.min(s.x, 1 - s.w), y: Math.min(s.y, 1 - s.h), w: s.w, h: s.h };
   const own = typeof data.pixels === "string" && data.pixels.startsWith("data:image/");   /* un projet : il apporte sa propre image */
-  say(own ? "Projet chargé." : "Réglages chargés."); eqChanged(); deathChanged(); tapeChanged(); paintDeath(); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
+  say(own ? "Projet chargé." : "Réglages chargés."); eqChanged(); deathChanged(); tapeChanged(); paintDeath(); $("row_doom").classList.toggle("off", !(P.rhythm > 0)); $("row_fuzz").classList.toggle("off", !(P.rhythm > 0 && P.doom > 0)); $("row_rnew").classList.toggle("off", !(P.rhythm > 0) && !(P.melody > 0)); $("row_hicut").classList.toggle("off", !(P.rhythm > 0)); $("row_fill").classList.toggle("off", !(P.rhythm > 0));
   if (own) loadURL(data.pixels, typeof data.image === "string" && data.image ? data.image : "projet", sel);
   else if (typeof data.image === "string" && DEMOS[data.image] && data.image !== imgName) { const keep = sel; loadURL("data:image/jpeg;base64," + DEMOS[data.image], data.image, keep); }
   else changed(false);
@@ -3827,7 +3866,7 @@ function camRhythmOff(fade) {
 /* Demande un tour : calculé sur l'image a, à jouer à partir de l'instant t0 (qui peut être déjà passé). */
 function rhAsk(a, t0, dur, key, next) {
   const { n, reps } = rhythmSteps(), id = ++rhId;
-  const q = { n, reps, pts: pathPoints(a.gw, a.gh), seed: P.rseed, fill: P.fill / 100, doom: P.doom / 666, hicut: P.hicut, fmin: P.fmin, Ls: Math.max(64, Math.round(dur * LIVE_SR)), sr: LIVE_SR, drums: P.rhythm > 0, mel: P.melody > 0 };
+  const q = { n, reps, pts: pathPoints(a.gw, a.gh), seed: P.rseed, fill: P.fill / 100, doom: P.doom / 666, fuzz: P.fuzz / 100, hicut: P.hicut, fmin: P.fmin, Ls: Math.max(64, Math.round(dur * LIVE_SR)), sr: LIVE_SR, drums: P.rhythm > 0, mel: P.melody > 0 };
   rhJob = { id, a, t0, dur, key, next };
   try {
     if (!rhWorker) { rhWorker = new Worker(URL.createObjectURL(new Blob([$("engine").textContent + "\nrhythmWorkerMain();"], { type: "text/javascript" }))); rhWorker.onmessage = e => rhGot(e.data); }
@@ -3855,7 +3894,7 @@ function camRhythm() {
   const lvl = P.rhythm / 100, mel = Math.min(1, P.melody / 100);
   if (!c.on || !(lvl > 0 || mel > 0) || !c.cfg || !c.ref || !an || !gw || actx.state !== "running") { if (camRh || rhJob) camRhythmOff(0.04); return; }
   const m = liveBus(), now = actx.currentTime, dur = c.cfg.dur, t = c.ref.t + (now - c.ref.now), t0 = now - (((t % dur) + dur) % dur);
-  const key = [lvl > 0, mel > 0, P.fill, P.doom, P.hicut, P.rseed, P.sig, P.bars, P.fmin, dur, P.path, P.seed].join("|");
+  const key = [lvl > 0, mel > 0, P.fill, P.doom, P.fuzz, P.hicut, P.rseed, P.sig, P.bars, P.fmin, dur, P.path, P.seed].join("|");
   const snap = () => { const a = {}; for (const k in an) a[k] = ArrayBuffer.isView(an[k]) ? an[k].slice() : an[k]; return a; };
   const off = x => Math.abs((((t0 - x) % dur) + 1.5 * dur) % dur - 0.5 * dur);   /* écart entre la tête de lecture et un tour commencé à x */
   let h = camRh;
@@ -4604,7 +4643,7 @@ if (location.hash === "#diag") {
   setInterval(() => {
     try { const c = document.createElement("canvas"); c.width = c.height = 4; const x = c.getContext("2d"); x.fillRect(0, 0, 4, 4); cvOk = x.getImageData(0, 0, 1, 1).data[3] === 255 ? "ok" : "vide"; c.width = c.height = 0; } catch (e) { cvOk = "erreur"; }
     let sc = "?"; try { sc = src.getContext("2d").getImageData(Math.floor(src.width / 2), Math.floor(src.height / 2), 1, 1).data.join(","); } catch (e) { sc = "erreur"; }
-    d.textContent = "diag · " + "cb52e14" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
+    d.textContent = "diag · " + "9805721" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
       " · vid " + (vid ? (vid.degen ? "tour" : "oui") + " " + (vid.F || 0) : "non") + " · cam " + (cam ? "oui" : "non") +
       "\nrec " + (rec ? (rec.degen ? "dégén." : "export") : "non") + " · busy " + busy + " · R " + (R ? (R.preview ? "aperçu" : "complet") : "aucun") +
       " · job " + job + " · canvas " + cvOk + " · xlay " + (xlay ? "oui" : "non") + " · mode " + editMode +

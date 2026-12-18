@@ -220,7 +220,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · feb916e · 2026-12-18 09:05</p>
+<p class="ver">B · ffc1d6d · 2026-12-18 09:05</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -307,7 +307,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · feb916e</p>
+  <p class="ver">version B · ffc1d6d</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -392,7 +392,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · feb916e</p>
+  <p class="ver">version B · ffc1d6d</p>
   </div>
 </article>
 <main>
@@ -4738,7 +4738,7 @@ if (location.hash === "#diag") {
   setInterval(() => {
     try { const c = document.createElement("canvas"); c.width = c.height = 4; const x = c.getContext("2d"); x.fillRect(0, 0, 4, 4); cvOk = x.getImageData(0, 0, 1, 1).data[3] === 255 ? "ok" : "vide"; c.width = c.height = 0; } catch (e) { cvOk = "erreur"; }
     let sc = "?"; try { sc = src.getContext("2d").getImageData(Math.floor(src.width / 2), Math.floor(src.height / 2), 1, 1).data.join(","); } catch (e) { sc = "erreur"; }
-    d.textContent = "diag · " + "feb916e" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
+    d.textContent = "diag · " + "ffc1d6d" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
       " · vid " + (vid ? (vid.degen ? "tour" : "oui") + " " + (vid.F || 0) : "non") + " · cam " + (cam ? "oui" : "non") +
       "\nrec " + (rec ? (rec.degen ? "dégén." : "export") : "non") + " · busy " + busy + " · R " + (R ? (R.preview ? "aperçu" : "complet") : "aucun") +
       " · job " + job + " · canvas " + cvOk + " · xlay " + (xlay ? "oui" : "non") + " · mode " + editMode +

@@ -280,7 +280,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>wobble</dt><dd>Strength of the ripple of the image while it plays, from 0 to 100 %. The ripple follows the real loudness and pitch of the sound.</dd>
     <dt>zone</dt><dd>Size of the area that ripples around the playhead, as a percentage of the image: from very tight to the whole picture. It does not depend on <b>width</b>: the listening window can be narrow and the ripple wide, or the other way round. Purely visual.</dd>
     <dt>punch</dt><dd>Strength of the bumps that the rhythm's hits make in the image, from 0 to 100 %. It does not depend on <b>wobble</b>: the picture can stay smooth and move only on the hits, or ripple without marking the rhythm. No effect when <b>drums</b> is at 0. Purely visual.</dd>
-    <dt>jelly</dt><dd>Light reflections on the vibrations, from 0 (none) to 100 %, as if the picture were seen through a shiny jelly. It acts on all the vibrations: the ripple of the sound (<b>wobble</b>) as well as the bumps of the rhythm (<b>punch</b>). Where the surface tilts towards the light, coming from the top left, a white glint appears and slides with the waves; where the picture does not move, nothing changes. No effect when wobble and punch are at 0. Purely visual, in the video too.</dd>
+    <dt>jelly</dt><dd>Light reflections on the vibrations, from 0 (none) to 100 %, as if the picture were made of jelly. It acts on all the vibrations: the ripple of the sound (<b>wobble</b>) as well as the bumps of the rhythm (<b>punch</b>). Where the surface faces the light, coming from the top left, a small sharp glint appears and slides with the waves: its core is bright but keeps the colour underneath, with a more vivid fringe around it. In the bulging parts, the colour becomes more vivid, as if light shone through, and small shiny bubbles light up. Where the picture does not move, nothing changes. No effect when wobble and punch are at 0. Purely visual, in the video too.</dd>
     <dt>pixels</dt><dd>Blend between the pixel version and the original image inside the selection: at 100 % only the pixels show, at 0 % only the original image, with a crossfade in between. The ripple and the hits of the rhythm bend both together. Purely visual: the sound does not change. It also goes into the exported video.</dd>
     <dt>borders</dt><dd>Draws the outline of every pixel with a very fine line, so that they stand apart even when their colours are close. The line is made of the picture itself, darkened or lightened, from -10 to +10. At 0 nothing changes. Below 0, the line is a darker version of each pixel's colour, darker and darker down to -10, where it is nearly black with a trace of the colour. Above 0, it is a lighter version, up to +10, nearly white. A file from before keeps its black line, on the dark side. The line follows the pixels when the image ripples. Purely visual, and present in the exported video.</dd>
     <dt>ascii</dt><dd>Redraws the moving picture in coloured characters on a black background: each cell gets, among the 95 keyboard characters, the one whose shape is closest to it (a full one for a bright flat area, / or \ for a slanted edge, _ or " for an edge at the bottom or the top), which draws the outlines, and it takes the colour of the picture there. At 0 the picture stays as it is; above that the slider sets the size of the characters, from very fine (the picture stays readable) to very large (only a few signs remain). Purely visual, and present in the exported video. With <b>vhs</b>, the tape wears the picture already made of characters.</dd>
@@ -365,7 +365,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>wobble</dt><dd>Force de l'ondulation de l'image pendant la lecture, de 0 à 100 %. L'ondulation suit le volume et la hauteur réels du son.</dd>
     <dt>zone</dt><dd>Taille de la zone qui ondule autour de la tête de lecture, en pourcentage de l'image : de très serrée à toute l'image. Elle ne dépend pas de <b>largeur</b> : la fenêtre d'écoute peut être étroite et l'ondulation large, ou l'inverse. Purement visuel.</dd>
     <dt>punch</dt><dd>Force des bosses que les frappes du rythme font dans l'image, de 0 à 100 %. Il ne dépend pas de <b>wobble</b> : l'image peut rester lisse et ne bouger qu'aux frappes, ou onduler sans marquer le rythme. Sans effet si <b>drums</b> est à 0. Purement visuel.</dd>
-    <dt>jelly</dt><dd>Des reflets de lumière sur les vibrations, de 0 (aucun) à 100 %, comme si l'image était vue à travers une gelée brillante. Il agit sur toutes les vibrations : l'ondulation du son (<b>wobble</b>) comme les bosses du rythme (<b>punch</b>). Là où la surface penche vers la lumière, venue d'en haut à gauche, une tache blanche apparaît et glisse avec les vagues ; là où l'image ne bouge pas, rien ne change. Sans effet si wobble et punch sont à 0. Purement visuel, aussi dans la vidéo.</dd>
+    <dt>jelly</dt><dd>Des reflets de lumière sur les vibrations, de 0 (aucun) à 100 %, comme si l'image était faite de gélatine. Il agit sur toutes les vibrations : l'ondulation du son (<b>wobble</b>) comme les bosses du rythme (<b>punch</b>). Là où la surface fait face à la lumière, venue d'en haut à gauche, un petit reflet net apparaît et glisse avec les vagues : son cœur est clair mais garde la couleur du dessous, entouré d'une frange plus vive. Dans les parties bombées, la couleur devient plus vive, comme traversée de lumière, et de petites bulles brillantes s'allument. Là où l'image ne bouge pas, rien ne change. Sans effet si wobble et punch sont à 0. Purement visuel, aussi dans la vidéo.</dd>
     <dt>pixels</dt><dd>Fondu entre la version en pixels et l'image d'origine dans la sélection : à 100 % on ne voit que les pixels, à 0 % que l'image d'origine, et entre les deux un mélange. L'ondulation et les frappes du rythme déforment les deux ensemble. Purement visuel : le son ne change pas. Il part aussi dans la vidéo exportée.</dd>
     <dt>bords</dt><dd>Trace le contour de chaque pixel d'un trait très fin, pour qu'ils se détachent même quand leurs couleurs sont voisines. Le trait est fait de l'image elle-même, assombrie ou éclaircie, de -10 à +10. À 0 rien ne change. Sous 0, le trait est une version plus sombre de la couleur de chaque pixel, de plus en plus jusqu'à -10, presque noire avec une trace de la couleur. Au-dessus de 0, une version plus claire, jusqu'à +10, presque blanche. Un fichier d'avant garde son trait noir, côté sombre. Le trait suit les pixels quand l'image ondule. Purement visuel, et présent dans la vidéo exportée.</dd>
     <dt>ascii</dt><dd>Redessine l'image animée en caractères de couleur sur fond noir : chaque case reçoit, parmi les 95 caractères du clavier, celui dont la forme lui ressemble le plus (plein pour un aplat clair, / ou \ pour un bord en biais, _ ou " pour un bord en bas ou en haut), ce qui dessine les contours, et il prend la couleur de l'image à cet endroit. À 0 l'image reste normale ; ensuite le curseur règle la taille des caractères, de très fins (l'image reste lisible) à très gros (il ne reste que quelques signes). Purement visuel, et présent dans la vidéo exportée. Avec <b>vhs</b>, la cassette abîme l'image déjà en caractères.</dd>
@@ -4493,7 +4493,27 @@ function punches(fk, pun) {
     if (f > 0.02) PUNCH.push((st.idx[k] % gw) + 0.5, Math.floor(st.idx[k] / gw) + 0.5, f, 1 / (rad * rad));
   }
 }
-let WSX = 0, WSY = 0, WFX = null, WFY = null, WFJ = null, WPX = null, WPXsrc = null;   /* sortie de warp ; la déformation aux points de la trame ; la grille de couleurs lue par mots de 32 bits */
+let WSX = 0, WSY = 0, WFX = null, WFY = null, WFJ = null, WFF = null, WFM = null, WPX = null, WPXsrc = null;   /* sortie de warp ; la déformation aux points de la trame ; la grille de couleurs lue par mots de 32 bits */
+/* jelly, sur un point de l'image ondulée (voir ripple) : la couleur plus vive dans le bombé et la frange, puis le
+   reflet (cœur clair teinté de la couleur du dessous), puis les bulles, de petits points brillants semés sur l'image. */
+function jellyPx(o32, o, jel, core, frg, bulge, bu, bv) {
+  const v = o32[o]; let r = v & 255, g = (v >>> 8) & 255, b = (v >>> 16) & 255;   /* les pixels sont rangés R, V, B, A en mémoire */
+  const L = (r * 77 + g * 150 + b * 29) >> 8, s = 1 + jel * (0.4 * bulge + 0.5 * frg), br = 1 + jel * (0.08 * bulge + 0.3 * frg);
+  r = (L + (r - L) * s) * br; g = (L + (g - L) * s) * br; b = (L + (b - L) * s) * br;
+  let k = 0.9 * jel * core;
+  /* bulles : une case de semis sur sept environ en porte une, à une place tirée au hasard (toujours la même) */
+  if (bulge > 0.15) {
+    const iu = Math.floor(bu), iv = Math.floor(bv); let h = Math.imul(iu, 374761393) ^ Math.imul(iv, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16;
+    if ((h & 255) < 36) { const cx = 0.25 + 0.5 * ((h >>> 8) & 255) / 255, cy = 0.25 + 0.5 * ((h >>> 16) & 255) / 255, du = bu - iu - cx, dv = bv - iv - cy, d2 = (du * du + dv * dv) / 0.03;
+      if (d2 < 1) k = Math.max(k, 0.75 * jel * (bulge - 0.15) / 0.85 * (1 - d2) * (1 - d2)); }
+  }
+  if (k > 0) {   /* vers un clair teinté : 70 % de blanc, 30 % de la couleur vive du dessous */
+    const tr = 178 + 0.3 * Math.min(255, r), tg = 178 + 0.3 * Math.min(255, g), tb = 178 + 0.3 * Math.min(255, b);
+    r += (tr - r) * k; g += (tg - g) * k; b += (tb - b) * k;
+  }
+  r = r < 0 ? 0 : r > 255 ? 255 : r | 0; g = g < 0 ? 0 : g > 255 ? 255 : g | 0; b = b < 0 ? 0 : b > 255 ? 255 : b | 0;
+  o32[o] = 0xff000000 | b << 16 | g << 8 | r;
+}
 function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
   sg = Math.max(0.3, P.wzone / 100 * Math.max(gw, gh));   /* la zone qui ondule a sa propre taille (zone), sans lien avec la largeur de la fenêtre d'écoute */
   /* L'ondulation déborde de sa zone : elle s'étend sur le double. wobble ne règle plus que sa force. */
@@ -4529,18 +4549,29 @@ function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
      entre ces points. Seule la lecture de la couleur se fait point par point : le calcul lourd est divisé par quatre
      à l'écran et par soixante-quatre pour la vidéo, et l'image reste nette au pixel. */
   const S = Math.max(2, Math.round(side / 240)), nx = Math.ceil(ww / S) + 1, ny = Math.ceil(wh / S) + 1;
-  if (!WFX || WFX.length !== nx * ny) { WFX = new Float32Array(nx * ny); WFY = new Float32Array(nx * ny); WFJ = new Float32Array(nx * ny); }
-  /* jelly : l'image vue à travers une gelée brillante. Le décalage de chaque point (la vibration, onde et coups de
-     poing confondus) donne la pente de la surface ; là où elle penche vers la lumière (venue d'en haut à gauche), un
-     reflet blanc. Une tache vive au sommet de la pente, dans un halo plus doux. Surface plate, aucun reflet. La pente
-     est rapportée à la force de l'onde (A) : un quart de son plus grand décalage suffit pour un reflet plein ; les
-     coups de poing, plus forts, brillent à coup sûr. */
-  const jel = Math.min(1, Math.max(0, (P.jelly || 0) / 100)), jK = 4 / Math.max(A, 0.6), jA = 0.85 * 256 * jel;
+  if (!WFX || WFX.length !== nx * ny) { WFX = new Float32Array(nx * ny); WFY = new Float32Array(nx * ny); WFJ = new Float32Array(nx * ny); WFF = new Float32Array(nx * ny); WFM = new Float32Array(nx * ny); }
+  /* jelly : l'image vue à travers une gelée, d'après l'image que Pierre a donnée en modèle. Le décalage de chaque point
+     (la vibration, onde et coups de poing confondus) donne la pente de la surface ; sa taille dit combien elle est
+     bombée. Trois effets, calculés aux points de la trame puis tendus entre eux :
+     - WFJ, le reflet : petit et net, là où la pente fait face à la lumière (venue d'en haut à gauche) ; son cœur est
+       clair mais garde la couleur du dessous, il n'est jamais blanc pur ;
+     - WFF, sa frange : un anneau où la couleur devient plus vive et plus claire, autour du reflet ;
+     - WFM, le bombé : la matière y paraît traversée de lumière, couleur plus saturée ; s'y montrent aussi de petites
+       bulles brillantes, accrochées à l'image (elles bougent avec elle).
+     Surface plate : rien ne change. La pente est rapportée à la force de l'onde (A). */
+  const jel = Math.min(1, Math.max(0, (P.jelly || 0) / 100)), jK = 4 / Math.max(A, 0.6);
+  const jB = 28 / Math.max(gw, gh);   /* les bulles : environ 28 cases de semis sur le grand côté, quelle que soit la grille */
+  const sstep = (a, b, x) => { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); };
   for (let b = 0, n = 0; b < ny; b++) {
     const gy = (b * S + 0.5) * ky, wy = mirrorW(hy, gy, gh, inv);
     for (let a = 0; a < nx; a++, n++) {
       const gx = (a * S + 0.5) * kx; warp(gx, gy, mirrorW(hx, gx, gw, inv) * wy); WFX[n] = WSX; WFY[n] = WSY;
-      if (jel > 0) { let q = ((WSX - gx) * 0.6 + (WSY - gy) * 0.8) * jK; q = q > 1 ? 1 : q < 0 ? 0 : q; WFJ[n] = jA * (0.7 * q * q * q + 0.3 * q * Math.sqrt(q)); }
+      if (jel > 0) {
+        /* le reflet ne s'allume que là où la pente fait presque face à la lumière (cosinus à une forte puissance) : de
+           petites taches au lieu de longs arcs le long des vagues */
+        const ddx = WSX - gx, ddy = WSY - gy, d = Math.sqrt(ddx * ddx + ddy * ddy), m = d * jK, cs = d > 1e-6 ? Math.max(0, (ddx * 0.6 + ddy * 0.8) / d) : 0;
+        const c4 = cs * cs * cs * cs, core = sstep(0.45, 0.8, m) * c4 * c4 * c4;
+        WFJ[n] = core; WFF[n] = sstep(0.25, 0.5, m) * c4 * (1 - core); WFM[n] = Math.min(1, 0.7 * m); }
     }
   }
   /* Lecture des couleurs, par mots de 32 bits (un pixel d'un coup). Le long d'une ligne, entre deux points de la
@@ -4554,9 +4585,13 @@ function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
     for (let a = 0, x = 0; x < ww; a++) {
       const p0 = r0 + a, p1 = r1 + a, xl = WFX[p0] + (WFX[p1] - WFX[p0]) * ty, yl = WFY[p0] + (WFY[p1] - WFY[p0]) * ty;
       const ex = (WFX[p0 + 1] + (WFX[p1 + 1] - WFX[p0 + 1]) * ty - xl) / S, ey = (WFY[p0 + 1] + (WFY[p1 + 1] - WFY[p0 + 1]) * ty - yl) / S;
-      let sx = xl, sy = yl, sj = 0, ej = 0;
-      if (jel > 0) { sj = WFJ[p0] + (WFJ[p1] - WFJ[p0]) * ty; ej = (WFJ[p0 + 1] + (WFJ[p1 + 1] - WFJ[p0 + 1]) * ty - sj) / S; }
-      for (const xe = Math.min(ww, x + S); x < xe; x++, o++, sx += ex, sy += ey, sj += ej) {
+      let sx = xl, sy = yl, sj = 0, ej = 0, sf = 0, ef = 0, sm = 0, em = 0;
+      if (jel > 0) {
+        sj = WFJ[p0] + (WFJ[p1] - WFJ[p0]) * ty; ej = (WFJ[p0 + 1] + (WFJ[p1 + 1] - WFJ[p0 + 1]) * ty - sj) / S;
+        sf = WFF[p0] + (WFF[p1] - WFF[p0]) * ty; ef = (WFF[p0 + 1] + (WFF[p1 + 1] - WFF[p0 + 1]) * ty - sf) / S;
+        sm = WFM[p0] + (WFM[p1] - WFM[p0]) * ty; em = (WFM[p0 + 1] + (WFM[p1 + 1] - WFM[p0 + 1]) * ty - sm) / S;
+      }
+      for (const xe = Math.min(ww, x + S); x < xe; x++, o++, sx += ex, sy += ey, sj += ej, sf += ef, sm += em) {
         let ix = sx | 0, iy = sy | 0; if (ix < 0) ix = 0; else if (ix > gwM) ix = gwM; if (iy < 0) iy = 0; else if (iy > ghM) iy = ghM;
         const c = p32[iy * gw + ix];
         if (h32) {
@@ -4574,8 +4609,7 @@ function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
             else { const m = 256 - k; o32[o] = 0xff000000 | (r * m >> 8) << 16 | (g * m >> 8) << 8 | (bb * m >> 8); }   /* assombrir : vers le noir */
           }
         }
-        if (sj > 1) { const k = sj | 0, v = o32[o], r = (v >>> 16) & 255, g = (v >>> 8) & 255, bb = v & 255;   /* le reflet de jelly : vers le blanc */
-          o32[o] = 0xff000000 | (r + ((255 - r) * k >> 8)) << 16 | (g + ((255 - g) * k >> 8)) << 8 | (bb + ((255 - bb) * k >> 8)); }
+        if (jel > 0 && (sm > 0.02 || sj > 0.01)) jellyPx(o32, o, jel, sj, sf, sm, sx * jB, sy * jB);
       }
     }
   }

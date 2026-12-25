@@ -226,7 +226,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · 12b9601 · 2026-12-25 20:48</p>
+<p class="ver">B · 27764bc · 2026-12-25 21:11</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -256,7 +256,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
     <dt>motion</dt><dd>With the camera or a video only: only what moves remains, in its real colour. Each pixel is compared with the previous picture: what stays still turns black, so silent; what moves keeps its real colour and sounds, the brighter the clearer the movement. A pink hand passing in front of a wall sounds pink. The setting fades the normal picture (0) into motion alone (100 %): at 100 %, a still scene is silent and a gesture triggers the sound.</dd>
     <dt>sensibilité</dt><dd>With <b>motion</b>: from what gesture a pixel lights up, from 0 to 100 %. High, the slightest movement lights up in full colour; low, only big movements get through, small ones stay dark. 50 % by default.</dd>
-    <dt>traîne</dt><dd>With <b>motion</b>, camera or video: how long what has moved stays lit, from 0 (none: as soon as you stop, it goes dark) to 5 s. The trace keeps the colour of the object as it went by and then fades slowly, like a light trail; a new movement in the same place revives it; the gesture thus has time to be heard. Default 1.5 s.</dd>
+    <dt>traîne</dt><dd>With <b>motion</b>, camera or video: how long what has moved stays lit, from 0 (none: as soon as you stop, it goes dark) up to the length of a whole run (the slider follows the length of the loop). The trace keeps the colour of the object as it went by and then fades slowly, like a light trail; a new movement in the same place revives it; the gesture thus has time to be heard. Default 1.5 s.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
     <dt>vividness</dt><dd>A big pixel is the average of everything it covers, and an average of different colours drifts towards grey: hues look alike, and so do the notes. With vividness, the more colourful a point of the photo, the more it weighs in its pixel; at 100 %, the most vivid colour of each pixel almost wins outright. The colour obtained is then brightened: its saturation is pushed up, all the more as the setting is high, without touching true greys. At 0, the plain average. More contrast between hues, so between notes.</dd>
     <dt>spread</dt><dd>Stretches the colours of the grid so that the selection uses the whole register: the lowest hue present slides towards red, the highest towards violet, and the others spread out in between, in rainbow order; likewise the darkest goes towards black and the lightest towards white, so from almost silent to loudest. A photo of a single mood then plays a wide range of notes. The pixels change colour on screen: what you see is still what you hear. A nearly plain image stays nearly plain.</dd>
@@ -317,7 +317,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · 12b9601</p>
+  <p class="ver">version B · 27764bc</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -345,7 +345,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
     <dt>mouvement</dt><dd>Avec la caméra ou une vidéo seulement : seul ce qui bouge reste, dans sa vraie couleur. Chaque pixel est comparé à l'image précédente : ce qui ne bouge pas devient noir, donc muet ; ce qui bouge garde sa couleur réelle et sonne, d'autant plus lumineux que le mouvement est net. Une main rose qui passe devant un mur sonne rose. Le réglage fond l'image normale (0) dans le mouvement seul (100 %) : à 100 %, une scène immobile est muette et un geste déclenche le son.</dd>
     <dt>sensibilité</dt><dd>Avec <b>mouvement</b> : à partir de quel geste un pixel s'allume, de 0 à 100 %. Haut, le moindre mouvement s'allume en pleine couleur ; bas, seuls les grands mouvements passent, les petits restent sombres. 50 % au départ.</dd>
-    <dt>traîne</dt><dd>Avec <b>mouvement</b>, en caméra ou en vidéo : combien de temps ce qui a bougé reste allumé, de 0 (aucune : dès qu'on s'arrête, tout redevient noir) à 5 s. La trace garde la couleur de l'objet au moment où il est passé et s'éteint ensuite doucement, comme une traînée lumineuse ; un nouveau mouvement au même endroit la ravive ; le geste a ainsi le temps de s'entendre. 1,5 s au départ.</dd>
+    <dt>traîne</dt><dd>Avec <b>mouvement</b>, en caméra ou en vidéo : combien de temps ce qui a bougé reste allumé, de 0 (aucune : dès qu'on s'arrête, tout redevient noir) jusqu'à la durée d'un parcours entier (le curseur suit la durée de la boucle). La trace garde la couleur de l'objet au moment où il est passé et s'éteint ensuite doucement, comme une traînée lumineuse ; un nouveau mouvement au même endroit la ravive ; le geste a ainsi le temps de s'entendre. 1,5 s au départ.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
     <dt>vivacité</dt><dd>Un gros pixel est la moyenne de tout ce qu'il recouvre, et une moyenne de couleurs différentes tire vers le gris : les teintes se ressemblent, donc les notes aussi. Avec la vivacité, plus un point de la photo est coloré, plus il pèse dans son pixel ; à 100 %, la couleur la plus vive de chaque pixel l'emporte presque seule. La couleur obtenue est ensuite ravivée : sa saturation est poussée vers le haut, d'autant plus que le réglage est fort, sans toucher aux vrais gris. À 0, la moyenne simple. Plus d'écart entre les teintes, donc entre les notes.</dd>
     <dt>étendue</dt><dd>Étire les couleurs de la grille pour que la sélection occupe tout le registre : la teinte la plus grave présente glisse vers le rouge, la plus aiguë vers le violet, les autres se répartissent entre les deux, dans l'ordre de l'arc-en-ciel ; de même le plus sombre va vers le noir et le plus clair vers le blanc, donc du presque muet au plus fort. Une photo d'une seule ambiance joue alors un large éventail de notes. Les pixels changent de couleur à l'écran : ce que tu vois reste ce que tu entends. Une image presque unie reste presque unie.</dd>
@@ -406,7 +406,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · 12b9601</p>
+  <p class="ver">version B · 27764bc</p>
   </div>
 </article>
 <main>
@@ -1485,7 +1485,7 @@ const SLIDERS = {
   edges:   { label: "contours", min: 0, max: 100, step: 1, unit: "%" },
   motion:  { label: "mouvement", min: 0, max: 100, step: 1, unit: "%" },
   msens:   { label: "sensibilité", min: 0, max: 100, step: 1, unit: "%" },
-  trail:   { label: "traîne", min: 0, max: 5, step: 0.1, unit: "s" },
+  trail:   { label: "traîne", min: 0, max: 90, step: 0.1, unit: "s" },   /* 90 s : la boucle la plus longue ; le curseur, lui, s'arrête à la durée du parcours (trailMax) */
   lissR:   { label: "rapport", min: 0, max: LISS.length - 1, step: 1, unit: "", names: LISS.map(r => r.join(":")) },
   lissP:   { label: "phase", min: 0, max: 360, step: 1, unit: "°" },
   sigma:   { label: "largeur", min: 2, max: 100, step: 1, unit: "%", log: true },
@@ -4207,7 +4207,20 @@ function hiSel(side) {
   }
   return HI;
 }
-function draw() { requestAnimationFrame(draw); paint(); }
+/* La traîne peut durer jusqu'à un parcours entier : la borne haute de son curseur suit la durée de la boucle (tempo,
+   mesures, durée libre, ping-pong), à 0,1 s près et jamais sous 0,5 s. Si la boucle raccourcit sous la traîne réglée,
+   la traîne est ramenée à la nouvelle borne. Vérifié à chaque image : ne coûte qu'une comparaison quand rien ne change.
+   (La valeur elle-même n'est bornée qu'à 90 s, la plus longue boucle : un projet ouvert garde sa traîne même si son
+   tempo n'est pas encore appliqué ; elle est ramenée ici, une fois la boucle connue.) */
+let trailTop = 0;
+function trailMax() {
+  const m = Math.max(0.5, Math.round(10 * getDur()) / 10), ri = $("s_trail"), ni = $("n_trail");
+  if (!ri || trailTop === m) return;
+  trailTop = m; ri.max = m; ni.max = m;
+  if (P.trail > m) { SETTERS.trail(m); if (P.motion > 0) changed(false); }
+  else SETTERS.trail(P.trail);   /* redessine le curseur à sa place sur la nouvelle course */
+}
+function draw() { requestAnimationFrame(draw); trailMax(); paint(); }
 /* Dessine une image de la page (et, pendant un enregistrement, l'image filmée). */
 function paint() {
   if (!src.width || !an) return;
@@ -4779,7 +4792,7 @@ if (location.hash === "#diag") {
   setInterval(() => {
     try { const c = document.createElement("canvas"); c.width = c.height = 4; const x = c.getContext("2d"); x.fillRect(0, 0, 4, 4); cvOk = x.getImageData(0, 0, 1, 1).data[3] === 255 ? "ok" : "vide"; c.width = c.height = 0; } catch (e) { cvOk = "erreur"; }
     let sc = "?"; try { sc = src.getContext("2d").getImageData(Math.floor(src.width / 2), Math.floor(src.height / 2), 1, 1).data.join(","); } catch (e) { sc = "erreur"; }
-    d.textContent = "diag · " + "12b9601" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
+    d.textContent = "diag · " + "27764bc" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
       " · vid " + (vid ? (vid.degen ? "tour" : "oui") + " " + (vid.F || 0) : "non") + " · cam " + (cam ? "oui" : "non") +
       "\nrec " + (rec ? (rec.degen ? "dégén." : "export") : "non") + " · busy " + busy + " · R " + (R ? (R.preview ? "aperçu" : "complet") : "aucun") +
       " · job " + job + " · canvas " + cvOk + " · xlay " + (xlay ? "oui" : "non") + " · mode " + editMode +

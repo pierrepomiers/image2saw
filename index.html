@@ -226,7 +226,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · b5ccd97 · 2026-12-26 10:36</p>
+<p class="ver">B · b61a634 · 2026-12-26 10:54</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -257,6 +257,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>motion</dt><dd>With the camera or a video only: only what moves remains, in its real colour. Each pixel is compared with the previous picture: what stays still turns black, so silent; what moves keeps its real colour and sounds, the brighter the clearer the movement. A pink hand passing in front of a wall sounds pink. The setting fades the normal picture (0) into motion alone (100 %): at 100 %, a still scene is silent and a gesture triggers the sound.</dd>
     <dt>sensibilité</dt><dd>With <b>motion</b>: from what gesture a pixel lights up, from 0 to 100 %. High, the slightest movement lights up in full colour; low, only big movements get through, small ones stay dark. 50 % by default.</dd>
     <dt>traîne</dt><dd>With <b>motion</b>, camera or video: how long what has moved stays lit, from 0 (none: as soon as you stop, it goes dark) up to the length of a whole run (the slider follows the length of the loop). The trace keeps the colour of the object as it went by and then fades slowly, like a light trail; a new movement in the same place revives it; the gesture thus has time to be heard. Default 1.5 s.</dd>
+    <dt>fond</dt><dd>With <b>motion</b>, what you see where nothing moves: <b>noir</b> (black), or <b>image</b>, the original picture, sharp, from the camera or the video. In image mode, the motion pixels sit on top of it with a gradual mask that follows the strength of the gesture (trail included): a clear gesture covers the picture, a faint one lets it show through. Strength counts, not lightness: someone dressed in black also triggers the overlay. Purely visual, in the video too: the sound stays that of the motion, silent when nothing moves.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
     <dt>vividness</dt><dd>A big pixel is the average of everything it covers, and an average of different colours drifts towards grey: hues look alike, and so do the notes. With vividness, the more colourful a point of the photo, the more it weighs in its pixel; at 100 %, the most vivid colour of each pixel almost wins outright. The colour obtained is then brightened: its saturation is pushed up, all the more as the setting is high, without touching true greys. At 0, the plain average. More contrast between hues, so between notes.</dd>
     <dt>spread</dt><dd>Stretches the colours of the grid so that the selection uses the whole register: the lowest hue present slides towards red, the highest towards violet, and the others spread out in between, in rainbow order; likewise the darkest goes towards black and the lightest towards white, so from almost silent to loudest. A photo of a single mood then plays a wide range of notes. The pixels change colour on screen: what you see is still what you hear. A nearly plain image stays nearly plain. With <b>motion</b>, black stays black: what stays still stays silent, and only the gestures are brightened.</dd>
@@ -317,7 +318,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · b5ccd97</p>
+  <p class="ver">version B · b61a634</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -346,6 +347,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>mouvement</dt><dd>Avec la caméra ou une vidéo seulement : seul ce qui bouge reste, dans sa vraie couleur. Chaque pixel est comparé à l'image précédente : ce qui ne bouge pas devient noir, donc muet ; ce qui bouge garde sa couleur réelle et sonne, d'autant plus lumineux que le mouvement est net. Une main rose qui passe devant un mur sonne rose. Le réglage fond l'image normale (0) dans le mouvement seul (100 %) : à 100 %, une scène immobile est muette et un geste déclenche le son.</dd>
     <dt>sensibilité</dt><dd>Avec <b>mouvement</b> : à partir de quel geste un pixel s'allume, de 0 à 100 %. Haut, le moindre mouvement s'allume en pleine couleur ; bas, seuls les grands mouvements passent, les petits restent sombres. 50 % au départ.</dd>
     <dt>traîne</dt><dd>Avec <b>mouvement</b>, en caméra ou en vidéo : combien de temps ce qui a bougé reste allumé, de 0 (aucune : dès qu'on s'arrête, tout redevient noir) jusqu'à la durée d'un parcours entier (le curseur suit la durée de la boucle). La trace garde la couleur de l'objet au moment où il est passé et s'éteint ensuite doucement, comme une traînée lumineuse ; un nouveau mouvement au même endroit la ravive ; le geste a ainsi le temps de s'entendre. 1,5 s au départ.</dd>
+    <dt>fond</dt><dd>Avec <b>mouvement</b>, ce qu'on voit là où rien ne bouge : <b>noir</b>, ou <b>image</b>, l'image d'origine nette, de la caméra ou de la vidéo. En mode image, les pixels du mouvement se posent dessus avec un masque progressif qui suit la force du geste (traîne comprise) : un geste net couvre l'image, un geste faible la laisse transparaître. C'est la force qui compte, pas la clarté : quelqu'un habillé en noir déclenche aussi la superposition. Purement visuel, aussi dans la vidéo : le son reste celui du mouvement, muet quand rien ne bouge.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
     <dt>vivacité</dt><dd>Un gros pixel est la moyenne de tout ce qu'il recouvre, et une moyenne de couleurs différentes tire vers le gris : les teintes se ressemblent, donc les notes aussi. Avec la vivacité, plus un point de la photo est coloré, plus il pèse dans son pixel ; à 100 %, la couleur la plus vive de chaque pixel l'emporte presque seule. La couleur obtenue est ensuite ravivée : sa saturation est poussée vers le haut, d'autant plus que le réglage est fort, sans toucher aux vrais gris. À 0, la moyenne simple. Plus d'écart entre les teintes, donc entre les notes.</dd>
     <dt>étendue</dt><dd>Étire les couleurs de la grille pour que la sélection occupe tout le registre : la teinte la plus grave présente glisse vers le rouge, la plus aiguë vers le violet, les autres se répartissent entre les deux, dans l'ordre de l'arc-en-ciel ; de même le plus sombre va vers le noir et le plus clair vers le blanc, donc du presque muet au plus fort. Une photo d'une seule ambiance joue alors un large éventail de notes. Les pixels changent de couleur à l'écran : ce que tu vois reste ce que tu entends. Une image presque unie reste presque unie. Avec <b>mouvement</b>, le noir reste noir : l'immobile reste muet, et seuls les gestes sont éclaircis.</dd>
@@ -406,7 +408,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · b5ccd97</p>
+  <p class="ver">version B · b61a634</p>
   </div>
 </article>
 <main>
@@ -445,6 +447,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div data-s="motion"></div>
       <div data-s="msens"></div>
       <div data-s="trail"></div>
+      <div class="row wide" id="row_mbg"><span>fond</span><div class="seg" data-seg="mbg"></div></div>
     </section>
     <section>
       <h2>grille</h2>
@@ -1464,7 +1467,7 @@ const fmtHz = v => String(Number(v.toFixed(v < 100 ? 2 : v < 1000 ? 1 : 0)));
    (Le réglage découverte, figé à 100 % = fenêtre ronde, a été retiré du code avec le sillage qu'il dessinait.) */
 const FIXED = { shape: 2.5, dyn: 0.6 };
 
-const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, msens: 50, trail: 1.5, path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
+const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, msens: 50, trail: 1.5, mbg: "noir", path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
   sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, punch: 85, pix: 100, rim: 0, dither: 0, dcolor: 0, ascii: 0, vhs: 0, seed: 1, death: 0, tape: 0, vib: 0, rev: 0, room: 50, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0, orig: 50, tours: 8, skip: 0, reveal: "fondu", ppimg: "non", ppson: "oui", ratio: "libre", cratio: "libre" };
@@ -1529,6 +1532,7 @@ const SEGS = {
   wave:  [["sine", "sinus"], ["triangle", "triangle"], ["saw", "scie"], ["square", "carré"], ["rect", "redressé"], ["vox", "voix"], ["bell", "cloche"]],
   ppimg: [["non", "non"], ["source", "source"], ["export", "export"], ["both", "les deux"]],
   ppson: [["non", "non"], ["oui", "oui"]],
+  mbg:   [["noir", "noir"], ["image", "image"]],
   reveal: [["net", "net"], ["tête", "tête"], ["douce", "tête douce"], ["fondu", "fondu"]],
   pal:   [["0", "toutes"], ["3", "3"], ["5", "5"], ["8", "8"], ["12", "12"]],
   scale: [["lin", "linéaire"], ["log", "log"]],
@@ -1652,7 +1656,7 @@ function buildControls() {
     for (const [val, text] of SEGS[id]) {
       const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.dataset.v = val;
       b.setAttribute("aria-pressed", String(P[id] === val));
-      b.addEventListener("click", () => { P[id] = val; host.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); changed(id === "reveal"); });   /* le cadre de la vidéo ne change pas le son ; révéler ne sert qu'à la dégénération */
+      b.addEventListener("click", () => { P[id] = val; host.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); changed(id === "reveal" || id === "mbg"); });   /* le cadre de la vidéo ne change pas le son ; révéler ne sert qu'à la dégénération */
       host.append(b);
     }
     /* Toucher le nom de la ligne : le choix de départ (comme un toucher sur son bouton). */
@@ -1711,7 +1715,7 @@ let vid = null, vidRef = null, vidJob = 0, vidN = 0;   /* vid : { id, frames, F,
 function dropVideo() {
   setTimeout(origUI, 0);
   if (vid) { for (const b of vid.frames) try { b.close && b.close(); } catch (e) {} vid = null; }
-  vidRef = null; $("row_motion").hidden = $("row_msens").hidden = $("row_trail").hidden = !cam;
+  vidRef = null; $("row_motion").hidden = $("row_msens").hidden = $("row_trail").hidden = $("row_mbg").hidden = !cam;
 }
 /* Lecture d'une vidéo en images. On ne saute pas d'instant en instant (sur iPhone, une vidéo arrêtée répond mal aux
    sauts) : on la joue une fois, muette, visible au milieu de l'écran le temps de la lecture (un iPhone ne décode pas
@@ -1813,7 +1817,7 @@ async function loadVideo(file, name) {
   const me = vid; decodeVideoAudio(file, dur).then(r => { if (vid === me) { const a = r.audio || null; me.audio = a; me.audioWhy = r.why || ""; origChanged();
     if (!a && r.why && !/sans son|muette/.test(r.why)) { const show = () => { if (vid !== me) return; if (busy) { setTimeout(show, 500); return; } say("Le son de cette vidéo n'a pas pu être lu (" + r.why + ")."); }; show(); } if (a && playing && !rec && R && !cam) startSource((((playTime() % R.dur) + R.dur) % R.dur)); } });
   src.width = w; src.height = h; src.getContext("2d").drawImage(frames[0], 0, 0); fitFrame();
-  imgName = name; resetFrames(); $("row_motion").hidden = $("row_msens").hidden = $("row_trail").hidden = false;
+  imgName = name; resetFrames(); $("row_motion").hidden = $("row_msens").hidden = $("row_trail").hidden = $("row_mbg").hidden = false;
   say(full > VID_MAX + 0.05 ? "Vidéo longue : seules ses 60 premières secondes sont gardées." : "");
   changed(false);
 }
@@ -1844,7 +1848,7 @@ function vidGrids() {
     sc.drawImage(vid.frames[j], 0, 0, src.width, src.height);
     const g = gridNow(), a = analyse(g.data, gw, gh); vidRef = g.raw;
     colour += a.colour ? 1 : 0; list.push(a);
-    grids.push({ data: g.data, img: new ImageData(Uint8ClampedArray.from(g.data), gw, gh) });
+    grids.push({ data: g.data, img: new ImageData(Uint8ClampedArray.from(g.data), gw, gh), mask: g.mask });
   }
   MOT_V = null;
   const col = 2 * colour >= seq.length; for (const a of list) a.colour = col;
@@ -1866,6 +1870,7 @@ function showFrame(x) {
   const sc = src.getContext("2d"); sc.globalAlpha = 1; sc.drawImage(vid.frames[vid.seq[j0]], 0, 0, src.width, src.height);
   if (a > 0) { sc.globalAlpha = a; sc.drawImage(vid.frames[vid.seq[j1]], 0, 0, src.width, src.height); sc.globalAlpha = 1; }
   let data = g0.data, img = g0.img;
+  offMask = g0.mask && g1.mask && a > 0 ? g0.mask.map((v, i) => v + (g1.mask[i] - v) * a) : g0.mask || null;
   if (a > 0) {
     if (!vid.mix || vid.mix.width !== gw || vid.mix.height !== gh) vid.mix = new ImageData(gw, gh);
     const m = vid.mix.data, d0 = g0.data, d1 = g1.data;
@@ -1961,8 +1966,8 @@ function edgesOnly(px, gw, gh, a) {
    tr : la traîne. Pour chaque pixel, la couleur de l'objet au moment où il est passé et sa force, qui s'éteint
    doucement (tr.decay par image : il ne reste que 5 % au bout de « traîne » secondes) ; un mouvement plus fort au
    même endroit la remplace. tr.upd : faux quand on recalcule la même image (un réglage a changé), la traîne n'avance
-   pas alors. */
-function motionOnly(px, prev, n, a, sens, tr) {
+   pas alors. mk : reçoit, pour chaque pixel, cette force (0 à 1), qui sert de masque au fond « image ». */
+function motionOnly(px, prev, n, a, sens, tr, mk) {
   const T = tr && tr.T && tr.T.length === 4 * n ? tr.T : null;
   const lo = 4 + 56 * (1 - sens), span = 10 + 40 * (1 - sens);
   for (let i = 0; i < 4 * n; i += 4) {
@@ -1975,6 +1980,7 @@ function motionOnly(px, prev, n, a, sens, tr) {
       else { m = old; cr = T[i + 1]; cg = T[i + 2]; cb = T[i + 3]; if (tr.upd) T[i] = old; }
     }
     px[i] = r + a * (cr * m - r); px[i + 1] = g + a * (cg * m - g); px[i + 2] = b + a * (cb * m - b);
+    if (mk) mk[i >> 2] = m;   /* la force du geste en ce point, traîne comprise : le masque du fond « image » */
   }
 }
 /* Couleurs : ne garde que k couleurs dans la grille, donc k notes. Les pixels sont regroupés par ressemblance (k-moyennes,
@@ -2043,13 +2049,15 @@ function gridNow(tick) {
   /* Les retouches de la grille elle-même, dans cet ordre : mouvement (caméra ou vidéo, réglé dans source), contours, étendue, teinte, négatif,
      couleurs. Ce qu'on voit reste ce qu'on entend. */
   const moving = (cam || vid) && P.motion > 0, ref = vid ? vidRef : camA, raw = data;
+  let mask = null;
   if (cam && tick) { camA = camB; camB = moving ? data.slice() : null; }
   if (moving || P.edges > 0 || P.spread > 0 || P.hue % 360 !== 0 || P.neg > 0 || +P.pal > 0) {
     const img = o.createImageData(gw, gh), px = img.data, n = gw * gh; px.set(data);
     if (moving && ref && ref.length === px.length) {
       let tr = null;   /* la traîne : en vidéo, celle que tient vidGrids ; en caméra, une par flux, qui avance à chaque nouvelle image */
       if (P.trail > 0) { if (vid) tr = MOT_V; else { if (!camT || camT.length !== 4 * n) camT = new Float32Array(4 * n); tr = { T: camT, decay: Math.pow(0.05, 1 / Math.max(1, P.fps) / P.trail), upd: !!tick }; } }
-      motionOnly(px, ref, n, Math.min(1, P.motion / 100), Math.min(1, Math.max(0, P.msens / 100)), tr);
+      mask = new Float32Array(n);
+      motionOnly(px, ref, n, Math.min(1, P.motion / 100), Math.min(1, Math.max(0, P.msens / 100)), tr, mask);
     }
     if (P.edges > 0) edgesOnly(px, gw, gh, Math.min(1, P.edges / 100));
     if (P.spread > 0) spreadColours(px, n, Math.min(1, P.spread / 100), moving);
@@ -2060,11 +2068,12 @@ function gridNow(tick) {
     if (+P.pal > 0) fewColours(px, n, +P.pal);
     o.putImageData(img, 0, 0); data = px;
   }
-  return { data, raw };
+  return { data, raw, mask };
 }
 function refreshPixels(tick) {
   if (!src.width) return;
-  const data = gridNow(tick).data;
+  const gn = gridNow(tick), data = gn.data;
+  if (!vid) offMask = gn.mask;   /* en vidéo, c'est showFrame qui pose le masque de l'image montrée */
   an = analyse(data, gw, gh); an.rgba = data;
   cols = new Array(gw * gh); for (let i = 0; i < gw * gh; i++) cols[i] = "rgb(" + data[4 * i] + "," + data[4 * i + 1] + "," + data[4 * i + 2] + ")";
   pathPts = pathPoints(gw, gh);
@@ -3281,8 +3290,8 @@ function filmSel(u, intro, spk) {
   }
   const drawSel0 = (c, x, y, w, h) => {
     c.globalAlpha = 1;
-    if (wavy) { c.imageSmoothingEnabled = true; c.drawImage(wcan, x, y, w, h); return; }
-    c.imageSmoothingEnabled = false; c.drawImage(off, x, y, w, h);
+    if (wavy) { if (bgOn()) bgSharp(c, x, y, w, h); c.imageSmoothingEnabled = true; c.drawImage(wcan, x, y, w, h); return; }
+    drawGrid(c, x, y, w, h);
     if (bl < 1) { c.globalAlpha = 1 - bl; c.imageSmoothingEnabled = true; c.drawImage(src, sx, sy, sw, sh, x, y, w, h); c.globalAlpha = 1; }
     if (P.rim) gridLines(c, x, y, w, h, rimA());
   };
@@ -3526,7 +3535,7 @@ async function degenerate() {
   orig.img.width = orig.img.height = 0;
   if (shareReady && shareReady.sig === null) { shareReady.sig = shareSig(); shareReady.src = src; }   /* la vidéo prête attend sur [ ENR ] tant qu'on ne touche à rien */
   if (rec === me) rec = null; xlay = null;
-  step(() => { $("row_motion").hidden = $("row_msens").hidden = $("row_trail").hidden = !vid && !cam; fitFrame(); });
+  step(() => { $("row_motion").hidden = $("row_msens").hidden = $("row_trail").hidden = $("row_mbg").hidden = !vid && !cam; fitFrame(); });
   step(origChanged); step(() => { setPlayUI(); setDegenUI(); filmProg = -1; paintLine(); });
   step(() => changed(false));
   /* Le message est dit une fois le calcul de la source de départ fini, qui efface la ligne. */
@@ -3664,7 +3673,7 @@ async function degenRun(me) {
       if (cropMode) sel = { x: (sel.x - crop.x) / crop.w, y: (sel.y - crop.y) / crop.h, w: sel.w / crop.w, h: sel.h / crop.h };
       else sel = { x: 0, y: 0, w: 1, h: 1 };
       crop = { x: 0, y: 0, w: 1, h: 1 };
-      vid = nv; src.width = fw; src.height = fh; src.getContext("2d").drawImage(next[0], 0, 0); fitFrame(); $("row_motion").hidden = $("row_msens").hidden = $("row_trail").hidden = false;
+      vid = nv; src.width = fw; src.height = fh; src.getContext("2d").drawImage(next[0], 0, 0); fitFrame(); $("row_motion").hidden = $("row_msens").hidden = $("row_trail").hidden = $("row_mbg").hidden = false;
       origChanged(); changed(false);
     }
     /* Ping-pong export : toute la chaîne revient à l'envers, du dernier tour jusqu'à la toute première image, pour que la
@@ -3897,7 +3906,7 @@ async function startCam(facing) {
     try { const zc = cam.track.getCapabilities && cam.track.getCapabilities().zoom; if (zc && zc.max > zc.min && zc.min > 0) cam.zcap = zc; } catch (e) {}
     node.port.onmessage = e => { if (cam) { cam.rms = e.data.rms; cam.ref = e.data; } };
     playing = cam.on; imgName = "camera"; say("");
-    setText($("cam"), "figer"); $("flip").hidden = false; $("row_fps").hidden = false; $("row_zoom").hidden = false; $("row_motion").hidden = false; $("row_msens").hidden = $("row_trail").hidden = false; camT = null; document.body.classList.add("live"); setPlayUI(); setTrim();
+    setText($("cam"), "figer"); $("flip").hidden = false; $("row_fps").hidden = false; $("row_zoom").hidden = false; $("row_motion").hidden = false; $("row_msens").hidden = $("row_trail").hidden = $("row_mbg").hidden = false; camT = null; document.body.classList.add("live"); setPlayUI(); setTrim();
     if (meter) { meter.pw = 0; meter.pk = 0; meter.en = 0; } if (!keep) { trim = Math.min(trim, 0.4); trimNode.gain.setTargetAtTime(trim, actx.currentTime, 0.02); }
     cam.lvT = setInterval(() => { camLevel(); camRhythm(); }, 50); camTick(); camTimer();
   } catch (e) { stream.getTracks().forEach(tr => tr.stop()); say("Le moteur en direct n'a pas pu démarrer dans ce navigateur."); }
@@ -4098,7 +4107,7 @@ function stopCam(quiet) {
   const c = cam; if (!c) return;
   clearInterval(c.timer); clearInterval(c.lvT); c.stream.getTracks().forEach(tr => tr.stop()); try { c.node.port.postMessage({ cfg: Object.assign({}, c.cfg, { on: false }) }); c.node.disconnect(); } catch (e) {}
   camRhythmOff(0.05);
-  cam = null; setText($("cam"), "caméra"); $("flip").hidden = true; $("row_fps").hidden = true; $("row_zoom").hidden = true; $("row_motion").hidden = true; $("row_msens").hidden = $("row_trail").hidden = true; camA = camB = camT = null; document.body.classList.remove("live");
+  cam = null; setText($("cam"), "caméra"); $("flip").hidden = true; $("row_fps").hidden = true; $("row_zoom").hidden = true; $("row_motion").hidden = true; $("row_msens").hidden = $("row_trail").hidden = $("row_mbg").hidden = true; camA = camB = camT = null; document.body.classList.remove("live");
   if (!quiet) changed(false);   /* la dernière image devient l'image de travail : la boucle se calcule, et la lecture reprend dessus */
 }
 
@@ -4265,8 +4274,8 @@ function paint() {
   /* La sélection : ondulée (le fondu est déjà fait dedans), ou fixe en pixels avec l'image d'origine fondue par-dessus. */
   const bl = Math.min(1, Math.max(0, P.pix / 100));
   const drawSel0 = (c, x, y, w, h) => {
-    if (wavy) { c.imageSmoothingEnabled = true; c.drawImage(wcan, x, y, w, h); return; }
-    c.imageSmoothingEnabled = false; c.drawImage(off, x, y, w, h);
+    if (wavy) { if (bgOn()) bgSharp(c, x, y, w, h); c.imageSmoothingEnabled = true; c.drawImage(wcan, x, y, w, h); return; }
+    drawGrid(c, x, y, w, h);
     if (bl < 1) { c.globalAlpha = 1 - bl; c.imageSmoothingEnabled = true; c.drawImage(src, sel.x * src.width, sel.y * src.height, Math.max(1, sel.w * src.width), Math.max(1, sel.h * src.height), x, y, w, h); c.globalAlpha = 1; }
     if (P.rim) gridLines(c, x, y, w, h, rimA());
   };
@@ -4636,6 +4645,27 @@ function punches(fk, pun) {
   }
 }
 let WSX = 0, WSY = 0, WFX = null, WFY = null, WPX = null, WPXsrc = null;   /* sortie de warp ; la déformation aux points de la trame ; la grille de couleurs lue par mots de 32 bits */
+/* Fond « image » (mouvement, caméra ou vidéo) : là où rien ne bouge, l'image d'origine nette au lieu du noir. Les
+   pixels du mouvement se posent dessus avec un masque progressif, la force du geste (offMask, 0 à 1 par pixel,
+   traîne comprise) : un geste net couvre l'image, un geste faible la laisse transparaître. La force, et non la
+   clarté : quelqu'un habillé en noir déclenche aussi la superposition. Purement visuel : le son reste celui de la
+   grille, donc muet quand rien ne bouge. */
+let offMask = null;
+const offA = document.createElement("canvas");
+function bgOn() { return P.mbg === "image" && (cam || vid) && P.motion > 0 && !!offMask && offMask.length === gw * gh; }
+function bgSharp(c, x, y, w, h) {   /* l'image d'origine, nette, sous la sélection */
+  c.globalAlpha = 1; c.imageSmoothingEnabled = true;
+  c.drawImage(src, sel.x * src.width, sel.y * src.height, Math.max(1, sel.w * src.width), Math.max(1, sel.h * src.height), x, y, w, h);
+}
+function drawGrid(c, x, y, w, h) {   /* la grille de pixels : opaque, ou posée sur l'image nette selon le masque */
+  c.imageSmoothingEnabled = false;
+  if (!bgOn()) { c.drawImage(off, x, y, w, h); return; }
+  bgSharp(c, x, y, w, h);
+  if (offA.width !== gw || offA.height !== gh) { offA.width = gw; offA.height = gh; }
+  const d = off.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, gw, gh), p = d.data;
+  for (let i = 0, n = gw * gh; i < n; i++) p[4 * i + 3] = Math.round(255 * offMask[i]);
+  offA.getContext("2d").putImageData(d, 0, 0); c.imageSmoothingEnabled = false; c.drawImage(offA, x, y, w, h);
+}
 function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
   sg = Math.max(0.3, P.wzone / 100 * Math.max(gw, gh));   /* la zone qui ondule a sa propre taille (zone), sans lien avec la largeur de la fenêtre d'écoute */
   /* L'ondulation déborde de sa zone : elle s'étend sur le double. wobble ne règle plus que sa force. */
@@ -4681,6 +4711,7 @@ function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
   if (WPXsrc !== px) { WPXsrc = px; WPX = px.byteOffset % 4 ? new Uint32Array(px.slice().buffer) : new Uint32Array(px.buffer, px.byteOffset, gw * gh); }
   /* Bords des pixels : à quelle distance du bord d'une case commence le trait, en cases, et son opacité sur 256. */
   const lnS = P.rim > 0, lnA = Math.round(256 * RIM_MAX * Math.abs(rimA())), lnW = Math.max(1, Math.max(ww, wh) * LINE_W) / 2, lnX = 1 / (lnW * kx), lnY = 1 / (lnW * ky);
+  const mA = bgOn() ? offMask : null, mPix = mA ? new Float32Array(ww * wh) : null;
   const o32 = new Uint32Array(out.buffer), p32 = WPX, h32 = hd ? new Uint32Array(hd.buffer, hd.byteOffset, hw * hh) : null, bA = Math.round(bl * 256), bB = 256 - bA, gwM = gw - 1, ghM = gh - 1, hwM = hw - 1, hhM = hh - 1;
   for (let y = 0; y < wh; y++) {
     const b = (y / S) | 0, ty = (y - b * S) / S, r0 = b * nx, r1 = r0 + nx; let o = y * ww;
@@ -4696,6 +4727,7 @@ function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
           const h = h32[jy * hw + jx];
           o32[o] = 0xff000000 | ((((c >>> 16) & 255) * bA + ((h >>> 16) & 255) * bB) >> 8) << 16 | ((((c >>> 8) & 255) * bA + ((h >>> 8) & 255) * bB) >> 8) << 8 | (((c & 255) * bA + (h & 255) * bB) >> 8);
         } else o32[o] = c | 0xff000000;
+        if (mA) mPix[o] = mA[iy * gw + ix];   /* fond « image » : la transparence de ce point, posée à la fin */
         if (lnA) {
           /* Près du bord d'une case : on assombrit ou on éclaircit, à plein sur la moitié intérieure du trait, en fondu sur le reste. */
           let fx = sx - ix, fy = sy - iy; if (fx > 0.5) fx = 1 - fx; if (fy > 0.5) fy = 1 - fy;
@@ -4709,6 +4741,7 @@ function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
       }
     }
   }
+  if (mPix) for (let i = 0; i < mPix.length; i++) o32[i] = (o32[i] & 0x00ffffff) | (Math.round(255 * mPix[i]) << 24) >>> 0;   /* les bords de cases suivent leur case */
   wcan.getContext("2d").putImageData(wimg, 0, 0);
 }
 
@@ -4795,7 +4828,7 @@ if (location.hash === "#diag") {
   setInterval(() => {
     try { const c = document.createElement("canvas"); c.width = c.height = 4; const x = c.getContext("2d"); x.fillRect(0, 0, 4, 4); cvOk = x.getImageData(0, 0, 1, 1).data[3] === 255 ? "ok" : "vide"; c.width = c.height = 0; } catch (e) { cvOk = "erreur"; }
     let sc = "?"; try { sc = src.getContext("2d").getImageData(Math.floor(src.width / 2), Math.floor(src.height / 2), 1, 1).data.join(","); } catch (e) { sc = "erreur"; }
-    d.textContent = "diag · " + "b5ccd97" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
+    d.textContent = "diag · " + "b61a634" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
       " · vid " + (vid ? (vid.degen ? "tour" : "oui") + " " + (vid.F || 0) : "non") + " · cam " + (cam ? "oui" : "non") +
       "\nrec " + (rec ? (rec.degen ? "dégén." : "export") : "non") + " · busy " + busy + " · R " + (R ? (R.preview ? "aperçu" : "complet") : "aucun") +
       " · job " + job + " · canvas " + cvOk + " · xlay " + (xlay ? "oui" : "non") + " · mode " + editMode +
@@ -4916,7 +4949,7 @@ $("pathnext").addEventListener("click", () => stepPath(1));
 $("rnew").addEventListener("click", () => { P.rseed = P.rseed % 9999 + 1; rhythmChanged(); });   /* un autre motif tiré de la même image */
 $("reroll").addEventListener("click", () => { P.seed = P.seed % 9999 + 1; changed(false); });   /* un autre tirage du chaos */
 setPath(P.path, true); paintDeath();
-$("row_fps").hidden = true; $("row_zoom").hidden = true; $("row_motion").hidden = true; $("row_msens").hidden = $("row_trail").hidden = true; origUI();
+$("row_fps").hidden = true; $("row_zoom").hidden = true; $("row_motion").hidden = true; $("row_msens").hidden = $("row_trail").hidden = $("row_mbg").hidden = true; origUI();
 if (camSupported()) $("cam").hidden = false;
 $("cam").addEventListener("click", () => { if (degenBusy()) return; if (cam) stopCam(); else startCam("environment"); });
 $("flip").addEventListener("click", () => { if (cam) startCam(cam.facing === "user" ? "environment" : "user"); });

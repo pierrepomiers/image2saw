@@ -226,7 +226,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · 34e9318 · 2026-12-26 10:54</p>
+<p class="ver">B · 82a090d · 2026-12-26 11:07</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -257,7 +257,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>motion</dt><dd>With the camera or a video only: only what moves remains, in its real colour. Each pixel is compared with the previous picture: what stays still turns black, so silent; what moves keeps its real colour and sounds, the brighter the clearer the movement. A pink hand passing in front of a wall sounds pink. The setting fades the normal picture (0) into motion alone (100 %): at 100 %, a still scene is silent and a gesture triggers the sound.</dd>
     <dt>sensibilité</dt><dd>With <b>motion</b>: from what gesture a pixel lights up, from 0 to 100 %. High, the slightest movement lights up in full colour; low, only big movements get through, small ones stay dark. 50 % by default.</dd>
     <dt>traîne</dt><dd>With <b>motion</b>, camera or video: how long what has moved stays lit, from 0 (none: as soon as you stop, it goes dark) up to the length of a whole run (the slider follows the length of the loop). The trace keeps the colour of the object as it went by and then fades slowly, like a light trail; a new movement in the same place revives it; the gesture thus has time to be heard. Default 1.5 s.</dd>
-    <dt>fond</dt><dd>With <b>motion</b>, what you see where nothing moves: <b>noir</b> (black), or <b>image</b>, the original picture, sharp, from the camera or the video. In image mode, the motion pixels sit on top of it with a gradual mask that follows the strength of the gesture (trail included): a clear gesture covers the picture, a faint one lets it show through. Strength counts, not lightness: someone dressed in black also triggers the overlay. Purely visual, in the video too: the sound stays that of the motion, silent when nothing moves.</dd>
+    <dt>fond</dt><dd>With <b>motion</b>, what you see where nothing moves: <b>noir</b> (black), or <b>image</b>, the original picture, sharp, from the camera or the video. In image mode, the motion pixels sit on top of it with a gradual mask that follows the strength of the gesture (trail included): a clear gesture covers the picture, a faint one lets it show through. Strength counts, not lightness: someone dressed in black also triggers the overlay. <b>dither</b> and <b>ascii</b> then only touch the motion pixels: the background picture stays sharp (<b>vhs</b> still wears the whole picture). Purely visual, in the video too: the sound stays that of the motion, silent when nothing moves.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
     <dt>vividness</dt><dd>A big pixel is the average of everything it covers, and an average of different colours drifts towards grey: hues look alike, and so do the notes. With vividness, the more colourful a point of the photo, the more it weighs in its pixel; at 100 %, the most vivid colour of each pixel almost wins outright. The colour obtained is then brightened: its saturation is pushed up, all the more as the setting is high, without touching true greys. At 0, the plain average. More contrast between hues, so between notes.</dd>
     <dt>spread</dt><dd>Stretches the colours of the grid so that the selection uses the whole register: the lowest hue present slides towards red, the highest towards violet, and the others spread out in between, in rainbow order; likewise the darkest goes towards black and the lightest towards white, so from almost silent to loudest. A photo of a single mood then plays a wide range of notes. The pixels change colour on screen: what you see is still what you hear. A nearly plain image stays nearly plain. With <b>motion</b>, black stays black: what stays still stays silent, and only the gestures are brightened.</dd>
@@ -291,7 +291,6 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>zone</dt><dd>Size of the area that ripples around the playhead, as a percentage of the image: from very tight to the whole picture. It does not depend on <b>width</b>: the listening window can be narrow and the ripple wide, or the other way round. Purely visual.</dd>
     <dt>punch</dt><dd>Strength of the bumps that the rhythm's hits make in the image, from 0 to 100 %. It does not depend on <b>wobble</b>: the picture can stay smooth and move only on the hits, or ripple without marking the rhythm. No effect when <b>drums</b> is at 0. Purely visual.</dd>
     <dt>pixels</dt><dd>Blend between the pixel version and the original image inside the selection: at 100 % only the pixels show, at 0 % only the original image, with a crossfade in between. The ripple and the hits of the rhythm bend both together. Purely visual: the sound does not change. It also goes into the exported video.</dd>
-    <dt>borders</dt><dd>Draws the outline of every pixel with a very fine line, so that they stand apart even when their colours are close. The line is made of the picture itself, darkened or lightened, from -10 to +10. At 0 nothing changes. Below 0, the line is a darker version of each pixel's colour, darker and darker down to -10, where it is nearly black with a trace of the colour. Above 0, it is a lighter version, up to +10, nearly white. A file from before keeps its black line, on the dark side. The line follows the pixels when the image ripples. Purely visual, and present in the exported video.</dd>
     <dt>dither</dt><dd>A pattern of dots, from 0 (none) to 100 %, like on old computer screens: each dot is on or off depending on how light the picture is, following a regular checkerboard pattern (the Bayer pattern). The setting gives the size of the dots, small at the bottom, big and very readable at the top. The pattern breathes with the rhythm: on each hit, the picture lightens a little and the pattern shifts, the dots move. It comes before <b>ascii</b> and <b>vhs</b>. Purely visual, in the video too.</dd>
     <dt>couleur</dt><dd>The colour of the <b>dither</b> pattern, from 0 % (pure black and white) to 100 %: as it rises, each dot that is on takes the colour of the picture at that spot, lightened, and each dot that is off the same colour, darkened. Greyed out while dither is at 0.</dd>
     <dt>ascii</dt><dd>Redraws the moving picture in coloured characters on a black background: each cell gets, among the 95 keyboard characters, the one whose shape is closest to it (a full one for a bright flat area, / or \ for a slanted edge, _ or " for an edge at the bottom or the top), which draws the outlines, and it takes the colour of the picture there. At 0 the picture stays as it is; above that the slider sets the size of the characters, from very fine (the picture stays readable) to very large (only a few signs remain). Purely visual, and present in the exported video. With <b>vhs</b>, the tape wears the picture already made of characters.</dd>
@@ -318,7 +317,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · 34e9318</p>
+  <p class="ver">version B · 82a090d</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -347,7 +346,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>mouvement</dt><dd>Avec la caméra ou une vidéo seulement : seul ce qui bouge reste, dans sa vraie couleur. Chaque pixel est comparé à l'image précédente : ce qui ne bouge pas devient noir, donc muet ; ce qui bouge garde sa couleur réelle et sonne, d'autant plus lumineux que le mouvement est net. Une main rose qui passe devant un mur sonne rose. Le réglage fond l'image normale (0) dans le mouvement seul (100 %) : à 100 %, une scène immobile est muette et un geste déclenche le son.</dd>
     <dt>sensibilité</dt><dd>Avec <b>mouvement</b> : à partir de quel geste un pixel s'allume, de 0 à 100 %. Haut, le moindre mouvement s'allume en pleine couleur ; bas, seuls les grands mouvements passent, les petits restent sombres. 50 % au départ.</dd>
     <dt>traîne</dt><dd>Avec <b>mouvement</b>, en caméra ou en vidéo : combien de temps ce qui a bougé reste allumé, de 0 (aucune : dès qu'on s'arrête, tout redevient noir) jusqu'à la durée d'un parcours entier (le curseur suit la durée de la boucle). La trace garde la couleur de l'objet au moment où il est passé et s'éteint ensuite doucement, comme une traînée lumineuse ; un nouveau mouvement au même endroit la ravive ; le geste a ainsi le temps de s'entendre. 1,5 s au départ.</dd>
-    <dt>fond</dt><dd>Avec <b>mouvement</b>, ce qu'on voit là où rien ne bouge : <b>noir</b>, ou <b>image</b>, l'image d'origine nette, de la caméra ou de la vidéo. En mode image, les pixels du mouvement se posent dessus avec un masque progressif qui suit la force du geste (traîne comprise) : un geste net couvre l'image, un geste faible la laisse transparaître. C'est la force qui compte, pas la clarté : quelqu'un habillé en noir déclenche aussi la superposition. Purement visuel, aussi dans la vidéo : le son reste celui du mouvement, muet quand rien ne bouge.</dd>
+    <dt>fond</dt><dd>Avec <b>mouvement</b>, ce qu'on voit là où rien ne bouge : <b>noir</b>, ou <b>image</b>, l'image d'origine nette, de la caméra ou de la vidéo. En mode image, les pixels du mouvement se posent dessus avec un masque progressif qui suit la force du geste (traîne comprise) : un geste net couvre l'image, un geste faible la laisse transparaître. C'est la force qui compte, pas la clarté : quelqu'un habillé en noir déclenche aussi la superposition. <b>dither</b> et <b>ascii</b> ne touchent alors que les pixels du mouvement : l'image de fond reste nette (<b>vhs</b>, lui, abîme toute l'image). Purement visuel, aussi dans la vidéo : le son reste celui du mouvement, muet quand rien ne bouge.</dd>
     <dt>résolution</dt><dd>Nombre de pixels sur le grand côté de la zone, de 1 à 64. Chaque pixel est visité : plus il y en a, plus le parcours est rapide et le calcul long. h-snake et v-snake ajoutent au besoin un pixel pour que leur trajet puisse se refermer. Avec la caméra, elle est plafonnée à 32.</dd>
     <dt>vivacité</dt><dd>Un gros pixel est la moyenne de tout ce qu'il recouvre, et une moyenne de couleurs différentes tire vers le gris : les teintes se ressemblent, donc les notes aussi. Avec la vivacité, plus un point de la photo est coloré, plus il pèse dans son pixel ; à 100 %, la couleur la plus vive de chaque pixel l'emporte presque seule. La couleur obtenue est ensuite ravivée : sa saturation est poussée vers le haut, d'autant plus que le réglage est fort, sans toucher aux vrais gris. À 0, la moyenne simple. Plus d'écart entre les teintes, donc entre les notes.</dd>
     <dt>étendue</dt><dd>Étire les couleurs de la grille pour que la sélection occupe tout le registre : la teinte la plus grave présente glisse vers le rouge, la plus aiguë vers le violet, les autres se répartissent entre les deux, dans l'ordre de l'arc-en-ciel ; de même le plus sombre va vers le noir et le plus clair vers le blanc, donc du presque muet au plus fort. Une photo d'une seule ambiance joue alors un large éventail de notes. Les pixels changent de couleur à l'écran : ce que tu vois reste ce que tu entends. Une image presque unie reste presque unie. Avec <b>mouvement</b>, le noir reste noir : l'immobile reste muet, et seuls les gestes sont éclaircis.</dd>
@@ -381,7 +380,6 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <dt>zone</dt><dd>Taille de la zone qui ondule autour de la tête de lecture, en pourcentage de l'image : de très serrée à toute l'image. Elle ne dépend pas de <b>largeur</b> : la fenêtre d'écoute peut être étroite et l'ondulation large, ou l'inverse. Purement visuel.</dd>
     <dt>punch</dt><dd>Force des bosses que les frappes du rythme font dans l'image, de 0 à 100 %. Il ne dépend pas de <b>wobble</b> : l'image peut rester lisse et ne bouger qu'aux frappes, ou onduler sans marquer le rythme. Sans effet si <b>drums</b> est à 0. Purement visuel.</dd>
     <dt>pixels</dt><dd>Fondu entre la version en pixels et l'image d'origine dans la sélection : à 100 % on ne voit que les pixels, à 0 % que l'image d'origine, et entre les deux un mélange. L'ondulation et les frappes du rythme déforment les deux ensemble. Purement visuel : le son ne change pas. Il part aussi dans la vidéo exportée.</dd>
-    <dt>bords</dt><dd>Trace le contour de chaque pixel d'un trait très fin, pour qu'ils se détachent même quand leurs couleurs sont voisines. Le trait est fait de l'image elle-même, assombrie ou éclaircie, de -10 à +10. À 0 rien ne change. Sous 0, le trait est une version plus sombre de la couleur de chaque pixel, de plus en plus jusqu'à -10, presque noire avec une trace de la couleur. Au-dessus de 0, une version plus claire, jusqu'à +10, presque blanche. Un fichier d'avant garde son trait noir, côté sombre. Le trait suit les pixels quand l'image ondule. Purement visuel, et présent dans la vidéo exportée.</dd>
     <dt>dither</dt><dd>Une trame de points, de 0 (aucune) à 100 %, comme sur les vieux écrans d'ordinateur : chaque point est allumé ou éteint selon la clarté de l'image, en suivant un motif régulier en damier (la trame de Bayer). Le réglage donne la taille des points, petits en bas, gros et très lisibles en haut. La trame respire avec le rythme : à chaque coup, l'image s'éclaircit un peu et le motif se décale, les points bougent. Elle passe avant <b>ascii</b> et <b>vhs</b>. Purement visuel, aussi dans la vidéo.</dd>
     <dt>couleur</dt><dd>La couleur de la trame <b>dither</b>, de 0 % (noir et blanc pur) à 100 % : en montant, chaque point allumé prend la couleur de l'image à cet endroit, éclaircie, et chaque point éteint la même couleur, assombrie. Grisé tant que dither est à 0.</dd>
     <dt>ascii</dt><dd>Redessine l'image animée en caractères de couleur sur fond noir : chaque case reçoit, parmi les 95 caractères du clavier, celui dont la forme lui ressemble le plus (plein pour un aplat clair, / ou \ pour un bord en biais, _ ou " pour un bord en bas ou en haut), ce qui dessine les contours, et il prend la couleur de l'image à cet endroit. À 0 l'image reste normale ; ensuite le curseur règle la taille des caractères, de très fins (l'image reste lisible) à très gros (il ne reste que quelques signes). Purement visuel, et présent dans la vidéo exportée. Avec <b>vhs</b>, la cassette abîme l'image déjà en caractères.</dd>
@@ -408,7 +406,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · 34e9318</p>
+  <p class="ver">version B · 82a090d</p>
   </div>
 </article>
 <main>
@@ -526,7 +524,6 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
       <div data-s="wzone"></div>
       <div data-s="punch"></div>
       <div data-s="pix"></div>
-      <div data-s="rim"></div>
       <div data-s="dither"></div>
       <div data-s="dcolor"></div>
       <div data-s="ascii"></div>
@@ -1469,7 +1466,7 @@ const FIXED = { shape: 2.5, dyn: 0.6 };
 
 const P = { silence: 0, grid: 16, vivid: 30, spread: 0, pal: "0", hue: 0, neg: 0, edges: 0, motion: 0, msens: 50, trail: 1.5, mbg: "noir", path: "cycleH", lissR: 11, lissP: 90, sigma: 15, ring: 0.25, infl: 60,
   wave: "sine", fmin: noteHz(0), fmax: noteHz(59), scale: "lin", tune: "libre", stereo: 80,
-  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, punch: 85, pix: 100, rim: 0, dither: 0, dcolor: 0, ascii: 0, vhs: 0, seed: 1, death: 0, tape: 0, vib: 0, rev: 0, room: 50, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
+  sig: "4/4", bpm: 120, bars: "4", freeDur: 8, wobble: 83, wzone: 15, punch: 85, pix: 100, dither: 0, dcolor: 0, ascii: 0, vhs: 0, seed: 1, death: 0, tape: 0, vib: 0, rev: 0, room: 50, fps: 12, zoom: 1, rhythm: 0, rseed: 1, doom: 0, fill: 50, hicut: 500, melody: 0,
   eq0: 0, eq1: 0, eq2: 0, eq3: 0, eq4: 0, eq5: 0, eq6: 0, orig: 50, tours: 8, skip: 0, reveal: "fondu", ppimg: "non", ppson: "oui", ratio: "libre", cratio: "libre" };
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) P.wobble = 0;
 
@@ -1513,7 +1510,6 @@ const SLIDERS = {
   wobble:  { label: "wobble", min: 0, max: 100, step: 1, unit: "%", live: true },
   punch:   { label: "punch", min: 0, max: 100, step: 1, unit: "%", live: true },
   wzone:   { label: "zone", min: 2, max: 100, step: 1, unit: "%", log: true, live: true },
-  rim:     { label: "bords", min: -10, max: 10, step: 1, unit: "", live: true },
   dither:  { label: "dither", min: 0, max: 100, step: 1, unit: "%", live: true },
   dcolor:  { label: "couleur", min: 0, max: 100, step: 1, unit: "%", live: true },
   ascii:   { label: "ascii", min: 0, max: 100, step: 1, unit: "%", live: true },
@@ -2120,7 +2116,6 @@ const EN = {
   "sinus": "sine",
   "scie": "saw",
   "carré": "square",
-  "bords": "borders",
   "redressé": "rectified",
   "voix": "voice",
   "cloche": "bell",
@@ -3290,15 +3285,15 @@ function filmSel(u, intro, spk) {
   }
   const drawSel0 = (c, x, y, w, h) => {
     c.globalAlpha = 1;
-    if (wavy) { if (bgOn()) bgSharp(c, x, y, w, h); c.imageSmoothingEnabled = true; c.drawImage(wcan, x, y, w, h); return; }
+    if (wavy) { if (bgOn()) bgSharp(c, x, y, w, h); else if (wcanAlpha) { c.globalAlpha = 1; c.fillStyle = "#000"; c.fillRect(x, y, w, h); } c.imageSmoothingEnabled = true; c.drawImage(wcan, x, y, w, h); return; }
     drawGrid(c, x, y, w, h);
     if (bl < 1) { c.globalAlpha = 1 - bl; c.imageSmoothingEnabled = true; c.drawImage(src, sx, sy, sw, sh, x, y, w, h); c.globalAlpha = 1; }
-    if (P.rim) gridLines(c, x, y, w, h, rimA());
   };
   const dthB = P.dither > 0 ? beatNow(fk) : null, drawSel = c => dthB ? ditherDraw(c, 0, 0, W, H, drawSel0, dthB) : drawSel0(c, 0, 0, W, H);
   /* ASCII puis VHS : posés sur l'image entière, sous le haut-parleur. */
-  const vhs = () => { if (P.ascii > 0) { ascStage(W, H).drawImage(xcan, 0, 0); asciiDraw(xctx, ascSrc, 0, 0, W, H, P.ascii / 100); } if (P.vhs > 0) { vhsSize(W, H).drawImage(xcan, 0, 0); vhsDraw(xctx, 0, 0, W, H, u * R.dur, R.dur, P.vhs / 100); } };
-  if (!intro) { drawSel(xctx); vhs(); if (spk > 0) filmSpeaker(xctx, k0, spk); return; }
+  const pixFx = bgOn() && (P.dither > 0 || P.ascii > 0), selDraw = c => pixFx ? pixOnly(c, 0, 0, W, H, (c2, x, y, w, h) => drawSel(c2), P.ascii / 100, wavy, W, H) : drawSel(c);
+  const vhs = () => { if (P.ascii > 0 && !pixFx) { ascStage(W, H).drawImage(xcan, 0, 0); asciiDraw(xctx, ascSrc, 0, 0, W, H, P.ascii / 100); } if (P.vhs > 0) { vhsSize(W, H).drawImage(xcan, 0, 0); vhsDraw(xctx, 0, 0, W, H, u * R.dur, R.dur, P.vhs / 100); } };
+  if (!intro) { selDraw(xctx); vhs(); if (spk > 0) filmSpeaker(xctx, k0, spk); return; }
   const mw = Math.round(W / 4), mh = Math.round(H / 4);
   if (!mcan) { mcan = document.createElement("canvas"); tcan = document.createElement("canvas"); }
   if (mcan.width !== mw || mcan.height !== mh) { mcan.width = mw; mcan.height = mh; maskK = 0; }
@@ -3312,11 +3307,11 @@ function filmSel(u, intro, spk) {
     m.fillStyle = g; m.fillRect(x - r, y - r, 2 * r, 2 * r);
   }
   c.globalAlpha = 1; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(src, sx, sy, sw, sh, 0, 0, W, H);
-  t.globalCompositeOperation = "source-over"; drawSel(t);
+  t.globalCompositeOperation = "source-over"; selDraw(t);
   const e = Math.min(1, Math.max(0, (u - 0.9) / 0.1)), end = e * e * (3 - 2 * e);
   if (end < 1) { t.globalCompositeOperation = "destination-in"; t.imageSmoothingEnabled = true; t.drawImage(mcan, 0, 0, W, H); t.globalCompositeOperation = "source-over"; }
   c.drawImage(tcan, 0, 0);
-  if (end > 0 && end < 1) { drawSel(t); c.globalAlpha = end; c.drawImage(tcan, 0, 0); c.globalAlpha = 1; }
+  if (end > 0 && end < 1) { selDraw(t); c.globalAlpha = end; c.drawImage(tcan, 0, 0); c.globalAlpha = 1; }
   vhs();
   if (spk > 0) filmSpeaker(c, k0, spk);
 }
@@ -3760,7 +3755,7 @@ function saveParams(full) {
 function applyParams(data) {
   const p = data && data.reglages; if (!p || typeof p !== "object") { say("Ce fichier ne contient pas de réglages image2saw."); return; }
   /* Un fichier d'avant ces réglages : on lui garde ses couleurs, donc son son. */
-  if (!("melody" in p)) SETTERS.melody(0); if (!("tape" in p)) SETTERS.tape(0); if (!("vhs" in p)) SETTERS.vhs(0); if (!("ascii" in p)) SETTERS.ascii(0); if (!("rim" in p)) SETTERS.rim("lines" in p ? -Math.round(Math.min(100, Math.max(0, +p.lines || 0)) / 10) : 0);   /* bords : avant, un trait noir de 0 à 100 % ; c'est maintenant le côté sombre (-10 à 0) */
+  if (!("melody" in p)) SETTERS.melody(0); if (!("tape" in p)) SETTERS.tape(0); if (!("vhs" in p)) SETTERS.vhs(0); if (!("ascii" in p)) SETTERS.ascii(0);
   if (!("wzone" in p) && +p.sigma > 0) SETTERS.wzone(+p.sigma);   /* avant, la zone qui ondule suivait la largeur : un ancien fichier garde son allure */
   if (!("punch" in p)) SETTERS.punch(+p.wobble > 0 ? Math.round(50 + 50 * Math.sqrt(WOB * Math.min(100, +p.wobble) / 100)) : 0);   /* avant, la force des frappes suivait wobble */
   if (!("vivid" in p)) SETTERS.vivid(0); if (!("spread" in p)) SETTERS.spread(0); if (!("pal" in p)) SETTERS.pal("0");
@@ -4274,10 +4269,9 @@ function paint() {
   /* La sélection : ondulée (le fondu est déjà fait dedans), ou fixe en pixels avec l'image d'origine fondue par-dessus. */
   const bl = Math.min(1, Math.max(0, P.pix / 100));
   const drawSel0 = (c, x, y, w, h) => {
-    if (wavy) { if (bgOn()) bgSharp(c, x, y, w, h); c.imageSmoothingEnabled = true; c.drawImage(wcan, x, y, w, h); return; }
+    if (wavy) { if (bgOn()) bgSharp(c, x, y, w, h); else if (wcanAlpha) { c.globalAlpha = 1; c.fillStyle = "#000"; c.fillRect(x, y, w, h); } c.imageSmoothingEnabled = true; c.drawImage(wcan, x, y, w, h); return; }
     drawGrid(c, x, y, w, h);
     if (bl < 1) { c.globalAlpha = 1 - bl; c.imageSmoothingEnabled = true; c.drawImage(src, sel.x * src.width, sel.y * src.height, Math.max(1, sel.w * src.width), Math.max(1, sel.h * src.height), x, y, w, h); c.globalAlpha = 1; }
-    if (P.rim) gridLines(c, x, y, w, h, rimA());
   };
   /* dither : la sélection passe d'abord par la trame, avant ASCII et VHS. Elle respire avec les coups du rythme. */
   const dthB = P.dither > 0 ? beatNow(live && moving ? fkNow : -1) : null, drawSel = dthB ? (c, x, y, w, h) => ditherDraw(c, x, y, w, h, drawSel0, dthB) : drawSel0;
@@ -4285,7 +4279,11 @@ function paint() {
   const vh = P.vhs / 100, vT = !cam && live && playing && actx ? playTime() : performance.now() / 1000, vD = cam ? (cam.cfg ? cam.cfg.dur : 8) : live ? playD() : 8;
   /* L'image passe d'abord en ASCII, puis sur la bande VHS : la cassette abîme ce qui est déjà en caractères. */
   const asc = Math.min(1, P.ascii / 100), dp = Math.min(2, window.devicePixelRatio || 1);
-  if (asc > 0) {
+  const pixFx = bgOn() && (P.dither > 0 || asc > 0);   /* fond « image » : trame et caractères sur les pixels seuls */
+  if (pixFx) {
+    if (vh > 0) { pixOnly(vhsSize(rw * dp, rh * dp), 0, 0, vhsCan.width, vhsCan.height, drawSel, asc, wavy, vhsCan.width, vhsCan.height); vhsDraw(ctx, rx, ry, rw, rh, vT, vD, vh); }
+    else pixOnly(ctx, rx, ry, rw, rh, drawSel, asc, wavy, rw * dp, rh * dp);
+  } else if (asc > 0) {
     drawSel(ascStage(rw * dp, rh * dp), 0, 0, ascSrc.width, ascSrc.height);
     if (vh > 0) { asciiDraw(vhsSize(rw * dp, rh * dp), ascSrc, 0, 0, vhsCan.width, vhsCan.height, asc); vhsDraw(ctx, rx, ry, rw, rh, vT, vD, vh); }
     else asciiDraw(ctx, ascSrc, rx, ry, rw, rh, asc);
@@ -4293,8 +4291,11 @@ function paint() {
   else drawSel(ctx, rx, ry, rw, rh);
   if (rec && !rec.offline) {
     /* Image filmée (enregistrement en temps réel) : la sélection seule, plein cadre. */
-    drawSel(xctx, 0, 0, xcan.width, xcan.height);
-    if (asc > 0) { ascStage(xcan.width, xcan.height).drawImage(xcan, 0, 0); asciiDraw(xctx, ascSrc, 0, 0, xcan.width, xcan.height, asc); }
+    if (pixFx) pixOnly(xctx, 0, 0, xcan.width, xcan.height, drawSel, asc, wavy, xcan.width, xcan.height);
+    else {
+      drawSel(xctx, 0, 0, xcan.width, xcan.height);
+      if (asc > 0) { ascStage(xcan.width, xcan.height).drawImage(xcan, 0, 0); asciiDraw(xctx, ascSrc, 0, 0, xcan.width, xcan.height, asc); }
+    }
     if (vh > 0) { vhsSize(xcan.width, xcan.height).drawImage(xcan, 0, 0); vhsDraw(xctx, 0, 0, xcan.width, xcan.height, vT, vD, vh); }
     if (rec.n++ % 12 === 0 && live && actx) say("Enregistrement en temps réel (" + filmWhy + ") : " + Math.min(playD(), Math.max(0, playTime())).toFixed(1) + " / " + playD().toFixed(1) + " s. Garde la page affichée.");
   }
@@ -4339,24 +4340,6 @@ function paint() {
     ctx.fillStyle = "#fff"; for (const [x, y] of [[kx, ky], [kx + kw, ky], [kx, ky + kh], [kx + kw, ky + kh]]) ctx.fillRect(x - 4, y - 4, 8, 8);
   }
   ctx.restore();
-}
-
-/* ── Bords : le contour de chaque pixel ──
-   Un trait très fin (LINE_W : 1/600 du grand côté de l'image) entre les pixels, pour qu'ils se détachent même quand
-   leurs couleurs sont voisines. Le trait est fait de l'image elle-même, assombrie ou éclaircie : le réglage, de -10 à
-   +10, donne a de -1 à 1 (rimA). Négatif : la couleur du pixel tirée vers le noir ; positif : vers le blanc ; à 0,
-   rien ne change. À ±10, la couleur est poussée à 90 % : il reste une trace de la teinte du pixel. Quand l'image ne bouge pas, c'est un simple quadrillage tracé par-dessus (gridLines). Quand elle
-   ondule ou encaisse les frappes du rythme, le trait est calculé point par point dans ripple, pour suivre la
-   déformation de chaque pixel. */
-const LINE_W = 1 / 600, RIM_MAX = 0.9;
-const rimA = () => Math.max(-1, Math.min(1, P.rim / 10));
-function gridLines(c, x, y, w, h, a) {
-  const sc = (c.getTransform && c.getTransform().a) || 1, lw = Math.max(1 / sc, Math.max(w, h) * LINE_W), q = lw / 2;
-  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.beginPath();
-  for (let i = 0; i <= gw; i++) c.rect(x + i * w / gw - q, y, lw, h);
-  for (let j = 0; j <= gh; j++) c.rect(x, y + j * h / gh - q, w, lw);
-  c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.fillStyle = (a < 0 ? "rgba(0,0,0," : "rgba(255,255,255,") + (RIM_MAX * Math.min(1, Math.abs(a))).toFixed(3) + ")"; c.fill("nonzero");
-  c.restore();
 }
 
 /* ── ASCII : l'image redessinée en caractères de couleur ──
@@ -4652,7 +4635,8 @@ let WSX = 0, WSY = 0, WFX = null, WFY = null, WPX = null, WPXsrc = null;   /* so
    grille, donc muet quand rien ne bouge. */
 let offMask = null;
 const offA = document.createElement("canvas");
-function bgOn() { return P.mbg === "image" && (cam || vid) && P.motion > 0 && !!offMask && offMask.length === gw * gh; }
+let BG_OFF = false, wcanAlpha = false;   /* BG_OFF : le temps de dessiner les pixels seuls (voir pixOnly) ; wcanAlpha : l'image ondulée porte le masque dans sa transparence */
+function bgOn() { return !BG_OFF && P.mbg === "image" && (cam || vid) && P.motion > 0 && !!offMask && offMask.length === gw * gh; }
 function bgSharp(c, x, y, w, h) {   /* l'image d'origine, nette, sous la sélection */
   c.globalAlpha = 1; c.imageSmoothingEnabled = true;
   c.drawImage(src, sel.x * src.width, sel.y * src.height, Math.max(1, sel.w * src.width), Math.max(1, sel.h * src.height), x, y, w, h);
@@ -4665,6 +4649,29 @@ function drawGrid(c, x, y, w, h) {   /* la grille de pixels : opaque, ou posée 
   const d = off.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, gw, gh), p = d.data;
   for (let i = 0, n = gw * gh; i < n; i++) p[4 * i + 3] = Math.round(255 * offMask[i]);
   offA.getContext("2d").putImageData(d, 0, 0); c.imageSmoothingEnabled = false; c.drawImage(offA, x, y, w, h);
+}
+/* Avec le fond « image », dither et ASCII ne touchent que les pixels, pas l'image nette dessous. On pose l'image nette,
+   puis on calcule à part les pixels seuls (sur du noir), passés par la trame ou les caractères, et on ne garde de ce
+   calque que ce que le masque du mouvement laisse voir. fw, fh : la taille de ce calque, en points réels. */
+const fxCan = document.createElement("canvas"), mskCan = document.createElement("canvas");
+function pixOnly(c, x, y, w, h, drawSel, asc, wavy, fw, fh) {
+  bgSharp(c, x, y, w, h);
+  fw = Math.max(1, Math.round(fw)); fh = Math.max(1, Math.round(fh));
+  if (fxCan.width !== fw || fxCan.height !== fh) { fxCan.width = fw; fxCan.height = fh; }
+  const f = fxCan.getContext("2d"); f.setTransform(1, 0, 0, 1, 0, 0); f.globalAlpha = 1; f.globalCompositeOperation = "source-over"; f.fillStyle = "#000"; f.fillRect(0, 0, fw, fh);
+  BG_OFF = true;
+  try { if (asc > 0) { drawSel(ascStage(fw, fh), 0, 0, fw, fh); asciiDraw(f, ascSrc, 0, 0, fw, fh, asc); } else drawSel(f, 0, 0, fw, fh); }
+  finally { BG_OFF = false; }
+  f.globalCompositeOperation = "destination-in";
+  if (wavy) { f.imageSmoothingEnabled = true; f.drawImage(wcan, 0, 0, fw, fh); }
+  else {
+    if (mskCan.width !== gw || mskCan.height !== gh) { mskCan.width = gw; mskCan.height = gh; }
+    const m = mskCan.getContext("2d"), d = m.createImageData(gw, gh), p = d.data;
+    for (let i = 0, n = gw * gh; i < n; i++) { p[4 * i] = p[4 * i + 1] = p[4 * i + 2] = 255; p[4 * i + 3] = Math.round(255 * offMask[i]); }
+    m.putImageData(d, 0, 0); f.imageSmoothingEnabled = false; f.drawImage(mskCan, 0, 0, fw, fh);
+  }
+  f.globalCompositeOperation = "source-over";
+  c.globalAlpha = 1; c.imageSmoothingEnabled = true; c.drawImage(fxCan, x, y, w, h);
 }
 function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
   sg = Math.max(0.3, P.wzone / 100 * Math.max(gw, gh));   /* la zone qui ondule a sa propre taille (zone), sans lien avec la largeur de la fenêtre d'écoute */
@@ -4709,9 +4716,8 @@ function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
   /* Lecture des couleurs, par mots de 32 bits (un pixel d'un coup). Le long d'une ligne, entre deux points de la
      trame, la position lue avance d'un pas constant : de simples additions. */
   if (WPXsrc !== px) { WPXsrc = px; WPX = px.byteOffset % 4 ? new Uint32Array(px.slice().buffer) : new Uint32Array(px.buffer, px.byteOffset, gw * gh); }
-  /* Bords des pixels : à quelle distance du bord d'une case commence le trait, en cases, et son opacité sur 256. */
-  const lnS = P.rim > 0, lnA = Math.round(256 * RIM_MAX * Math.abs(rimA())), lnW = Math.max(1, Math.max(ww, wh) * LINE_W) / 2, lnX = 1 / (lnW * kx), lnY = 1 / (lnW * ky);
-  const mA = bgOn() ? offMask : null, mPix = mA ? new Float32Array(ww * wh) : null;
+  /* Fond « image » : chaque point de l'image ondulée prend la transparence de sa case (le masque du mouvement). */
+  const mA = bgOn() ? offMask : null, mPix = mA ? new Float32Array(ww * wh) : null; wcanAlpha = !!mA;
   const o32 = new Uint32Array(out.buffer), p32 = WPX, h32 = hd ? new Uint32Array(hd.buffer, hd.byteOffset, hw * hh) : null, bA = Math.round(bl * 256), bB = 256 - bA, gwM = gw - 1, ghM = gh - 1, hwM = hw - 1, hhM = hh - 1;
   for (let y = 0; y < wh; y++) {
     const b = (y / S) | 0, ty = (y - b * S) / S, r0 = b * nx, r1 = r0 + nx; let o = y * ww;
@@ -4728,20 +4734,10 @@ function ripple(hx, hy, sg, amp, rw, rh, fk, side) {
           o32[o] = 0xff000000 | ((((c >>> 16) & 255) * bA + ((h >>> 16) & 255) * bB) >> 8) << 16 | ((((c >>> 8) & 255) * bA + ((h >>> 8) & 255) * bB) >> 8) << 8 | (((c & 255) * bA + (h & 255) * bB) >> 8);
         } else o32[o] = c | 0xff000000;
         if (mA) mPix[o] = mA[iy * gw + ix];   /* fond « image » : la transparence de ce point, posée à la fin */
-        if (lnA) {
-          /* Près du bord d'une case : on assombrit ou on éclaircit, à plein sur la moitié intérieure du trait, en fondu sur le reste. */
-          let fx = sx - ix, fy = sy - iy; if (fx > 0.5) fx = 1 - fx; if (fy > 0.5) fy = 1 - fy;
-          const t = Math.min(fx * lnX, fy * lnY);
-          if (t < 1) {
-            const k = t < 0.5 ? lnA : Math.round(lnA * 2 * (1 - t)), v = o32[o], r = (v >>> 16) & 255, g = (v >>> 8) & 255, bb = v & 255;
-            if (lnS) o32[o] = 0xff000000 | (r + ((255 - r) * k >> 8)) << 16 | (g + ((255 - g) * k >> 8)) << 8 | (bb + ((255 - bb) * k >> 8));   /* éclaircir : vers le blanc */
-            else { const m = 256 - k; o32[o] = 0xff000000 | (r * m >> 8) << 16 | (g * m >> 8) << 8 | (bb * m >> 8); }   /* assombrir : vers le noir */
-          }
-        }
       }
     }
   }
-  if (mPix) for (let i = 0; i < mPix.length; i++) o32[i] = (o32[i] & 0x00ffffff) | (Math.round(255 * mPix[i]) << 24) >>> 0;   /* les bords de cases suivent leur case */
+  if (mPix) for (let i = 0; i < mPix.length; i++) o32[i] = (o32[i] & 0x00ffffff) | (Math.round(255 * mPix[i]) << 24) >>> 0;   /* chaque point prend la transparence de sa case */
   wcan.getContext("2d").putImageData(wimg, 0, 0);
 }
 
@@ -4828,7 +4824,7 @@ if (location.hash === "#diag") {
   setInterval(() => {
     try { const c = document.createElement("canvas"); c.width = c.height = 4; const x = c.getContext("2d"); x.fillRect(0, 0, 4, 4); cvOk = x.getImageData(0, 0, 1, 1).data[3] === 255 ? "ok" : "vide"; c.width = c.height = 0; } catch (e) { cvOk = "erreur"; }
     let sc = "?"; try { sc = src.getContext("2d").getImageData(Math.floor(src.width / 2), Math.floor(src.height / 2), 1, 1).data.join(","); } catch (e) { sc = "erreur"; }
-    d.textContent = "diag · " + "34e9318" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
+    d.textContent = "diag · " + "82a090d" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
       " · vid " + (vid ? (vid.degen ? "tour" : "oui") + " " + (vid.F || 0) : "non") + " · cam " + (cam ? "oui" : "non") +
       "\nrec " + (rec ? (rec.degen ? "dégén." : "export") : "non") + " · busy " + busy + " · R " + (R ? (R.preview ? "aperçu" : "complet") : "aucun") +
       " · job " + job + " · canvas " + cvOk + " · xlay " + (xlay ? "oui" : "non") + " · mode " + editMode +

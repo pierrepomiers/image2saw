@@ -232,7 +232,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
 <p><span class="ig">[O°]</span> <a href="https://www.instagram.com/image2saw" target="_blank" rel="noopener">https://www.instagram.com/image2saw</a><br>follow / like</p>
 <p><button id="enter" type="button">[ enjoy \m/ ]</button></p>
 <p id="made" class="made" hidden></p>
-<p class="ver">B · 545731b · 2026-12-28 14:17</p>
+<p class="ver">B · 44240c1 · 2026-12-29 17:48</p>
 </div>
 <header><span><h1>image2saw</h1> <span aria-hidden="true">╝║╝║╝║</span></span><span id="hline" aria-hidden="true"></span><button id="help" class="cmd" aria-expanded="false" aria-controls="doc" aria-label="Help">?</button></header>
 <article id="doc" hidden>
@@ -256,14 +256,14 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>settings</h2>
   <dl>
-    <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ], next to it, switches between the back and front cameras; zoom and frames/s appear below it; the motion settings are in the <b>vid</b> section. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, the export signs are greyed out: they need a frozen loop. Every other setting works the same. The <b>rhythm</b> section plays too: its pattern is drawn from the picture seen when it starts, holds for one whole lap (the chosen number of bars), then is drawn again from what the camera shows at that moment, so the rhythm follows what you film without ever changing in the middle of a bar. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
+    <dt>camera</dt><dd>Plays the live picture of the phone or computer camera instead of a still image: move the camera and the sound follows at once. [ flip ], next to it, switches between the back and front cameras; zoom appears below it; frames/s and the motion settings are in the <b>vid</b> section. [ freeze ] keeps the current picture and goes back to the normal mode, where loops can be exported. While the camera runs, the export signs are greyed out: they need a frozen loop. Every other setting works the same. The <b>rhythm</b> section plays too: its pattern is drawn from the picture seen when it starts, holds for one whole lap (the chosen number of bars), then is drawn again from what the camera shows at that moment, so the rhythm follows what you film without ever changing in the middle of a bar. Picking a demo image or loading one also leaves the camera. The live sound is held at the same loudness as the frozen loop. The camera only works when the page is opened in a browser such as Safari or Chrome, not inside Claude.</dd>
     <dt>video</dt><dd>[ load ] also opens a short video (MP4, MOV): a picture that changes. The page keeps 24 frames per second of it (240 at most), over its first 60 seconds at most, scaled down to 720 points at most on the long side. To do so, the page plays it once, silent, showing it in the picture frame; if the phone asks (Low Power Mode, for example), tap the screen to start that reading. The whole video is stretched over the length of the loop (time section): sped up if the loop is shorter than the video, slowed down if it is longer. It starts again at each turn. Every pixel follows its colour from one frame to the next: its note glides, its volume rises or falls, and the loop always closes without a click. The moving image and the exported video show the frame of the moment, blending smoothly from one kept frame into the next, so the motion stays fluid even when the video is slowed down; after the last frame, it blends into the first, so the loop joins up. <b>motion</b> works with a video too. The rhythm changes by phrases of 4 bars, as in a song, never at every bar: each phrase is drawn from the most representative frame of its part of the video. A loop of fewer than 8 bars has a single phrase, drawn from the most representative frame of the whole video. The video's own sound is set with <b>mixer</b> (output section). Computing takes longer than with a still image.</dd>
     <dt>zoom</dt><dd>With the camera, zooms in up to 8×. The lens zoom of the device is used when the browser gives access to it; beyond that, or without it, the picture is cropped around its centre.</dd>
-    <dt>frames/s</dt><dd>With the camera, how many times per second the sound and the picture are refreshed, from 1 to 30. Low values give a stepped, stroboscopic result.</dd>
-    <dt>motion</dt><dd>With the camera or a video only: only what moves remains, in its real colour. Each pixel is compared with the previous picture: what stays still turns black, so silent; what moves keeps its real colour and sounds, the brighter the clearer the movement. A pink hand passing in front of a wall sounds pink. The setting fades the normal picture (0) into motion alone (100 %): at 100 %, a still scene is silent and a gesture triggers the sound; lower, what stays still partly remains, darkened, and sounds. With the <b>image</b> background, this difference does not show (what stays still is replaced by the sharp picture whatever the setting), but it can be heard.</dd>
-    <dt>sensibilité</dt><dd>With <b>motion</b>: from what gesture a pixel lights up, from 0 to 100 %. High, the slightest movement lights up in full colour; low, only big movements get through, small ones stay dark. 50 % by default.</dd>
-    <dt>traîne</dt><dd>With <b>motion</b>, camera or video: how long what has moved stays lit, from 0 (none: as soon as you stop, it goes dark) up to the length of a whole run (the slider follows the length of the loop). The trace keeps the colour of the object as it went by and then fades slowly, like a light trail; a new movement in the same place revives it; the gesture thus has time to be heard. Default 1.5 s.</dd>
-    <dt>fond</dt><dd>With <b>motion</b>, what you see where nothing moves: <b>noir</b> (black), or <b>image</b>, the original picture, sharp, from the camera or the video. In image mode, the motion pixels sit on top of it with a gradual mask that follows the strength of the gesture (trail included): a clear gesture covers the picture, a faint one lets it show through. Strength counts, not lightness: someone dressed in black also triggers the overlay. <b>dither</b> and <b>ascii</b> then only touch the motion pixels: the background picture stays sharp (<b>vhs</b> still wears the whole picture). Purely visual, in the video too: the sound stays that of the motion, silent when nothing moves.</dd>
+    <dt>frames/s</dt><dd><b>vid</b> section, with the camera or a video: how many times per second the picture changes, from 1 to 30, 12 by default. With the camera, the sound and the picture are refreshed at this rate; with a video, the picture is held between two changes, and the sound follows. Above the video's own rate (24 frames/s, less when the loop slows it down), nothing more changes. Low values give a stepped, stroboscopic result. <b>motion</b> compares each picture with the one two pictures earlier: the lower the setting, the longer the gap and the more the slightest gesture lights up (at 12, 1/6 s).</dd>
+    <dt>motion</dt><dd>With the camera or a video only: only what moves remains, in its real colour. Each pixel is compared with the picture two pictures earlier (see frames/s): what stays still turns black, so silent; what moves keeps its real colour and sounds, the brighter the clearer the movement. A pink hand passing in front of a wall sounds pink. The setting fades the normal picture (0) into motion alone (100 %): at 100 %, a still scene is silent and a gesture triggers the sound; lower, what stays still partly remains, darkened, and sounds. With the <b>image</b> background, this difference does not show (what stays still is replaced by the sharp picture whatever the setting), but it can be heard.</dd>
+    <dt>sensitivity</dt><dd>With <b>motion</b>: from what gesture a pixel lights up, from 0 to 100 %. High, the slightest movement lights up in full colour; low, only big movements get through, small ones stay dark. 50 % by default.</dd>
+    <dt>trail</dt><dd>With <b>motion</b>, camera or video: how long what has moved stays lit, from 0 (none: as soon as you stop, it goes dark) up to the length of a whole run (the slider follows the length of the loop). The trace keeps the colour of the object as it went by and then fades slowly, like a light trail; a new movement in the same place revives it; the gesture thus has time to be heard. Default 1.5 s.</dd>
+    <dt>background</dt><dd>With <b>motion</b>, what you see where nothing moves: <b>black</b>, or <b>image</b>, the original picture, sharp, from the camera or the video. In image mode, the motion pixels sit on top of it with a gradual mask that follows the strength of the gesture (trail included): a clear gesture covers the picture, a faint one lets it show through. Strength counts, not lightness: someone dressed in black also triggers the overlay. <b>dither</b> and <b>ascii</b> then only touch the motion pixels: the background picture stays sharp (<b>vhs</b> still wears the whole picture). Purely visual, in the video too: the sound stays that of the motion, silent when nothing moves.</dd>
     <dt>écran</dt><dd>In the <b>vid</b> section, <b>[ full screen ]</b> shows the processed picture alone, large on black, framed like an exported video: in <b>crop</b> mode, the whole crop with the zone set in it; in <b>zone</b> mode, the zone alone. The whole interface disappears; a tap brings it back. Made for projecting: on iPhone, open the app from the Home Screen (no Safari bar), start playback, go full screen, then Control Centre, « Screen Mirroring »: picture and sound go to the TV over AirPlay; held sideways, the picture fills it better. To fill the screen of an iPhone held upright, without black bars, choose the <b>9:19.5</b> format. On iPad or a computer it is also the browser's real full screen. The screen does not go to sleep in this mode.</dd>
     <dt>resolution</dt><dd>Number of pixels on the long side of the area, from 1 to 64. Every pixel is visited, so more pixels means faster travel and a longer computation. h-snake and v-snake may add one pixel so that their path can close. With the camera it is capped at 32.</dd>
     <dt>vividness</dt><dd>A big pixel is the average of everything it covers, and an average of different colours drifts towards grey: hues look alike, and so do the notes. With vividness, the more colourful a point of the photo, the more it weighs in its pixel; at 100 %, the most vivid colour of each pixel almost wins outright. The colour obtained is then brightened: its saturation is pushed up, all the more as the setting is high, without touching true greys. At 0, the plain average. More contrast between hues, so between notes.</dd>
@@ -325,7 +325,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>On an iPhone or iPad, the sound plays even when the silent switch is on, like a music app. Use the volume buttons.</li>
     <li>The page counts how it is used, anonymously, with GoatCounter: visits, the kind of source, plays, exports. No cookie, nothing that identifies you, and never your images, sounds or videos: they do not leave your device.</li>
   </ul>
-  <p class="ver">version B · 545731b</p>
+  <p class="ver">version B · 44240c1</p>
   </div>
   <div data-doc="fr" lang="fr">
   <p>image2saw : des pixels aux paysages sonores.</p>
@@ -347,11 +347,11 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
   </dl>
   <h2>réglages</h2>
   <dl>
-    <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ], à côté, passe de la caméra arrière à la caméra avant ; le zoom et les images/s apparaissent dessous ; les réglages du mouvement sont dans la section <b>vid</b>. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, les signes d'export sont grisés : ils demandent une boucle figée. Tous les autres réglages agissent de la même façon. La section <b>rythme</b> joue aussi : son motif est tiré de l'image vue au moment où il démarre, tient un tour entier (le nombre de mesures choisi), puis est retiré de ce que la caméra montre à cet instant. Le rythme suit donc ce qu'on filme, sans jamais changer au milieu d'une mesure. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
+    <dt>caméra</dt><dd>Joue l'image en direct de la caméra du téléphone ou de l'ordinateur à la place d'une image fixe : bouge la caméra et le son suit aussitôt. [ retourner ], à côté, passe de la caméra arrière à la caméra avant ; le zoom apparaît dessous ; images/s et les réglages du mouvement sont dans la section <b>vid</b>. [ figer ] garde l'image en cours et revient au mode normal, où les boucles s'exportent. Tant que la caméra tourne, les signes d'export sont grisés : ils demandent une boucle figée. Tous les autres réglages agissent de la même façon. La section <b>rythme</b> joue aussi : son motif est tiré de l'image vue au moment où il démarre, tient un tour entier (le nombre de mesures choisi), puis est retiré de ce que la caméra montre à cet instant. Le rythme suit donc ce qu'on filme, sans jamais changer au milieu d'une mesure. Choisir une image d'exemple ou en charger une quitte aussi la caméra. Le son en direct est tenu au même niveau que la boucle figée. La caméra ne fonctionne que si la page est ouverte dans un navigateur comme Safari ou Chrome, pas à l'intérieur de Claude.</dd>
     <dt>vidéo</dt><dd>[ charger ] ouvre aussi une vidéo courte (MP4, MOV) : une image qui change. La page en garde 24 images par seconde (240 au plus), sur ses 60 premières secondes au plus, réduites à 720 points au plus sur le grand côté. Pour cela, la page la lit une fois, sans le son, en la montrant dans le cadre de l'image ; si le téléphone le demande (mode économie d'énergie, par exemple), touche l'écran pour lancer cette lecture. La vidéo entière est étirée sur la durée de la boucle (section temps) : accélérée si la boucle est plus courte qu'elle, ralentie si elle est plus longue. Elle revient au début à chaque tour. Chaque pixel suit sa couleur d'une image à l'autre : sa note glisse, son volume monte ou descend, et la boucle se referme toujours sans clic. L'image animée et la vidéo exportée montrent l'image du moment, en fondant doucement chaque image gardée dans la suivante : le mouvement reste fluide même quand la vidéo est ralentie. Après la dernière image, elle fond vers la première, pour que la boucle se raccorde. <b>mouvement</b> marche aussi avec une vidéo. Le rythme change par phrases de 4 mesures, comme dans un morceau, jamais à chaque mesure : chaque phrase est tirée de l'image la plus représentative de son passage dans la vidéo. Une boucle de moins de 8 mesures n'a qu'une phrase, tirée de l'image la plus représentative de toute la vidéo. Le son d'origine se règle avec <b>mixer</b> (section output). Le calcul est plus long qu'avec une image fixe.</dd>
     <dt>zoom</dt><dd>Avec la caméra, grossit jusqu'à 8×. Le zoom de l'objectif est utilisé quand le navigateur y donne accès ; au-delà, ou sans lui, l'image est recadrée autour de son centre.</dd>
-    <dt>images/s</dt><dd>Avec la caméra, nombre de fois par seconde où le son et l'image sont rafraîchis, de 1 à 30. Les valeurs basses donnent un résultat saccadé, stroboscopique.</dd>
-    <dt>mouvement</dt><dd>Avec la caméra ou une vidéo seulement : seul ce qui bouge reste, dans sa vraie couleur. Chaque pixel est comparé à l'image précédente : ce qui ne bouge pas devient noir, donc muet ; ce qui bouge garde sa couleur réelle et sonne, d'autant plus lumineux que le mouvement est net. Une main rose qui passe devant un mur sonne rose. Le réglage fond l'image normale (0) dans le mouvement seul (100 %) : à 100 %, une scène immobile est muette et un geste déclenche le son ; plus bas, l'immobile reste en partie, assombri, et sonne. Avec le fond <b>image</b>, cette différence ne se voit pas (l'immobile est remplacé par l'image nette quel que soit le réglage), mais elle s'entend.</dd>
+    <dt>images/s</dt><dd>Section <b>vid</b>, avec la caméra ou une vidéo : nombre de fois par seconde où l'image change, de 1 à 30, 12 au départ. En caméra, le son et l'image sont rafraîchis à ce rythme ; en vidéo, l'image est tenue entre deux changements, et le son suit. Au-dessus du débit de la vidéo (24 images/s, moins quand la boucle la ralentit), plus rien ne change. Les valeurs basses donnent un résultat saccadé, stroboscopique. Le <b>mouvement</b> compare chaque image à celle d'il y a deux images : plus le réglage est bas, plus l'écart est long et plus le moindre geste s'allume (à 12, 1/6 s).</dd>
+    <dt>mouvement</dt><dd>Avec la caméra ou une vidéo seulement : seul ce qui bouge reste, dans sa vraie couleur. Chaque pixel est comparé à l'image d'il y a deux images (voir images/s) : ce qui ne bouge pas devient noir, donc muet ; ce qui bouge garde sa couleur réelle et sonne, d'autant plus lumineux que le mouvement est net. Une main rose qui passe devant un mur sonne rose. Le réglage fond l'image normale (0) dans le mouvement seul (100 %) : à 100 %, une scène immobile est muette et un geste déclenche le son ; plus bas, l'immobile reste en partie, assombri, et sonne. Avec le fond <b>image</b>, cette différence ne se voit pas (l'immobile est remplacé par l'image nette quel que soit le réglage), mais elle s'entend.</dd>
     <dt>sensibilité</dt><dd>Avec <b>mouvement</b> : à partir de quel geste un pixel s'allume, de 0 à 100 %. Haut, le moindre mouvement s'allume en pleine couleur ; bas, seuls les grands mouvements passent, les petits restent sombres. 50 % au départ.</dd>
     <dt>traîne</dt><dd>Avec <b>mouvement</b>, en caméra ou en vidéo : combien de temps ce qui a bougé reste allumé, de 0 (aucune : dès qu'on s'arrête, tout redevient noir) jusqu'à la durée d'un parcours entier (le curseur suit la durée de la boucle). La trace garde la couleur de l'objet au moment où il est passé et s'éteint ensuite doucement, comme une traînée lumineuse ; un nouveau mouvement au même endroit la ravive ; le geste a ainsi le temps de s'entendre. 1,5 s au départ.</dd>
     <dt>fond</dt><dd>Avec <b>mouvement</b>, ce qu'on voit là où rien ne bouge : <b>noir</b>, ou <b>image</b>, l'image d'origine nette, de la caméra ou de la vidéo. En mode image, les pixels du mouvement se posent dessus avec un masque progressif qui suit la force du geste (traîne comprise) : un geste net couvre l'image, un geste faible la laisse transparaître. C'est la force qui compte, pas la clarté : quelqu'un habillé en noir déclenche aussi la superposition. <b>dither</b> et <b>ascii</b> ne touchent alors que les pixels du mouvement : l'image de fond reste nette (<b>vhs</b>, lui, abîme toute l'image). Purement visuel, aussi dans la vidéo : le son reste celui du mouvement, muet quand rien ne bouge.</dd>
@@ -416,7 +416,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
     <li>Sur iPhone ou iPad, le son joue même avec le bouton silencieux, comme une application de musique. Utilise les boutons de volume.</li>
     <li>La page compte son utilisation de façon anonyme, avec GoatCounter : visites, type de source, lectures, exports. Pas de cookie, rien qui t'identifie, et jamais tes images, tes sons ni tes vidéos : ils ne quittent pas ton appareil.</li>
   </ul>
-  <p class="ver">version B · 545731b</p>
+  <p class="ver">version B · 44240c1</p>
   </div>
 </article>
 <main>
@@ -451,10 +451,10 @@ input[type=range]::-moz-range-thumb{width:9px;height:19px;background:var(--ink);
         <button data-demo="damier">damier</button>
       </div></div>
       <div data-s="zoom"></div>
-      <div data-s="fps"></div>
     </section>
     <section id="sec_vid">
       <h2>vid</h2>
+      <div data-s="fps"></div>
       <div data-s="motion"></div>
       <div data-s="msens"></div>
       <div data-s="trail"></div>
@@ -1641,7 +1641,7 @@ function buildControls() {
       if (from !== "range") ri.value = toPos(v);
       if (from !== "num") ni.value = d.zero && !P[id] ? "" : show(v);
       if (d.note) un.textContent = noteName(v) || "Hz";   /* une valeur tapée à la main hors des notes reste en hertz */
-      paint(); if (!quiet) { if (d.dth) deathChanged(); else if (d.tp) tapeChanged(); else if (d.org) origChanged(); else if (d.fx) eqChanged(); else if (d.rh) rhythmChanged(); else changed(d.live); }
+      paint(); if (!quiet) { if (d.dth) deathChanged(); else if (d.tp) tapeChanged(); else if (d.org) origChanged(); else if (d.fx) eqChanged(); else if (d.rh) rhythmChanged(); else changed(d.live && !(id === "fps" && vid)); }   /* images/s : en direct pour la caméra, mais une vidéo se recalcule */
     };
     SETTERS[id] = v => set(Number(v), "any", true);
     ri.addEventListener("input", () => set(fromPos(ri.value), "range"));
@@ -1722,7 +1722,7 @@ SETTERS.rseed = v => { P.rseed = (Number(v) >>> 0) || 1; };
    sur la durée de la boucle : accélérée si la boucle est plus courte, ralentie si elle est plus longue. Chaque image a
    sa grille (vidGrids), et le moteur fait suivre à chaque voix la couleur de son pixel au fil des images. */
 const VID_MAX = 60, VID_SIDE = 720, VID_FPS = 24, VID_FRAMES = 240, VID_PX = 32e6;   /* VID_PX : points gardés en tout, toutes images comprises (mémoire du téléphone) */
-let vid = null, vidRef = null, vidJob = 0, vidN = 0;   /* vid : { id, frames, F, dur, key, a, grids, shown } ; vidRef : grille avant retouches de l'image précédente (mouvement) */
+let vid = null, vidRef = null, vidJob = 0, vidN = 0;   /* vid : { id, frames, F, dur, key, a, grids, shown } ; vidRef : pendant vidGrids, grille avant retouches de l'image de comparaison (mouvement) */
 function dropVideo() {
   setTimeout(origUI, 0);
   if (vid) { for (const b of vid.frames) try { b.close && b.close(); } catch (e) {} vid = null; }
@@ -1833,37 +1833,48 @@ async function loadVideo(file, name) {
   changed(false);
 }
 /* Ce dont dépendent les grilles des images de la vidéo. */
-const vidKey = () => [vid.id, ppPal(), P.grid, P.vivid, P.spread, P.hue, P.neg, P.edges, P.motion, P.msens, P.trail, P.pal, P.path, sel.x, sel.y, sel.w, sel.h].join("|");
+const vidKey = () => [vid.id, ppPal(), P.grid, P.vivid, P.spread, P.hue, P.neg, P.edges, P.motion, P.msens, P.trail, P.fps, P.pal, P.path, sel.x, sel.y, sel.w, sel.h].join("|");
 /* La grille de chaque image de la vidéo, analysée pour le moteur : an.frames. Recalculée seulement si un réglage de
    la grille ou la sélection a changé. La couleur (image en couleur ou en noir et blanc) est décidée pour toute la
    vidéo, pour que la façon de lire les notes ne change pas d'une image à l'autre. */
 function vidGrids() {
   const key = vidKey(); if (vid.key === key && vid.a) return vid.a;
-  const sc = src.getContext("2d"), keep = Math.max(0, vid.shown), list = [], grids = [];
+  const sc = src.getContext("2d"), keep = Math.max(0, vid.shown);
   vid.mix = null;
-  vidRef = null;
   /* L'ordre des images : à l'endroit, et en ping-pong source, puis à l'envers sans redoubler les deux bouts. */
   const seq = []; for (let j = 0; j < vid.F; j++) seq.push(j);
   if (ppPal()) for (let j = vid.F - 2; j >= 1; j--) seq.push(j);
+  /* images/s, comme en caméra : la vidéo étirée sur la boucle ne change d'image que « images/s » fois par seconde ; entre
+     deux, l'image est tenue (saccadé aux valeurs basses). On ne calcule que les images tenues (H : leurs places dans seq).
+     Au-dessus du débit gardé (24 images/s, moins si la boucle ralentit la vidéo), plus rien ne change. */
+  const L = seq.length, dur = getDur(), step = Math.max(1, L / dur / Math.max(1, P.fps)), H = [], at = new Int32Array(L);
+  for (let q = 0; q < L; q++) { const h = Math.min(L - 1, Math.floor(Math.floor(q / step) * step)); if (h !== H[H.length - 1]) H.push(h); at[q] = H.length - 1; }
+  const N = H.length, dt = dur / N, raws = new Array(N);
+  const draw = k => sc.drawImage(vid.frames[seq[H[k]]], 0, 0, src.width, src.height);
+  /* Mouvement : comme la caméra, chaque image tenue est comparée à celle d'il y a deux images (en boucle : avant la première
+     viennent les dernières). L'écart suit donc images/s : à 12, 1/6 s. raw : la grille avant retouches, gardée pour cela. */
+  const rawOf = k => { k = ((k % N) + N) % N; if (!raws[k]) { vidRef = null; draw(k); raws[k] = gridNow().raw; } return raws[k]; };
+  const one = k => { vidRef = P.motion > 0 ? rawOf(k - 2) : null; draw(k); const g = gridNow(); raws[k] = g.raw; return g; };
   MOT_V = null;
   if (P.motion > 0 && P.trail > 0) {
-    /* La traîne fait le tour de la boucle : on la lance d'abord sur la fin de la vidéo (de quoi couvrir sa durée), pour
-       que les premières images portent déjà la trace des dernières. */
-    const L = seq.length, dt = getDur() / L, W = Math.min(L, Math.ceil(P.trail / dt) + 1);
+    /* La traîne fait le tour de la boucle : on la lance d'abord sur la fin (de quoi couvrir sa durée), pour que les
+       premières images portent déjà la trace des dernières. */
+    const W = Math.min(N, Math.ceil(P.trail / dt) + 1);
     MOT_V = { T: new Float32Array(4 * gw * gh), decay: Math.pow(0.05, dt / P.trail), upd: true };
-    sc.drawImage(vid.frames[seq[((L - W - 1) % L + L) % L]], 0, 0, src.width, src.height); vidRef = gridNow().raw;
-    for (let q = L - W; q < L; q++) { sc.drawImage(vid.frames[seq[q]], 0, 0, src.width, src.height); vidRef = gridNow().raw; }
-  } else if (P.motion > 0) { sc.drawImage(vid.frames[seq[seq.length - 1]], 0, 0, src.width, src.height); vidRef = gridNow().raw; }   /* la boucle : l'image d'avant la première est la dernière */
+    for (let k = N - W; k < N; k++) one(k);
+  }
+  const list = [], grids = [];
   let colour = 0;
-  for (const j of seq) {
-    sc.drawImage(vid.frames[j], 0, 0, src.width, src.height);
-    const g = gridNow(), a = analyse(g.data, gw, gh); vidRef = g.raw;
+  for (let k = 0; k < N; k++) {
+    const g = one(k), a = analyse(g.data, gw, gh);
     colour += a.colour ? 1 : 0; list.push(a);
     grids.push({ data: g.data, img: new ImageData(Uint8ClampedArray.from(g.data), gw, gh), mask: g.mask });
   }
-  MOT_V = null;
-  const col = 2 * colour >= seq.length; for (const a of list) a.colour = col;
-  vid.a = Object.assign({}, list[0], { frames: list, rgba: grids[0].data }); vid.grids = grids; vid.seq = seq; vid.key = key;
+  MOT_V = null; vidRef = null;
+  const col = 2 * colour >= N; for (const a of list) a.colour = col;
+  /* Une entrée par place de seq : les places d'une image tenue partagent sa grille. */
+  const fl = [], fg = []; for (let q = 0; q < L; q++) { fl.push(list[at[q]]); fg.push(grids[at[q]]); }
+  vid.a = Object.assign({}, fl[0], { frames: fl, rgba: fg[0].data }); vid.grids = fg; vid.seq = seq; vid.key = key;
   vid.shown = -1; showFrame(keep);
   return vid.a;
 }
@@ -1976,7 +1987,7 @@ function edgesOnly(px, gw, gh, a) {
   for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { const o0 = src0[4 * i + c]; px[4 * i + c] = o0 + a * (Math.min(255, 255 * D[3 * i + c] / top) - o0); }
 }
 /* Mouvement (caméra ou vidéo) : seul ce qui bouge reste, dans sa vraie couleur. On compare chaque pixel à l'image
-   précédente ; le plus fort écart des trois couleurs dit combien il a bougé. Ce qui n'a pas bougé devient noir, donc
+   d'il y a deux images (prev) ; le plus fort écart des trois couleurs dit combien il a bougé. Ce qui n'a pas bougé devient noir, donc
    muet ; ce qui bouge garde sa couleur réelle, d'autant plus lumineuse que le mouvement est net. sens (0 à 1, réglage
    « sensibilité ») : le seuil. Haut, le moindre geste s'allume en pleine couleur ; bas, seuls les grands mouvements
    passent. a : fondu entre l'image (0) et le mouvement seul (1).
@@ -2020,8 +2031,8 @@ function fewColours(px, n, k) {
   for (let i = 0; i < n; i++) { const j = own[i]; px[4 * i] = C[3 * j]; px[4 * i + 1] = C[3 * j + 1]; px[4 * i + 2] = C[3 * j + 2]; }
 }
 const vcan = document.createElement("canvas");   /* la sélection relue plus finement, pour la vivacité */
-/* Pour « mouvement » : camA, la grille de l'image précédente de la caméra ; camB, celle de l'image en cours ;
-   camT, la traîne de la caméra ; MOT_V, celle de la vidéo, le temps que vidGrids calcule ses images. */
+/* Pour « mouvement » : camA et camB, les grilles des deux dernières images de la caméra. Chaque image est comparée à
+   camA, celle d'il y a deux images (2/images/s : 1/6 s à 12), comme la vidéo dans vidGrids ; camT, la traîne de la caméra ; MOT_V, celle de la vidéo, le temps que vidGrids calcule ses images. */
 let camA = null, camB = null, camT = null, MOT_V = null;
 /* La grille de l'image affichée dans src : sa taille (gw, gh), ses couleurs après les retouches (data), et ses
    couleurs avant retouches (raw, la référence de « mouvement » pour l'image suivante). La dessine aussi dans off. */
@@ -2095,8 +2106,8 @@ function refreshPixels(tick) {
   cols = new Array(gw * gh); for (let i = 0; i < gw * gh; i++) cols[i] = "rgb(" + data[4 * i] + "," + data[4 * i + 1] + "," + data[4 * i + 2] + ")";
   pathPts = pathPoints(gw, gh);
   let len = 0; for (let i = 1; i < pathPts.length; i++) len += Math.hypot(pathPts[i][0] - pathPts[i - 1][0], pathPts[i][1] - pathPts[i - 1][1]);
-  statShort = (cam ? P.fps + " img/s" : getDur().toFixed(2) + " s") + " · " + gw + "×" + gh + " px";
-  statTxt = (cam ? "caméra " + (cam.facing === "user" ? "avant" : "arrière") + " · " + P.fps + " img/s · " : vid ? "vidéo · " : "") + getDur().toFixed(2) + " s · " + gw + "×" + gh + " px · " + Math.round(1000 * getDur() / Math.max(1, len)) + " ms/px";
+  statShort = (cam || vid ? P.fps + " img/s" : getDur().toFixed(2) + " s") + " · " + gw + "×" + gh + " px";
+  statTxt = (cam ? "caméra " + (cam.facing === "user" ? "avant" : "arrière") + " · " + P.fps + " img/s · " : vid ? "vidéo · " + P.fps + " img/s · " : "") + getDur().toFixed(2) + " s · " + gw + "×" + gh + " px · " + Math.round(1000 * getDur() / Math.max(1, len)) + " ms/px";
   paintLine();
 }
 
@@ -2182,6 +2193,10 @@ const EN = {
   "négatif": "negative",
   "contours": "edges",
   "mouvement": "motion",
+  "sensibilité": "sensitivity",
+  "traîne": "trail",
+  "fond": "background",
+  "noir": "black",
   "couleurs": "colours",
   "toutes": "all",
   "grille": "grid",
@@ -3932,7 +3947,7 @@ async function startCam(facing) {
     try { const zc = cam.track.getCapabilities && cam.track.getCapabilities().zoom; if (zc && zc.max > zc.min && zc.min > 0) cam.zcap = zc; } catch (e) {}
     node.port.onmessage = e => { if (cam) { cam.rms = e.data.rms; cam.ref = e.data; } };
     playing = cam.on; imgName = "camera"; say("");
-    setText($("cam"), "figer"); $("flip").hidden = false; $("row_fps").hidden = false; $("row_zoom").hidden = false; camT = null; document.body.classList.add("live"); setPlayUI(); setTrim();
+    setText($("cam"), "figer"); $("flip").hidden = false; $("row_zoom").hidden = false; camT = null; document.body.classList.add("live"); setPlayUI(); setTrim();
     if (meter) { meter.pw = 0; meter.pk = 0; meter.en = 0; } if (!keep) { trim = Math.min(trim, 0.4); trimNode.gain.setTargetAtTime(trim, actx.currentTime, 0.02); }
     cam.lvT = setInterval(() => { camLevel(); camRhythm(); }, 50); camTick(); camTimer();
   } catch (e) { stream.getTracks().forEach(tr => tr.stop()); say("Le moteur en direct n'a pas pu démarrer dans ce navigateur."); }
@@ -4133,7 +4148,7 @@ function stopCam(quiet) {
   const c = cam; if (!c) return;
   clearInterval(c.timer); clearInterval(c.lvT); c.stream.getTracks().forEach(tr => tr.stop()); try { c.node.port.postMessage({ cfg: Object.assign({}, c.cfg, { on: false }) }); c.node.disconnect(); } catch (e) {}
   camRhythmOff(0.05);
-  cam = null; setText($("cam"), "caméra"); $("flip").hidden = true; $("row_fps").hidden = true; $("row_zoom").hidden = true; camA = camB = camT = null; document.body.classList.remove("live");
+  cam = null; setText($("cam"), "caméra"); $("flip").hidden = true; $("row_zoom").hidden = true; camA = camB = camT = null; document.body.classList.remove("live");
   if (!quiet) changed(false);   /* la dernière image devient l'image de travail : la boucle se calcule, et la lecture reprend dessus */
 }
 
@@ -4258,8 +4273,8 @@ function trailMax() {
   if (P.trail > m) { SETTERS.trail(m); if (P.motion > 0) changed(false); }
   else SETTERS.trail(P.trail);   /* redessine le curseur à sa place sur la nouvelle course */
 }
-/* Section vid (mouvement, sensibilité, traîne, fond, plein écran ; ce qui ne sert qu'à la caméra, zoom et images/s,
-   reste dans source) : active avec une vidéo ou la caméra, grisée avec une image fixe (ses réglages n'y ont pas d'effet),
+/* Section vid (images/s, mouvement, sensibilité, traîne, fond, plein écran ; ce qui ne sert qu'à la caméra, retourner
+   et zoom, reste dans source) : active avec une vidéo ou la caméra, grisée avec une image fixe (ses réglages n'y ont pas d'effet),
    son onglet aussi. Vérifié à chaque image : une comparaison quand rien ne change. */
 let vidDim = null;
 function vidUI() {
@@ -4941,7 +4956,7 @@ if (location.hash === "#diag") {
   setInterval(() => {
     try { const c = document.createElement("canvas"); c.width = c.height = 4; const x = c.getContext("2d"); x.fillRect(0, 0, 4, 4); cvOk = x.getImageData(0, 0, 1, 1).data[3] === 255 ? "ok" : "vide"; c.width = c.height = 0; } catch (e) { cvOk = "erreur"; }
     let sc = "?"; try { sc = src.getContext("2d").getImageData(Math.floor(src.width / 2), Math.floor(src.height / 2), 1, 1).data.join(","); } catch (e) { sc = "erreur"; }
-    d.textContent = "diag · " + "545731b" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
+    d.textContent = "diag · " + "44240c1" + " · src " + src.width + "×" + src.height + " (" + sc + ") · grille " + gw + "×" + gh +
       " · vid " + (vid ? (vid.degen ? "tour" : "oui") + " " + (vid.F || 0) : "non") + " · cam " + (cam ? "oui" : "non") +
       "\nrec " + (rec ? (rec.degen ? "dégén." : "export") : "non") + " · busy " + busy + " · R " + (R ? (R.preview ? "aperçu" : "complet") : "aucun") +
       " · job " + job + " · canvas " + cvOk + " · xlay " + (xlay ? "oui" : "non") + " · mode " + editMode +
@@ -5065,7 +5080,7 @@ $("pathnext").addEventListener("click", () => stepPath(1));
 $("rnew").addEventListener("click", () => { P.rseed = P.rseed % 9999 + 1; rhythmChanged(); });   /* un autre motif tiré de la même image */
 $("reroll").addEventListener("click", () => { P.seed = P.seed % 9999 + 1; changed(false); });   /* un autre tirage du chaos */
 setPath(P.path, true); paintDeath();
-$("row_fps").hidden = true; $("row_zoom").hidden = true; origUI();
+$("row_zoom").hidden = true; origUI();
 if (camSupported()) $("cam").hidden = false;
 $("cam").addEventListener("click", () => { if (degenBusy()) return; if (cam) stopCam(); else startCam("environment"); });
 $("flip").addEventListener("click", () => { if (cam) startCam(cam.facing === "user" ? "environment" : "user"); });

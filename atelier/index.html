@@ -514,7 +514,7 @@ async function prepare(file) {
   $("info").textContent = "Boucle de " + a.sec.toLocaleString("fr-FR", { maximumFractionDigits: 3 }) + " s · " + v.W + " × " + v.H + " · " + mo(v.mp4.length) + (v.again ? " (recompressée)" : " (image d'origine)") + " + son " + mo(a.wav.length) +
     "\nSon " + a.codec + " · retiré : " + ms(a.before) + " ms au début, " + ms(a.after) + " ms à la fin" + (a.ok ? " · raccord sans trou" : "\n! Un silence reste au raccord : écoute bien le passage d'un tour à l'autre.") +
     "\nPremière image : " + v.W0 + " × " + v.H0 + " points, soit " + cm(v.W0) + " × " + cm(v.H0) + " cm à 150 points par pouce.";
-  preview(); say("Prête. Touche l'aperçu pour entendre la boucle.");
+  preview(); say("Prête. Touche la flèche pour lancer la boucle.");
 }
 
 /* ── Publication : un seul commit ── */

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>atelier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="atelier">
+<!-- Rien d'extérieur ne peut être chargé ni joint, sauf l'API de GitHub. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; connect-src 'self' blob: https://api.github.com; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root { color-scheme: dark; --ink: #e8e8e8; --dim: #8a8a8a; --line: #2c2c2c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; color: var(--ink); font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; -webkit-text-size-adjust: 100%; }
+body { max-width: 640px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom)); }
+h1, h2 { font-size: 14px; font-weight: 400; margin: 0; }
+h1 { white-space: pre; } h1 small { font-size: 14px; color: var(--dim); }
+h2 { margin: 30px 0 8px; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; overflow: hidden; }
+h2::before { content: "░░░ "; } h2::after { content: " ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░"; letter-spacing: 0; }
+[hidden] { display: none !important; }
+p { margin: 8px 0; } .dim { color: var(--dim); }
+button, .file { font: inherit; color: var(--ink); background: none; border: 0; padding: 10px 0; margin-right: 2ch; min-height: 44px; cursor: pointer; display: inline-block; -webkit-tap-highlight-color: transparent; }
+button::before, .file::before { content: "[ "; color: var(--dim); } button::after, .file::after { content: " ]"; color: var(--dim); }
+button:disabled, .file.off { color: #555; cursor: default; } .file.off { pointer-events: none; }
+button:focus-visible, .file:focus-within, input:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+input.txt { display: block; width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 0; padding: 10px; margin: 4px 0 8px; -webkit-appearance: none; }
+#view { display: block; width: 100%; height: min(70vh, 560px); border: 1px solid var(--line); background: #000; margin: 8px 0; }
+#bar { white-space: pre; margin: 8px 0 0; } #msg { margin: 4px 0 8px; white-space: pre-line; overflow-wrap: anywhere; } #msg.err::before { content: "! "; }
+.url { overflow-wrap: anywhere; color: var(--dim); }
+ul { list-style: none; margin: 0; padding: 0; } li { border-top: 1px solid var(--line); padding: 10px 0 4px; }
+ol { margin: 8px 0; padding-left: 3ch; }
+</style></head>
+<body>
+<h1>atelier ╝║╝║╝║ <small>image2saw</small></h1>
+
+<h2>clé</h2>
+<form id="keyform">
+  <p>Colle ta clé GitHub. Elle reste dans ce téléphone et n'est envoyée qu'à GitHub.</p>
+  <input class="txt" type="text" id="who" name="username" value="atelier-image2saw" autocomplete="username" readonly hidden>
+  <input class="txt" type="password" id="key" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…" aria-label="clé GitHub">
+  <button id="keysave">enregistrer la clé</button>
+</form>
+<div id="keyok" hidden><p>Clé enregistrée dans ce téléphone.</p><button id="keydrop">oublier la clé</button></div>
+<p id="keymsg" role="status"></p>
+
+<h2 id="newtitle">nouvelle œuvre</h2>
+<div id="form">
+  <label class="file" id="pick"><span>choisir une vidéo</span><input type="file" id="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v"></label>
+  <button id="cancelrep" hidden>ne plus remplacer</button>
+  <p class="dim" id="tip">Un .mov ou un .mp4 exporté d'image2saw, 100 Mo au plus. Pris dans Fichiers, il arrive intact ; pris dans Photos, l'iPhone peut le convertir.</p>
+  <label id="namebox">nom de l'œuvre<input class="txt" id="name" maxlength="80" autocomplete="off" enterkeyhint="done"></label>
+</div>
+<div id="ready" hidden>
+  <iframe id="view" title="aperçu de la page" allow="autoplay; screen-wake-lock; fullscreen 'none'"></iframe>
+  <p class="dim" id="info" style="white-space:pre-line"></p>
+  <button id="png">image pour le tirage</button><br>
+  <button id="go">publier</button>
+  <div id="sure" hidden><p id="suretxt"></p><button id="yes">oui, remplacer</button><button id="no">annuler</button></div>
+</div>
+<p id="bar" hidden aria-hidden="true"></p>
+<p id="msg" role="status"></p>
+<div id="done" hidden><p class="url" id="url"></p><button id="copy">copier</button><button id="open">ouvrir</button></div>
+<button id="again" hidden>vérifier de nouveau</button>
+
+<h2>œuvres publiées</h2>
+<p id="listmsg" class="dim"></p>
+<ul id="list"></ul>
+<button id="refresh">actualiser</button>
+
+<script>
+/* Atelier : fabrique et publie les pages des œuvres (dossier oeuvres/), depuis un téléphone.
+   Le site est statique : c'est la clé GitHub de Pierre, saisie ici et gardée dans l'appareil, qui autorise l'écriture.
+   Elle n'est jamais écrite dans le code ni dans une adresse, et ne part que vers api.github.com. */
+const REPO = "pierrepomiers/image2saw", BRANCH = "main", API = "https://api.github.com/repos/" + REPO, SITE = "https://pierrepomiers.github.io/image2saw/oeuvres/";
+const KEY = "image2saw.atelier.key", PEND = "image2saw.atelier.attente";
+const MAX_FILE = 100e6, MAX_SEC = 180, OUT_SR = 48000;   /* 48 kHz : la fréquence de la page œuvre */
+const RATE = 6.6e6, MAX_OUT = 40e6, KEEP_RATE = 9e6;     /* ~10 Mo pour 12 s ; une vidéo H.264 déjà sous KEEP_RATE n'est pas recompressée */
+const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
+class Oops extends Error {}   /* une erreur déjà expliquée en clair */
+const store = { get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set(k, v) { try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch (e) { return false; } }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+
+/* ── Messages, avancement ── */
+let busy = false, lock = null, job = null, target = null, view = 0;
+const say = (t, err) => { $("msg").textContent = t || ""; $("msg").classList.toggle("err", !!err); };
+const bar = (u, t) => { $("bar").hidden = u == null; if (u == null) return; const n = Math.round(20 * Math.min(1, u)); $("bar").textContent = "▓".repeat(n) + "░".repeat(20 - n) + " " + Math.floor(100 * Math.min(1, u)) + " %"; if (t) say(t); };
+const explain = e => e instanceof Oops ? e.message : "Erreur imprévue : " + String(e && e.message || e).slice(0, 120);
+async function work(fn) {
+  if (busy) return;
+  busy = true; ui();
+  try { lock = await navigator.wakeLock.request("screen"); } catch (e) { lock = null; }   /* l'écran reste allumé pendant le travail */
+  try { await fn(); } catch (e) { say(explain(e), true); }
+  try { if (lock) lock.release(); } catch (e) {}
+  busy = false; bar(null); ui();
+}
+addEventListener("beforeunload", e => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
+function ui() {
+  const k = !!store.get(KEY);
+  $("keyform").hidden = k; $("keyok").hidden = !k;
+  for (const b of document.querySelectorAll("button")) b.disabled = busy;
+  $("file").disabled = $("name").disabled = busy; $("pick").classList.toggle("off", busy);
+  $("newtitle").textContent = target ? "remplacer une vidéo" : "nouvelle œuvre";
+  $("namebox").hidden = !!target; $("cancelrep").hidden = !target;
+  $("go").textContent = target ? "remplacer" : "publier";
+}
+
+/* ── GitHub ── */
+/* XMLHttpRequest et non fetch : lui seul dit où en est un envoi. */
+function api(method, path, body, prog, key) {
+  return new Promise((ok, no) => {
+    const x = new XMLHttpRequest(), k = key || store.get(KEY);
+    x.open(method, API + path + (method === "GET" ? (path.includes("?") ? "&" : "?") + "t=" + Date.now() : ""));   /* jamais une réponse gardée par le navigateur */
+    x.setRequestHeader("Accept", "application/vnd.github+json"); x.setRequestHeader("X-GitHub-Api-Version", "2022-11-28");
+    if (k) x.setRequestHeader("Authorization", "Bearer " + k);
+    if (prog) x.upload.onprogress = e => { if (e.lengthComputable) prog(e.loaded / e.total); };
+    x.onerror = x.ontimeout = () => { const e = new Oops("Pas de réseau, ou GitHub ne répond pas. Rien n'est perdu : réessaie."); e.net = true; no(e); };
+    x.timeout = method === "GET" ? 30000 : 900000;
+    x.onload = () => {
+      let j = null; try { j = JSON.parse(x.responseText); } catch (e) {}
+      if (x.status >= 200 && x.status < 300) return ok(j);
+      const m = String(j && j.message || ""); let t;
+      if (x.status === 401) t = "Clé refusée : elle est expirée, effacée ou mal copiée. Touche [ oublier la clé ], puis colle une nouvelle clé.";
+      else if (x.status === 429 || x.status === 403 && /rate limit/i.test(m)) t = "GitHub demande une pause (trop de demandes). Réessaie dans quelques minutes" + (k ? "." : ", ou enregistre ta clé.");
+      else if (x.status === 403 || x.status === 404 && method !== "GET") t = "Cette clé n'a pas le droit d'écrire dans image2saw. Il lui faut : dépôt image2saw, Contents en lecture et écriture.";
+      else if (x.status >= 500) t = "GitHub a un problème en ce moment (" + x.status + "). Réessaie dans quelques minutes.";
+      else t = "GitHub a refusé (" + x.status + ") : " + m.slice(0, 120);
+      const e = new Oops(t); e.status = x.status; no(e);
+    };
+    x.send(body ? JSON.stringify(body) : null);
+  });
+}
+const b64 = bytes => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(",") + 1)); r.onerror = () => no(new Oops("Mémoire insuffisante pour préparer l'envoi.")); r.readAsDataURL(new Blob([bytes])); });
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const upload = async (bytes, prog) => (await api("POST", "/git/blobs", { content: await b64(bytes), encoding: "base64" }, prog)).sha;
+/* L'état du dépôt à l'instant : dernier commit, arbre complet, README. */
+async function head() {
+  const commit = (await api("GET", "/git/ref/heads/" + BRANCH)).object.sha, tree = (await api("GET", "/git/commits/" + commit)).tree.sha;
+  const t = await api("GET", "/git/trees/" + tree + "?recursive=1");
+  if (t.truncated) throw new Oops("Le dépôt est trop grand pour être lu en une fois. Rien n'a été changé.");
+  const files = new Map(t.tree.filter(x => x.type === "blob").map(x => [x.path, x.sha]));
+  if (!files.has("README.md")) throw new Oops("README introuvable dans le dépôt. Rien n'a été changé.");
+  return { commit, tree, files, readme: unb64((await api("GET", "/git/blobs/" + files.get("README.md"))).content) };
+}
+
+/* ── Noms, liste du README ── */
+const LINE = /^- (.+) : https:\/\/\S+\/oeuvres\/([^\/\s]+)\/\s*$/;
+const mdOut = s => s.replace(/[\\`*_\[\]<>#|~&]/g, "\\$&"), mdIn = s => s.replace(/\\([\\`*_\[\]<>#|~&])/g, "$1");
+const html = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const slugOf = s => s.replace(/œ/gi, "oe").replace(/æ/gi, "ae").replace(/ß/g, "ss").replace(/ø/gi, "o").replace(/ł/gi, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "");
+function stamp(d) {   /* AAAAMMJJ-HHMM, heure de Paris où que soit le téléphone */
+  const p = {}; for (const x of new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(d)) p[x.type] = x.value;
+  return p.year + p.month + p.day + "-" + p.hour + p.minute;
+}
+function addLine(readme, name, slug) {
+  const ls = readme.split("\n"), add = "- " + mdOut(name) + " : " + SITE + slug + "/";
+  let at = -1; ls.forEach((l, i) => { if (LINE.test(l)) at = i; });
+  if (at >= 0) ls.splice(at + 1, 0, add);
+  else { at = ls.findIndex(l => /^\*\*Œuvres :\*\*/.test(l)); if (at < 0) throw new Oops("La liste des œuvres est introuvable dans le README. Rien n'a été changé."); ls.splice(at + 1, 0, "", add); }
+  return ls.join("\n");
+}
+
+/* ── Lecture du fichier vidéo ── */
+/* Les boîtes d'un MP4 ou d'un MOV : la piste image (échantillons, instants, réglages) et les durées de la piste son. */
+function readMovie(b) {
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), u32 = o => dv.getUint32(o), u16 = o => dv.getUint16(o), i32 = o => dv.getInt32(o), u64 = o => u32(o) * 4294967296 + u32(o + 4), typ = o => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]);
+  const kids = (s, e) => { const out = []; let o = s; while (o + 8 <= e) { let sz = u32(o), h = 8; if (sz === 1) { sz = u64(o + 8); h = 16; } else if (sz === 0) sz = e - o; if (sz < h || o + sz > e) break; out.push({ ty: typ(o + 4), s: o + h, e: o + sz, o }); o += sz; } return out; };
+  const get = (l, t) => l.find(x => x.ty === t), top = kids(0, b.length), moov = get(top, "moov");
+  if (!moov) return { why: "fichier incomplet ou inconnu" };
+  const mk = kids(moov.s, moov.e), mvhd = get(mk, "mvhd"), mts = mvhd ? (b[mvhd.s] ? u32(mvhd.s + 20) : u32(mvhd.s + 12)) : 600;
+  let video = null, audio = null;
+  for (const trak of mk.filter(x => x.ty === "trak")) {
+    const tk = kids(trak.s, trak.e), mdia = get(tk, "mdia"); if (!mdia) continue;
+    const md = kids(mdia.s, mdia.e), hd = get(md, "hdlr"), mh = get(md, "mdhd"), minf = get(md, "minf"); if (!hd || !mh || !minf) continue;
+    const kind = typ(hd.s + 8), stbl = get(kids(minf.s, minf.e), "stbl"); if (!stbl) continue;
+    const st = kids(stbl.s, stbl.e), ts = b[mh.s] ? u32(mh.s + 20) : u32(mh.s + 12), dur = b[mh.s] ? u64(mh.s + 24) : u32(mh.s + 16);
+    /* Liste de montage : le premier vrai morceau (instant de départ dans la piste, durée montrée). */
+    let edit = null; const ed = get(tk, "edts"), el = ed && get(kids(ed.s, ed.e), "elst");
+    if (el) { const v1 = b[el.s] === 1, n = u32(el.s + 4); for (let i = 0; i < n; i++) { const o = el.s + 8 + i * (v1 ? 20 : 12), d = v1 ? u64(o) : u32(o), m = v1 ? (i32(o + 8) < 0 ? -1 : u64(o + 8)) : i32(o + 4); if (m >= 0) { edit = { at: m, len: d / mts }; break; } } }
+    if (kind === "soun" && !audio) { audio = { ts, dur, edit, mts }; continue; }
+    if (kind !== "vide" || video) continue;
+    const stsd = get(st, "stsd"), stsz = get(st, "stsz"), stsc = get(st, "stsc"), stco = get(st, "stco") || get(st, "co64"), stts = get(st, "stts"), ctts = get(st, "ctts"), stss = get(st, "stss");
+    if (!stsd || !stsz || !stsc || !stco || !stts) continue;
+    const e0 = stsd.s + 8, fmt = typ(e0 + 4), w = u16(e0 + 32), h = u16(e0 + 34), ex = kids(e0 + 86, e0 + u32(e0)), conf = get(ex, /^avc/.test(fmt) ? "avcC" : "hvcC"), colr = get(ex, "colr"), pasp = get(ex, "pasp");
+    const n = u32(stsz.s + 8), fixed = u32(stsz.s + 4), big = stco.ty === "co64", nco = u32(stco.s + 4), nsc = u32(stsc.s + 4), S = new Array(n);
+    let si = 0, run = 0;
+    for (let c = 0; c < nco && si < n; c++) {
+      while (run + 1 < nsc && u32(stsc.s + 8 + 12 * (run + 1)) - 1 <= c) run++;
+      let o = big ? u64(stco.s + 8 + 8 * c) : u32(stco.s + 8 + 4 * c);
+      for (let k = u32(stsc.s + 12 + 12 * run); k > 0 && si < n; k--, si++) { const z = fixed || u32(stsz.s + 12 + 4 * si); if (o + z > b.length) return { why: "fichier incomplet" }; S[si] = { data: b.subarray(o, o + z), key: !stss, dts: 0, pts: 0, dur: 0 }; o += z; }
+    }
+    if (si < n || !n) return { why: n ? "fichier incomplet" : "vidéo découpée en fragments" };
+    let i = 0, t = 0; for (let j = 0; j < u32(stts.s + 4); j++) { const c = u32(stts.s + 8 + 8 * j), d = u32(stts.s + 12 + 8 * j); for (let k = 0; k < c && i < n; k++, i++) { S[i].dts = S[i].pts = t; S[i].dur = d; t += d; } }
+    if (ctts) { i = 0; for (let j = 0; j < u32(ctts.s + 4); j++) { const c = u32(ctts.s + 8 + 8 * j), d = i32(ctts.s + 12 + 8 * j); for (let k = 0; k < c && i < n; k++, i++) S[i].pts += d; } }
+    if (stss) for (let j = 0; j < u32(stss.s + 4); j++) { const q = u32(stss.s + 8 + 4 * j) - 1; if (S[q]) S[q].key = true; }
+    const th = get(tk, "tkhd"), m = th.s + (b[th.s] ? 52 : 40), rot = i32(m) > 0 && !i32(m + 4) ? 0 : i32(m + 4) > 0 ? 90 : i32(m + 4) < 0 ? 270 : 180;
+    video = { ts, fmt, w, h, rot, edit, total: t, samples: S, conf: conf && b.slice(conf.s, conf.e), colr: colr && b.slice(colr.s, colr.e), pasp: pasp && b.slice(pasp.s, pasp.e) };
+  }
+  if (!video) return { why: "pas d'image dans ce fichier" };
+  /* Les instants comptés depuis le début montré ; la durée exacte du tour. */
+  const from = video.edit ? video.edit.at : 0, first = video.samples.reduce((m, s) => Math.min(m, s.pts), Infinity);
+  video.cut = first < from;   /* des images du début sont cachées par le montage : à refaire sans elles */
+  const zero = Math.max(from, first); for (const s of video.samples) s.pts -= zero;
+  video.len = Math.min(video.total, video.edit && video.edit.len > 0 ? Math.round(video.edit.len * video.ts) : Infinity); if (!video.edit) video.len = video.total;
+  video.dur = video.len / video.ts;
+  return { video, audio };
+}
+
+/* Repris tels quels de dev/template.html (export et lecture du son des vidéos). */
+function aacFromMp4(b) {
+  const u32 = o => ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0, typ = o => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]);
+  const kids = (s, e) => { const out = []; let o = s; while (o + 8 <= e) { let sz = u32(o), h = 8; const ty = typ(o + 4); if (sz === 1) { sz = u32(o + 8) * 4294967296 + u32(o + 12); h = 16; } else if (sz === 0) sz = e - o; if (sz < h || o + sz > e) break; out.push({ ty, s: o + h, e: o + sz }); o += sz; } return out; };
+  const find = (list, ty) => list.find(x => x.ty === ty);
+  const moov = find(kids(0, b.length), "moov"); if (!moov) return { why: "fichier sans sommaire" };
+  let other = "";
+  for (const trak of kids(moov.s, moov.e).filter(x => x.ty === "trak")) {
+    const mdia = find(kids(trak.s, trak.e), "mdia"); if (!mdia) continue;
+    const md = kids(mdia.s, mdia.e), hdlr = find(md, "hdlr"); if (!hdlr || typ(hdlr.s + 8) !== "soun") continue;
+    const minf = find(md, "minf"), stbl = minf && find(kids(minf.s, minf.e), "stbl"); if (!stbl) continue;
+    const st = kids(stbl.s, stbl.e), stsd = find(st, "stsd"), stsz = find(st, "stsz"), stsc = find(st, "stsc"), stco = find(st, "stco") || find(st, "co64");
+    if (!stsd || !stsz || !stsc || !stco) continue;
+    const fmt = typ(stsd.s + 12);
+    if (PCM_FMTS.includes(fmt)) { const r = pcmFromTrack(b, stsd.s + 8, fmt, stsz, stsc, stco, u32, typ); if (r.pcm) return r; other = r.why; continue; }
+    if (fmt !== "mp4a") { other = fmt.trim(); continue; }   /* son spatial (apac) ou autre : on cherche une autre piste son */
+    /* esds, parfois rangé plus loin (boîte « wave » des .mov) : on le cherche dans la description. */
+    let es = -1; for (let o = stsd.s; o + 4 < stsd.e; o++) if (b[o] === 0x65 && typ(o) === "esds") { es = o + 8; break; }
+    if (es < 0) return { why: "son sans réglages" };
+    let asc = -1; for (let o = es; o < stsd.e - 2; o++) if (b[o] === 0x05) { let q = o + 1, n = 0, c; do { c = b[q++]; n = (n << 7) | (c & 127); } while (c & 128 && q < o + 5); if (n >= 2 && n < 64) { asc = q; break; } }
+    if (asc < 0) return { why: "son sans réglages" };
+    const ot = b[asc] >> 3, sri = ((b[asc] & 7) << 1) | (b[asc + 1] >> 7), ch = (b[asc + 1] >> 3) & 15;
+    if (sri > 12 || ch < 1 || ch > 7) return { why: "son AAC inhabituel" };
+    const fixed = u32(stsz.s + 4), cnt = u32(stsz.s + 8), size = i => fixed || u32(stsz.s + 12 + 4 * i);
+    const nco = u32(stco.s + 4), co64 = stco.ty === "co64", off = i => co64 ? u32(stco.s + 8 + 8 * i) * 4294967296 + u32(stco.s + 12 + 8 * i) : u32(stco.s + 8 + 4 * i);
+    const nsc = u32(stsc.s + 4), sc = j => [u32(stsc.s + 8 + 12 * j), u32(stsc.s + 12 + 12 * j)];
+    let total = 0; for (let i = 0; i < cnt; i++) total += size(i) + 7;
+    const out = new Uint8Array(total); let w = 0, si = 0;
+    for (let c = 0; c < nco && si < cnt; c++) {
+      let per = 0; for (let j = 0; j < nsc; j++) { const [first, spc] = sc(j); if (first - 1 <= c) per = spc; else break; }
+      let o = off(c);
+      for (let k = 0; k < per && si < cnt; k++, si++) {
+        const sz = size(si), len = sz + 7; if (o + sz > b.length) return { why: "fichier incomplet" };
+        out[w] = 0xFF; out[w + 1] = 0xF1; out[w + 2] = ((Math.max(1, ot) - 1) << 6) | (sri << 2) | (ch >> 2); out[w + 3] = ((ch & 3) << 6) | (len >> 11);
+        out[w + 4] = (len >> 3) & 255; out[w + 5] = ((len & 7) << 5) | 31; out[w + 6] = 0xFC;
+        out.set(b.subarray(o, o + sz), w + 7); w += len; o += sz;
+      }
+    }
+    return { adts: out.subarray(0, w).slice() };
+  }
+  return { why: other ? "son " + other + " non pris en charge" : "vidéo sans son" };
+}
+const PCM_FMTS = ["sowt", "twos", "raw ", "in24", "in32", "fl32", "fl64", "lpcm"];
+function pcmFromTrack(b, e0, fmt, stsz, stsc, stco, u32, typ) {
+  const u16 = o => (b[o] << 8) | b[o + 1], ver = u16(e0 + 16), dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  let ch, bits, sr, flt = false, big = true, sgn = true;
+  if (ver === 2) {
+    sr = dv.getFloat64(e0 + 40); ch = u32(e0 + 48); bits = u32(e0 + 56); const fl = u32(e0 + 60);
+    if (fmt === "lpcm") { flt = !!(fl & 1); big = !!(fl & 2); sgn = !!(fl & 4); }
+  } else { ch = u16(e0 + 24); bits = u16(e0 + 26); sr = u32(e0 + 32) / 65536; }
+  if (fmt === "sowt") { big = false; bits = 16; } else if (fmt === "twos") { bits = bits === 8 ? 8 : 16; }
+  else if (fmt === "raw ") { bits = 8; sgn = false; } else if (fmt === "in24") bits = 24; else if (fmt === "in32") bits = 32;
+  else if (fmt === "fl32") { bits = 32; flt = true; } else if (fmt === "fl64") { bits = 64; flt = true; }
+  /* Un .mov peut dire que ses entiers sont petit-boutistes (boîte « enda » dans la description). */
+  if (fmt !== "sowt" && fmt !== "lpcm") for (let o = e0; o + 10 < stsz.s && o < e0 + 200; o++) if (b[o] === 0x65 && typ(o) === "enda") { big = u16(o + 4) === 0; break; }
+  if (!(ch >= 1 && ch <= 8) || ![8, 16, 24, 32, 64].includes(bits) || !(sr >= 4000 && sr <= 192000)) return { why: "son " + fmt.trim() + " inhabituel" };
+  const fb = ch * bits / 8, fixed = u32(stsz.s + 4), cnt = u32(stsz.s + 8);
+  const nco = u32(stco.s + 4), co64 = stco.ty === "co64", off = i => co64 ? u32(stco.s + 8 + 8 * i) * 4294967296 + u32(stco.s + 12 + 8 * i) : u32(stco.s + 8 + 4 * i);
+  const nsc = u32(stsc.s + 4), sc = j => [u32(stsc.s + 8 + 12 * j), u32(stsc.s + 12 + 12 * j)];
+  /* Dans ces pistes, un « échantillon » est en général une trame (tous les canaux d'un instant). */
+  const per1 = fixed > 1 && fixed !== fb ? fixed / fb : 1;
+  const chunks = []; let frames = 0, si = 0;
+  for (let c = 0; c < nco && si < cnt; c++) {
+    let per = 0; for (let j = 0; j < nsc; j++) { const [first, spc] = sc(j); if (first - 1 <= c) per = spc; else break; }
+    per = Math.min(per, cnt - si); const nf = Math.round(per * per1); chunks.push([off(c), nf]); frames += nf; si += per;
+  }
+  const L = new Float32Array(frames), R = new Float32Array(frames), bpc = bits / 8;
+  const rd = o => {
+    if (flt) return bits === 32 ? dv.getFloat32(o, !big) : dv.getFloat64(o, !big);
+    if (bits === 8) return sgn ? ((b[o] << 24) >> 24) / 128 : (b[o] - 128) / 128;
+    if (bits === 16) return dv.getInt16(o, !big) / 32768;
+    if (bits === 24) { const v = big ? (b[o] << 16) | (b[o + 1] << 8) | b[o + 2] : (b[o + 2] << 16) | (b[o + 1] << 8) | b[o]; return ((v << 8) >> 8) / 8388608; }
+    return dv.getInt32(o, !big) / 2147483648;
+  };
+  let w = 0;
+  for (const [o0, nf] of chunks) {
+    if (o0 + nf * fb > b.length) return { why: "fichier incomplet" };
+    for (let f = 0; f < nf; f++, w++) { const o = o0 + f * fb; L[w] = rd(o); R[w] = ch > 1 ? rd(o + bpc) : L[w]; }
+  }
+  return { pcm: { L, R, sr } };
+}
+function wavBytes(L, R) {
+  const N = L.length, buf = new ArrayBuffer(44 + N * 4), dv = new DataView(buf);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, "RIFF"); dv.setUint32(4, 36 + N * 4, true); str(8, "WAVEfmt "); dv.setUint32(16, 16, true);
+  dv.setUint16(20, 1, true); dv.setUint16(22, 2, true); dv.setUint32(24, OUT_SR, true); dv.setUint32(28, OUT_SR * 4, true);
+  dv.setUint16(32, 4, true); dv.setUint16(34, 16, true); str(36, "data"); dv.setUint32(40, N * 4, true);
+  for (let i = 0, o = 44; i < N; i++, o += 4) {
+    dv.setInt16(o, Math.max(-32767, Math.min(32767, Math.round(L[i] * 32767))), true);
+    dv.setInt16(o + 2, Math.max(-32767, Math.min(32767, Math.round(R[i] * 32767))), true);
+  }
+  return new Uint8Array(buf);
+}
+
+
+/* ── Le son : exactement un tour ── */
+const peak = (a, L, R) => Math.max(Math.abs(L[a] || 0), Math.abs(R[a] || 0));
+const level = (L, R, a, n) => { let s = 0, c = 0; for (let i = Math.max(0, a); i < Math.min(L.length, a + n); i++, c++) s += L[i] * L[i] + R[i] * R[i]; return c ? Math.sqrt(s / 2 / c) : 0; };
+async function exactLoop(b, mv) {
+  const raw = aacFromMp4(b); let L, R, sr, from = 0, exact = false, codec = "AAC";
+  const V = mv.video, A = mv.audio, ed = A && A.edit;
+  if (raw.pcm) { ({ L, R, sr } = raw.pcm); codec = "sans perte"; }
+  else if (raw.adts) {
+    const RATES = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000]; sr = RATES[(raw.adts[2] >> 2) & 15] || 44100;
+    let blocks = 0; for (let o = 0; o + 7 <= raw.adts.length; blocks++) { const n = ((raw.adts[o + 3] & 3) << 11) | (raw.adts[o + 4] << 3) | (raw.adts[o + 5] >> 5); if (n < 7) break; o += n; }
+    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; let buf;
+    try { const c = new OC(2, 1, sr), late = sleep(30000).then(() => { throw 0; }); buf = await Promise.race([new Promise((ok, no) => { const r = c.decodeAudioData(raw.adts.buffer, ok, no); if (r && r.then) r.then(ok, no); }), late]); }
+    catch (e) { throw new Oops("Le son de cette vidéo est illisible ici. Exporte-la de nouveau depuis image2saw."); }
+    L = buf.getChannelData(0); R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L;
+    from = -Math.max(0, blocks * 1024 - L.length);   /* ce que le lecteur a déjà retiré de lui-même au début */
+  } else throw new Oops(/sans son/.test(raw.why) ? "Cette vidéo n'a pas de son : il en faut un pour la page de l'œuvre." : "Le son de cette vidéo est illisible (" + raw.why + ").");
+  const T = L.length;
+  /* La longueur du tour. La liste de montage du son la donne à l'échantillon près si son horloge est fine, à peu près
+     sinon ; sans elle, on part de la durée de l'image, juste à une image près après une conversion. */
+  let N, tol = 1; const near = ed && ed.len > 0 && Math.abs(ed.len - V.dur) < 0.05;
+  if (near) { N = Math.round(ed.len * sr); exact = A.mts >= 8000; tol = Math.ceil(sr / A.mts) + 2; }
+  else { N = Math.round(V.dur * sr); tol = Math.ceil(sr * V.dur / V.samples.length) + 2; }
+  if (raw.pcm && Math.abs(T - N) <= Math.max(tol, 2)) { N = T; exact = true; }
+  let start = 0; const loud = level(L, R, 0, T); if (loud < 1e-4) throw new Oops("Le son de cette vidéo est muet : il en faut un pour la page de l'œuvre.");
+  const quiet = Math.max(2e-4, loud * 0.004), extra = T - N;
+  if (ed && ed.at > 0) start = Math.max(0, Math.round(ed.at * sr / A.ts) + from);
+  else if (extra > 128) {
+    /* Rien n'annonce le silence ajouté : on le cherche, sans jamais retirer plus que ce qui dépasse du tour. D'abord aux
+       longueurs habituelles des compresseurs (le son y déborde un peu avant le vrai début), sinon à la mesure. */
+    let best = 4; for (const x of [1024, 1105, 1600, 2048, 2112, 2624]) if (x <= extra + 8) { const k = level(L, R, x, 256) / (level(L, R, x - 256, 256) + quiet / 4); if (level(L, R, 0, x - 256) < 0.1 * loud && k > best) { best = k; start = Math.min(x, extra); } }
+    if (!start) { let q = 0; while (q < extra && peak(q, L, R) < quiet) q++; if (q >= 200) start = q; }
+  }
+  start = Math.min(start, Math.max(0, T - 1));
+  /* La fin : là où le son s'arrête net, tout près de la fin annoncée. On n'y touche que si l'écart dépasse 1 ms. */
+  if (!exact) {
+    const a = start + N; let best = 5, e = a;
+    for (let x = a - Math.max(tol, Math.round(0.03 * sr)); x <= Math.min(a + tol, T); x++) { const k = level(L, R, x - 48, 48) / (level(L, R, x, 96) + quiet / 4); if (k > best && level(L, R, x + 48, Math.max(48, a - x)) < 0.1 * loud) { best = k; e = x; } }
+    if (Math.abs(e - a) > 0.001 * sr) N = e - start;
+  }
+  N = Math.min(N, T - start);
+  if (N < sr / 4) throw new Oops("Boucle trop courte (moins d'un quart de seconde).");
+  const l = L.slice(start, start + N), r = R.slice(start, start + N);
+  /* Le raccord. Si le fichier contient la suite de la boucle, on la fond avec le début sur 5 ms ; sinon, s'il reste une
+     marche entre la fin et le début, on la répartit sur 5 ms de chaque côté. */
+  const F = Math.min(Math.round(0.005 * sr), N >> 2); let same = 0, en = 0;
+  if (T - start - N >= F) for (let i = 0; i < F; i++) { const p = L[start + N + i], q = l[i]; same += (p - q) ** 2; en += p * p + q * q; }
+  const on = en > 0 && same < 0.1 * en && level(L, R, start + N, F) > quiet;
+  for (const [x, X] of [[l, L], [r, R]]) {
+    if (on) for (let i = 0; i < F; i++) { const g = 0.5 - 0.5 * Math.cos(Math.PI * (i + 0.5) / F); x[i] = X[start + N + i] * (1 - g) + x[i] * g; }
+    if (on || raw.pcm && exact) continue;   /* boucle déjà exacte : le son n'est pas retouché */
+    let q = 0; for (let i = 1; i < N; i += 1) q += (x[i] - x[i - 1]) ** 2; q = Math.sqrt(q / N);
+    const a = 2 * x[N - 1] - x[N - 2], d = x[0] - (Math.abs(a - x[N - 1]) < 4 * q ? a : x[N - 1]);
+    if (Math.abs(d) > 3 * q) for (let i = 0; i < F; i++) { const g = 0.5 * (0.5 + 0.5 * Math.cos(Math.PI * i / F)) * d; x[i] -= g; x[N - 1 - i] += g; }
+  }
+  /* Contrôle : ni trou ni marche de part et d'autre du raccord. */
+  let hole = 0; for (let i = -Math.round(0.02 * sr); i < 0.02 * sr; i++) { const k = (i + N) % N; hole = Math.max(peak(k, l, r) < quiet ? hole + 1 : 0, 0); if (hole > 0.004 * sr) break; }
+  const lone = hole > 0.004 * sr && level(l, r, 0, 0.05 * sr) > 8 * quiet && level(l, r, N - 0.05 * sr, 0.05 * sr) > 8 * quiet;
+  const out = sr === OUT_SR ? { L: l, R: r } : await toRate(l, r, sr);
+  return { wav: wavBytes(out.L, out.R), sec: N / sr, codec, before: start - Math.min(0, from), after: Math.max(0, T - start - N), ok: !lone, start, N, sr };
+}
+/* Passage à 48 kHz en boucle : le calcul lit la fin avant le début et le début après la fin, donc le raccord reste intact. */
+async function toRate(l, r, sr) {
+  const N = l.length, M = Math.round(N * OUT_SR / sr), k = N / M, cut = Math.min(1, OUT_SR / sr) * 0.97, H = Math.ceil(32 / cut), Q = 512, tab = new Float32Array(H * Q + 2);
+  for (let i = 0; i < tab.length; i++) { const x = i / Q, y = Math.PI * x * cut, w = x >= H ? 0 : 0.42 + 0.5 * Math.cos(Math.PI * x / H) + 0.08 * Math.cos(2 * Math.PI * x / H); tab[i] = (i ? Math.sin(y) / y : 1) * cut * w; }
+  const a = new Float32Array(M), b = new Float32Array(M);
+  for (let j = 0; j < M; j++) {
+    const x = j * k, c = Math.floor(x); let s = 0, t = 0, g = 0;
+    for (let i = c - H + 1; i <= c + H; i++) { const d = Math.abs(x - i) * Q, e = d | 0; if (e >= H * Q) continue; const v = tab[e] + (tab[e + 1] - tab[e]) * (d - e); let p = i % N; if (p < 0) p += N; s += l[p] * v; t += r[p] * v; g += v; }
+    a[j] = s / g; b[j] = t / g;
+    if (j % 100000 === 0) await sleep(0);
+  }
+  return { L: a, R: b };
+}
+
+/* ── L'image : sans son, H.264, sommaire en tête (faststart) ── */
+/* Écriture d'un MP4 qui ne contient que l'image, d'après mp4Build d'image2saw. samples dans l'ordre du fichier, avec
+   leur instant (pts) ; conf : la boîte avcC. */
+function muteMp4(v) {
+  const cat = a => { let n = 0; for (const x of a) n += x.length; const o = new Uint8Array(n); n = 0; for (const x of a) { o.set(x, n); n += x.length; } return o; };
+  const u32 = (...xs) => { const o = new Uint8Array(4 * xs.length), d = new DataView(o.buffer); xs.forEach((x, i) => d.setUint32(4 * i, x >>> 0)); return o; }, u32s = xs => { const o = new Uint8Array(4 * xs.length), d = new DataView(o.buffer); xs.forEach((x, i) => d.setUint32(4 * i, x >>> 0)); return o; };
+  const u16 = (...xs) => { const o = new Uint8Array(2 * xs.length), d = new DataView(o.buffer); xs.forEach((x, i) => d.setUint16(2 * i, x & 65535)); return o; }, str = s => Uint8Array.from(s, c => c.charCodeAt(0));
+  const box = (t, ...p) => { const c = cat(p); return cat([u32(c.length + 8), str(t), c]); }, full = (t, ver, fl, ...p) => box(t, u32(ver << 24 | fl), ...p);
+  const MAT = u32(0x10000, 0, 0, 0, 0x10000, 0, 0, 0, 0x40000000), S = v.samples, n = S.length, order = S.map(s => s.pts).sort((a, b) => a - b), total = v.len;
+  /* Horloge de lecture : les instants dans l'ordre ; le décalage de chaque image est son instant moins cette horloge. */
+  const durs = order.map((t, i) => (i < n - 1 ? order[i + 1] : Math.max(total, t + 1)) - t); durs[0] += order[0];
+  let c = 0; const dts = durs.map(d => { const t = c; c += d; return t; }), off = S.map((s, i) => s.pts - dts[i]), shift = -off.reduce((m, x) => Math.min(m, x), 0);
+  const runs = a => { const o = []; for (const x of a) { const l = o[o.length - 1]; if (l && l[1] === x) l[0]++; else o.push([1, x]); } return o; };
+  const table = (t, a) => { const r = runs(a); return full(t, 0, 0, u32(r.length), u32s(r.flat())); };
+  let colr = v.colr; if (colr && String.fromCharCode(...colr.slice(0, 4)) === "nclc") colr = cat([str("nclx"), colr.slice(4, 10), new Uint8Array(1)]);
+  if (colr && !/^ncl/.test(String.fromCharCode(...colr.slice(0, 4)))) colr = null;
+  const avc1 = box("avc1", new Uint8Array(6), u16(1), new Uint8Array(16), u16(v.w, v.h), u32(0x480000, 0x480000, 0), u16(1), new Uint8Array(32), u16(24, 0xffff), box("avcC", v.conf), ...(colr ? [box("colr", colr)] : []), ...(v.pasp ? [box("pasp", v.pasp)] : []));
+  /* Les images par paquets d'une seconde environ. */
+  const per = Math.max(1, Math.round(n / (total / v.ts))), chunks = []; for (let i = 0; i < n; i += per) chunks.push([i, Math.min(per, n - i)]);
+  const sc = []; chunks.forEach(([, k], i) => { if (!i || chunks[i - 1][1] !== k) sc.push(i + 1, k, 1); });
+  const keys = S.map((s, i) => s.key ? i + 1 : 0).filter(Boolean), tkw = v.pasp ? Math.round(v.w * ((v.pasp[0] << 24 | v.pasp[1] << 16 | v.pasp[2] << 8 | v.pasp[3]) >>> 0) / Math.max(1, (v.pasp[4] << 24 | v.pasp[5] << 16 | v.pasp[6] << 8 | v.pasp[7]) >>> 0)) : v.w;
+  const moov = at => { const co = []; let o = at; for (const [i, k] of chunks) { co.push(o); for (let j = i; j < i + k; j++) o += S[j].data.length; }
+    return box("moov", full("mvhd", 0, 0, u32(0, 0, v.ts, total, 0x10000), u16(0x100, 0), u32(0, 0), MAT, new Uint8Array(24), u32(2)),
+      box("trak", full("tkhd", 0, 3, u32(0, 0, 1, 0, total, 0, 0), u16(0, 0, 0, 0), MAT, u32(tkw * 65536, v.h * 65536)), box("edts", full("elst", 0, 0, u32(1, total, shift), u16(1, 0))),
+        box("mdia", full("mdhd", 0, 0, u32(0, 0, v.ts, c), u16(0x55c4, 0)), full("hdlr", 0, 0, u32(0), str("vide"), u32(0, 0, 0), str("VideoHandler"), new Uint8Array(1)),
+          box("minf", full("vmhd", 0, 1, u16(0, 0, 0, 0)), box("dinf", full("dref", 0, 0, u32(1), full("url ", 0, 1))),
+            box("stbl", full("stsd", 0, 0, u32(1), avc1), table("stts", durs), ...(off.some(x => x + shift) ? [table("ctts", off.map(x => x + shift))] : []), full("stss", 0, 0, u32(keys.length), u32s(keys)),
+              full("stsc", 0, 0, u32(sc.length / 3), u32s(sc)), full("stsz", 0, 0, u32(0, n), u32s(S.map(s => s.data.length))), full("stco", 0, 0, u32(co.length), u32s(co))))))); };
+  const ftyp = box("ftyp", str("isom"), u32(512), str("isomiso2avc1mp41")), size = S.reduce((s, x) => s + x.data.length, 0), h = ftyp.length + moov(0).length + 8;
+  return cat([ftyp, moov(h), u32(size + 8), str("mdat"), ...S.map(s => s.data)]);
+}
+const hex = x => x.toString(16).padStart(2, "0");
+/* Le nom exact du format, tel que le navigateur le demande. */
+function codecOf(v) {
+  const c = v.conf; if (!c) return "";
+  if (/^avc/.test(v.fmt)) return "avc1." + hex(c[1]) + hex(c[2]) + hex(c[3]);
+  if (!/^(hvc1|hev1)$/.test(v.fmt)) return "";
+  let f = ((c[2] << 24) | (c[3] << 16) | (c[4] << 8) | c[5]) >>> 0, rev = 0; for (let i = 0; i < 32; i++) { rev = (rev * 2) + (f & 1); f >>>= 1; }
+  let t = [...c.slice(6, 12)]; while (t.length && !t[t.length - 1]) t.pop();
+  return v.fmt + "." + ["", "A", "B", "C"][c[1] >> 6] + (c[1] & 31) + "." + rev.toString(16) + "." + (c[1] & 32 ? "H" : "L") + c[12] + t.map(x => "." + x.toString(16)).join("");
+}
+/* Décode les images dans l'ordre d'affichage et les donne une à une à use(image, rang) ; use rend faux pour arrêter. */
+async function eachFrame(v, use) {
+  const codec = codecOf(v), bad = new Oops("Cette vidéo est illisible ici" + (codec ? "" : " (format " + v.fmt.trim() + ")") + ". Exporte-la de nouveau depuis image2saw.");
+  if (!codec) throw bad;
+  if (!window.VideoDecoder) throw new Oops("Ce navigateur est trop ancien pour préparer la vidéo. Mets l'iPhone à jour (iOS 16.4 au moins).");
+  const cfg = { codec, codedWidth: v.w, codedHeight: v.h, description: v.conf };
+  try { if (!(await VideoDecoder.isConfigSupported(cfg)).supported) throw bad; } catch (e) { throw bad; }
+  const q = []; let err = null, i = 0, k = 0, fed = false, moved = performance.now();
+  const dec = new VideoDecoder({ output: f => { q.push(f); moved = performance.now(); }, error: e => { err = e; } });
+  try {
+    dec.configure(cfg);
+    for (;;) {
+      if (err) throw bad;
+      while (i < v.samples.length && dec.decodeQueueSize < 6 && q.length < 6) { const s = v.samples[i++]; dec.decode(new EncodedVideoChunk({ type: s.key ? "key" : "delta", timestamp: Math.round(s.pts * 1e6 / v.ts), data: s.data })); }
+      if (i >= v.samples.length && !fed) { fed = true; dec.flush().then(() => { fed = 2; }, e => { err = err || e; }); }
+      if (q.length) { const f = q.shift(); let go; try { go = await use(f, k++); } finally { f.close(); } if (go === false) return k; continue; }
+      if (fed === 2) break;
+      if (performance.now() - moved > 20000) throw bad;
+      await sleep(2);
+    }
+    if (!k) throw bad;
+    return k;
+  } finally { for (const f of q) f.close(); try { dec.close(); } catch (e) {} }
+}
+const upright = (v, f, c, w, h) => { const x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingQuality = "high"; x.translate(w / 2, h / 2); x.rotate(v.rot * Math.PI / 180); const t = v.rot % 180, a = t ? h : w, b = t ? w : h; x.drawImage(f, -a / 2, -b / 2, a, b); };
+async function makeVideo(v, prog) {
+  const size = v.samples.reduce((s, x) => s + x.data.length, 0), W0 = v.rot % 180 ? v.h : v.w, H0 = v.rot % 180 ? v.w : v.h;
+  /* La première image, à la taille de la vidéo, pour le tirage ; elle prouve aussi que le fichier se lit. */
+  const c0 = document.createElement("canvas"); c0.width = W0; c0.height = H0;
+  await eachFrame(v, f => { if (f.timestamp < -1) return true; upright(v, f, c0, W0, H0); return false; });
+  const png = await new Promise(r => c0.toBlob(r, "image/png")); c0.width = c0.height = 0;
+  const c = v.conf, fine = /^avc/.test(v.fmt) && [66, 77, 100].includes(c[1]) && c[3] <= 42 && !v.rot && !v.cut && Math.max(v.w, v.h) <= 1920;
+  if (fine && size * 8 / v.dur <= KEEP_RATE && size <= MAX_OUT * 1.1) return { mp4: muteMp4(v), png, W0, H0, W: v.w, H: v.h, again: false };
+  /* Recompression, image par image, à leur instant exact. */
+  if (!window.VideoEncoder) throw new Oops("Ce navigateur est trop ancien pour compresser la vidéo. Mets l'iPhone à jour.");
+  const s = Math.min(1, 1920 / Math.max(W0, H0)), ev = x => Math.max(2, 2 * Math.round(x * s / 2)), W = ev(W0), H = ev(H0), can = document.createElement("canvas"); can.width = W; can.height = H;
+  const shown = v.samples.map(x => x.pts).filter(t => t >= 0 && t < v.len).sort((a, b) => a - b), fps = shown.length / v.dur, skip = Math.max(1, Math.round(fps / 60)), rate = Math.round(Math.min(RATE, MAX_OUT * 8 / v.dur));
+  let cfg = null; for (const codec of ["avc1.42E02A", "avc1.42002A", "avc1.4D402A", "avc1.64002A"]) { const t = { codec, width: W, height: H, bitrate: rate, framerate: Math.min(60, Math.round(fps / skip)), avc: { format: "avc" } }; try { if ((await VideoEncoder.isConfigSupported(t)).supported) { cfg = t; break; } } catch (e) {} }
+  if (!cfg) throw new Oops("Ce téléphone ne sait pas compresser la vidéo à cette taille (" + W + " × " + H + ").");
+  let err = null, conf = null, last = -Infinity, k = 0; const out = [], at = new Map();
+  const enc = new VideoEncoder({ error: e => { err = e; }, output: (ch, m) => { const d = new Uint8Array(ch.byteLength); ch.copyTo(d); out.push({ data: d, key: ch.type === "key", pts: at.get(ch.timestamp) }); const ds = m && m.decoderConfig && m.decoderConfig.description; if (!conf && ds) conf = new Uint8Array(ds instanceof ArrayBuffer ? ds.slice(0) : ds.buffer.slice(ds.byteOffset, ds.byteOffset + ds.byteLength)); } });
+  try {
+    enc.configure(cfg);
+    await eachFrame(v, async f => {
+      if (err) throw err;
+      if (f.timestamp < -1) return true;
+      const r = k++; if (r % skip || r >= shown.length) return true;
+      upright(v, f, can, W, H);
+      const t = Math.round(shown[r] * 1e6 / v.ts), g = new VideoFrame(can, { timestamp: t }), key = t - last >= 1e6 - 1000; if (key) last = t;
+      at.set(t, shown[r]); enc.encode(g, { keyFrame: key }); g.close();
+      while (enc.encodeQueueSize > 2 && !err) await sleep(2);
+      if (r % 6 === 0) { prog(r / shown.length); await sleep(0); }
+      return true;
+    });
+    await enc.flush(); if (err) throw err;
+  } catch (e) { if (e instanceof Oops) throw e; throw new Oops("La compression a échoué (" + String(e && e.message || e).slice(0, 60) + "). Ferme les autres apps et réessaie."); }
+  finally { try { enc.close(); } catch (e) {} }
+  if (!conf || out.length !== Math.ceil(Math.min(k, shown.length) / skip) || out.some(x => x.pts == null)) throw new Oops("La compression a perdu des images. Réessaie.");
+  return { mp4: muteMp4({ ts: v.ts, w: W, h: H, conf, samples: out, len: v.len }), png, W0, H0, W, H, again: true };
+}
+
+/* ── Aperçu ── */
+let model = "";
+async function getModel() {
+  if (model) return model;
+  let t = ""; try { const r = await fetch("modele.html", { cache: "no-store" }); if (r.ok) t = await r.text(); } catch (e) {}
+  if (!t.includes("{{TITRE}}") || !t.includes('"oeuvre.mp4"') || !t.includes('"oeuvre.wav"')) throw new Oops("Le modèle de page n'a pas pu être chargé : vérifie le réseau, puis réessaie.");
+  return model = t;
+}
+const page = name => model.replace("{{TITRE}}", () => html(name));
+let urls = [];
+function clearJob() { job = null; $("ready").hidden = $("sure").hidden = true; $("view").removeAttribute("srcdoc"); for (const u of urls) URL.revokeObjectURL(u); urls = []; $("file").value = ""; }
+function preview() {   /* la vraie page de l'œuvre, avec les fichiers qui viennent d'être fabriqués */
+  const u = (b, type) => { const x = URL.createObjectURL(new Blob([b], { type })); urls.push(x); return x; }, v = u(job.mp4, "video/mp4"), w = u(job.wav, "audio/wav");
+  $("view").srcdoc = page("aperçu").replace(/<link rel="icon"[^>]*>/, "").replaceAll('"oeuvre.mp4"', JSON.stringify(v)).replaceAll('"oeuvre.wav"', JSON.stringify(w));
+  $("ready").hidden = false;
+}
+const mo = n => (n / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " Mo", cm = n => Math.round(n / 150 * 2.54);
+async function prepare(file) {
+  clearJob(); $("done").hidden = $("again").hidden = true; say("");
+  if (file.size > MAX_FILE) throw new Oops("Fichier trop lourd : " + mo(file.size) + ", pour 100 Mo au plus.");
+  bar(0, "Lecture du fichier…");
+  await getModel();
+  let b; try { b = new Uint8Array(await file.arrayBuffer()); } catch (e) { throw new Oops("Le fichier n'a pas pu être lu. S'il est dans iCloud, attends qu'il soit téléchargé, puis réessaie."); }
+  let mv; try { mv = readMovie(b); } catch (e) { mv = { why: "fichier abîmé" }; }
+  if (mv.why) throw new Oops("Vidéo illisible (" + mv.why + "). Choisis un .mov ou un .mp4 exporté d'image2saw.");
+  if (!(mv.video.dur > 0)) throw new Oops("Vidéo illisible (durée inconnue).");
+  if (mv.video.dur > MAX_SEC) throw new Oops("Vidéo trop longue : " + Math.round(mv.video.dur) + " s, pour " + MAX_SEC + " s au plus.");
+  bar(0.1, "Préparation du son…"); await sleep(30);
+  const a = await exactLoop(b, mv);
+  bar(0.2, "Préparation de l'image…"); await sleep(30);
+  const v = await makeVideo(mv.video, p => bar(0.2 + 0.8 * p, "Compression de la vidéo… garde la page ouverte."));
+  const ms = n => (1000 * n / a.sr).toLocaleString("fr-FR", { maximumFractionDigits: 0 });
+  job = { mp4: v.mp4, wav: a.wav, png: v.png, sha: {}, slug: "", a, v };
+  $("info").textContent = "Boucle de " + a.sec.toLocaleString("fr-FR", { maximumFractionDigits: 3 }) + " s · " + v.W + " × " + v.H + " · " + mo(v.mp4.length) + (v.again ? " (recompressée)" : " (image d'origine)") + " + son " + mo(a.wav.length) +
+    "\nSon " + a.codec + " · retiré : " + ms(a.before) + " ms au début, " + ms(a.after) + " ms à la fin" + (a.ok ? " · raccord sans trou" : "\n! Un silence reste au raccord : écoute bien le passage d'un tour à l'autre.") +
+    "\nPremière image : " + v.W0 + " × " + v.H0 + " points, soit " + cm(v.W0) + " × " + cm(v.H0) + " cm à 150 points par pouce.";
+  preview(); say("Prête. Touche l'aperçu pour entendre la boucle.");
+}
+
+/* ── Publication : un seul commit ── */
+const dirOf = s => "oeuvres/" + s + "/";
+async function publish() {
+  if (!job) return;
+  if (!store.get(KEY)) throw new Oops("Enregistre d'abord ta clé, en haut de la page.");
+  const rep = target, name = rep ? rep.name : $("name").value.replace(/\s+/g, " ").trim(), base = slugOf(name);
+  if (!rep && !name) { $("name").focus(); throw new Oops("Tape le nom de l'œuvre."); }
+  if (!rep && !base) throw new Oops("Le nom doit contenir au moins une lettre ou un chiffre.");
+  $("done").hidden = $("again").hidden = true;
+  bar(0, "Connexion à GitHub…");
+  let h = await head();
+  /* L'adresse est choisie au premier essai et gardée ensuite : si la réponse s'est perdue en route, on retrouve l'œuvre
+     déjà publiée au lieu d'en créer une deuxième. */
+  if (!rep && (job.name !== name || !job.slug)) { job.name = name; let d = Date.now(); while ([...h.files.keys()].some(p => p.startsWith(dirOf(base + "-" + stamp(new Date(d)))))) d += 60000; job.slug = base + "-" + stamp(new Date(d)); }
+  const slug = rep ? rep.slug : job.slug, dir = dirOf(slug), all = job.mp4.length + job.wav.length, S = job.sha;
+  if (rep && !h.files.has(dir + "index.html")) throw new Oops("Cette œuvre n'est plus dans le dépôt. Actualise la liste.");
+  const pr = (a, n) => p => bar(0.02 + 0.88 * (a + p * n) / all, "Envoi… garde la page ouverte.");
+  if (!S.mp4) S.mp4 = await upload(job.mp4, pr(0, job.mp4.length));
+  if (!S.wav) S.wav = await upload(job.wav, pr(job.mp4.length, job.wav.length));
+  bar(0.92, "Enregistrement…");
+  for (let turn = 0; ; turn++) {
+    if (turn) h = await head();
+    if (h.files.get(dir + "oeuvre.mp4") === S.mp4 && h.files.get(dir + "oeuvre.wav") === S.wav) break;   /* déjà fait */
+    if (!rep && [...h.files.keys()].some(p => p.startsWith(dir))) throw new Oops("Cette adresse est déjà prise. Rien n'a été écrasé : change le nom ou attends une minute.");
+    const put = (path, x) => ({ path, mode: "100644", type: "blob", ...x }), tree = [put(dir + "oeuvre.mp4", { sha: S.mp4 }), put(dir + "oeuvre.wav", { sha: S.wav })];
+    if (!rep) tree.push(put(dir + "index.html", { content: page(name) }), put("README.md", { content: addLine(h.readme, name, slug) }));
+    const t = await api("POST", "/git/trees", { base_tree: h.tree, tree });
+    const c = await api("POST", "/git/commits", { message: (rep ? "Œuvre : nouvelle vidéo pour " : "Œuvre : ") + name, tree: t.sha, parents: [h.commit] });
+    try { await api("PATCH", "/git/refs/heads/" + BRANCH, { sha: c.sha, force: false }); break; }
+    catch (e) { if (!(e.status === 422 || e.status === 409) || turn >= 4) throw e; await sleep(800); }   /* un autre commit est passé devant : on recommence par-dessus */
+  }
+  const p = { slug, name, wav: job.wav.length, mp4: job.mp4.length, hash: await sum(job.wav) };
+  store.set(PEND, JSON.stringify(p));
+  clearJob(); $("name").value = ""; target = null; ui();
+  await online(p);
+}
+const sum = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(hex).join("");
+/* Le lien n'est annoncé que lorsque la page, le son et la vidéo publiés répondent à leur vraie adresse. */
+async function online(p, max = 600000) {
+  const url = "../" + dirOf(p.slug), t0 = Date.now(), get = (f, o) => fetch(url + f, { cache: "no-store", ...o });
+  for (let i = 0; Date.now() - t0 < max; i++) {
+    const s = Math.round((Date.now() - t0) / 1000);
+    bar(Math.min(0.99, 0.93 + s / 2000), "Enregistrée. Mise en ligne par GitHub… " + s + " s (une à deux minutes en général)");
+    try {
+      const a = await get(""), okA = a.ok && (await a.text()).includes("oeuvre.wav");
+      if (okA) { const w = await get("oeuvre.wav"), wb = w.ok ? await w.arrayBuffer() : null;
+        if (wb && wb.byteLength === p.wav && await sum(wb) === p.hash) { const m = await get("oeuvre.mp4", { method: "HEAD" }), n = m.headers.get("content-length"); if (m.ok && (!n || +n === p.mp4)) { store.del(PEND); bar(1); showLink(p); await list().catch(() => {}); return; } } }
+    } catch (e) {}
+    await sleep(5000);
+  }
+  $("again").hidden = false; $("again").onclick = () => work(() => { $("again").hidden = true; return online(p); });
+  await list().catch(() => {});
+  throw new Oops("L'œuvre est enregistrée, mais GitHub ne l'a pas encore mise en ligne. N'écris pas le tag tout de suite : vérifie de nouveau dans quelques minutes.");
+}
+function showLink(p) { const u = SITE + p.slug + "/"; $("url").textContent = u; $("done").hidden = false; $("copy").onclick = () => copy(u, $("copy")); $("open").onclick = () => window.open(u, "_blank", "noopener"); say("« " + p.name + " » est en ligne. Voici le lien pour le tag :"); }
+async function copy(t, b) {
+  let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {}
+  if (!ok) { const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0;font-size:16px"; document.body.append(a); a.select(); try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); }
+  b.textContent = ok ? "copié" : "copie refusée"; setTimeout(() => { b.textContent = "copier"; }, 1800);
+}
+
+/* ── Liste ── */
+async function list() {
+  $("listmsg").textContent = "Lecture…";
+  let h; try { h = await head(); } catch (e) { $("listmsg").textContent = "! " + explain(e); throw e; }
+  const names = new Map(); for (const l of h.readme.split("\n")) { const m = LINE.exec(l); if (m) names.set(m[2], mdIn(m[1])); }
+  const dirs = [...h.files.keys()].map(p => /^oeuvres\/([^\/]+)\/index\.html$/.exec(p)).filter(Boolean).map(m => m[1]), when = s => (/\d{8}-\d{4}$/.exec(s) || [""])[0];
+  dirs.sort((a, b) => when(b).localeCompare(when(a)));
+  let wait = ""; try { wait = JSON.parse(store.get(PEND) || "{}").slug || ""; } catch (e) {}
+  $("list").replaceChildren(...dirs.map(s => {
+    const li = document.createElement("li"), add = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; e.textContent = x; li.append(e); return e; }, w = when(s), name = names.get(s) || s, u = SITE + s + "/";
+    add("div", "", name); add("div", "url", u); if (w) add("div", "dim", w.slice(6, 8) + "/" + w.slice(4, 6) + "/" + w.slice(0, 4) + " " + w.slice(9, 11) + ":" + w.slice(11));
+    if (s === wait) { add("div", "", "pas encore vérifiée en ligne"); return li; }
+    const c = add("button", "", "copier"); c.onclick = () => copy(u, c);
+    add("button", "", "ouvrir").onclick = () => window.open(u, "_blank", "noopener");
+    add("button", "", "remplacer").onclick = () => { if (busy) return; clearJob(); target = { slug: s, name }; $("done").hidden = true; ui(); say("Choisis la nouvelle vidéo de « " + name + " ». L'adresse et le nom ne changeront pas."); $("newtitle").scrollIntoView({ behavior: "smooth" }); };
+    return li;
+  }));
+  $("listmsg").textContent = dirs.length ? "" : "Aucune œuvre pour l'instant.";
+  ui();
+}
+
+/* ── Boutons ── */
+$("keyform").addEventListener("submit", e => {
+  e.preventDefault(); const k = $("key").value.trim(), km = t => { $("keymsg").textContent = t; };
+  if (!k) return km("! Colle d'abord la clé.");
+  if (!/^github_pat_[A-Za-z0-9_]+$/.test(k)) return km("! Ce n'est pas une clé « fine-grained » : elle doit commencer par github_pat_. Une clé d'un autre type ouvrirait tous tes dépôts.");
+  work(async () => {
+    km("Vérification…");
+    /* Un petit contenu isolé, rattaché à rien : il n'apparaît nulle part, et prouve que la clé peut écrire. */
+    try { await api("POST", "/git/blobs", { content: "atelier", encoding: "utf-8" }, null, k); } catch (x) { km("! " + (x.status === 401 ? "Clé refusée : elle est expirée, effacée ou mal copiée." : explain(x))); return; }
+    if (!store.set(KEY, k)) { km("! Ce navigateur refuse de garder la clé (navigation privée ?)."); return; }
+    $("key").value = ""; km("Elle peut écrire dans image2saw."); say(job ? "Prête. Tu peux publier." : ""); await list().catch(() => {});
+  });
+});
+$("keydrop").addEventListener("click", () => { store.del(KEY); $("key").value = ""; $("keymsg").textContent = store.get(KEY) ? "! La clé n'a pas pu être effacée." : "Clé oubliée par ce téléphone. Pour l'annuler tout à fait, efface-la aussi sur GitHub."; ui(); });
+$("file").addEventListener("change", e => { const f = e.target.files[0]; if (f) work(() => prepare(f)).then(() => { $("file").value = ""; }); });
+$("cancelrep").addEventListener("click", () => { target = null; clearJob(); say(""); ui(); });
+$("go").addEventListener("click", () => {
+  if (!target) return work(publish);
+  $("suretxt").textContent = "Remplacer la vidéo de « " + target.name + " » ? L'adresse reste la même : le tag ouvrira la nouvelle vidéo."; $("sure").hidden = false; $("go").hidden = true;
+});
+const unsure = () => { $("sure").hidden = true; $("go").hidden = false; };
+$("no").addEventListener("click", unsure);
+$("yes").addEventListener("click", () => { unsure(); work(publish); });
+$("png").addEventListener("click", async () => {
+  if (!job) return;
+  const n = (slugOf(target ? target.name : $("name").value) || "oeuvre") + "-tirage.png", f = new File([job.png], n, { type: "image/png" });
+  try { if (matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+});
+$("refresh").addEventListener("click", () => work(() => list().catch(() => {})));
+ui();
+/* Au retour : la liste, et une mise en ligne restée en attente. */
+work(async () => { await list().catch(() => {}); let p = null; try { p = JSON.parse(store.get(PEND) || "null"); } catch (e) {} if (p && p.slug && p.hash) await online(p, 60000); });
+</script>
+</body></html>

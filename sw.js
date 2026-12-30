@@ -13,7 +13,7 @@ const tell = async () => { for (const cl of await self.clients.matchAll({ type: 
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;   /* le compteur et tout le reste : sans nous */
-  if (r.headers.has("range") || u.pathname.includes("/oeuvre/")) return;   /* une vidéo est lue par morceaux (réponses 206), qu'un cache ne sait pas garder */
+  if (r.headers.has("range") || /\/oeuvres?\//.test(u.pathname)) return;   /* une vidéo est lue par morceaux (réponses 206), qu'un cache ne sait pas garder */
   const nav = r.mode === "navigate";
   e.respondWith((async () => {
     const c = await caches.open(CACHE);

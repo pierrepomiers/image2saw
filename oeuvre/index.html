@@ -19,16 +19,48 @@ body { cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-s
 <div id="msg"></div>
 <script>
 /* Page ouverte par le tag NFC caché dans le tableau : la vidéo démarre seule, en boucle.
-   Les téléphones interdisent le son sans un toucher : elle démarre donc muette, et un toucher met ou coupe le son. */
+   Les téléphones interdisent le son sans un toucher : elle démarre donc muette, et un toucher met ou coupe le son.
+   Le son est un fichier à part (oeuvre.wav, exactement un tour de boucle) joué par Web Audio, qui boucle à
+   l'échantillon près ; une balise vidéo, elle, laisse un trou à chaque tour. L'image est recalée sur le son. */
 const v = document.getElementById("v"), msg = document.getElementById("msg");
 let timer = 0, lock = null, retried = false;
 const say = (t, ms) => { clearTimeout(timer); msg.textContent = t; msg.classList.add("on"); if (ms) timer = setTimeout(() => msg.classList.remove("on"), ms); };
 const awake = async () => { try { if (!lock || lock.released) lock = await navigator.wakeLock.request("screen"); } catch (e) {} };
-const start = () => v.play().then(() => { say("♪ toucher pour le son", 6000); awake(); })
+const start = () => v.play().then(() => { if (!on) say("♪ toucher pour le son", 6000); awake(); })
   .catch(e => { if (e.name === "NotAllowedError") say("♪ toucher pour lancer", 0); });   /* mode économie d'énergie */
+
+let on = false, ctx = null, gain = null, buf = null, src = null, t0 = 0, loading = null;
+const getWav = () => loading || (loading = fetch("oeuvre.wav").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { loading = null; throw e; }));
+getWav().catch(() => {});
+async function sound() {
+  if (!ctx) {
+    try { navigator.audioSession.type = "playback"; } catch (e) {}   /* iPhone : jouer même en mode silencieux, comme une vidéo */
+    ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
+    gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination);
+  }
+  ctx.resume().catch(() => {});   /* dans le toucher même, sinon iOS refuse */
+  if (!buf) buf = await ctx.decodeAudioData((await getWav()).slice(0));
+  if (!src) {
+    src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(gain);
+    const at = v.currentTime % buf.duration, when = ctx.currentTime + .03;
+    src.start(when, at); t0 = when - at;
+  }
+  gain.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, .02);
+}
+/* l'image suit le son : petit écart, elle accélère ou ralentit un peu ; grand écart, elle saute */
+const drift = () => { const d = buf.duration, e = v.currentTime - (ctx.currentTime - (ctx.outputLatency || 0) - t0); return e - d * Math.round(e / d); };
+setInterval(() => {
+  if (!src || !on || ctx.state !== "running" || v.paused || v.seeking) { if (v.playbackRate !== 1) v.playbackRate = 1; return; }
+  const e = drift();
+  if (Math.abs(e) > .6) { const d = buf.duration; v.currentTime = (((v.currentTime - e) % d) + d) % d; }
+  else if (Math.abs(e) > .05) v.playbackRate = e > 0 ? .95 : 1.05;
+  else if (Math.abs(e) < .02 && v.playbackRate !== 1) v.playbackRate = 1;
+}, 200);
 document.addEventListener("click", () => {
-  if (v.paused) v.muted = false; else v.muted = !v.muted;
-  v.play().then(() => msg.classList.remove("on")).catch(() => {});
+  on = v.paused || !on;
+  msg.classList.remove("on");
+  v.play().catch(() => {});
+  sound().catch(() => { on = false; say("son indisponible · vérifier le réseau", 4000); });
   awake();
   const d = document.documentElement;   /* plein écran là où il existe (pas sur iPhone) */
   if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => {});
@@ -40,7 +72,11 @@ v.addEventListener("error", async () => {
   try { const r = await fetch("oeuvre.mp4"); if (!r.ok) throw 0; v.src = URL.createObjectURL(await r.blob()); start(); }
   catch (e) { say("vidéo indisponible · vérifier le réseau", 0); }
 });
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { v.play().catch(() => say("♪ toucher pour lancer", 0)); awake(); } });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { if (ctx) ctx.suspend().catch(() => {}); return; }   /* page quittée : le son s'arrête aussi */
+  v.play().catch(() => say("♪ toucher pour lancer", 0)); awake();
+  if (ctx && on) ctx.resume().catch(() => {});
+});
 start();
 </script>
 </body></html>

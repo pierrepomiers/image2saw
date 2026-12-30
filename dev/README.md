@@ -12,6 +12,6 @@ Versions : la version B est la version principale (branche `main`, page à la ra
 
 Règle : à chaque changement de la page, mettre à jour l'aide dans les deux langues et le `README.md`.
 
-`oeuvre/` : la page ouverte par le tag NFC d'un tableau (`index.html`, écrit à la main) et sa vidéo `oeuvre.mp4`. Pour changer l'œuvre, remplacer la vidéo sans changer l'adresse (en `+faststart`, pour qu'elle démarre avant la fin du téléchargement). Le service worker n'y touche pas.
+`oeuvre/` : la page ouverte par le tag NFC d'un tableau (`index.html`, écrit à la main) sa vidéo muette `oeuvre.mp4` et son son `oeuvre.wav`. Le son est à part parce qu'une balise vidéo laisse un trou à chaque tour, et que l'AAC ajoute du silence au début et à la fin : le wav dure exactement un tour (12 s, 576 000 échantillons) et boucle par Web Audio. Pour changer l'œuvre, remplacer les deux sans changer l'adresse (vidéo en `+faststart`, pour qu'elle démarre avant la fin du téléchargement). Le service worker n'y touche pas.
 
 `og.jpg` (racine) : la vignette de l'aperçu des liens partagés (Open Graph), faite par Pierre avec image2saw à partir du logo ; la page y renvoie par son adresse complète.

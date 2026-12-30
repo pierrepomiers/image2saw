@@ -6,6 +6,8 @@ Version B. Transforme une image, ou une vidéo courte, en boucle sonore. Chaque 
 
 **Essayer en ligne :** https://pierrepomiers.github.io/image2saw/ (version B) · la version A, figée, reste sur https://pierrepomiers.github.io/image2saw/a/ · l'ancienne adresse d'essai …/b/ renvoie vers la page principale.
 
+**Œuvre :** https://pierrepomiers.github.io/image2saw/oeuvre/ joue une création en boucle, en plein écran sur fond noir. C'est l'adresse à écrire dans le tag NFC caché dans le tableau. Elle démarre sans le son (les téléphones l'imposent) ; un toucher le met ou le coupe.
+
 *English speakers: the page and its built-in help `[ ? ]` are available in English. It follows your device language; you can switch under settings → language.*
 
 La version exacte est affichée sur l'accueil et en bas de l'aide (`B · numéro de commit` ; `A · …` sur la page de la version A) ; sur l'accueil de la version B, elle est suivie de la date et de l'heure de publication (heure de Paris), pour voir tout de suite si la page affichée est la dernière. L'aide intégrée s'ouvre avec `[ ? ]`, en français ou en anglais.

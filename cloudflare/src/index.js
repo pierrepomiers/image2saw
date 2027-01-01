@@ -1,8 +1,8 @@
 /* Les œuvres d'image2saw, rangées dans le stockage R2 « oeuvres ».
+   modele.html                             le modèle de page, commun à toutes les œuvres ({{TITRE}})
    fiches/<œuvre>.json                     nom, dates, version en ligne, contenu de l'archive
    fichiers/<œuvre>/<version>/oeuvre.*     vidéo et son publics, jamais écrasés : remplacer crée une version
    archives/<œuvre>/<nom>                  original, projet, export, tirage : privés, lus seulement avec la clé */
-import MODELE from "./modele.html";
 const ATELIER = "https://pierrepomiers.github.io", ANCIEN = ATELIER + "/image2saw/oeuvres/";
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*-\d{8}-\d{4}$/, VERSION = /^\d{13}$/, MEDIA = { "oeuvre.mp4": "video/mp4", "oeuvre.wav": "audio/wav" };
 const ARCHIVE = /^(?:original|export)-[a-z0-9-]{1,60}\.[a-z0-9]{1,5}$|^projet\.json$|^tirage\.png$/;
@@ -16,7 +16,7 @@ async function cleBonne(req, env) {
   return crypto.subtle.timingSafeEqual(a, b);
 }
 const lire = async (env, s) => { const o = await env.OEUVRES.get(fiche(s)); return o ? { ...(await o.json()), etag: o.etag } : null; };
-async function tout(env, prefix) { const r = []; let cursor; do { const l = await env.OEUVRES.list({ prefix, cursor, include: ["customMetadata"] }); r.push(...l.objects); cursor = l.truncated ? l.cursor : undefined; } while (cursor); return r; }
+async function tout(env, prefix) { const r = []; let cursor; do { const l = await env.OEUVRES.list({ prefix, cursor }); r.push(...l.objects); cursor = l.truncated ? l.cursor : undefined; } while (cursor); return r; }
 
 /* Un fichier du stockage, entier ou par morceaux (les iPhone lisent les vidéos par morceaux). */
 async function servir(req, env, key, type, cache, nom) {
@@ -42,7 +42,7 @@ async function publique(req, env, url) {
   const w = await lire(env, s);
   if (!w) return Response.redirect(ANCIEN + s + "/" + (f || ""), 302);   /* pas encore déménagée : celle de GitHub */
   if (f === undefined) return Response.redirect(url.origin + "/" + s + "/" + url.search, 301);
-  if (f === "" || f === "index.html") return new Response(req.method === "HEAD" ? null : MODELE.replace("{{TITRE}}", () => html(w.nom)), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } });
+  if (f === "" || f === "index.html") { const m = await env.OEUVRES.get("modele.html"); if (!m) return Response.redirect(ANCIEN + s + "/", 302); return new Response(req.method === "HEAD" ? null : (await m.text()).replace("{{TITRE}}", () => html(w.nom)), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } }); }
   if (!MEDIA[f]) return new Response("Introuvable", { status: 404 });
   return (await servir(req, env, `fichiers/${s}/${w.version}/${f}`, MEDIA[f], "public, max-age=300")) || new Response("Introuvable", { status: 404 });
 }

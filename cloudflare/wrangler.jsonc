@@ -6,7 +6,6 @@
   "workers_dev": false,
   "routes": [{ "pattern": "oeuvres.pierrepomiers.com/*", "zone_name": "pierrepomiers.com" }],
   "r2_buckets": [{ "binding": "OEUVRES", "bucket_name": "oeuvres" }],
-  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": false }],
   // La clé de l'atelier (CLE_ATELIER) est un secret, saisi par Pierre chez Cloudflare : jamais ici.
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }

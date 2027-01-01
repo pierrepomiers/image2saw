@@ -9,6 +9,7 @@ Version B. Transforme une image, ou une vidéo courte, en boucle sonore. Chaque 
 **Œuvres :** chaque création a sa page dans `oeuvres/`, nommée d'après l'œuvre et sa date de dépôt (`nom-AAAAMMJJ-HHMM`). Elle joue en boucle, en plein écran sur fond noir. C'est l'adresse à écrire dans le tag NFC caché dans le tableau. Elle démarre sans le son (les téléphones l'imposent) ; un toucher le met ou le coupe.
 
 - Luc Rolland : https://pierrepomiers.github.io/image2saw/oeuvres/luc-rolland-20261230-1026/
+- Petite boutique : https://pierrepomiers.github.io/image2saw/oeuvres/petite-boutique-20270101-1212/
 
 *English speakers: the page and its built-in help `[ ? ]` are available in English. It follows your device language; you can switch under settings → language.*
 

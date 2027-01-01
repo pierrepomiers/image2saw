@@ -5,7 +5,7 @@
    archives/<œuvre>/<nom>                  original, projet, export, tirage : privés, lus seulement avec la clé */
 const ATELIER = "https://pierrepomiers.github.io", ANCIEN = ATELIER + "/image2saw/oeuvres/";
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*-\d{8}-\d{4}$/, VERSION = /^\d{13}$/, MEDIA = { "oeuvre.mp4": "video/mp4", "oeuvre.wav": "audio/wav" };
-const ARCHIVE = /^(?:original|export)-[a-z0-9-]{1,60}\.[a-z0-9]{1,5}$|^projet\.json$|^tirage\.png$/;
+const ARCHIVE = /^(?:original|projet|export|tirage)-[a-z0-9-]{1,60}\.[a-z0-9]{1,5}$/;   /* daté : un ajout ne remplace jamais */
 const fiche = s => "fiches/" + s + ".json", html = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const json = (x, status = 200) => Response.json(x, { status, headers: { "Cache-Control": "no-store" } }), non = (status, erreur) => json({ erreur }, status);
 
@@ -86,7 +86,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     try {
-      if (!url.pathname.startsWith("/_atelier/")) return await publique(req, env, url);
+      if (!url.pathname.startsWith("/_atelier/")) { const p = await publique(req, env, url), q = new Response(p.body, p); q.headers.set("Access-Control-Allow-Origin", ATELIER); return q; }   /* l'atelier relit la page publiée */
       const o = req.headers.get("Origin"), h = { "Access-Control-Allow-Origin": ATELIER, "Vary": "Origin" };
       if (o && o !== ATELIER) return non(403, "origine refusée");
       if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...h, "Access-Control-Allow-Methods": "GET, PUT, POST", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "86400" } });

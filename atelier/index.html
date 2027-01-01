@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="atelier">
-<!-- Rien d'extérieur ne peut être chargé ni joint, sauf l'API de GitHub. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; connect-src 'self' blob: https://api.github.com; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<!-- Rien d'extérieur ne peut être chargé ni joint, sauf le stockage des œuvres, chez Cloudflare. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; connect-src 'self' blob: https://oeuvres.pierrepomiers.com; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
 <style>
 :root { color-scheme: dark; --ink: #e8e8e8; --dim: #8a8a8a; --line: #2c2c2c; }
@@ -40,10 +40,10 @@ ol { margin: 8px 0; padding-left: 3ch; }
 
 <h2>clé</h2>
 <form id="keyform">
-  <p>Colle ta clé GitHub. Elle reste dans ce téléphone et n'est envoyée qu'à GitHub.</p>
-  <input class="txt" type="text" id="who" name="username" value="atelier-image2saw" autocomplete="username" readonly hidden>
-  <input class="txt" type="password" id="key" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…" aria-label="clé GitHub">
-  <button id="keysave">enregistrer la clé</button>
+  <p>Colle la clé de l'atelier. Elle reste dans ce téléphone et n'est envoyée qu'à oeuvres.pierrepomiers.com.</p>
+  <input class="txt" type="text" id="who" name="username" value="atelier-oeuvres" autocomplete="username" readonly hidden>
+  <input class="txt" type="password" id="key" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="atelier_…" aria-label="clé de l'atelier">
+  <button id="keysave">enregistrer la clé</button><button id="keynew" type="button">créer une clé</button>
 </form>
 <div id="keyok" hidden><p>Clé enregistrée dans ce téléphone.</p><button id="keydrop">oublier la clé</button></div>
 <p id="keymsg" role="status"></p>
@@ -53,7 +53,11 @@ ol { margin: 8px 0; padding-left: 3ch; }
   <label class="file" id="pick"><span>choisir une vidéo</span><input type="file" id="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v"></label>
   <button id="cancelrep" hidden>ne plus remplacer</button>
   <p class="dim" id="tip">Un .mov ou un .mp4 exporté d'image2saw, 100 Mo au plus. Pris dans Fichiers, il arrive intact ; pris dans Photos, l'iPhone peut le convertir.</p>
-  <label id="namebox">nom de l'œuvre<input class="txt" id="name" maxlength="80" autocomplete="off" enterkeyhint="done"></label>
+  <p>Pour l'archive privée :</p>
+  <label class="file" id="pickorig"><span>original (photo ou vidéo)</span><input type="file" id="orig" accept="image/*,video/*"></label><br>
+  <label class="file" id="pickproj"><span>projet .json</span><input type="file" id="proj" accept="application/json,.json"></label>
+  <p class="dim" id="extra" style="white-space:pre-line" hidden></p>
+  <label id="namebox" style="display:block">nom de l'œuvre<input class="txt" id="name" maxlength="80" autocomplete="off" enterkeyhint="done"></label>
 </div>
 <div id="ready" hidden>
   <iframe id="view" title="aperçu de la page" allow="autoplay; screen-wake-lock; fullscreen 'none'"></iframe>
@@ -69,20 +73,21 @@ ol { margin: 8px 0; padding-left: 3ch; }
 
 <h2>œuvres publiées</h2>
 <p id="listmsg" class="dim"></p>
+<p id="room" class="dim"></p>
 <ul id="list"></ul>
 <button id="refresh">actualiser</button>
 
 <script>
 /* Atelier : fabrique et publie les pages des œuvres (dossier oeuvres/), depuis un téléphone.
-   Le site est statique : c'est la clé GitHub de Pierre, saisie ici et gardée dans l'appareil, qui autorise l'écriture.
-   Elle n'est jamais écrite dans le code ni dans une adresse, et ne part que vers api.github.com. */
+   Les œuvres sont rangées chez Cloudflare. C'est la clé de Pierre, saisie ici et gardée dans l'appareil, qui autorise
+   l'écriture. Elle n'est jamais écrite dans le code ni dans une adresse, et ne part que vers oeuvres.pierrepomiers.com. */
 /* À changer à chaque publication de cette page : numéro suivant, date et heure de Paris. */
-const VERSION = "7 · 01/01/2027 15:35";
-const REPO = "pierrepomiers/image2saw", BRANCH = "main", API = "https://api.github.com/repos/" + REPO, SITE = "https://oeuvres.pierrepomiers.com/";   /* renvoi Cloudflare vers oeuvres/ sur GitHub : l'adresse des tags, à ne jamais changer */
-const KEY = "image2saw.atelier.key", PEND = "image2saw.atelier.attente";
+const VERSION = "8 · 01/01/2027 18:15";
+const SITE = "https://oeuvres.pierrepomiers.com/", API = SITE + "_atelier/";   /* l'adresse des tags, à ne jamais changer ; le programme qui répond : cloudflare/src/index.js */
+const KEY = "image2saw.atelier.cle", OLDKEY = "image2saw.atelier.key", PEND = "image2saw.atelier.attente";
 const MAX_FILE = 100e6, MAX_SEC = 180, OUT_SR = 48000;   /* 48 kHz : la fréquence de la page œuvre */
-const RATE = 6.6e6, MAX_OUT = 34e6, MAX_SEND = 39e6, KEEP_RATE = 9e6;     /* ~10 Mo pour 12 s ; une vidéo H.264 déjà sous KEEP_RATE n'est pas recompressée */
-/* MAX_SEND : GitHub refuse un fichier envoyé de plus de 42 Mo environ (56 Mo une fois codé). Au-dessus, on recompresse en visant MAX_OUT. */
+const RATE = 6.6e6, MAX_OUT = 80e6, MAX_SEND = 95e6, KEEP_RATE = 9e6;     /* ~10 Mo pour 12 s ; une vidéo H.264 déjà sous KEEP_RATE n'est pas recompressée */
+/* MAX_SEND : Cloudflare refuse un envoi de plus de 100 Mo. Au-dessus, on recompresse en visant MAX_OUT. */
 const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
 class Oops extends Error {}   /* une erreur déjà expliquée en clair */
 const store = { get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set(k, v) { try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch (e) { return false; } }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -105,67 +110,54 @@ function ui() {
   const k = !!store.get(KEY);
   $("keyform").hidden = k; $("keyok").hidden = !k;
   for (const b of document.querySelectorAll("button")) b.disabled = busy;
-  $("file").disabled = $("name").disabled = busy; $("pick").classList.toggle("off", busy);
+  for (const i of document.querySelectorAll("input[type=file], #name")) i.disabled = busy; for (const l of document.querySelectorAll(".file")) l.classList.toggle("off", busy);
   $("newtitle").textContent = target ? "remplacer une vidéo" : "nouvelle œuvre";
   $("namebox").hidden = !!target; $("cancelrep").hidden = !target;
   $("go").textContent = target ? "remplacer" : "publier";
 }
 
-/* ── GitHub ── */
-/* XMLHttpRequest et non fetch : lui seul dit où en est un envoi. */
-function api(method, path, body, prog, key) {
+/* ── Le stockage des œuvres ── */
+/* XMLHttpRequest et non fetch : lui seul dit où en est un envoi. body : un fichier, tel quel, ou un objet (JSON). */
+function api(method, path, body, prog, key, blob) {
   return new Promise((ok, no) => {
-    const x = new XMLHttpRequest(), k = key || store.get(KEY);
-    x.open(method, API + path + (method === "GET" ? (path.includes("?") ? "&" : "?") + "t=" + Date.now() : ""));   /* jamais une réponse gardée par le navigateur */
-    x.setRequestHeader("Accept", "application/vnd.github+json"); x.setRequestHeader("X-GitHub-Api-Version", "2022-11-28");
-    if (k) x.setRequestHeader("Authorization", "Bearer " + k);
-    if (prog) x.upload.onprogress = e => { if (e.lengthComputable) prog(e.loaded / e.total); };
-    x.onerror = x.ontimeout = () => { const e = new Oops("Pas de réseau, ou GitHub ne répond pas. Rien n'est perdu : réessaie."); e.net = true; no(e); };
-    x.timeout = method === "GET" ? 30000 : 900000;
+    const x = new XMLHttpRequest(), k = key || store.get(KEY), json = body && !(body instanceof Blob);
+    if (!k) return no(new Oops("Enregistre d'abord ta clé, en haut de la page."));
+    x.open(method, API + path + (method === "GET" ? "?t=" + Date.now() : ""));
+    x.setRequestHeader("Authorization", "Bearer " + k);
+    if (json) x.setRequestHeader("Content-Type", "application/json");
+    if (blob) { x.responseType = "blob"; if (prog) x.onprogress = e => { if (e.lengthComputable) prog(e.loaded / e.total); }; }
+    else if (prog) x.upload.onprogress = e => { if (e.lengthComputable) prog(e.loaded / e.total); };
+    x.onerror = x.ontimeout = () => no(new Oops("Pas de réseau, ou le stockage ne répond pas. Rien n'est perdu : réessaie."));
+    x.timeout = method === "GET" && !blob ? 30000 : 1800000;
     x.onload = () => {
+      if (x.status >= 200 && x.status < 300 && blob) return ok(x.response);
       let j = null; try { j = JSON.parse(x.responseText); } catch (e) {}
-      if (x.status >= 200 && x.status < 300) return ok(j);
-      const m = String(j && j.message || ""); let t;
-      if (x.status === 401) t = "Clé refusée : elle est expirée, effacée ou mal copiée. Touche [ oublier la clé ], puis colle une nouvelle clé.";
-      else if (x.status === 429 || x.status === 403 && /rate limit/i.test(m)) t = "GitHub demande une pause (trop de demandes). Réessaie dans quelques minutes" + (k ? "." : ", ou enregistre ta clé.");
-      else if (x.status === 403 || x.status === 404 && method !== "GET") t = "Cette clé n'a pas le droit d'écrire dans image2saw. Il lui faut : dépôt image2saw, Contents en lecture et écriture.";
-      else if (x.status === 413 || /too large/i.test(m)) t = "Fichier trop lourd pour GitHub. Choisis une boucle plus courte.";
-      else if (x.status >= 500) t = "GitHub a un problème en ce moment (" + x.status + "). Réessaie dans quelques minutes.";
-      else t = "GitHub a refusé (" + x.status + ") : " + m.slice(0, 120);
+      if (x.status >= 200 && x.status < 300 && j) return ok(j);
+      const m = String(j && j.erreur || ""); let t;
+      if (x.status === 401) t = "Clé refusée : ce n'est pas celle enregistrée chez Cloudflare, ou elle a changé. Touche [ oublier la clé ], puis colle la bonne.";
+      else if (x.status === 413) t = "Fichier trop lourd : 100 Mo au plus par fichier.";
+      else if (x.status >= 500) t = "Le stockage a un problème en ce moment (" + x.status + "). Réessaie dans quelques minutes.";
+      else t = "Le stockage a refusé (" + x.status + ")" + (m ? " : " + m : "") + ".";
       const e = new Oops(t); e.status = x.status; no(e);
     };
-    x.send(body ? JSON.stringify(body) : null);
+    x.send(json ? JSON.stringify(body) : body || null);
   });
 }
-const b64 = bytes => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(",") + 1)); r.onerror = () => no(new Oops("Mémoire insuffisante pour préparer l'envoi.")); r.readAsDataURL(new Blob([bytes])); });
-const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
-const upload = async (bytes, prog) => (await api("POST", "/git/blobs", { content: await b64(bytes), encoding: "base64" }, prog)).sha;
-/* L'état du dépôt à l'instant : dernier commit, arbre complet, README. */
-async function head() {
-  const commit = (await api("GET", "/git/ref/heads/" + BRANCH)).object.sha, tree = (await api("GET", "/git/commits/" + commit)).tree.sha;
-  const t = await api("GET", "/git/trees/" + tree + "?recursive=1");
-  if (t.truncated) throw new Oops("Le dépôt est trop grand pour être lu en une fois. Rien n'a été changé.");
-  const files = new Map(t.tree.filter(x => x.type === "blob").map(x => [x.path, x.sha]));
-  if (!files.has("README.md")) throw new Oops("README introuvable dans le dépôt. Rien n'a été changé.");
-  return { commit, tree, files, readme: unb64((await api("GET", "/git/blobs/" + files.get("README.md"))).content) };
+/* Dépose un fichier, et vérifie qu'il est arrivé entier. Un fichier déjà là n'est jamais écrasé. */
+async function put(path, file, prog) {
+  const r = await api("PUT", path, file, prog);
+  if (r.taille !== file.size) throw new Oops(r.deja ? "Un autre fichier porte déjà ce nom. Rien n'a été écrasé." : "Un fichier est arrivé incomplet. Réessaie.");
 }
 
-/* ── Noms, liste du README ── */
-const LINE = /^- (.+) : https:\/\/(?:\S+\/oeuvres|oeuvres\.pierrepomiers\.com)\/([^\/\s]+)\/\s*$/;
-const mdOut = s => s.replace(/[\\`*_\[\]<>#|~&]/g, "\\$&"), mdIn = s => s.replace(/\\([\\`*_\[\]<>#|~&])/g, "$1");
+/* ── Noms ── */
 const html = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const slugOf = s => s.replace(/œ/gi, "oe").replace(/æ/gi, "ae").replace(/ß/g, "ss").replace(/ø/gi, "o").replace(/ł/gi, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "");
 function stamp(d) {   /* AAAAMMJJ-HHMM, heure de Paris où que soit le téléphone */
   const p = {}; for (const x of new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(d)) p[x.type] = x.value;
   return p.year + p.month + p.day + "-" + p.hour + p.minute;
 }
-function addLine(readme, name, slug) {
-  const ls = readme.split("\n"), add = "- " + mdOut(name) + " : " + SITE + slug + "/";
-  let at = -1; ls.forEach((l, i) => { if (LINE.test(l)) at = i; });
-  if (at >= 0) ls.splice(at + 1, 0, add);
-  else { at = ls.findIndex(l => /^\*\*Œuvres :\*\*/.test(l)); if (at < 0) throw new Oops("La liste des œuvres est introuvable dans le README. Rien n'a été changé."); ls.splice(at + 1, 0, "", add); }
-  return ls.join("\n");
-}
+const tick = () => { const d = new Date(); return stamp(d) + String(d.getSeconds()).padStart(2, "0"); };   /* pour l'archive : à la seconde, deux ajouts ne se gênent pas */
+const ext = (f, d) => (/\.([a-z0-9]{1,5})$/i.exec(f.name || "") || [0, d])[1].toLowerCase();
 
 /* ── Lecture du fichier vidéo ── */
 /* Les boîtes d'un MP4 ou d'un MOV : la piste image (échantillons, instants, réglages) et les durées de la piste son. */
@@ -525,15 +517,30 @@ async function prepare(file) {
   bar(0.2, "Préparation de l'image…"); await sleep(30);
   const v = await makeVideo(mv.video, p => bar(0.2 + 0.8 * p, "Compression de la vidéo… garde la page ouverte."));
   const ms = n => (1000 * n / a.sr).toLocaleString("fr-FR", { maximumFractionDigits: 0 });
-  job = { mp4: v.mp4, wav: a.wav, png: v.png, sha: {}, slug: "", a, v };
+  job = { file, sent: new Set(), mp4: v.mp4, wav: a.wav, png: v.png, slug: "", a, v };
   $("info").textContent = "Boucle de " + a.sec.toLocaleString("fr-FR", { maximumFractionDigits: 3 }) + " s · " + v.W + " × " + v.H + " · " + mo(v.mp4.length) + (v.again ? " (recompressée" + (v.lost ? ", " + v.lost + " image" + (v.lost > 1 ? "s sautées" : " sautée") : "") + ")" : " (image d'origine)") + " + son " + mo(a.wav.length) +
     "\nSon " + a.codec + " · retiré : " + ms(a.before) + " ms au début, " + ms(a.after) + " ms à la fin" + (a.ok ? " · raccord sans trou" : "\n! Un silence reste au raccord : écoute bien le passage d'un tour à l'autre.") +
     "\nPremière image : " + v.W0 + " × " + v.H0 + " points, soit " + cm(v.W0) + " × " + cm(v.H0) + " cm à 150 points par pouce.";
   preview(); say("Prête. Touche la flèche pour lancer la boucle.");
 }
 
-/* ── Publication : un seul commit ── */
-const dirOf = s => "oeuvres/" + s + "/";
+/* ── Archive privée : l'original, le projet, et l'export quand la page n'en garde pas une copie fidèle ── */
+const extra = { orig: null, proj: null };
+function showExtra() {
+  const l = []; if (extra.orig) l.push("original : " + extra.orig.name + " · " + mo(extra.orig.size)); if (extra.proj) l.push("projet : " + extra.proj.name + " · " + mo(extra.proj.size));
+  $("extra").textContent = l.join("\n"); $("extra").hidden = !l.length;
+}
+function dropExtra() { extra.orig = extra.proj = null; $("orig").value = $("proj").value = ""; showExtra(); }
+async function checkExtra(kind, f) {
+  if (f.size > MAX_FILE) throw new Oops("Fichier trop lourd : " + mo(f.size) + ", pour 100 Mo au plus.");
+  if (!f.size) throw new Oops("Ce fichier est vide.");
+  if (kind !== "proj") return;
+  let j; try { j = JSON.parse(await f.text()); } catch (e) { throw new Oops("Ce fichier n'est pas un projet image2saw."); }
+  if (!j || typeof j.pixels !== "string") throw new Oops("Ce fichier ne contient que des réglages, pas l'image. Prends celui qui finit par _projet.json.");
+}
+
+/* ── Publication ── */
+async function works() { return (await api("GET", "oeuvres")); }
 async function publish() {
   if (!job) return;
   if (!store.get(KEY)) throw new Oops("Enregistre d'abord ta clé, en haut de la page.");
@@ -541,40 +548,36 @@ async function publish() {
   if (!rep && !name) { $("name").focus(); throw new Oops("Tape le nom de l'œuvre."); }
   if (!rep && !base) throw new Oops("Le nom doit contenir au moins une lettre ou un chiffre.");
   $("done").hidden = $("again").hidden = true;
-  bar(0, "Connexion à GitHub…");
-  let h = await head();
-  /* L'adresse est choisie au premier essai et gardée ensuite : si la réponse s'est perdue en route, on retrouve l'œuvre
-     déjà publiée au lieu d'en créer une deuxième. */
-  if (!rep && (job.name !== name || !job.slug)) { job.name = name; let d = Date.now(); while ([...h.files.keys()].some(p => p.startsWith(dirOf(base + "-" + stamp(new Date(d)))))) d += 60000; job.slug = base + "-" + stamp(new Date(d)); }
-  const slug = rep ? rep.slug : job.slug, dir = dirOf(slug), all = job.mp4.length + job.wav.length, S = job.sha;
-  if (rep && !h.files.has(dir + "index.html")) throw new Oops("Cette œuvre n'est plus dans le dépôt. Actualise la liste.");
-  const pr = (a, n) => p => bar(0.02 + 0.88 * (a + p * n) / all, "Envoi… garde la page ouverte.");
-  if (!S.mp4) S.mp4 = await upload(job.mp4, pr(0, job.mp4.length));
-  if (!S.wav) S.wav = await upload(job.wav, pr(job.mp4.length, job.wav.length));
-  bar(0.92, "Enregistrement…");
-  for (let turn = 0; ; turn++) {
-    if (turn) h = await head();
-    if (h.files.get(dir + "oeuvre.mp4") === S.mp4 && h.files.get(dir + "oeuvre.wav") === S.wav) break;   /* déjà fait */
-    if (!rep && [...h.files.keys()].some(p => p.startsWith(dir))) throw new Oops("Cette adresse est déjà prise. Rien n'a été écrasé : change le nom ou attends une minute.");
-    const put = (path, x) => ({ path, mode: "100644", type: "blob", ...x }), tree = [put(dir + "oeuvre.mp4", { sha: S.mp4 }), put(dir + "oeuvre.wav", { sha: S.wav })];
-    if (!rep) tree.push(put(dir + "index.html", { content: page(name) }), put("README.md", { content: addLine(h.readme, name, slug) }));
-    const t = await api("POST", "/git/trees", { base_tree: h.tree, tree });
-    const c = await api("POST", "/git/commits", { message: (rep ? "Œuvre : nouvelle vidéo pour " : "Œuvre : ") + name, tree: t.sha, parents: [h.commit] });
-    try { await api("PATCH", "/git/refs/heads/" + BRANCH, { sha: c.sha, force: false }); break; }
-    catch (e) { if (!(e.status === 422 || e.status === 409) || turn >= 4) throw e; await sleep(800); }   /* un autre commit est passé devant : on recommence par-dessus */
-  }
+  bar(0, "Connexion au stockage…");
+  const all = (await works()).oeuvres;
+  /* L'adresse et la version sont choisies au premier essai et gardées ensuite : si la réponse s'est perdue en route, le
+     nouvel essai retrouve ce qui est déjà déposé au lieu de créer une deuxième œuvre. */
+  if (!job.version) { job.version = String(Date.now()); job.date = tick(); }
+  if (!rep && (job.name !== name || !job.slug)) { job.name = name; let d = Date.now(); while (all.some(w => w.slug === base + "-" + stamp(new Date(d)))) d += 60000; job.slug = base + "-" + stamp(new Date(d)); }
+  const slug = rep ? rep.slug : job.slug;
+  if (rep && !all.some(w => w.slug === slug)) throw new Oops("Cette œuvre n'est plus dans le stockage. Actualise la liste.");
+  const blob = (b, type) => new Blob([b], { type }), todo = [["media/" + slug + "/" + job.version + "/oeuvre.mp4", blob(job.mp4, "video/mp4")], ["media/" + slug + "/" + job.version + "/oeuvre.wav", blob(job.wav, "audio/wav")]];
+  const arch = (kind, f, e) => todo.push(["archive/" + slug + "/" + kind + "-" + job.date + "." + e, f]);
+  if (extra.orig) arch("original", extra.orig, ext(extra.orig, "jpg"));
+  if (extra.proj) arch("projet", extra.proj, "json");
+  arch("tirage", job.png, "png");
+  if (job.v.again || job.a.codec === "AAC") arch("export", job.file, ext(job.file, "mov"));   /* sinon la page contient déjà l'image d'origine et le son sans perte */
+  const total = todo.reduce((n, t) => n + t[1].size, 0); let sent = 0;
+  for (const [path, f] of todo) { if (!job.sent.has(path + f.size)) { await put(path, f, p => bar(0.02 + 0.9 * (sent + p * f.size) / total, "Envoi… garde la page ouverte.")); job.sent.add(path + f.size); } sent += f.size; }
+  bar(0.94, "Enregistrement…");
+  await api("POST", "publier/" + slug, { nom: name, version: job.version, tailles: [job.mp4.length, job.wav.length], remplacer: !!rep });
   const p = { slug, name, wav: job.wav.length, mp4: job.mp4.length, hash: await sum(job.wav) };
   store.set(PEND, JSON.stringify(p));
-  clearJob(); $("name").value = ""; target = null; ui();
+  clearJob(); dropExtra(); $("name").value = ""; target = null; ui();
   await online(p);
 }
 const sum = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(hex).join("");
 /* Le lien n'est annoncé que lorsque la page, le son et la vidéo publiés répondent à leur vraie adresse. */
 async function online(p, max = 600000) {
-  const url = "../" + dirOf(p.slug), t0 = Date.now(), get = (f, o) => fetch(url + f, { cache: "no-store", ...o });
+  const url = SITE + p.slug + "/", t0 = Date.now(), get = (f, o) => fetch(url + f, { cache: "no-store", ...o });
   for (let i = 0; Date.now() - t0 < max; i++) {
     const s = Math.round((Date.now() - t0) / 1000);
-    bar(Math.min(0.99, 0.93 + s / 2000), "Enregistrée. Mise en ligne par GitHub… " + s + " s (une à deux minutes en général)");
+    bar(Math.min(0.99, 0.93 + s / 2000), "Enregistrée. Vérification en ligne… " + s + " s");
     try {
       const a = await get(""), okA = a.ok && (await a.text()).includes("oeuvre.wav");
       if (okA) { const w = await get("oeuvre.wav"), wb = w.ok ? await w.arrayBuffer() : null;
@@ -584,7 +587,7 @@ async function online(p, max = 600000) {
   }
   $("again").hidden = false; $("again").onclick = () => work(() => { $("again").hidden = true; return online(p); });
   await list().catch(() => {});
-  throw new Oops("L'œuvre est enregistrée, mais GitHub ne l'a pas encore mise en ligne. N'écris pas le tag tout de suite : vérifie de nouveau dans quelques minutes.");
+  throw new Oops("L'œuvre est enregistrée, mais la page ne répond pas encore. N'écris pas le tag tout de suite : vérifie de nouveau dans quelques minutes.");
 }
 function showLink(p) { const u = SITE + p.slug + "/"; $("url").textContent = u; $("done").hidden = false; $("copy").onclick = () => copy(u, $("copy")); $("open").onclick = () => window.open(u, "_blank", "noopener"); say("« " + p.name + " » est en ligne. Voici le lien pour le tag :"); }
 async function copy(t, b) {
@@ -604,45 +607,73 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && !b
 checkVersion();
 
 /* ── Liste ── */
+let opened = "";
 async function list() {
+  if (!store.get(KEY)) { $("list").replaceChildren(); $("room").textContent = ""; $("listmsg").textContent = "Enregistre ta clé pour voir la liste."; return; }
   $("listmsg").textContent = "Lecture…";
-  let h; try { h = await head(); } catch (e) { $("listmsg").textContent = "! " + explain(e); throw e; }
-  const names = new Map(); for (const l of h.readme.split("\n")) { const m = LINE.exec(l); if (m) names.set(m[2], mdIn(m[1])); }
-  const dirs = [...h.files.keys()].map(p => /^oeuvres\/([^\/]+)\/index\.html$/.exec(p)).filter(Boolean).map(m => m[1]), when = s => (/\d{8}-\d{4}$/.exec(s) || [""])[0];
-  dirs.sort((a, b) => when(b).localeCompare(when(a)));
+  let h; try { h = await works(); } catch (e) { $("listmsg").textContent = "! " + explain(e); throw e; }
+  const when = s => (/\d{8}-\d{4}$/.exec(s) || [""])[0], all = h.oeuvres.sort((a, b) => when(b.slug).localeCompare(when(a.slug)));
   let wait = ""; try { wait = JSON.parse(store.get(PEND) || "{}").slug || ""; } catch (e) {}
-  $("list").replaceChildren(...dirs.map(s => {
-    const li = document.createElement("li"), add = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; e.textContent = x; li.append(e); return e; }, w = when(s), name = names.get(s) || s, u = SITE + s + "/";
+  const pc = 100 * h.place / 10e9; $("room").textContent = "place : " + mo(h.place) + " sur 10 Go gratuits (" + pc.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %)" + (pc > 80 ? "\n! Bientôt plein : au-delà de 10 Go, le stockage devient payant." : "");
+  $("list").replaceChildren(...all.map(o => {
+    const s = o.slug, name = o.nom, li = document.createElement("li"), add = (t, c, x, to) => { const e = document.createElement(t); if (c) e.className = c; e.textContent = x; (to || li).append(e); return e; }, w = when(s), u = SITE + s + "/";
     add("div", "", name); add("div", "url", u); if (w) add("div", "dim", w.slice(6, 8) + "/" + w.slice(4, 6) + "/" + w.slice(0, 4) + " " + w.slice(9, 11) + ":" + w.slice(11));
+    const has = k => o.archive.some(f => f.nom.startsWith(k + "-")), miss = [["original", "l'original"], ["projet", "le projet"]].filter(m => !has(m[0])).map(m => m[1]);
+    add("div", "dim", miss.length ? "archive : il manque " + miss.join(" et ") : "archive : complète");
     if (s === wait) { add("div", "", "pas encore vérifiée en ligne"); return li; }
     const c = add("button", "", "copier"); c.onclick = () => copy(u, c);
     add("button", "", "ouvrir").onclick = () => window.open(u, "_blank", "noopener");
     add("button", "", "remplacer").onclick = () => { if (busy) return; clearJob(); target = { slug: s, name }; $("done").hidden = true; ui(); say("Choisis la nouvelle vidéo de « " + name + " ». L'adresse et le nom ne changeront pas."); $("newtitle").scrollIntoView({ behavior: "smooth" }); };
+    const box = document.createElement("div"); box.hidden = opened !== s;
+    add("button", "", "archive").onclick = () => { box.hidden = !box.hidden; opened = box.hidden ? "" : s; };
+    li.append(box);
+    for (const f of o.archive) { add("div", "dim", f.nom + " · " + mo(f.taille), box); const b = add("button", "", "télécharger", box); b.onclick = () => work(() => fetchFile(s, f.nom, b)); }
+    add("br", "", "", box);
+    for (const [kind, label, accept] of [["orig", "ajouter un original", "image/*,video/*"], ["proj", "ajouter un projet .json", "application/json,.json"]]) {
+      const l = add("label", "file", "", box), i = document.createElement("input"); add("span", "", label, l); i.type = "file"; i.accept = accept; l.append(i); add("br", "", "", box);
+      i.onchange = () => { const f = i.files[0]; if (f) work(async () => { say(""); await checkExtra(kind, f); await put("archive/" + s + "/" + (kind === "orig" ? "original" : "projet") + "-" + tick() + "." + (kind === "orig" ? ext(f, "jpg") : "json"), f, p => bar(p, "Envoi vers l'archive de « " + name + " »…")); say("Ajouté à l'archive de « " + name + " »."); await list().catch(() => {}); }); };
+    }
     return li;
   }));
-  $("listmsg").textContent = dirs.length ? "" : "Aucune œuvre pour l'instant.";
+  $("listmsg").textContent = all.length ? "" : "Aucune œuvre pour l'instant.";
   ui();
+}
+/* Téléchargement : l'iPhone n'ouvre la feuille de partage que dans un toucher, d'où le second bouton une fois le fichier là. */
+async function fetchFile(s, nom, b) {
+  const d = await api("GET", "archive/" + s + "/" + nom, null, p => bar(p, "Téléchargement…"), null, true), f = new File([d], s + "-" + nom, { type: ({ png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", json: "application/json", mov: "video/quicktime", mp4: "video/mp4", heic: "image/heic" })[ext({ name: nom }, "")] || "application/octet-stream" });
+  b.textContent = "enregistrer"; b.onclick = () => saveFile(f); say("Prêt. Touche [ enregistrer ].");
+}
+async function saveFile(f) {
+  try { if (matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 
 /* ── Boutons ── */
+$("keynew").addEventListener("click", async () => {
+  const k = "atelier_" + btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  $("key").type = "text"; $("key").value = k; let ok = false; try { await navigator.clipboard.writeText(k); ok = true; } catch (e) {}
+  $("keymsg").textContent = (ok ? "Clé créée et copiée." : "Clé créée : copie-la.") + " Garde-la dans Mots de passe, colle-la chez Cloudflare (secret CLE_ATELIER), puis reviens toucher [ enregistrer la clé ].";
+});
 $("keyform").addEventListener("submit", e => {
   e.preventDefault(); const k = $("key").value.trim(), km = t => { $("keymsg").textContent = t; };
   if (!k) return km("! Colle d'abord la clé.");
-  if (!/^github_pat_[A-Za-z0-9_]+$/.test(k)) return km("! Ce n'est pas une clé « fine-grained » : elle doit commencer par github_pat_. Une clé d'un autre type ouvrirait tous tes dépôts.");
+  if (/^(github_pat_|ghp_)/.test(k)) return km("! C'est ta clé GitHub : elle ne sert plus ici. Il faut la clé de l'atelier.");
+  if (!/^[\x21-\x7e]{20,200}$/.test(k)) return km("! Cette clé est trop courte ou mal copiée.");
   work(async () => {
     km("Vérification…");
-    /* Un petit contenu isolé, rattaché à rien : il n'apparaît nulle part, et prouve que la clé peut écrire. */
-    try { await api("POST", "/git/blobs", { content: "atelier", encoding: "utf-8" }, null, k); } catch (x) { km("! " + (x.status === 401 ? "Clé refusée : elle est expirée, effacée ou mal copiée." : explain(x))); return; }
+    try { await api("GET", "oeuvres", null, null, k); } catch (x) { km("! " + (x.status === 401 ? "Clé refusée : Cloudflare en attend une autre. Vérifie le secret CLE_ATELIER." : explain(x))); return; }
     if (!store.set(KEY, k)) { km("! Ce navigateur refuse de garder la clé (navigation privée ?)."); return; }
-    $("key").value = ""; km("Elle peut écrire dans image2saw."); say(job ? "Prête. Tu peux publier." : ""); await list().catch(() => {});
+    store.del(OLDKEY);   /* l'ancienne clé GitHub ne sert plus */
+    $("key").value = ""; $("key").type = "password"; km("Clé acceptée."); say(job ? "Prête. Tu peux publier." : ""); await list().catch(() => {});
   });
 });
-$("keydrop").addEventListener("click", () => { store.del(KEY); $("key").value = ""; $("keymsg").textContent = store.get(KEY) ? "! La clé n'a pas pu être effacée." : "Clé oubliée par ce téléphone. Pour l'annuler tout à fait, efface-la aussi sur GitHub."; ui(); });
+$("keydrop").addEventListener("click", () => { store.del(KEY); $("key").value = ""; $("keymsg").textContent = store.get(KEY) ? "! La clé n'a pas pu être effacée." : "Clé oubliée par ce téléphone. Pour l'annuler tout à fait, change aussi le secret CLE_ATELIER chez Cloudflare."; ui(); list().catch(() => {}); });
+for (const kind of ["orig", "proj"]) $(kind).addEventListener("change", e => { const f = e.target.files[0]; if (f) work(async () => { extra[kind] = null; showExtra(); await checkExtra(kind, f); extra[kind] = f; showExtra(); say(job ? "Prête. Tu peux publier." : ""); }).then(() => { $(kind).value = ""; }); });
 $("file").addEventListener("change", e => { const f = e.target.files[0]; if (f) work(() => prepare(f)).then(() => { $("file").value = ""; }); });
-$("cancelrep").addEventListener("click", () => { target = null; clearJob(); say(""); ui(); });
+$("cancelrep").addEventListener("click", () => { target = null; clearJob(); dropExtra(); say(""); ui(); });
 $("go").addEventListener("click", () => {
   if (!target) return work(publish);
-  $("suretxt").textContent = "Remplacer la vidéo de « " + target.name + " » ? L'adresse reste la même : le tag ouvrira la nouvelle vidéo."; $("sure").hidden = false; $("go").hidden = true;
+  $("suretxt").textContent = "Remplacer la vidéo de « " + target.name + " » ? L'adresse reste la même : le tag ouvrira la nouvelle vidéo. L'ancienne reste dans le stockage."; $("sure").hidden = false; $("go").hidden = true;
 });
 const unsure = () => { $("sure").hidden = true; $("go").hidden = false; };
 $("no").addEventListener("click", unsure);
@@ -650,8 +681,7 @@ $("yes").addEventListener("click", () => { unsure(); work(publish); });
 $("png").addEventListener("click", async () => {
   if (!job) return;
   const n = (slugOf(target ? target.name : $("name").value) || "oeuvre") + "-tirage.png", f = new File([job.png], n, { type: "image/png" });
-  try { if (matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e.name === "AbortError") return; }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  await saveFile(f);
 });
 $("refresh").addEventListener("click", () => work(() => list().catch(() => {})));
 ui();

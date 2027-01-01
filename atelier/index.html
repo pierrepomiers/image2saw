@@ -35,6 +35,8 @@ ol { margin: 8px 0; padding-left: 3ch; }
 </style></head>
 <body>
 <h1>atelier ╝║╝║╝║ <small>image2saw</small></h1>
+<p class="dim" id="ver" style="margin:0"></p>
+<button id="fresh" hidden>nouvelle version prête · recharger</button>
 
 <h2>clé</h2>
 <form id="keyform">
@@ -74,6 +76,8 @@ ol { margin: 8px 0; padding-left: 3ch; }
 /* Atelier : fabrique et publie les pages des œuvres (dossier oeuvres/), depuis un téléphone.
    Le site est statique : c'est la clé GitHub de Pierre, saisie ici et gardée dans l'appareil, qui autorise l'écriture.
    Elle n'est jamais écrite dans le code ni dans une adresse, et ne part que vers api.github.com. */
+/* À changer à chaque publication de cette page : numéro suivant, date et heure de Paris. */
+const VERSION = "6 · 01/01/2027 12:08";
 const REPO = "pierrepomiers/image2saw", BRANCH = "main", API = "https://api.github.com/repos/" + REPO, SITE = "https://pierrepomiers.github.io/image2saw/oeuvres/";
 const KEY = "image2saw.atelier.key", PEND = "image2saw.atelier.attente";
 const MAX_FILE = 100e6, MAX_SEC = 180, OUT_SR = 48000;   /* 48 kHz : la fréquence de la page œuvre */
@@ -588,6 +592,16 @@ async function copy(t, b) {
   if (!ok) { const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0;font-size:16px"; document.body.append(a); a.select(); try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); }
   b.textContent = ok ? "copié" : "copie refusée"; setTimeout(() => { b.textContent = "copier"; }, 1800);
 }
+
+/* ── Version ── */
+/* La page relit sa propre adresse, sans copie gardée, et propose de recharger si celle en ligne est différente. */
+$("ver").textContent = "version " + VERSION;
+async function checkVersion() {
+  try { const r = await fetch("./", { cache: "no-store" }), m = r.ok && /const VERSION = "([^"]+)"/.exec(await r.text()); if (m) { const old = m[1] !== VERSION; $("fresh").hidden = !old; $("ver").textContent = "version " + VERSION + (old ? " · en ligne : " + m[1] : " · à jour"); } } catch (e) {}
+}
+$("fresh").addEventListener("click", () => location.reload());
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !busy) checkVersion(); });
+checkVersion();
 
 /* ── Liste ── */
 async function list() {

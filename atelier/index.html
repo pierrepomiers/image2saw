@@ -77,8 +77,8 @@ ol { margin: 8px 0; padding-left: 3ch; }
    Le site est statique : c'est la clé GitHub de Pierre, saisie ici et gardée dans l'appareil, qui autorise l'écriture.
    Elle n'est jamais écrite dans le code ni dans une adresse, et ne part que vers api.github.com. */
 /* À changer à chaque publication de cette page : numéro suivant, date et heure de Paris. */
-const VERSION = "6 · 01/01/2027 12:08";
-const REPO = "pierrepomiers/image2saw", BRANCH = "main", API = "https://api.github.com/repos/" + REPO, SITE = "https://pierrepomiers.github.io/image2saw/oeuvres/";
+const VERSION = "7 · 01/01/2027 15:35";
+const REPO = "pierrepomiers/image2saw", BRANCH = "main", API = "https://api.github.com/repos/" + REPO, SITE = "https://oeuvres.pierrepomiers.com/";   /* renvoi Cloudflare vers oeuvres/ sur GitHub : l'adresse des tags, à ne jamais changer */
 const KEY = "image2saw.atelier.key", PEND = "image2saw.atelier.attente";
 const MAX_FILE = 100e6, MAX_SEC = 180, OUT_SR = 48000;   /* 48 kHz : la fréquence de la page œuvre */
 const RATE = 6.6e6, MAX_OUT = 34e6, MAX_SEND = 39e6, KEEP_RATE = 9e6;     /* ~10 Mo pour 12 s ; une vidéo H.264 déjà sous KEEP_RATE n'est pas recompressée */
@@ -151,7 +151,7 @@ async function head() {
 }
 
 /* ── Noms, liste du README ── */
-const LINE = /^- (.+) : https:\/\/\S+\/oeuvres\/([^\/\s]+)\/\s*$/;
+const LINE = /^- (.+) : https:\/\/(?:\S+\/oeuvres|oeuvres\.pierrepomiers\.com)\/([^\/\s]+)\/\s*$/;
 const mdOut = s => s.replace(/[\\`*_\[\]<>#|~&]/g, "\\$&"), mdIn = s => s.replace(/\\([\\`*_\[\]<>#|~&])/g, "$1");
 const html = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const slugOf = s => s.replace(/œ/gi, "oe").replace(/æ/gi, "ae").replace(/ß/g, "ss").replace(/ø/gi, "o").replace(/ł/gi, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "");

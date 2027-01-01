@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>{{TITRE}} · image2saw</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../icon-192.png">
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+/* contain : la vidéo entière, aussi grande que possible, en hauteur ou en largeur selon l'écran */
+video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; opacity: 0; transition: opacity .5s; }
+video.on { opacity: 1; }   /* écran noir jusqu'au premier toucher */
+body { cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+#msg { position: fixed; left: 0; right: 0; bottom: calc(24px + env(safe-area-inset-bottom)); text-align: center; pointer-events: none;
+  color: #fff; font: 14px/1.4 ui-monospace, Menlo, Consolas, monospace; text-shadow: 0 0 4px #000, 0 0 8px #000, 0 0 12px #000; opacity: 0; transition: opacity .8s; }
+/* la flèche de lecture, au centre : « touche-moi », sans texte à traduire */
+#play { position: fixed; left: 50%; top: 50%; width: clamp(64px, 20vmin, 120px); transform: translate(-50%, -50%); pointer-events: none; opacity: 0; transition: opacity .8s;
+  filter: drop-shadow(0 0 3px rgba(0,0,0,.8)) drop-shadow(0 0 14px rgba(0,0,0,.55)); }
+#msg.on, #play.on { opacity: 1; }
+</style></head>
+<body>
+<video id="v" src="oeuvre.mp4" muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>
+<svg id="play" class="on" viewBox="0 0 100 100" aria-hidden="true"><path d="M27 14 L85 50 L27 86 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg>
+<div id="msg" role="status"></div>
+<script>
+/* Page ouverte par le tag NFC caché dans le tableau : une flèche sur fond noir. Un toucher lance l'image et le son
+   ensemble, en boucle (les téléphones interdisent le son sans un toucher) ; les suivants coupent ou remettent le son.
+   Le son est un fichier à part (oeuvre.wav, exactement un tour de boucle) joué par Web Audio, qui boucle à
+   l'échantillon près ; une balise vidéo, elle, laisse un trou à chaque tour. L'image est recalée sur le son. */
+const v = document.getElementById("v"), msg = document.getElementById("msg"), play = document.getElementById("play");
+let timer = 0, lock = null, retried = false, begun = false;
+const hide = () => { clearTimeout(timer); msg.classList.remove("on"); play.classList.remove("on"); };
+const show = (el, ms) => { hide(); el.classList.add("on"); if (ms) timer = setTimeout(hide, ms); };
+const say = (t, ms) => { msg.textContent = t; show(msg, ms); };   /* le texte ne sert plus qu'aux pannes */
+const awake = async () => { try { if (!lock || lock.released) lock = await navigator.wakeLock.request("screen"); } catch (e) {} };
+
+let on = false, ctx = null, gain = null, buf = null, src = null, t0 = 0, loading = null;
+const getWav = () => loading || (loading = fetch("oeuvre.wav").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { loading = null; throw e; }));
+getWav().catch(() => {});
+async function sound() {
+  if (!ctx) {
+    try { navigator.audioSession.type = "playback"; } catch (e) {}   /* iPhone : jouer même en mode silencieux, comme une vidéo */
+    ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
+    gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination);
+  }
+  ctx.resume().catch(() => {});   /* dans le toucher même, sinon iOS refuse */
+  if (!buf) buf = await ctx.decodeAudioData((await getWav()).slice(0));
+  if (!src) {
+    src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(gain);
+    const at = v.currentTime % buf.duration, when = ctx.currentTime + .03;
+    src.start(when, at); t0 = when - at;
+  }
+  gain.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, .02);
+}
+/* l'image suit le son : petit écart, elle accélère ou ralentit un peu ; grand écart, elle saute */
+const drift = () => { const d = buf.duration, e = v.currentTime - (ctx.currentTime - (ctx.outputLatency || 0) - t0); return e - d * Math.round(e / d); };
+setInterval(() => {
+  if (!src || !on || ctx.state !== "running" || v.paused || v.seeking) { if (v.playbackRate !== 1) v.playbackRate = 1; return; }
+  const e = drift();
+  if (Math.abs(e) > .6) { const d = buf.duration; v.currentTime = (((v.currentTime - e) % d) + d) % d; }
+  else if (Math.abs(e) > .05) v.playbackRate = e > 0 ? .95 : 1.05;
+  else if (Math.abs(e) < .02 && v.playbackRate !== 1) v.playbackRate = 1;
+}, 200);
+document.addEventListener("click", () => {
+  on = v.paused || !on;
+  begun = true; v.classList.add("on");
+  hide();
+  v.play().catch(() => {});
+  sound().catch(() => { on = false; say("son indisponible · vérifier le réseau", 4000); });
+  awake();
+  const d = document.documentElement;   /* plein écran là où il existe (pas sur iPhone) */
+  if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => {});
+});
+/* secours : si la lecture directe échoue, on télécharge la vidéo entière avant de la jouer */
+v.addEventListener("error", async () => {
+  if (retried) return;
+  retried = true;
+  try { const r = await fetch("oeuvre.mp4"); if (!r.ok) throw 0; v.src = URL.createObjectURL(await r.blob()); if (begun) v.play().catch(() => show(play, 0)); }
+  catch (e) { say("vidéo indisponible · vérifier le réseau", 0); }
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { if (ctx) ctx.suspend().catch(() => {}); return; }   /* page quittée : le son s'arrête aussi */
+  if (!begun) return;
+  v.play().catch(() => show(play, 0)); awake();
+  if (ctx && on) ctx.resume().catch(() => {});
+});
+</script>
+</body></html>

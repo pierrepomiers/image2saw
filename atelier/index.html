@@ -77,7 +77,8 @@ ol { margin: 8px 0; padding-left: 3ch; }
 const REPO = "pierrepomiers/image2saw", BRANCH = "main", API = "https://api.github.com/repos/" + REPO, SITE = "https://pierrepomiers.github.io/image2saw/oeuvres/";
 const KEY = "image2saw.atelier.key", PEND = "image2saw.atelier.attente";
 const MAX_FILE = 100e6, MAX_SEC = 180, OUT_SR = 48000;   /* 48 kHz : la fréquence de la page œuvre */
-const RATE = 6.6e6, MAX_OUT = 40e6, KEEP_RATE = 9e6;     /* ~10 Mo pour 12 s ; une vidéo H.264 déjà sous KEEP_RATE n'est pas recompressée */
+const RATE = 6.6e6, MAX_OUT = 34e6, MAX_SEND = 39e6, KEEP_RATE = 9e6;     /* ~10 Mo pour 12 s ; une vidéo H.264 déjà sous KEEP_RATE n'est pas recompressée */
+/* MAX_SEND : GitHub refuse un fichier envoyé de plus de 42 Mo environ (56 Mo une fois codé). Au-dessus, on recompresse en visant MAX_OUT. */
 const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
 class Oops extends Error {}   /* une erreur déjà expliquée en clair */
 const store = { get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set(k, v) { try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch (e) { return false; } }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
@@ -124,6 +125,7 @@ function api(method, path, body, prog, key) {
       if (x.status === 401) t = "Clé refusée : elle est expirée, effacée ou mal copiée. Touche [ oublier la clé ], puis colle une nouvelle clé.";
       else if (x.status === 429 || x.status === 403 && /rate limit/i.test(m)) t = "GitHub demande une pause (trop de demandes). Réessaie dans quelques minutes" + (k ? "." : ", ou enregistre ta clé.");
       else if (x.status === 403 || x.status === 404 && method !== "GET") t = "Cette clé n'a pas le droit d'écrire dans image2saw. Il lui faut : dépôt image2saw, Contents en lecture et écriture.";
+      else if (x.status === 413 || /too large/i.test(m)) t = "Fichier trop lourd pour GitHub. Choisis une boucle plus courte.";
       else if (x.status >= 500) t = "GitHub a un problème en ce moment (" + x.status + "). Réessaie dans quelques minutes.";
       else t = "GitHub a refusé (" + x.status + ") : " + m.slice(0, 120);
       const e = new Oops(t); e.status = x.status; no(e);
@@ -442,18 +444,18 @@ async function eachFrame(v, use) {
   } finally { for (const f of q) f.close(); try { dec.close(); } catch (e) {} }
 }
 const upright = (v, f, c, w, h) => { const x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingQuality = "high"; x.translate(w / 2, h / 2); x.rotate(v.rot * Math.PI / 180); const t = v.rot % 180, a = t ? h : w, b = t ? w : h; x.drawImage(f, -a / 2, -b / 2, a, b); };
-async function makeVideo(v, prog) {
+async function makeVideo(v, prog, goal = MAX_OUT) {
   const size = v.samples.reduce((s, x) => s + x.data.length, 0), W0 = v.rot % 180 ? v.h : v.w, H0 = v.rot % 180 ? v.w : v.h;
   /* La première image, à la taille de la vidéo, pour le tirage ; elle prouve aussi que le fichier se lit. */
   const c0 = document.createElement("canvas"); c0.width = W0; c0.height = H0;
   await eachFrame(v, f => { if (f.timestamp < -1) return true; upright(v, f, c0, W0, H0); return false; });
   const png = await new Promise(r => c0.toBlob(r, "image/png")); c0.width = c0.height = 0;
   const c = v.conf, fine = /^avc/.test(v.fmt) && [66, 77, 100].includes(c[1]) && c[3] <= 42 && !v.rot && !v.cut && Math.max(v.w, v.h) <= 1920;
-  if (fine && size * 8 / v.dur <= KEEP_RATE && size <= MAX_OUT * 1.1) return { mp4: muteMp4(v), png, W0, H0, W: v.w, H: v.h, again: false };
+  if (fine && size * 8 / v.dur <= KEEP_RATE && size <= MAX_SEND) return { mp4: muteMp4(v), png, W0, H0, W: v.w, H: v.h, again: false };
   /* Recompression, image par image, à leur instant exact. */
   if (!window.VideoEncoder) throw new Oops("Ce navigateur est trop ancien pour compresser la vidéo. Mets l'iPhone à jour.");
   const s = Math.min(1, 1920 / Math.max(W0, H0)), ev = x => Math.max(2, 2 * Math.round(x * s / 2)), W = ev(W0), H = ev(H0), can = document.createElement("canvas"); can.width = W; can.height = H;
-  const shown = v.samples.map(x => x.pts).filter(t => t >= 0 && t < v.len).sort((a, b) => a - b), fps = shown.length / v.dur, skip = Math.max(1, Math.round(fps / 60)), rate = Math.round(Math.min(RATE, MAX_OUT * 8 / v.dur));
+  const shown = v.samples.map(x => x.pts).filter(t => t >= 0 && t < v.len).sort((a, b) => a - b), fps = shown.length / v.dur, skip = Math.max(1, Math.round(fps / 60)), rate = Math.round(Math.min(RATE, goal * 8 / v.dur));
   let cfg = null; for (const codec of ["avc1.42E02A", "avc1.42002A", "avc1.4D402A", "avc1.64002A"]) { const t = { codec, width: W, height: H, bitrate: rate, framerate: Math.min(60, Math.round(fps / skip)), avc: { format: "avc" } }; try { if ((await VideoEncoder.isConfigSupported(t)).supported) { cfg = t; break; } } catch (e) {} }
   if (!cfg) throw new Oops("Ce téléphone ne sait pas compresser la vidéo à cette taille (" + W + " × " + H + ").");
   let err = null, conf = null, last = -Infinity, k = 0; const out = [], at = new Map();
@@ -475,6 +477,9 @@ async function makeVideo(v, prog) {
   } catch (e) { if (e instanceof Oops) throw e; throw new Oops("La compression a échoué (" + String(e && e.message || e).slice(0, 60) + "). Ferme les autres apps et réessaie."); }
   finally { try { enc.close(); } catch (e) {} }
   if (!conf || out.length !== Math.ceil(Math.min(k, shown.length) / skip) || out.some(x => x.pts == null)) throw new Oops("La compression a perdu des images. Réessaie.");
+  /* Le compresseur dépasse parfois le débit demandé : une seconde passe, visée plus bas d'autant. */
+  const got = out.reduce((n, x) => n + x.data.length, 0);
+  if (got > MAX_SEND) { if (goal < MAX_OUT) throw new Oops("Vidéo encore trop lourde après compression (" + mo(got) + "). Choisis une boucle plus courte."); out.length = 0; return makeVideo(v, prog, MAX_OUT * 0.9 * MAX_OUT / got); }
   return { mp4: muteMp4({ ts: v.ts, w: W, h: H, conf, samples: out, len: v.len }), png, W0, H0, W, H, again: true };
 }
 
